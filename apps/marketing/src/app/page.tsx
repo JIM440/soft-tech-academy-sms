@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent, MouseEvent } from "react";
 import { ArrowRight, BookOpenCheck, ChartNoAxesCombined, Check, ChevronLeft, ChevronRight, Languages, LockKeyhole, Mail, MessageCircle, Phone, Search, ShieldCheck, UsersRound, X } from "lucide-react";
@@ -38,7 +39,7 @@ const copy = {
     finderErr: "We couldn’t load the institution directory. Check your connection and try again.", code: "School code", close: "Close", openSchool: "Continue to school sign in",
     offerTitle: "Request an introductory offer", offerSub: "Share your school details so our team can discuss current product scope, onboarding and a suitable offer.", schoolName: "Institution name", contact: "Contact person", email: "Email", phone: "Phone", town: "Town", size: "Learner count", submit: "Send enquiry", sending: "Sending…", sent: "Your enquiry was received. The team will contact you.", submitErr: "We couldn’t send the enquiry. Please try again.", required: "Please complete each field.",
     counts: ["Under 200", "200–500", "501–1,000", "Over 1,000"],
-    downloadEyebrow: "ANDROID APP", downloadTitle: "School work on the move", downloadSub: "A mobile experience for keeping school work close, on Android phones and tablets.", playBadgeTop: "GET IT ON", playBadgeName: "Google Play", playUnavailable: "Google Play listing not available yet", navigation: "Main navigation",
+    downloadEyebrow: "ANDROID APP", downloadIllustrative: "Illustrative mobile UI · fictional school data", downloadTitle: "School work on the move", downloadSub: "A mobile experience for keeping school work close, on Android phones and tablets.", playBadgeTop: "GET IT ON", playBadgeName: "Google Play", playUnavailable: "Google Play listing not available yet", navigation: "Main navigation",
     productTag: "Academic work, in one place", productDetails: "Classes · marks · results · reports",
     sampleReportTitle: "A clear report, ready to share", sampleReportSub: "Illustrative report-card layout with fictional school and learner details.", sampleReportLabel: "SAMPLE · FICTIONAL DATA", reportTerm: "Term 2 · 2026/27", reportLearner: "Learner", reportClass: "Class", reportAverage: "Average", reportStatus: "Sample status", reportSubjects: ["English", "Mathematics", "French", "Biology"],
     parentsTitle: "Parents can sign in and view their children's results.", parentsSub: "Authorized parents can view results published for children linked to their school account.", parentEyebrow: "PARENT ACCESS", parentScreenHint: "Illustrative parent-screen placeholder · fictional details", parentGreeting: "Welcome back", parentChildName: "Sample learner", parentClass: "Sample class · fictional school", parentPublished: "Published result · sample", parentTerm: "Sample term", parentResultDetails: "Illustrative details", screensTitle: "See the school workspace", screensSub: "Illustrative previews while approved product screenshots are being prepared.", screenMarks: "Mark entry · preview", screenMarksSub: "Illustrative view of assigned assessment work.", screenFees: "Fees · placeholder", screenFeesSub: "Fee workflows are not yet connected to the school API.", screenDashboard: "School workspace · preview", screenDashboardSub: "Visual placeholder; values are not live school data.", educatorsTitle: "Built for the people who keep school moving", educatorsSub: "Teachers, examination staff, administrators, and bursars share a role-scoped view of work connected to their school account.",
@@ -73,7 +74,7 @@ const copy = {
     finderErr: "Impossible de charger le répertoire. Vérifiez votre connexion puis réessayez.", code: "Code établissement", close: "Fermer", openSchool: "Continuer vers la connexion scolaire",
     offerTitle: "Demander une offre de lancement", offerSub: "Indiquez les coordonnées de votre établissement pour discuter du périmètre actuel, de l’accompagnement et d’une offre adaptée.", schoolName: "Nom de l’établissement", contact: "Personne à contacter", email: "E-mail", phone: "Téléphone", town: "Ville", size: "Nombre d’élèves", submit: "Envoyer la demande", sending: "Envoi…", sent: "Votre demande a été reçue. L’équipe vous contactera.", submitErr: "Impossible d’envoyer la demande. Réessayez.", required: "Veuillez remplir tous les champs.",
     counts: ["Moins de 200", "200–500", "501–1 000", "Plus de 1 000"],
-    downloadEyebrow: "APPLICATION ANDROID", downloadTitle: "Le travail scolaire en déplacement", downloadSub: "Un espace mobile pour garder les tâches scolaires à portée de main, sur téléphone ou tablette Android.", playBadgeTop: "TÉLÉCHARGER SUR", playBadgeName: "Google Play", playUnavailable: "Fiche Google Play indisponible pour le moment", navigation: "Navigation principale",
+    downloadEyebrow: "APPLICATION ANDROID", downloadIllustrative: "Interface mobile illustrative · données scolaires fictives", downloadTitle: "Le travail scolaire en déplacement", downloadSub: "Un espace mobile pour garder les tâches scolaires à portée de main, sur téléphone ou tablette Android.", playBadgeTop: "TÉLÉCHARGER SUR", playBadgeName: "Google Play", playUnavailable: "Fiche Google Play indisponible pour le moment", navigation: "Navigation principale",
     productTag: "Le travail académique au même endroit", productDetails: "Classes · notes · résultats · bulletins",
     sampleReportTitle: "Un bulletin clair, prêt à partager", sampleReportSub: "Mise en page illustrative avec un établissement et des informations d’élève fictifs.", sampleReportLabel: "EXEMPLE · DONNÉES FICTIVES", reportTerm: "2e trimestre · 2026/27", reportLearner: "Élève", reportClass: "Classe", reportAverage: "Moyenne", reportStatus: "Statut exemple", reportSubjects: ["Anglais", "Mathématiques", "Français", "Biologie"],
     parentsTitle: "Les parents peuvent se connecter et consulter les résultats de leurs enfants.", parentsSub: "Les parents autorisés peuvent consulter les résultats publiés pour les enfants liés à leur compte scolaire.", parentEyebrow: "ESPACE PARENT", parentScreenHint: "Aperçu illustratif · informations fictives", parentGreeting: "Bienvenue", parentChildName: "Élève exemple", parentClass: "Classe exemple · établissement fictif", parentPublished: "Résultat publié · exemple", parentTerm: "Période exemple", parentResultDetails: "Détails illustratifs", screensTitle: "Découvrez l’espace scolaire", screensSub: "Aperçus illustratifs en attendant la validation de captures réelles du produit.", screenMarks: "Saisie des notes · aperçu", screenMarksSub: "Aperçu illustratif des évaluations attribuées.", screenFees: "Frais · espace réservé", screenFeesSub: "Les parcours de frais ne sont pas encore connectés à l’API scolaire.", screenDashboard: "Espace scolaire · aperçu", screenDashboardSub: "Aperçu visuel ; les valeurs ne sont pas des données en direct.", educatorsTitle: "Conçu pour celles et ceux qui font vivre l’école", educatorsSub: "Les enseignants, équipes d’examens, responsables et comptables consultent les tâches reliées à leur compte scolaire selon leur rôle.",
@@ -106,6 +107,7 @@ export default function HomePage() {
   const [playStoreUrl, setPlayStoreUrl] = useState<string | null>(null);
   const [testimonials, setTestimonials] = useState<PublicTestimonial[]>([]);
   const searchRef = useRef<HTMLInputElement>(null);
+  const mobileMenuTriggerRef = useRef<HTMLButtonElement>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
   const offerTriggerRef = useRef<HTMLElement | null>(null);
   const t = copy[locale];
@@ -142,6 +144,32 @@ export default function HomePage() {
     if (finderOpen) searchRef.current?.focus();
     else triggerRef.current?.focus();
   }, [finderOpen]);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.querySelector<HTMLElement>("#mobile-menu a[href], #mobile-menu button")?.focus();
+    function onMenuKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        mobileMenuTriggerRef.current?.focus();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const focusable = document.querySelectorAll<HTMLElement>("#mobile-menu a[href], #mobile-menu button:not([disabled])");
+      if (!focusable.length) return;
+      const first = focusable[0]!;
+      const last = focusable[focusable.length - 1]!;
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    }
+    document.addEventListener("keydown", onMenuKeyDown);
+    return () => {
+      document.removeEventListener("keydown", onMenuKeyDown);
+      document.body.style.overflow = previousOverflow;
+      mobileMenuTriggerRef.current?.focus();
+    };
+  }, [menuOpen]);
   useEffect(() => {
     if (offerOpen) document.querySelector<HTMLInputElement>(".offer-form input")?.focus();
     else offerTriggerRef.current?.focus();
@@ -187,7 +215,7 @@ export default function HomePage() {
   }, [finderOpen, query, page]);
 
   function openFinder(event: MouseEvent<HTMLElement>) {
-    triggerRef.current = event.currentTarget;
+    triggerRef.current = event.currentTarget.closest(".mobile-drawer-sign-in") ? mobileMenuTriggerRef.current : event.currentTarget;
     setSelected(null);
     setQuery("");
     setPage(1);
@@ -220,7 +248,7 @@ export default function HomePage() {
       <div className="actions">
         <label className="header-language"><select aria-label={t.language} value={locale} onChange={(event) => { const next = event.target.value as Locale; setLocale(next); window.localStorage.setItem("academy-locale", next); document.documentElement.lang = next; }}><option value="en">English</option><option value="fr">Français</option></select></label>
         <button className="header-sign-in" type="button" onClick={openFinder}>{t.signIn}</button>
-        <button className={`menu-toggle${menuOpen ? " is-open" : ""}`} type="button" aria-label={menuOpen ? (locale === "fr" ? "Fermer la navigation" : "Close navigation") : (locale === "fr" ? "Ouvrir la navigation" : "Open navigation")} aria-expanded={menuOpen} aria-controls="mobile-menu" onClick={() => setMenuOpen((open) => !open)}><span/><span/><span/></button>
+        <button ref={mobileMenuTriggerRef} className={`menu-toggle${menuOpen ? " is-open" : ""}`} type="button" aria-label={menuOpen ? (locale === "fr" ? "Fermer la navigation" : "Close navigation") : (locale === "fr" ? "Ouvrir la navigation" : "Open navigation")} aria-expanded={menuOpen} aria-controls="mobile-menu" onClick={() => setMenuOpen((open) => !open)}><span/><span/><span/></button>
       </div>
       <button className={`mobile-drawer-backdrop${menuOpen ? " is-open" : ""}`} type="button" aria-label={locale === "fr" ? "Fermer le menu" : "Close menu"} tabIndex={menuOpen ? 0 : -1} onClick={() => setMenuOpen(false)} />
       <aside id="mobile-menu" className={`mobile-drawer${menuOpen ? " is-open" : ""}`} aria-label={t.navigation} aria-hidden={!menuOpen}>
@@ -240,7 +268,7 @@ export default function HomePage() {
           <div className="hero-actions"><a className="button" href="#contact">{t.offer} <ArrowRight size={17} /></a><button className="button secondary" type="button" onClick={() => { window.location.href = `${schoolApp}/s/mount-horizon-college/sign-in`; }}>{t.tryDemo}</button></div>
         </div>
         <div className="hero-visual">
-          <div className="hero-photo-wrap"><img src="/reference/softtech-educators-generated.png" alt={locale === "fr" ? "Une administratrice et un enseignant consultent un ordinateur dans un bureau scolaire au Cameroun" : "A school administrator and teacher reviewing work on a laptop in a school office in Cameroon"} /><span className="hero-image-note">{locale === "fr" ? "Photo illustrative" : "Illustrative photo"}</span></div>
+          <div className="hero-photo-wrap"><Image src="/reference/softtech-educators-generated.png" alt={locale === "fr" ? "Une administratrice et un enseignant consultent un ordinateur dans un bureau scolaire au Cameroun" : "A school administrator and teacher reviewing work on a laptop in a school office in Cameroon"} fill priority sizes="(max-width: 760px) calc(100vw - 40px), 48vw" /><span className="hero-image-note">{locale === "fr" ? "Photo et aperçu UI illustratifs · données fictives" : "Illustrative photo and UI · fictional data"}</span></div>
           <article className="hero-status-card hero-status-one"><span>{locale === "fr" ? "SAISIE DES NOTES" : "MARK ENTRY"}</span><strong>{locale === "fr" ? "Notes enregistrées" : "Marks saved"}<Check size={15}/></strong><small>{locale === "fr" ? "Modifications prêtes à examiner" : "Changes ready for review"}</small></article>
           <article className="hero-status-card hero-status-two"><span>{locale === "fr" ? "RÉSULTATS · EXEMPLE" : "RESULTS · SAMPLE"}</span><strong>Form 4A <Check size={15}/></strong><small>{locale === "fr" ? "Données fictives" : "Fictional data"}</small></article>
           <article className="hero-status-card hero-status-three"><span>{locale === "fr" ? "BULLETIN EXEMPLE" : "SAMPLE REPORT"}</span><strong>{locale === "fr" ? "Aperçu disponible" : "Preview available"}<BookOpenCheck size={15}/></strong><small>{locale === "fr" ? "Données fictives" : "Fictional details"}</small></article>
@@ -281,7 +309,7 @@ export default function HomePage() {
 
       <section id="pricing" className="section"><div className="wrap"><div className="cta"><div><h2>{t.cta}</h2><p>{t.ctaSub}</p></div><a className="button" href="#contact">{t.request} <ArrowRight size={17} /></a></div></div></section>
       <section id="faq" className="section alt"><div className="wrap"><div className="section-head"><h2>{t.faqTitle}</h2><p>{t.faqSub}</p></div><div className="faq-list">{t.faqs.map((item) => <details className="faq-item" key={item.question}><summary>{item.question}</summary><p>{item.answer}</p></details>)}</div></div></section>
-      <section id="download" className="section" aria-labelledby="download-title"><div className="wrap download-panel"><img className="android-app-preview" src="/android-app-preview.svg" alt="SoftTech Academy Android app screen showing school overview, learner and staff counts, and class activity." loading="lazy" /><div className="download-copy"><span className="download-kicker">{t.downloadEyebrow}</span><h2 id="download-title">{t.downloadTitle}</h2><p>{t.downloadSub}</p>{playStoreUrl ? <a className="google-play-badge" href={playStoreUrl} target="_blank" rel="noreferrer" aria-label={`${t.playBadgeTop} ${t.playBadgeName}`}><GooglePlayMark /><span><small>{t.playBadgeTop}</small><strong>{t.playBadgeName}</strong></span></a> : <span className="google-play-badge unavailable" aria-disabled="true" aria-label={t.playUnavailable}><GooglePlayMark /><span><small>{t.playBadgeTop}</small><strong>{t.playBadgeName}</strong></span></span>}</div></div></section>
+      <section id="download" className="section" aria-labelledby="download-title"><div className="wrap download-panel"><Image className="android-app-preview" src="/android-app-preview.svg" width={390} height={810} alt={t.downloadIllustrative} loading="lazy" sizes="(max-width: 680px) 240px, 32vw" /><div className="download-copy"><span className="download-kicker">{t.downloadEyebrow}</span><h2 id="download-title">{t.downloadTitle}</h2><p>{t.downloadSub}</p><small className="product-illustration-note">{t.downloadIllustrative}</small>{playStoreUrl ? <a className="google-play-badge" href={playStoreUrl} target="_blank" rel="noreferrer" aria-label={`${t.playBadgeTop} ${t.playBadgeName}`}><GooglePlayMark /><span><small>{t.playBadgeTop}</small><strong>{t.playBadgeName}</strong></span></a> : <span className="google-play-badge unavailable" aria-disabled="true" aria-label={t.playUnavailable}><GooglePlayMark /><span><small>{t.playBadgeTop}</small><strong>{t.playBadgeName}</strong></span></span>}</div></div></section>
       <section id="contact" className="section alt contact-section"><div className="wrap contact-layout">
         <div className="contact-intro"><h2>{t.contactTitle}</h2><p>{t.contactSub}</p><div className="contact-details">
           <a className="contact-link" href={whatsappNumber ? `https://wa.me/${whatsappNumber.replace(/\D/g, "")}?text=${encodeURIComponent(locale === "fr" ? "Bonjour SoftTech Academy, je souhaite en savoir plus sur le système de gestion scolaire et demander une offre." : "Hello SoftTech Academy, I would like to learn more about the school management system and request an offer.")}` : undefined} target={whatsappNumber ? "_blank" : undefined} rel={whatsappNumber ? "noreferrer" : undefined} aria-disabled={!whatsappNumber} aria-label={`${t.contactWhatsApp}: ${whatsappNumber || t.contactWhatsAppPlaceholder}`}><span className="contact-icon"><MessageCircle size={19}/></span><span className="contact-link-copy"><strong>{t.contactWhatsApp}</strong><small>{whatsappNumber ? `+${whatsappNumber.replace(/^\+/, "")}` : t.contactWhatsAppPlaceholder}</small></span><ArrowRight className="contact-link-arrow" size={16}/></a>
@@ -292,7 +320,7 @@ export default function HomePage() {
       </div></section>
     </main>
 
-    <footer className="footer"><div className="wrap footer-inner"><a className="brand" href="#top"><img className="brand-image" src="/logo-b.svg" alt="" /><span><strong>SoftTech Academy</strong><small>School Management System</small></span></a><span>{t.footer}</span><div className="footer-links"><a href="/features">{t.nav[0]?.label}</a><a href="/solutions/primary-schools">{locale === "fr" ? "Écoles primaires" : "Primary schools"}</a><a href="/solutions/secondary-schools">{locale === "fr" ? "Établissements secondaires" : "Secondary schools"}</a><a href="#sample-report">{t.nav[1]?.label}</a><a href="#pricing">{t.nav[2]?.label}</a><a href="#faq">{t.nav[3]?.label}</a><a href="#contact">{t.contactTitle}</a></div></div></footer>
+    <footer className="footer"><div className="wrap footer-inner"><a className="brand" href="#top"><img className="brand-image" src="/logo-b.svg" alt="" /><span><strong>SoftTech Academy</strong><small>School Management System</small></span></a><span>{t.footer}</span><div className="footer-links"><a href={`/features?lang=${locale}`}>{t.nav[0]?.label}</a><a href={`/solutions/primary-schools?lang=${locale}`}>{locale === "fr" ? "Écoles primaires" : "Primary schools"}</a><a href={`/solutions/secondary-schools?lang=${locale}`}>{locale === "fr" ? "Établissements secondaires" : "Secondary schools"}</a><a href={`/?lang=${locale}#sample-report`}>{t.nav[1]?.label}</a><a href={`/?lang=${locale}#pricing`}>{t.nav[2]?.label}</a><a href={`/?lang=${locale}#faq`}>{t.nav[3]?.label}</a><a href={`/?lang=${locale}#contact`}>{t.contactTitle}</a></div></div></footer>
 
     {finderOpen && <div className="dialog-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setFinderOpen(false); }}><section className="dialog" role="dialog" aria-modal="true" aria-labelledby="finder-title"><div className="dialog-head"><div><h2 id="finder-title">{selected ? selected.name : t.findTitle}</h2><p>{selected ? `${selected.town}, ${selected.region} · ${t.code}: ${selected.code}` : t.findSub}</p></div><button type="button" className="close" aria-label={t.close} onClick={() => setFinderOpen(false)}><X /></button></div>{selected ? <div><a className="button" href={`${schoolApp}/s/${selected.slug}/sign-in`}>{t.openSchool} <ArrowRight size={17} /></a></div> : <><div className="search-row"><label htmlFor="school-query" className="sr-only">{t.search}</label><input id="school-query" ref={searchRef} className="field" value={query} onChange={(event) => { setQuery(event.target.value); setPage(1); }} placeholder={t.search} autoComplete="organization" /><span className="art-icon" aria-hidden="true"><Search size={18} /></span></div><div className="result-list" aria-live="polite">{searchState === "loading" && <p className="status">{t.searching}</p>}{searchState === "error" && <p className="status error">{t.finderErr}</p>}{searchState === "ready" && institutions.length === 0 && <p className="status">{t.empty}</p>}{institutions.map((institution) => <button key={institution.id} type="button" className="school-result" onClick={() => setSelected(institution)}><span><strong>{institution.name}</strong><small>{institution.town}, {institution.region} · {institution.code}</small></span><ArrowRight size={18} /></button>)}</div>{searchState === "ready" && pageInfo.totalPages > 1 && <nav className="pagination" aria-label={t.findTitle}><button className="page-button" type="button" aria-label={t.previous} disabled={page <= 1} onClick={() => setPage((value) => Math.max(1, value - 1))}><ChevronLeft size={18} />{t.previous}</button><span aria-live="polite">{t.page} {pageInfo.page} {t.of} {pageInfo.totalPages}</span><button className="page-button" type="button" aria-label={t.next} disabled={page >= pageInfo.totalPages} onClick={() => setPage((value) => Math.min(pageInfo.totalPages, value + 1))}>{t.next}<ChevronRight size={18} /></button></nav>}</>}</section></div>}
 

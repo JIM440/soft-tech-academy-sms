@@ -3,7 +3,12 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { features, publishedFeatureCopy } from "./content";
 
-export const metadata: Metadata = { title: "Features | SoftTech Academy", description: "Explore the school workflows currently connected to SoftTech Academy." };
+export async function generateMetadata({ searchParams }: { searchParams: Promise<{ lang?: string }> }): Promise<Metadata> {
+  const locale = (await searchParams).lang === "fr" ? "fr" : "en";
+  const title = locale === "fr" ? "Fonctionnalités | SoftTech Academy" : "Features | SoftTech Academy";
+  const description = locale === "fr" ? "Découvrez les parcours scolaires actuellement connectés à SoftTech Academy." : "Explore the school workflows currently connected to SoftTech Academy.";
+  return { title, description, alternates: { canonical: "/features", languages: { en: "/features?lang=en", fr: "/features?lang=fr" } }, openGraph: { title, description, type: "website", siteName: "SoftTech Academy", locale: locale === "fr" ? "fr_CM" : "en_CM" } };
+}
 
 export default async function FeaturesPage({ searchParams }: { searchParams: Promise<{ lang?: string }> }) {
   const locale = (await searchParams).lang === "fr" ? "fr" : "en";

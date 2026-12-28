@@ -555,6 +555,34 @@ h1 span { color: var(--forest); }
 .mobile-drawer-links a:focus-visible,.mobile-drawer-links a:hover { color:var(--academy-green); }
 .mobile-drawer-close { background:transparent; }
 .mobile-drawer-sign-in { margin-top:auto; }
+.footer { border-top:1px solid #e5ece6; padding:34px 0 max(34px,env(safe-area-inset-bottom)); }
+.footer-inner { display:grid; grid-template-columns:minmax(250px,.72fr) minmax(0,1.28fr); grid-template-areas:"brand links" "copyright links"; align-items:center; gap:13px clamp(24px,4vw,58px); }
+.footer-inner>.brand { grid-area:brand; width:max-content; max-width:100%; flex:none; gap:12px; }
+.footer-inner>.brand .brand-image { width:46px; height:46px; flex:none; }
+.footer-inner>.brand>span:last-child { min-width:0; }
+.footer-inner>.brand strong { white-space:nowrap; font-size:17px; }
+.footer-inner>.brand small { white-space:nowrap; font-size:12px; }
+.footer-inner>span { grid-area:copyright; align-self:start; }
+.footer-links { grid-area:links; display:flex; align-content:center; align-items:center; gap:11px 23px; }
+.footer-links a { display:inline-flex; min-height:38px; flex:none; align-items:center; white-space:nowrap; color:#435a4b; font-size:13px; font-weight:600; }
+.footer-links a:hover { color:var(--academy-green); }
+.product-illustration-note { display:block; margin:13px 0 0; color:#77857b; font-size:11px; line-height:1.45; }
+@media (max-width:900px) and (min-width:761px) {
+  .footer-inner { grid-template-columns:minmax(230px,.8fr) minmax(0,1.2fr); gap:12px 28px; }
+  .footer-links { gap:8px 16px; }
+}
+@media (max-width:760px) {
+  .footer { padding:30px 0 max(30px,env(safe-area-inset-bottom)); }
+  .footer-inner { grid-template-columns:minmax(0,1fr); grid-template-areas:"brand" "links" "copyright"; justify-items:start; gap:22px; }
+  .footer-inner>.brand { width:auto; max-width:none; }
+  .footer-inner>.brand .brand-image { width:48px; height:48px; }
+  .footer-links { display:grid; grid-template-columns:repeat(2,max-content); gap:4px clamp(24px,9vw,56px); width:100%; }
+  .footer-links a { min-height:42px; font-size:14px; }
+  .footer-inner>span { align-self:auto; }
+}
+@media (max-width:380px) {
+  .footer-links { grid-template-columns:1fr; gap:2px; }
+}
 @media (max-width:760px) {
   .hero-visual { padding:74px 0; }
   .hero-photo-wrap,.hero-photo-wrap img { min-height:clamp(250px,58vw,390px); max-height:430px; }
