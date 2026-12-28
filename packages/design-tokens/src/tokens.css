@@ -1,0 +1,35 @@
+:root {
+  --academy-green: #007A5E;
+  --academy-red: #CE1126;
+  --academy-yellow: #FCD116;
+  --academy-green-hover: #00664E;
+  --academy-green-deep: #00533F;
+  --academy-forest: var(--academy-green);
+  --academy-forest-deep: var(--academy-green-deep);
+  --academy-leaf: #0D9877;
+  --academy-lime: var(--academy-yellow);
+  --academy-ink: #14231b;
+  --academy-muted: #66756c;
+  --academy-canvas: #f6f8f4;
+  --academy-surface: #ffffff;
+  --academy-line: #e1e8e1;
+  --academy-warning: #9b5a12;
+  --academy-danger: #b42318;
+  --academy-success: #16794a;
+  --academy-font-body: var(--font-figtree), "Figtree", "Segoe UI", Arial, sans-serif;
+  --academy-font-display: var(--font-bricolage-grotesque), "Bricolage Grotesque", var(--academy-font-body);
+  --academy-type-display: clamp(2.5rem, 5.4vw, 4.25rem);
+  --academy-type-page-title: clamp(1.875rem, 3vw, 2.5rem);
+  --academy-type-section: 1.25rem;
+  --academy-type-body: 1rem;
+  --academy-type-label: .875rem;
+  --academy-type-caption: .75rem;
+  --academy-line-tight: 1.12;
+  --academy-line-body: 1.5;
+  --academy-weight-medium: 500;
+  --academy-weight-semibold: 600;
+  --academy-weight-bold: 700;
+  --academy-weight-extrabold: 800;
+}
+
+.academy-display { font-family: var(--academy-font-display); font-weight: var(--academy-weight-bold); letter-spacing: -.045em; line-height: var(--academy-line-tight); }

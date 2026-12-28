@@ -1,0 +1,21 @@
+{
+  "name": "softtech-school-management-system",
+  "private": true,
+  "packageManager": "pnpm@9.15.0",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "typecheck": "turbo typecheck",
+    "lint": "turbo lint",
+    "db:generate": "pnpm --filter @academy/api db:generate",
+    "db:migrate": "pnpm --filter @academy/api db:migrate",
+    "db:seed": "pnpm --filter @academy/api db:seed",
+    "local:dev": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start-local.ps1",
+    "test:unit": "pnpm --filter @academy/domain-shared test"
+  },
+  "devDependencies": {
+    "turbo": "^2.8.0",
+    "typescript": "catalog:"
+  }
+}

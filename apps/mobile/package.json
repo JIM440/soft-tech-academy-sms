@@ -1,0 +1,50 @@
+{
+  "name": "@academy/mobile",
+  "private": true,
+  "main": "expo-router/entry",
+  "scripts": {
+    "dev": "expo start",
+    "start": "expo start",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint app src"
+  },
+  "dependencies": {
+    "@academy/contracts": "workspace:*",
+    "@academy/design-tokens": "workspace:*",
+    "@academy/i18n": "workspace:*",
+    "@academy/offline-sync": "workspace:*",
+    "@expo-google-fonts/bricolage-grotesque": "0.4.2",
+    "@expo-google-fonts/figtree": "0.4.1",
+    "@expo/metro-runtime": "~58.0.19",
+    "@hookform/resolvers": "^5.2.2",
+    "@tanstack/react-query": "^5.92.0",
+    "expo": "~58.1.5",
+    "expo-constants": "~58.0.16",
+    "expo-crypto": "~58.0.9",
+    "expo-dev-client": "~58.0.23",
+    "expo-font": "~58.0.12",
+    "expo-linking": "~58.0.18",
+    "expo-router": "~58.1.2",
+    "expo-secure-store": "~58.0.4",
+    "expo-sqlite": "~58.0.19",
+    "expo-status-bar": "~58.0.6",
+    "i18next": "^25.6.3",
+    "react": "catalog:",
+    "react-dom": "19.3.0",
+    "react-hook-form": "^7.67.0",
+    "react-i18next": "^16.3.5",
+    "react-native": "0.88.2",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-screens": "~4.31.0",
+    "react-native-svg": "15.16.0",
+    "react-native-web": "^0.21.4",
+    "zod": "catalog:",
+    "zustand": "^5.0.8"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "typescript": "catalog:"
+  }
+}

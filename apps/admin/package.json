@@ -1,0 +1,7 @@
+{
+  "name": "@academy/admin",
+  "private": true,
+  "scripts": { "dev": "next dev -p 3002", "build": "next build", "start": "next start -p 3002", "typecheck": "tsc --noEmit", "lint": "eslint src" },
+  "dependencies": { "@academy/design-tokens": "workspace:*", "next": "catalog:", "react": "catalog:", "react-dom": "catalog:" },
+  "devDependencies": { "@types/node": "^22.19.1", "@types/react": "^19.0.0", "@types/react-dom": "^19.0.0", "typescript": "catalog:" }
+}

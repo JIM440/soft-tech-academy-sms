@@ -1,0 +1,417 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "esm"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum TenantStatus {
+  PENDING
+  ACTIVE
+  SUSPENDED
+  ARCHIVED
+}
+enum MemberRole {
+  SCHOOL_ADMIN
+  PRINCIPAL
+  EXAM_OFFICER
+  TEACHER
+  BURSAR
+  PARENT
+}
+enum RecordStatus {
+  ACTIVE
+  INACTIVE
+}
+enum PeriodKind {
+  SEQUENCE
+  TERM
+  SEMESTER
+  ANNUAL
+  CUSTOM
+}
+enum ResultRunStatus {
+  DRAFT
+  SUBMITTED
+  APPROVED
+  PUBLISHED
+  REOPENED
+}
+enum MarkStatus {
+  SCORED
+  ABSENT
+  EXEMPT
+  MISSING
+}
+enum MediaVisibility {
+  PRIVATE
+  AUTHENTICATED
+  PUBLIC_APPROVED
+}
+enum OfferRequestStatus {
+  NEW
+  CONTACTED
+  QUALIFIED
+  DECLINED
+  CONVERTED
+}
+
+enum PlatformRole {
+  SUPER_ADMIN
+  COMMERCIAL_SUPPORT
+  FINANCE_APPROVER
+}
+
+model Tenant {
+  id                  String       @id @default(uuid()) @db.Uuid
+  code                String       @unique @db.VarChar(32)
+  slug                String       @unique @db.VarChar(80)
+  name                String       @db.VarChar(180)
+  town                String       @db.VarChar(100)
+  region              String       @db.VarChar(100)
+  division            String       @db.VarChar(100)
+  status              TenantStatus @default(PENDING)
+  listedPublicly      Boolean      @default(false)
+  logoAssetId         String?      @db.Uuid
+  coverAssetId        String?      @db.Uuid
+  createdAt           DateTime     @default(now())
+  updatedAt           DateTime     @updatedAt
+  members             TenantMember[]
+  sessions            AuthSession[]
+  academicYears       AcademicYear[]
+  classes             SchoolClass[]
+  students            Student[]
+  enrollments         Enrollment[]
+  subjects            Subject[]
+  offerings           SubjectOffering[]
+  periods             AcademicPeriod[]
+  assessments         Assessment[]
+  resultRuns          ResultRun[]
+  resultSnapshots     ResultSnapshot[]
+  marks               Mark[]
+  media               MediaAsset[]
+  auditEvents         AuditEvent[]
+  @@index([listedPublicly, town, name])
+}
+
+model TenantMember {
+  id             String      @id @default(uuid()) @db.Uuid
+  tenantId       String      @db.Uuid
+  email          String      @db.VarChar(254)
+  normalizedEmail String     @db.VarChar(254)
+  fullName       String      @db.VarChar(160)
+  passwordHash   String      @db.VarChar(255)
+  role           MemberRole
+  status         RecordStatus @default(ACTIVE)
+  mustResetPassword Boolean  @default(true)
+  version        Int         @default(0)
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+  tenant         Tenant      @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  assignments    SubjectOffering[]
+  sessions       AuthSession[]
+  parentStudentAccess ParentStudentAccess[]
+  @@unique([tenantId, normalizedEmail])
+  @@unique([tenantId, id])
+  @@index([tenantId, role, status])
+}
+
+model PlatformIdentity {
+  id                  String                 @id @default(uuid()) @db.Uuid
+  email               String                 @unique @db.VarChar(254)
+  passwordHash        String                 @db.VarChar(255)
+  fullName            String                 @db.VarChar(160)
+  role                PlatformRole           @default(SUPER_ADMIN)
+  mfaRequired         Boolean                @default(true)
+  mfaSecretEncrypted  String?                @db.VarChar(512)
+  active              Boolean                @default(true)
+  createdAt           DateTime               @default(now())
+  sessions            PlatformAuthSession[]
+  auditEvents         PlatformAuditEvent[]
+}
+
+model PlatformAuthSession {
+  id          String          @id @default(uuid()) @db.Uuid
+  identityId  String          @db.Uuid
+  expiresAt   DateTime
+  revokedAt   DateTime?
+  createdAt   DateTime        @default(now())
+  lastUsedAt  DateTime        @default(now())
+  identity    PlatformIdentity @relation(fields: [identityId], references: [id], onDelete: Cascade)
+  @@index([identityId, revokedAt, expiresAt])
+}
+
+model PlatformAuditEvent {
+  id          String           @id @default(uuid()) @db.Uuid
+  actorId     String?          @db.Uuid
+  action      String           @db.VarChar(100)
+  targetType  String           @db.VarChar(80)
+  targetId    String?          @db.VarChar(120)
+  metadata    Json?
+  createdAt   DateTime         @default(now())
+  actor       PlatformIdentity? @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  @@index([createdAt])
+  @@index([actorId, createdAt])
+}
+
+model AuthSession {
+  id               String      @id @default(uuid()) @db.Uuid
+  tenantId         String      @db.Uuid
+  memberId         String      @db.Uuid
+  refreshTokenHash String      @db.VarChar(255)
+  expiresAt        DateTime
+  revokedAt        DateTime?
+  createdAt        DateTime    @default(now())
+  lastUsedAt       DateTime    @default(now())
+  tenant           Tenant      @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  member           TenantMember @relation(fields: [tenantId, memberId], references: [tenantId, id], onDelete: Restrict)
+  @@index([tenantId, memberId, revokedAt])
+  @@index([expiresAt])
+}
+
+model AcademicYear {
+  id          String   @id @default(uuid()) @db.Uuid
+  tenantId    String   @db.Uuid
+  name        String   @db.VarChar(32)
+  startsOn    DateTime @db.Date
+  endsOn      DateTime @db.Date
+  active      Boolean  @default(false)
+  completedAt DateTime?
+  version     Int      @default(0)
+  tenant      Tenant   @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  periods     AcademicPeriod[]
+  enrollments Enrollment[]
+  @@unique([tenantId, name])
+  @@unique([tenantId, id])
+}
+
+model SchoolClass {
+  id        String   @id @default(uuid()) @db.Uuid
+  tenantId  String   @db.Uuid
+  name      String   @db.VarChar(80)
+  level     String   @db.VarChar(32)
+  active    Boolean  @default(true)
+  position  Int      @default(0)
+  tenant    Tenant   @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  enrollments Enrollment[]
+  offerings SubjectOffering[]
+  resultRuns ResultRun[]
+  @@unique([tenantId, name])
+  @@unique([tenantId, id])
+}
+
+model Student {
+  id          String   @id @default(uuid()) @db.Uuid
+  tenantId    String   @db.Uuid
+  matricule   String   @db.VarChar(50)
+  givenName   String   @db.VarChar(100)
+  familyName  String   @db.VarChar(100)
+  gender      String?  @db.VarChar(20)
+  portraitAssetId String? @db.Uuid
+  createdAt   DateTime @default(now())
+  tenant      Tenant   @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  enrollments Enrollment[]
+  parentAccess ParentStudentAccess[]
+  @@unique([tenantId, matricule])
+  @@unique([tenantId, id])
+  @@index([tenantId, familyName, givenName])
+}
+
+model ParentStudentAccess {
+  id        String       @id @default(uuid()) @db.Uuid
+  tenantId  String       @db.Uuid
+  memberId  String       @db.Uuid
+  studentId String       @db.Uuid
+  active    Boolean      @default(true)
+  createdAt DateTime     @default(now())
+  member    TenantMember @relation(fields: [tenantId, memberId], references: [tenantId, id], onDelete: Cascade)
+  student   Student      @relation(fields: [tenantId, studentId], references: [tenantId, id], onDelete: Cascade)
+  @@unique([tenantId, memberId, studentId])
+  @@index([tenantId, memberId, active])
+}
+
+model Enrollment {
+  id             String   @id @default(uuid()) @db.Uuid
+  tenantId       String   @db.Uuid
+  studentId      String   @db.Uuid
+  academicYearId String   @db.Uuid
+  classId        String   @db.Uuid
+  status         RecordStatus @default(ACTIVE)
+  version        Int      @default(0)
+  tenant         Tenant   @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  student        Student  @relation(fields: [tenantId, studentId], references: [tenantId, id], onDelete: Restrict)
+  academicYear   AcademicYear @relation(fields: [tenantId, academicYearId], references: [tenantId, id], onDelete: Restrict)
+  schoolClass    SchoolClass @relation(fields: [tenantId, classId], references: [tenantId, id], onDelete: Restrict)
+  marks          Mark[]
+  @@unique([tenantId, studentId, academicYearId])
+  @@unique([tenantId, id])
+  @@index([tenantId, classId, academicYearId, status])
+}
+
+model Subject {
+  id        String   @id @default(uuid()) @db.Uuid
+  tenantId  String   @db.Uuid
+  code      String   @db.VarChar(32)
+  name      String   @db.VarChar(120)
+  active    Boolean  @default(true)
+  tenant    Tenant   @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  offerings SubjectOffering[]
+  @@unique([tenantId, code])
+  @@unique([tenantId, id])
+}
+
+model SubjectOffering {
+  id          String   @id @default(uuid()) @db.Uuid
+  tenantId    String   @db.Uuid
+  classId     String   @db.Uuid
+  subjectId   String   @db.Uuid
+  teacherId   String?  @db.Uuid
+  coefficient Decimal  @db.Decimal(6, 2)
+  maxMark     Decimal  @db.Decimal(7, 2) @default(20)
+  active      Boolean  @default(true)
+  tenant      Tenant   @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  schoolClass SchoolClass @relation(fields: [tenantId, classId], references: [tenantId, id], onDelete: Restrict)
+  subject     Subject  @relation(fields: [tenantId, subjectId], references: [tenantId, id], onDelete: Restrict)
+  teacher     TenantMember? @relation(fields: [tenantId, teacherId], references: [tenantId, id], onDelete: Restrict)
+  assessments Assessment[]
+  @@unique([tenantId, classId, subjectId])
+  @@unique([tenantId, id])
+}
+
+model AcademicPeriod {
+  id             String   @id @default(uuid()) @db.Uuid
+  tenantId       String   @db.Uuid
+  academicYearId String   @db.Uuid
+  parentId       String?  @db.Uuid
+  name           String   @db.VarChar(80)
+  kind           PeriodKind
+  position       Int      @default(0)
+  startsOn       DateTime? @db.Date
+  endsOn         DateTime? @db.Date
+  tenant         Tenant   @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  academicYear   AcademicYear @relation(fields: [tenantId, academicYearId], references: [tenantId, id], onDelete: Restrict)
+  parent         AcademicPeriod? @relation("PeriodTree", fields: [tenantId, parentId], references: [tenantId, id], onDelete: Restrict)
+  children       AcademicPeriod[] @relation("PeriodTree")
+  assessments    Assessment[]
+  resultRuns     ResultRun[]
+  @@unique([tenantId, id])
+  @@index([tenantId, academicYearId, parentId, position])
+}
+
+model Assessment {
+  id                String   @id @default(uuid()) @db.Uuid
+  tenantId          String   @db.Uuid
+  periodId          String   @db.Uuid
+  offeringId        String   @db.Uuid
+  name              String   @db.VarChar(120)
+  maxMark           Decimal  @db.Decimal(7, 2)
+  weight            Decimal  @db.Decimal(7, 3) @default(1)
+  position          Int      @default(0)
+  tenant            Tenant   @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  period            AcademicPeriod @relation(fields: [tenantId, periodId], references: [tenantId, id], onDelete: Restrict)
+  offering          SubjectOffering @relation(fields: [tenantId, offeringId], references: [tenantId, id], onDelete: Restrict)
+  marks             Mark[]
+  @@unique([tenantId, id])
+  @@index([tenantId, periodId, offeringId])
+}
+
+model ResultRun {
+  id          String   @id @default(uuid()) @db.Uuid
+  tenantId    String   @db.Uuid
+  periodId    String   @db.Uuid
+  classId     String   @db.Uuid
+  status      ResultRunStatus @default(DRAFT)
+  version     Int      @default(1)
+  submittedAt DateTime?
+  approvedAt  DateTime?
+  publishedAt DateTime?
+  approvedBy  String?  @db.Uuid
+  reopenedAt  DateTime?
+  reopenReason String? @db.VarChar(500)
+  tenant      Tenant   @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  period      AcademicPeriod @relation(fields: [tenantId, periodId], references: [tenantId, id], onDelete: Restrict)
+  schoolClass SchoolClass @relation(fields: [tenantId, classId], references: [tenantId, id], onDelete: Restrict)
+  snapshots   ResultSnapshot[]
+  @@unique([tenantId, periodId, classId])
+  @@unique([tenantId, id])
+}
+
+model ResultSnapshot {
+  id          String   @id @default(uuid()) @db.Uuid
+  tenantId    String   @db.Uuid
+  resultRunId String   @db.Uuid
+  version     Int
+  createdAt   DateTime @default(now())
+  createdBy   String   @db.Uuid
+  payload     Json
+  tenant      Tenant   @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  resultRun   ResultRun @relation(fields: [tenantId, resultRunId], references: [tenantId, id], onDelete: Restrict)
+  @@unique([tenantId, resultRunId, version])
+  @@unique([tenantId, id])
+}
+
+model Mark {
+  id            String    @id @default(uuid()) @db.Uuid
+  tenantId      String    @db.Uuid
+  assessmentId  String    @db.Uuid
+  enrollmentId  String    @db.Uuid
+  score         Decimal?  @db.Decimal(7, 2)
+  status        MarkStatus @default(MISSING)
+  version       Int       @default(0)
+  updatedBy     String    @db.Uuid
+  updatedAt     DateTime  @updatedAt
+  tenant        Tenant    @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  assessment    Assessment @relation(fields: [tenantId, assessmentId], references: [tenantId, id], onDelete: Restrict)
+  enrollment    Enrollment @relation(fields: [tenantId, enrollmentId], references: [tenantId, id], onDelete: Restrict)
+  @@unique([tenantId, assessmentId, enrollmentId])
+  @@index([tenantId, enrollmentId])
+}
+
+model MediaAsset {
+  id             String   @id @default(uuid()) @db.Uuid
+  tenantId       String   @db.Uuid
+  cloudinaryPublicId String @db.VarChar(255)
+  resourceType   String   @db.VarChar(24)
+  mimeType       String   @db.VarChar(120)
+  bytes          BigInt
+  checksum       String   @db.VarChar(128)
+  visibility     MediaVisibility @default(PRIVATE)
+  purpose        String   @db.VarChar(48)
+  createdAt      DateTime @default(now())
+  tenant         Tenant   @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  @@unique([tenantId, id])
+  @@unique([cloudinaryPublicId])
+}
+
+model IntroductoryOfferRequest {
+  id              String @id @default(uuid()) @db.Uuid
+  institutionName String @db.VarChar(160)
+  contactName     String @db.VarChar(120)
+  email           String @db.VarChar(254)
+  phone           String @db.VarChar(30)
+  town            String @db.VarChar(100)
+  studentCountBand String @db.VarChar(24)
+  locale          String @db.VarChar(2)
+  status          OfferRequestStatus @default(NEW)
+  createdAt       DateTime @default(now())
+  @@index([status, createdAt])
+}
+
+model AuditEvent {
+  id            String   @id @default(uuid()) @db.Uuid
+  tenantId      String   @db.Uuid
+  actorId       String?  @db.Uuid
+  action        String   @db.VarChar(100)
+  targetType    String   @db.VarChar(80)
+  targetId      String?  @db.Uuid
+  reason        String?  @db.VarChar(500)
+  metadata      Json?
+  requestId     String   @db.VarChar(80)
+  createdAt     DateTime @default(now())
+  tenant        Tenant   @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  @@index([tenantId, createdAt])
+  @@index([tenantId, targetType, targetId])
+}

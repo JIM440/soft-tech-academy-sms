@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 810" role="img" aria-labelledby="title desc">
+  <title id="title">SoftTech Academy Android app preview</title>
+  <desc id="desc">A phone screen showing the SoftTech Academy school overview, learner and staff totals, academic activity, and navigation.</desc>
+  <defs>
+    <linearGradient id="phone" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#202923"/><stop offset="1" stop-color="#0D1711"/></linearGradient>
+    <linearGradient id="welcome" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#008768"/><stop offset="1" stop-color="#005940"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-20%" width="160%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#14291D" flood-opacity=".24"/></filter>
+  </defs>
+  <rect x="5" y="5" width="380" height="800" rx="49" fill="url(#phone)" filter="url(#shadow)"/>
+  <rect x="15" y="15" width="360" height="780" rx="40" fill="#F7F9F6"/>
+  <rect x="137" y="21" width="116" height="19" rx="10" fill="#0D1711"/>
+  <text x="39" y="57" fill="#15271E" font-family="Figtree,Arial,sans-serif" font-size="12" font-weight="700">9:41</text>
+  <g fill="#15271E"><rect x="311" y="47" width="3" height="9" rx="1"/><rect x="317" y="44" width="3" height="12" rx="1"/><rect x="323" y="41" width="3" height="15" rx="1"/><rect x="337" y="45" width="20" height="11" rx="3" fill="none" stroke="#15271E" stroke-width="1.5"/><rect x="357" y="48" width="2" height="5" rx="1"/></g>
+  <g transform="translate(34 77)">
+    <path d="M0 9 16 1l16 8v21L16 39 0 30z" fill="#007A5E"/><path d="M6 12 16 7l10 5v15l-10 5L6 27z" fill="#fff"/><path d="m16 10 2.2 4.2 4.7.7-3.4 3.3.8 4.7-4.3-2.2-4.2 2.2.8-4.7-3.5-3.3 4.8-.7z" fill="#FCD116"/>
+  </g>
+  <text x="77" y="94" fill="#133B2B" font-family="Figtree,Arial,sans-serif" font-size="15" font-weight="800">SoftTech SMS</text>
+  <text x="77" y="111" fill="#718077" font-family="Figtree,Arial,sans-serif" font-size="10">School Management System</text>
+  <circle cx="343" cy="94" r="17" fill="#EAF2EC"/><path d="M343 84v1m-7 11v-3a7 7 0 0 1 14 0v3l2 3h-18z" fill="none" stroke="#176344" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="35" y="151" fill="#728077" font-family="Figtree,Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1.1">MOUNT HORIZON COLLEGE</text>
+  <text x="35" y="184" fill="#14231B" font-family="Bricolage Grotesque,Figtree,Arial,sans-serif" font-size="27" font-weight="700">School overview</text>
+  <text x="35" y="205" fill="#68776D" font-family="Figtree,Arial,sans-serif" font-size="12">Welcome back, Amara</text>
+  <rect x="30" y="225" width="330" height="128" rx="18" fill="url(#welcome)"/>
+  <circle cx="324" cy="251" r="40" fill="#fff" fill-opacity=".07"/><circle cx="337" cy="287" r="56" fill="#fff" fill-opacity=".04"/>
+  <text x="49" y="254" fill="#DDF1E6" font-family="Figtree,Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1.1">YOUR SCHOOL, IN ONE PLACE</text>
+  <text x="49" y="287" fill="#fff" font-family="Bricolage Grotesque,Figtree,Arial,sans-serif" font-size="23" font-weight="700">A clear view of</text>
+  <text x="49" y="314" fill="#fff" font-family="Bricolage Grotesque,Figtree,Arial,sans-serif" font-size="23" font-weight="700">the school day.</text>
+  <rect x="30" y="370" width="157" height="92" rx="14" fill="#fff" stroke="#E1E8E1"/>
+  <rect x="203" y="370" width="157" height="92" rx="14" fill="#fff" stroke="#E1E8E1"/>
+  <circle cx="55" cy="395" r="12" fill="#EAF4EC"/><circle cx="228" cy="395" r="12" fill="#FDF3CC"/>
+  <text x="75" y="399" fill="#65746A" font-family="Figtree,Arial,sans-serif" font-size="10" font-weight="600">LEARNERS</text>
+  <text x="49" y="440" fill="#14231B" font-family="Figtree,Arial,sans-serif" font-size="25" font-weight="800">340</text>
+  <text x="248" y="399" fill="#65746A" font-family="Figtree,Arial,sans-serif" font-size="10" font-weight="600">STAFF</text>
+  <text x="222" y="440" fill="#14231B" font-family="Figtree,Arial,sans-serif" font-size="25" font-weight="800">26</text>
+  <text x="34" y="496" fill="#14231B" font-family="Figtree,Arial,sans-serif" font-size="15" font-weight="700">Academic activity</text>
+  <text x="34" y="514" fill="#758279" font-family="Figtree,Arial,sans-serif" font-size="10">Classes and subject progress</text>
+  <rect x="30" y="531" width="330" height="62" rx="12" fill="#fff" stroke="#E1E8E1"/>
+  <rect x="45" y="546" width="31" height="31" rx="9" fill="#EAF4EC"/><path d="M54 554h13v14H54zM57 551h13v14" fill="none" stroke="#16805D" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="88" y="555" fill="#183325" font-family="Figtree,Arial,sans-serif" font-size="12" font-weight="700">Form 1A</text>
+  <text x="88" y="574" fill="#758279" font-family="Figtree,Arial,sans-serif" font-size="10">3 subject marks ready to review</text>
+  <path d="m337 555 6 7-6 7" fill="none" stroke="#6E7D72" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="30" y="605" width="330" height="62" rx="12" fill="#fff" stroke="#E1E8E1"/>
+  <rect x="45" y="620" width="31" height="31" rx="9" fill="#FFF5D6"/><path d="M53 628h15v14H53zM56 625h15v14" fill="none" stroke="#9B7410" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="88" y="629" fill="#183325" font-family="Figtree,Arial,sans-serif" font-size="12" font-weight="700">Form 2A</text>
+  <text x="88" y="648" fill="#758279" font-family="Figtree,Arial,sans-serif" font-size="10">Review attendance and results</text>
+  <path d="m337 629 6 7-6 7" fill="none" stroke="#6E7D72" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="15" y="704" width="360" height="91" rx="0" fill="#fff"/>
+  <path d="M35 727h16v14H35zM39 723h8v4M96 724h20M96 730h20M96 736h13" fill="none" stroke="#007A5E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="177" cy="732" r="8" fill="none" stroke="#8A978E" stroke-width="1.4"/><path d="M165 749c2-7 6-10 12-10s10 3 12 10" fill="none" stroke="#8A978E" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M251 740v-17h16v17l-8-4z" fill="none" stroke="#8A978E" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="34" y="766" fill="#007A5E" font-family="Figtree,Arial,sans-serif" font-size="8" font-weight="700">HOME</text>
+  <text x="94" y="766" fill="#87938B" font-family="Figtree,Arial,sans-serif" font-size="8">CLASSES</text>
+  <text x="167" y="766" fill="#87938B" font-family="Figtree,Arial,sans-serif" font-size="8">ACCOUNT</text>
+  <text x="243" y="766" fill="#87938B" font-family="Figtree,Arial,sans-serif" font-size="8">RESULTS</text>
+</svg>
