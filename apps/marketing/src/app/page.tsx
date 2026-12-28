@@ -23,8 +23,8 @@ const copy = {
     nav: [{ label: "Features", href: "/features" }, { label: "Sample report", href: "#sample-report" }, { label: "Pricing", href: "#pricing" }, { label: "FAQ", href: "#faq" }],
     signIn: "Sign in", language: "Language", badge: "BUILT FOR SCHOOLS IN CAMEROON",
     titleA: "Simplifying institutional", titleB: "management.",
-    intro: "Manage students, enter marks, review results and access school work — from school, from home or on the go.",
-    explore: "Find my institution", offer: "Request an introductory offer", tryDemo: "Explore demo", trust1: "English & French", trust2: "Access from home", trust3: "School-controlled access",
+    intro: "Manage students, enter marks, review results and access school work from school, from home or on the go. Administrators, teachers and parents can reach their authorized workspace from home.",
+    explore: "Find my institution", offer: "Request an offer", tryDemo: "Explore demo", trust1: "English & French", trust2: "Access from home", trust3: "School-controlled access",
     why: "What your school gets", whySub: "A bilingual workspace for role-scoped student and staff records, class assignments, assessment marks and available results, with parent access to linked children’s published results.",
     coverageTitle: "Built for schools from Buea to Yaoundé", coverageSub: "A bilingual platform for school communities across Cameroon.", coverageMapAlt: "Map of Cameroon with locations between Buea and Yaoundé.", coverageTowns: ["Buea", "Douala", "Yaoundé", "Bafoussam"],
     feature1: "Student records", feature1d: "Authorized staff can review active enrolments and find learners by name or matricule.",
@@ -58,8 +58,8 @@ const copy = {
     nav: [{ label: "Fonctionnalités", href: "/features?lang=fr" }, { label: "Bulletin exemple", href: "#sample-report" }, { label: "Tarifs", href: "#pricing" }, { label: "FAQ", href: "#faq" }],
     signIn: "Connexion", language: "Langue", badge: "CONÇU POUR LES ÉTABLISSEMENTS AU CAMEROUN",
     titleA: "Simplifier la gestion des", titleB: "établissements.",
-    intro: "Gérez les élèves, saisissez les notes, consultez les résultats et accédez au travail scolaire — à l’école, chez vous ou en déplacement.",
-    explore: "Trouver mon établissement", offer: "Demander une offre de lancement", tryDemo: "Explorer la démo", trust1: "Anglais et français", trust2: "Accès depuis chez vous", trust3: "Accès géré par l’établissement",
+    intro: "Gérez les élèves, saisissez les notes, consultez les résultats et accédez au travail scolaire depuis l’école, chez vous ou en déplacement. Les administrateurs, enseignants et parents peuvent accéder à leur espace autorisé depuis chez eux.",
+    explore: "Trouver mon établissement", offer: "Demander une offre", tryDemo: "Explorer la démo", trust1: "Anglais et français", trust2: "Accès depuis chez vous", trust3: "Accès géré par l’établissement",
     why: "Ce que reçoit votre établissement", whySub: "Un espace bilingue pour les dossiers des élèves et du personnel selon les rôles, les affectations de classes, les notes et résultats disponibles, avec un accès parent limité aux enfants liés.",
     coverageTitle: "Conçu pour les établissements de Buea à Yaoundé", coverageSub: "Une plateforme bilingue pour les communautés scolaires du Cameroun.", coverageMapAlt: "Carte du Cameroun avec les villes entre Buea et Yaoundé.", coverageTowns: ["Buea", "Douala", "Yaoundé", "Bafoussam"],
     feature1: "Dossiers des élèves", feature1d: "Le personnel autorisé consulte les inscriptions actives et recherche par nom ou matricule.",
@@ -264,7 +264,6 @@ export default function HomePage() {
           <div className="hero-eyebrow"><span className="cameroon-motif hero-flag" aria-hidden="true"><i /><i /><i /></span><span>{t.badge}</span></div>
           <h1>{t.titleA} <span>{t.titleB}</span></h1>
           <p className="hero-copy">{t.intro}</p>
-          <p className="hero-home-note">{locale === "fr" ? "Les administrateurs, enseignants et parents accèdent à leur espace autorisé depuis chez eux." : "Administrators, teachers and parents can reach their authorized workspace from home."}</p>
           <div className="hero-actions"><a className="button" href="#contact">{t.offer} <ArrowRight size={17} /></a><button className="button secondary" type="button" onClick={() => { window.location.href = `${schoolApp}/s/mount-horizon-college/sign-in`; }}>{t.tryDemo}</button></div>
         </div>
         <div className="hero-visual">
