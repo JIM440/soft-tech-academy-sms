@@ -349,7 +349,7 @@ export type MarkScalarFieldEnum = (typeof MarkScalarFieldEnum)[keyof typeof Mark
 export const MediaAssetScalarFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
-  cloudinaryPublicId: 'cloudinaryPublicId',
+  objectKey: 'objectKey',
   resourceType: 'resourceType',
   mimeType: 'mimeType',
   bytes: 'bytes',

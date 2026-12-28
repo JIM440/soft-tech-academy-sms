@@ -1,5 +1,5 @@
 import "reflect-metadata";
-import "dotenv/config";
+import "./load-env.js";
 import { NestFactory } from "@nestjs/core";
 import helmet from "helmet";
 import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger";

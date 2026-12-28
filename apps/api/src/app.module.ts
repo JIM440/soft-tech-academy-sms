@@ -7,7 +7,7 @@ import { SchoolJwtGuard } from "./auth.guard.js";
 import { JwtModule } from "@nestjs/jwt";
 import { APP_GUARD } from "@nestjs/core";
 import { ThrottlerGuard, ThrottlerModule } from "@nestjs/throttler";
-import { CloudinaryMediaService } from "./cloudinary-media.service.js";
+import { ObjectStorageService } from "./object-storage.service.js";
 import { MobileController } from "./mobile.controller.js";
 import { PlatformAuthController } from "./platform-auth.controller.js";
 import { PlatformController } from "./platform.controller.js";
@@ -24,6 +24,6 @@ if (!process.env.JWT_ACCESS_SECRET || process.env.JWT_ACCESS_SECRET.length < 32)
     ThrottlerModule.forRoot([{ ttl: 60_000, limit: 30 }]),
   ],
   controllers: [PublicController, AuthController, MobileController, PlatformAuthController, PlatformController],
-  providers: [PrismaService, AuthService, SchoolJwtGuard, PlatformAuthService, PlatformJwtGuard, CloudinaryMediaService, { provide: APP_GUARD, useClass: ThrottlerGuard }],
+  providers: [PrismaService, AuthService, SchoolJwtGuard, PlatformAuthService, PlatformJwtGuard, ObjectStorageService, { provide: APP_GUARD, useClass: ThrottlerGuard }],
 })
 export class AppModule {}

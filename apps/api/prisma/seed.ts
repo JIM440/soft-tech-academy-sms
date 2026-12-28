@@ -1,13 +1,15 @@
-import "dotenv/config";
+import dotenv from "dotenv";
 import * as argon2 from "argon2";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../src/generated/prisma/client.js";
 
+dotenv.config({ path: ["../../.env", ".env"] });
+
 if (process.env.SEED_SAMPLE_DATA !== "true" || process.env.NODE_ENV === "production") {
   throw new Error("Sample data is disabled. Set SEED_SAMPLE_DATA=true in an isolated non-production environment.");
 }
-const connectionString = process.env.DIRECT_URL;
-if (!connectionString) throw new Error("DIRECT_URL is required for seeding.");
+const connectionString = process.env.DATABASE_URL_UNPOOLED ?? process.env.DIRECT_URL ?? process.env.DATABASE_URL;
+if (!connectionString) throw new Error("DIRECT_URL or DATABASE_URL_UNPOOLED is required for seeding.");
 
 const db = new PrismaClient({ adapter: new PrismaPg({ connectionString }) });
 const fixtures = [

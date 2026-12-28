@@ -37,7 +37,7 @@ export type MediaAssetSumAggregateOutputType = {
 export type MediaAssetMinAggregateOutputType = {
   id: string | null
   tenantId: string | null
-  cloudinaryPublicId: string | null
+  objectKey: string | null
   resourceType: string | null
   mimeType: string | null
   bytes: bigint | null
@@ -50,7 +50,7 @@ export type MediaAssetMinAggregateOutputType = {
 export type MediaAssetMaxAggregateOutputType = {
   id: string | null
   tenantId: string | null
-  cloudinaryPublicId: string | null
+  objectKey: string | null
   resourceType: string | null
   mimeType: string | null
   bytes: bigint | null
@@ -63,7 +63,7 @@ export type MediaAssetMaxAggregateOutputType = {
 export type MediaAssetCountAggregateOutputType = {
   id: number
   tenantId: number
-  cloudinaryPublicId: number
+  objectKey: number
   resourceType: number
   mimeType: number
   bytes: number
@@ -86,7 +86,7 @@ export type MediaAssetSumAggregateInputType = {
 export type MediaAssetMinAggregateInputType = {
   id?: true
   tenantId?: true
-  cloudinaryPublicId?: true
+  objectKey?: true
   resourceType?: true
   mimeType?: true
   bytes?: true
@@ -99,7 +99,7 @@ export type MediaAssetMinAggregateInputType = {
 export type MediaAssetMaxAggregateInputType = {
   id?: true
   tenantId?: true
-  cloudinaryPublicId?: true
+  objectKey?: true
   resourceType?: true
   mimeType?: true
   bytes?: true
@@ -112,7 +112,7 @@ export type MediaAssetMaxAggregateInputType = {
 export type MediaAssetCountAggregateInputType = {
   id?: true
   tenantId?: true
-  cloudinaryPublicId?: true
+  objectKey?: true
   resourceType?: true
   mimeType?: true
   bytes?: true
@@ -212,7 +212,7 @@ export type MediaAssetGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inter
 export type MediaAssetGroupByOutputType = {
   id: string
   tenantId: string
-  cloudinaryPublicId: string
+  objectKey: string
   resourceType: string
   mimeType: string
   bytes: bigint
@@ -248,7 +248,7 @@ export type MediaAssetWhereInput = {
   NOT?: Prisma.MediaAssetWhereInput | Prisma.MediaAssetWhereInput[]
   id?: Prisma.UuidFilter<"MediaAsset"> | string
   tenantId?: Prisma.UuidFilter<"MediaAsset"> | string
-  cloudinaryPublicId?: Prisma.StringFilter<"MediaAsset"> | string
+  objectKey?: Prisma.StringFilter<"MediaAsset"> | string
   resourceType?: Prisma.StringFilter<"MediaAsset"> | string
   mimeType?: Prisma.StringFilter<"MediaAsset"> | string
   bytes?: Prisma.BigIntFilter<"MediaAsset"> | bigint | number
@@ -262,7 +262,7 @@ export type MediaAssetWhereInput = {
 export type MediaAssetOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   tenantId?: Prisma.SortOrder
-  cloudinaryPublicId?: Prisma.SortOrder
+  objectKey?: Prisma.SortOrder
   resourceType?: Prisma.SortOrder
   mimeType?: Prisma.SortOrder
   bytes?: Prisma.SortOrder
@@ -275,7 +275,7 @@ export type MediaAssetOrderByWithRelationInput = {
 
 export type MediaAssetWhereUniqueInput = Prisma.AtLeast<{
   id?: string
-  cloudinaryPublicId?: string
+  objectKey?: string
   tenantId_id?: Prisma.MediaAssetTenantIdIdCompoundUniqueInput
   AND?: Prisma.MediaAssetWhereInput | Prisma.MediaAssetWhereInput[]
   OR?: Prisma.MediaAssetWhereInput[]
@@ -289,12 +289,12 @@ export type MediaAssetWhereUniqueInput = Prisma.AtLeast<{
   purpose?: Prisma.StringFilter<"MediaAsset"> | string
   createdAt?: Prisma.DateTimeFilter<"MediaAsset"> | Date | string
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
-}, "id" | "tenantId_id" | "cloudinaryPublicId">
+}, "id" | "tenantId_id" | "objectKey">
 
 export type MediaAssetOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   tenantId?: Prisma.SortOrder
-  cloudinaryPublicId?: Prisma.SortOrder
+  objectKey?: Prisma.SortOrder
   resourceType?: Prisma.SortOrder
   mimeType?: Prisma.SortOrder
   bytes?: Prisma.SortOrder
@@ -315,7 +315,7 @@ export type MediaAssetScalarWhereWithAggregatesInput = {
   NOT?: Prisma.MediaAssetScalarWhereWithAggregatesInput | Prisma.MediaAssetScalarWhereWithAggregatesInput[]
   id?: Prisma.UuidWithAggregatesFilter<"MediaAsset"> | string
   tenantId?: Prisma.UuidWithAggregatesFilter<"MediaAsset"> | string
-  cloudinaryPublicId?: Prisma.StringWithAggregatesFilter<"MediaAsset"> | string
+  objectKey?: Prisma.StringWithAggregatesFilter<"MediaAsset"> | string
   resourceType?: Prisma.StringWithAggregatesFilter<"MediaAsset"> | string
   mimeType?: Prisma.StringWithAggregatesFilter<"MediaAsset"> | string
   bytes?: Prisma.BigIntWithAggregatesFilter<"MediaAsset"> | bigint | number
@@ -327,7 +327,7 @@ export type MediaAssetScalarWhereWithAggregatesInput = {
 
 export type MediaAssetCreateInput = {
   id?: string
-  cloudinaryPublicId: string
+  objectKey: string
   resourceType: string
   mimeType: string
   bytes: bigint | number
@@ -341,7 +341,7 @@ export type MediaAssetCreateInput = {
 export type MediaAssetUncheckedCreateInput = {
   id?: string
   tenantId: string
-  cloudinaryPublicId: string
+  objectKey: string
   resourceType: string
   mimeType: string
   bytes: bigint | number
@@ -353,7 +353,7 @@ export type MediaAssetUncheckedCreateInput = {
 
 export type MediaAssetUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  cloudinaryPublicId?: Prisma.StringFieldUpdateOperationsInput | string
+  objectKey?: Prisma.StringFieldUpdateOperationsInput | string
   resourceType?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   bytes?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
@@ -367,7 +367,7 @@ export type MediaAssetUpdateInput = {
 export type MediaAssetUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
-  cloudinaryPublicId?: Prisma.StringFieldUpdateOperationsInput | string
+  objectKey?: Prisma.StringFieldUpdateOperationsInput | string
   resourceType?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   bytes?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
@@ -380,7 +380,7 @@ export type MediaAssetUncheckedUpdateInput = {
 export type MediaAssetCreateManyInput = {
   id?: string
   tenantId: string
-  cloudinaryPublicId: string
+  objectKey: string
   resourceType: string
   mimeType: string
   bytes: bigint | number
@@ -392,7 +392,7 @@ export type MediaAssetCreateManyInput = {
 
 export type MediaAssetUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  cloudinaryPublicId?: Prisma.StringFieldUpdateOperationsInput | string
+  objectKey?: Prisma.StringFieldUpdateOperationsInput | string
   resourceType?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   bytes?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
@@ -405,7 +405,7 @@ export type MediaAssetUpdateManyMutationInput = {
 export type MediaAssetUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
-  cloudinaryPublicId?: Prisma.StringFieldUpdateOperationsInput | string
+  objectKey?: Prisma.StringFieldUpdateOperationsInput | string
   resourceType?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   bytes?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
@@ -433,7 +433,7 @@ export type MediaAssetTenantIdIdCompoundUniqueInput = {
 export type MediaAssetCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   tenantId?: Prisma.SortOrder
-  cloudinaryPublicId?: Prisma.SortOrder
+  objectKey?: Prisma.SortOrder
   resourceType?: Prisma.SortOrder
   mimeType?: Prisma.SortOrder
   bytes?: Prisma.SortOrder
@@ -450,7 +450,7 @@ export type MediaAssetAvgOrderByAggregateInput = {
 export type MediaAssetMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   tenantId?: Prisma.SortOrder
-  cloudinaryPublicId?: Prisma.SortOrder
+  objectKey?: Prisma.SortOrder
   resourceType?: Prisma.SortOrder
   mimeType?: Prisma.SortOrder
   bytes?: Prisma.SortOrder
@@ -463,7 +463,7 @@ export type MediaAssetMaxOrderByAggregateInput = {
 export type MediaAssetMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   tenantId?: Prisma.SortOrder
-  cloudinaryPublicId?: Prisma.SortOrder
+  objectKey?: Prisma.SortOrder
   resourceType?: Prisma.SortOrder
   mimeType?: Prisma.SortOrder
   bytes?: Prisma.SortOrder
@@ -533,7 +533,7 @@ export type EnumMediaVisibilityFieldUpdateOperationsInput = {
 
 export type MediaAssetCreateWithoutTenantInput = {
   id?: string
-  cloudinaryPublicId: string
+  objectKey: string
   resourceType: string
   mimeType: string
   bytes: bigint | number
@@ -545,7 +545,7 @@ export type MediaAssetCreateWithoutTenantInput = {
 
 export type MediaAssetUncheckedCreateWithoutTenantInput = {
   id?: string
-  cloudinaryPublicId: string
+  objectKey: string
   resourceType: string
   mimeType: string
   bytes: bigint | number
@@ -587,7 +587,7 @@ export type MediaAssetScalarWhereInput = {
   NOT?: Prisma.MediaAssetScalarWhereInput | Prisma.MediaAssetScalarWhereInput[]
   id?: Prisma.UuidFilter<"MediaAsset"> | string
   tenantId?: Prisma.UuidFilter<"MediaAsset"> | string
-  cloudinaryPublicId?: Prisma.StringFilter<"MediaAsset"> | string
+  objectKey?: Prisma.StringFilter<"MediaAsset"> | string
   resourceType?: Prisma.StringFilter<"MediaAsset"> | string
   mimeType?: Prisma.StringFilter<"MediaAsset"> | string
   bytes?: Prisma.BigIntFilter<"MediaAsset"> | bigint | number
@@ -599,7 +599,7 @@ export type MediaAssetScalarWhereInput = {
 
 export type MediaAssetCreateManyTenantInput = {
   id?: string
-  cloudinaryPublicId: string
+  objectKey: string
   resourceType: string
   mimeType: string
   bytes: bigint | number
@@ -611,7 +611,7 @@ export type MediaAssetCreateManyTenantInput = {
 
 export type MediaAssetUpdateWithoutTenantInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  cloudinaryPublicId?: Prisma.StringFieldUpdateOperationsInput | string
+  objectKey?: Prisma.StringFieldUpdateOperationsInput | string
   resourceType?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   bytes?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
@@ -623,7 +623,7 @@ export type MediaAssetUpdateWithoutTenantInput = {
 
 export type MediaAssetUncheckedUpdateWithoutTenantInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  cloudinaryPublicId?: Prisma.StringFieldUpdateOperationsInput | string
+  objectKey?: Prisma.StringFieldUpdateOperationsInput | string
   resourceType?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   bytes?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
@@ -635,7 +635,7 @@ export type MediaAssetUncheckedUpdateWithoutTenantInput = {
 
 export type MediaAssetUncheckedUpdateManyWithoutTenantInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  cloudinaryPublicId?: Prisma.StringFieldUpdateOperationsInput | string
+  objectKey?: Prisma.StringFieldUpdateOperationsInput | string
   resourceType?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   bytes?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
@@ -650,7 +650,7 @@ export type MediaAssetUncheckedUpdateManyWithoutTenantInput = {
 export type MediaAssetSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   tenantId?: boolean
-  cloudinaryPublicId?: boolean
+  objectKey?: boolean
   resourceType?: boolean
   mimeType?: boolean
   bytes?: boolean
@@ -664,7 +664,7 @@ export type MediaAssetSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
 export type MediaAssetSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   tenantId?: boolean
-  cloudinaryPublicId?: boolean
+  objectKey?: boolean
   resourceType?: boolean
   mimeType?: boolean
   bytes?: boolean
@@ -678,7 +678,7 @@ export type MediaAssetSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
 export type MediaAssetSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   tenantId?: boolean
-  cloudinaryPublicId?: boolean
+  objectKey?: boolean
   resourceType?: boolean
   mimeType?: boolean
   bytes?: boolean
@@ -692,7 +692,7 @@ export type MediaAssetSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
 export type MediaAssetSelectScalar = {
   id?: boolean
   tenantId?: boolean
-  cloudinaryPublicId?: boolean
+  objectKey?: boolean
   resourceType?: boolean
   mimeType?: boolean
   bytes?: boolean
@@ -702,7 +702,7 @@ export type MediaAssetSelectScalar = {
   createdAt?: boolean
 }
 
-export type MediaAssetOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "cloudinaryPublicId" | "resourceType" | "mimeType" | "bytes" | "checksum" | "visibility" | "purpose" | "createdAt", ExtArgs["result"]["mediaAsset"]>
+export type MediaAssetOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "objectKey" | "resourceType" | "mimeType" | "bytes" | "checksum" | "visibility" | "purpose" | "createdAt", ExtArgs["result"]["mediaAsset"]>
 export type MediaAssetInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
 }
@@ -721,7 +721,7 @@ export type $MediaAssetPayload<ExtArgs extends runtime.Types.Extensions.Internal
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     tenantId: string
-    cloudinaryPublicId: string
+    objectKey: string
     resourceType: string
     mimeType: string
     bytes: bigint
@@ -1155,7 +1155,7 @@ export interface Prisma__MediaAssetClient<T, Null = never, ExtArgs extends runti
 export interface MediaAssetFieldRefs {
   readonly id: Prisma.FieldRef<"MediaAsset", 'String'>
   readonly tenantId: Prisma.FieldRef<"MediaAsset", 'String'>
-  readonly cloudinaryPublicId: Prisma.FieldRef<"MediaAsset", 'String'>
+  readonly objectKey: Prisma.FieldRef<"MediaAsset", 'String'>
   readonly resourceType: Prisma.FieldRef<"MediaAsset", 'String'>
   readonly mimeType: Prisma.FieldRef<"MediaAsset", 'String'>
   readonly bytes: Prisma.FieldRef<"MediaAsset", 'BigInt'>
