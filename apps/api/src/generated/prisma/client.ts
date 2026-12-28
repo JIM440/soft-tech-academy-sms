@@ -67,6 +67,11 @@ export type PlatformAuthSession = Prisma.PlatformAuthSessionModel
  */
 export type PlatformAuditEvent = Prisma.PlatformAuditEventModel
 /**
+ * Model PlatformWebsiteContent
+ *
+ */
+export type PlatformWebsiteContent = Prisma.PlatformWebsiteContentModel
+/**
  * Model PlatformPriceVersion
  *
  */

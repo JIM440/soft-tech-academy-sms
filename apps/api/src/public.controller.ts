@@ -9,6 +9,18 @@ import { PrismaService } from "./prisma.service.js";
 export class PublicController {
   constructor(@Inject(PrismaService) private readonly prisma: PrismaService) {}
 
+  @Get("features")
+  async websiteFeatures(@Query("slug") slug?: string) {
+    const data = await this.prisma.platformWebsiteContent.findMany({ where: { type: "FEATURE", status: "PUBLISHED", ...(slug ? { slug: slug.trim().slice(0, 120) } : {}) }, orderBy: [{ position: "asc" }, { slug: "asc" }], select: { slug: true, position: true, payload: true, updatedAt: true } });
+    return { data };
+  }
+
+  @Get("testimonials")
+  async websiteTestimonials() {
+    const data = await this.prisma.platformWebsiteContent.findMany({ where: { type: "TESTIMONIAL", status: "PUBLISHED" }, orderBy: [{ position: "asc" }, { slug: "asc" }], select: { slug: true, position: true, payload: true, updatedAt: true } });
+    return { data };
+  }
+
   @Get("institutions")
   @ApiOperation({ summary: "Find institutions that approved public listing" })
   async findInstitutions(@Query() raw: Record<string, string | undefined>) {

@@ -3,11 +3,14 @@ import { ApiBearerAuth, ApiTags } from "@nestjs/swagger";
 import { z } from "zod";
 import { PrismaService } from "./prisma.service.js";
 import { PlatformJwtGuard, type PlatformRequest } from "./platform-auth.guard.js";
+import type { Prisma } from "./generated/prisma/client.js";
 
 const offerStatus = z.enum(["NEW", "CONTACTED", "QUALIFIED", "DECLINED", "CONVERTED"]);
 const tenantStatus = z.enum(["PENDING", "ACTIVE", "SUSPENDED", "ARCHIVED"]);
 const quoteStatus = z.enum(["DRAFT", "SENT", "ACCEPTED", "DECLINED", "EXPIRED"]);
 const parsePage = (value: string | undefined, fallback: number, max: number) => Math.min(max, Math.max(1, Number.parseInt(value ?? String(fallback), 10) || fallback));
+const websiteType = z.enum(["FEATURE", "TESTIMONIAL"]);
+const websiteStatus = z.enum(["DRAFT", "PUBLISHED", "HIDDEN"]);
 
 @ApiTags("platform-operations")
 @ApiBearerAuth()
@@ -19,6 +22,60 @@ export class PlatformController {
   private allow(request: PlatformRequest, roles: string[]) {
     if (!request.principal || !roles.includes(request.principal.role)) throw new ForbiddenException({ code: "PLATFORM_ROLE_REQUIRED" });
     return request.principal;
+  }
+
+  @Get("website-content")
+  async websiteContent(@Req() request: PlatformRequest, @Query("type") typeInput?: string, @Query("status") statusInput?: string, @Query("query") queryInput?: string) {
+    this.allow(request, ["SUPER_ADMIN", "COMMERCIAL_SUPPORT"]);
+    const type = websiteType.safeParse(typeInput); const status = websiteStatus.safeParse(statusInput); const query = queryInput?.trim().slice(0, 120) ?? "";
+    const data = await this.prisma.platformWebsiteContent.findMany({ where: { ...(type.success ? { type: type.data } : {}), ...(status.success ? { status: status.data } : {}), ...(query ? { slug: { contains: query, mode: "insensitive" } } : {}) }, orderBy: [{ type: "asc" }, { position: "asc" }, { slug: "asc" }] });
+    return { data };
+  }
+
+  @Post("website-content")
+  async createWebsiteContent(@Req() request: PlatformRequest, @Body() body: unknown) {
+    const actor = this.allow(request, ["SUPER_ADMIN", "COMMERCIAL_SUPPORT"]);
+    const parsed = z.object({ type: websiteType, slug: z.string().trim().min(2).max(120).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/), position: z.number().int().min(0).max(10000).default(0), payload: z.record(z.string(), z.unknown()) }).safeParse(body);
+    if (!parsed.success) throw new BadRequestException({ code: "INVALID_WEBSITE_CONTENT" });
+    const data = await this.prisma.platformWebsiteContent.create({ data: { ...parsed.data, payload: parsed.data.payload as Prisma.InputJsonObject, updatedById: actor.id } });
+    await this.prisma.platformAuditEvent.create({ data: { actorId: actor.id, action: "WEBSITE_CONTENT_DRAFT_CREATED", targetType: "PlatformWebsiteContent", targetId: data.id, metadata: { type: data.type, slug: data.slug } } });
+    return { data };
+  }
+
+  @Patch("website-content/:id")
+  async updateWebsiteContent(@Req() request: PlatformRequest, @Param("id") id: string, @Body() body: unknown) {
+    const actor = this.allow(request, ["SUPER_ADMIN", "COMMERCIAL_SUPPORT"]);
+    const parsed = z.object({ expectedVersion: z.number().int().positive(), position: z.number().int().min(0).max(10000).optional(), payload: z.record(z.string(), z.unknown()).optional(), status: websiteStatus.optional() }).refine((value) => value.position !== undefined || value.payload !== undefined || value.status !== undefined).safeParse(body);
+    if (!parsed.success) throw new BadRequestException({ code: "INVALID_WEBSITE_CONTENT_UPDATE" });
+    if (parsed.data.status === "PUBLISHED" && actor.role !== "SUPER_ADMIN") throw new ForbiddenException({ code: "SUPER_ADMIN_PUBLICATION_REQUIRED" });
+    const existing = await this.prisma.platformWebsiteContent.findUnique({ where: { id } });
+    if (!existing) throw new BadRequestException({ code: "WEBSITE_CONTENT_NOT_FOUND" });
+    if (existing.version !== parsed.data.expectedVersion) throw new ConflictException({ code: "WEBSITE_CONTENT_VERSION_CONFLICT", currentVersion: existing.version });
+    if (parsed.data.status === "PUBLISHED") this.validateWebsitePublication(existing.type, existing.slug, parsed.data.payload ?? existing.payload);
+    const updated = await this.prisma.platformWebsiteContent.updateMany({ where: { id, version: parsed.data.expectedVersion }, data: { ...(parsed.data.position !== undefined ? { position: parsed.data.position } : {}), ...(parsed.data.payload ? { payload: parsed.data.payload as Prisma.InputJsonObject } : {}), ...(parsed.data.status ? { status: parsed.data.status } : {}), version: { increment: 1 }, updatedById: actor.id } });
+    if (!updated.count) throw new ConflictException({ code: "WEBSITE_CONTENT_VERSION_CONFLICT" });
+    const data = await this.prisma.platformWebsiteContent.findUniqueOrThrow({ where: { id } });
+    await this.prisma.platformAuditEvent.create({ data: { actorId: actor.id, action: `WEBSITE_CONTENT_${data.status}`, targetType: "PlatformWebsiteContent", targetId: id, metadata: { type: data.type, slug: data.slug, version: data.version } } });
+    return { data };
+  }
+
+  private validateWebsitePublication(type: "FEATURE" | "TESTIMONIAL", slug: string, payload: unknown) {
+    const value = z.record(z.string(), z.unknown()).safeParse(payload);
+    if (!value.success) throw new BadRequestException({ code: "WEBSITE_CONTENT_INVALID_PAYLOAD" });
+    const localized = (key: string) => z.object({ en: z.string().trim().min(1), fr: z.string().trim().min(1) }).safeParse(value.data[key]).success;
+    if (type === "FEATURE") {
+      const approvedFeatureIds = new Set(["student-records", "teacher-assignments", "classes-and-subjects", "marks-and-results", "parent-results"]);
+      if (!approvedFeatureIds.has(slug)) throw new BadRequestException({ code: "FEATURE_NOT_RELEASED", message: "This feature is not in the approved public capability registry." });
+      const capabilities = z.array(z.string()).min(1).safeParse(value.data.capabilityIds);
+      if (!capabilities.success || capabilities.data.some((capability) => capability !== slug)) throw new BadRequestException({ code: "CAPABILITY_REGISTRY_MISMATCH", message: "Feature claims must match the approved public capability identifier." });
+      const unsupported = value.data.unsupportedCapabilities;
+      if (Array.isArray(unsupported) && unsupported.length) throw new BadRequestException({ code: "UNSUPPORTED_FEATURE_CLAIM", message: "Remove unsupported capabilities before publication." });
+      if (!localized("title") || !localized("summary") || !localized("limits")) throw new BadRequestException({ code: "FEATURE_TRANSLATIONS_REQUIRED", message: "English and French title, summary, and current limits are required." });
+      return;
+    }
+    const required = ["fullName", "role", "institution", "quote", "mediaApprovalRecord", "imageAlt"];
+    const mediaPath = z.string().regex(/^\/reference\/[a-zA-Z0-9._/-]+$/).safeParse(value.data.imageUrl);
+    if (required.some((key) => !z.string().trim().min(2).safeParse(value.data[key]).success) || value.data.publicationConsent !== true || !localized("quoteTranslation") || !mediaPath.success || mediaPath.data.includes("..")) throw new BadRequestException({ code: "TESTIMONIAL_APPROVAL_REQUIRED", message: "Full attribution, approved English and French copy, a public approved image, its alt text, a consent record, and publication consent are required." });
   }
 
   @Get("overview")

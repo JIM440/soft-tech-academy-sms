@@ -100,6 +100,23 @@ export const PlatformRole = {
 export type PlatformRole = (typeof PlatformRole)[keyof typeof PlatformRole]
 
 
+export const WebsiteContentType = {
+  FEATURE: 'FEATURE',
+  TESTIMONIAL: 'TESTIMONIAL'
+} as const
+
+export type WebsiteContentType = (typeof WebsiteContentType)[keyof typeof WebsiteContentType]
+
+
+export const WebsiteContentStatus = {
+  DRAFT: 'DRAFT',
+  PUBLISHED: 'PUBLISHED',
+  HIDDEN: 'HIDDEN'
+} as const
+
+export type WebsiteContentStatus = (typeof WebsiteContentStatus)[keyof typeof WebsiteContentStatus]
+
+
 export const PlatformQuoteStatus = {
   DRAFT: 'DRAFT',
   SENT: 'SENT',

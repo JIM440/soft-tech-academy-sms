@@ -20,4 +20,11 @@ export class PrismaService extends PrismaClient implements OnModuleInit, OnModul
       return operation(tx);
     });
   }
+
+  async withTenantSerializable<T>(tenantId: string, operation: (tx: Prisma.TransactionClient) => Promise<T>): Promise<T> {
+    return this.$transaction(async (tx) => {
+      await tx.$queryRaw`SELECT set_config('app.tenant_id', ${tenantId}, true)`;
+      return operation(tx);
+    }, { isolationLevel: "Serializable" });
+  }
 }

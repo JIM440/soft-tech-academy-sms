@@ -56,6 +56,7 @@ export const ModelName = {
   PlatformIdentity: 'PlatformIdentity',
   PlatformAuthSession: 'PlatformAuthSession',
   PlatformAuditEvent: 'PlatformAuditEvent',
+  PlatformWebsiteContent: 'PlatformWebsiteContent',
   PlatformPriceVersion: 'PlatformPriceVersion',
   PlatformRefundApproval: 'PlatformRefundApproval',
   PlatformOperatorInvite: 'PlatformOperatorInvite',
@@ -175,6 +176,22 @@ export const PlatformAuditEventScalarFieldEnum = {
 } as const
 
 export type PlatformAuditEventScalarFieldEnum = (typeof PlatformAuditEventScalarFieldEnum)[keyof typeof PlatformAuditEventScalarFieldEnum]
+
+
+export const PlatformWebsiteContentScalarFieldEnum = {
+  id: 'id',
+  type: 'type',
+  slug: 'slug',
+  status: 'status',
+  position: 'position',
+  payload: 'payload',
+  version: 'version',
+  updatedById: 'updatedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PlatformWebsiteContentScalarFieldEnum = (typeof PlatformWebsiteContentScalarFieldEnum)[keyof typeof PlatformWebsiteContentScalarFieldEnum]
 
 
 export const PlatformPriceVersionScalarFieldEnum = {

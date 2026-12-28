@@ -389,6 +389,7 @@ export const ModelName = {
   PlatformIdentity: 'PlatformIdentity',
   PlatformAuthSession: 'PlatformAuthSession',
   PlatformAuditEvent: 'PlatformAuditEvent',
+  PlatformWebsiteContent: 'PlatformWebsiteContent',
   PlatformPriceVersion: 'PlatformPriceVersion',
   PlatformRefundApproval: 'PlatformRefundApproval',
   PlatformOperatorInvite: 'PlatformOperatorInvite',
@@ -427,7 +428,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "tenant" | "tenantMember" | "platformIdentity" | "platformAuthSession" | "platformAuditEvent" | "platformPriceVersion" | "platformRefundApproval" | "platformOperatorInvite" | "platformQuote" | "platformSubscription" | "platformPaymentApproval" | "platformSupportGrant" | "authSession" | "academicYear" | "schoolClass" | "student" | "parentStudentAccess" | "enrollment" | "subject" | "subjectOffering" | "academicPeriod" | "assessment" | "resultRun" | "resultSnapshot" | "mark" | "mediaAsset" | "introductoryOfferRequest" | "auditEvent"
+    modelProps: "tenant" | "tenantMember" | "platformIdentity" | "platformAuthSession" | "platformAuditEvent" | "platformWebsiteContent" | "platformPriceVersion" | "platformRefundApproval" | "platformOperatorInvite" | "platformQuote" | "platformSubscription" | "platformPaymentApproval" | "platformSupportGrant" | "authSession" | "academicYear" | "schoolClass" | "student" | "parentStudentAccess" | "enrollment" | "subject" | "subjectOffering" | "academicPeriod" | "assessment" | "resultRun" | "resultSnapshot" | "mark" | "mediaAsset" | "introductoryOfferRequest" | "auditEvent"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -798,6 +799,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.PlatformAuditEventCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.PlatformAuditEventCountAggregateOutputType> | number
+        }
+      }
+    }
+    PlatformWebsiteContent: {
+      payload: Prisma.$PlatformWebsiteContentPayload<ExtArgs>
+      fields: Prisma.PlatformWebsiteContentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PlatformWebsiteContentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlatformWebsiteContentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PlatformWebsiteContentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlatformWebsiteContentPayload>
+        }
+        findFirst: {
+          args: Prisma.PlatformWebsiteContentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlatformWebsiteContentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PlatformWebsiteContentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlatformWebsiteContentPayload>
+        }
+        findMany: {
+          args: Prisma.PlatformWebsiteContentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlatformWebsiteContentPayload>[]
+        }
+        create: {
+          args: Prisma.PlatformWebsiteContentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlatformWebsiteContentPayload>
+        }
+        createMany: {
+          args: Prisma.PlatformWebsiteContentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PlatformWebsiteContentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlatformWebsiteContentPayload>[]
+        }
+        delete: {
+          args: Prisma.PlatformWebsiteContentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlatformWebsiteContentPayload>
+        }
+        update: {
+          args: Prisma.PlatformWebsiteContentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlatformWebsiteContentPayload>
+        }
+        deleteMany: {
+          args: Prisma.PlatformWebsiteContentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PlatformWebsiteContentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PlatformWebsiteContentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlatformWebsiteContentPayload>[]
+        }
+        upsert: {
+          args: Prisma.PlatformWebsiteContentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlatformWebsiteContentPayload>
+        }
+        aggregate: {
+          args: Prisma.PlatformWebsiteContentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePlatformWebsiteContent>
+        }
+        groupBy: {
+          args: Prisma.PlatformWebsiteContentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PlatformWebsiteContentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PlatformWebsiteContentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PlatformWebsiteContentCountAggregateOutputType> | number
         }
       }
     }
@@ -2622,6 +2697,22 @@ export const PlatformAuditEventScalarFieldEnum = {
 export type PlatformAuditEventScalarFieldEnum = (typeof PlatformAuditEventScalarFieldEnum)[keyof typeof PlatformAuditEventScalarFieldEnum]
 
 
+export const PlatformWebsiteContentScalarFieldEnum = {
+  id: 'id',
+  type: 'type',
+  slug: 'slug',
+  status: 'status',
+  position: 'position',
+  payload: 'payload',
+  version: 'version',
+  updatedById: 'updatedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PlatformWebsiteContentScalarFieldEnum = (typeof PlatformWebsiteContentScalarFieldEnum)[keyof typeof PlatformWebsiteContentScalarFieldEnum]
+
+
 export const PlatformPriceVersionScalarFieldEnum = {
   id: 'id',
   planName: 'planName',
@@ -3153,6 +3244,34 @@ export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$Prisma
 
 
 /**
+ * Reference to a field of type 'WebsiteContentType'
+ */
+export type EnumWebsiteContentTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WebsiteContentType'>
+
+
+
+/**
+ * Reference to a field of type 'WebsiteContentType[]'
+ */
+export type ListEnumWebsiteContentTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WebsiteContentType[]'>
+
+
+
+/**
+ * Reference to a field of type 'WebsiteContentStatus'
+ */
+export type EnumWebsiteContentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WebsiteContentStatus'>
+
+
+
+/**
+ * Reference to a field of type 'WebsiteContentStatus[]'
+ */
+export type ListEnumWebsiteContentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WebsiteContentStatus[]'>
+
+
+
+/**
  * Reference to a field of type 'Decimal'
  */
 export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal'>
@@ -3462,6 +3581,7 @@ export type GlobalOmitConfig = {
   platformIdentity?: Prisma.PlatformIdentityOmit
   platformAuthSession?: Prisma.PlatformAuthSessionOmit
   platformAuditEvent?: Prisma.PlatformAuditEventOmit
+  platformWebsiteContent?: Prisma.PlatformWebsiteContentOmit
   platformPriceVersion?: Prisma.PlatformPriceVersionOmit
   platformRefundApproval?: Prisma.PlatformRefundApprovalOmit
   platformOperatorInvite?: Prisma.PlatformOperatorInviteOmit
