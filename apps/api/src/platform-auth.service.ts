@@ -80,6 +80,26 @@ export class PlatformAuthService {
     return { secret, otpauthUri, account: { email: identity.email, fullName: identity.fullName } };
   }
 
+  async acceptInvite(input: { token: string; password: string }) {
+    const tokenHash = createHash("sha256").update(input.token).digest("hex");
+    const invite = await this.prisma.platformOperatorInvite.findUnique({ where: { tokenHash } });
+    if (!invite || invite.acceptedAt || invite.revokedAt || invite.expiresAt <= new Date()) throw new UnauthorizedException({ code: "INVITE_INVALID", message: "This invitation is invalid, expired, or already used." });
+    if (input.password.length < 16) throw new ConflictException({ code: "PASSWORD_TOO_SHORT", message: "Choose a password with at least 16 characters." });
+    const passwordHash = await argon2.hash(input.password, { type: argon2.argon2id, memoryCost: 19_456, timeCost: 2, parallelism: 1 });
+    try {
+      return await this.prisma.$transaction(async (tx) => {
+        const claimed = await tx.platformOperatorInvite.updateMany({ where: { id: invite.id, tokenHash, acceptedAt: null, revokedAt: null, expiresAt: { gt: new Date() } }, data: { acceptedAt: new Date() } });
+        if (!claimed.count) throw new ConflictException({ code: "INVITE_ALREADY_USED" });
+        const identity = await tx.platformIdentity.create({ data: { email: invite.email, fullName: invite.fullName, role: invite.role, passwordHash, mfaRequired: true }, select: { id: true, email: true, fullName: true, role: true } });
+        await tx.platformAuditEvent.create({ data: { actorId: identity.id, action: "PLATFORM_INVITE_ACCEPTED", targetType: "PlatformIdentity", targetId: identity.id, metadata: { inviteId: invite.id, invitedById: invite.invitedById } } });
+        return { identity };
+      });
+    } catch (error) {
+      if (error && typeof error === "object" && "code" in error && error.code === "P2002") throw new ConflictException({ code: "OPERATOR_EXISTS" });
+      throw error;
+    }
+  }
+
   async signIn(input: { email: string; password: string; code?: string | undefined }) {
     const identity = await this.verifiedIdentity(input.email, input.password);
     if (identity.mfaRequired) {

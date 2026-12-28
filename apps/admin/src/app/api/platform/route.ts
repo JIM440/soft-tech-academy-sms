@@ -3,9 +3,9 @@ import { NextResponse } from "next/server";
 
 const api = process.env.API_INTERNAL_URL ?? "http://localhost:4000/api";
 const accessName = "softtech_platform_access";
-const resources: Record<string, string> = { overview: "overview", institutions: "institutions", offers: "offer-requests", activity: "activity", health: "health" };
+const resources: Record<string, string> = { overview: "overview", institutions: "institutions", offers: "offer-requests", activity: "activity", health: "health", operators: "operators", "operator-invites": "operator-invites", quotes: "quotes", subscriptions: "subscriptions", payments: "payments", "support-grants": "support-grants", "support-metadata": "support-grants", pricing: "pricing", refunds: "refunds" };
 
-async function forward(request: Request, method: "GET" | "PATCH") {
+async function forward(request: Request, method: "GET" | "POST" | "PATCH") {
   const jar = await cookies(); const token = jar.get(accessName)?.value;
   if (!token) return NextResponse.json({ message: "Sign in required." }, { status: 401 });
   const incoming = new URL(request.url); const resource = resources[incoming.searchParams.get("resource") ?? ""];
@@ -14,10 +14,24 @@ async function forward(request: Request, method: "GET" | "PATCH") {
   for (const key of ["page", "pageSize", "query", "status"]) { const value = incoming.searchParams.get(key); if (value) query.set(key, value); }
   let path = `${api}/v1/platform/${resource}${query.size ? `?${query.toString()}` : ""}`;
   let body: string | undefined;
-  if (method === "PATCH") {
-    if (resource !== "offer-requests") return NextResponse.json({ message: "This platform action is not available." }, { status: 405 });
-    const id = incoming.searchParams.get("id"); if (!id) return NextResponse.json({ message: "Offer request ID is required." }, { status: 400 });
-    path = `${api}/v1/platform/offer-requests/${encodeURIComponent(id)}`;
+  if (incoming.searchParams.get("resource") === "support-metadata" && method === "GET") {
+    const id = incoming.searchParams.get("id");
+    if (!id) return NextResponse.json({ message: "Support grant ID is required." }, { status: 400 });
+    path = `${api}/v1/platform/support-grants/${encodeURIComponent(id)}/metadata`;
+  }
+  if (method === "PATCH" || method === "POST") {
+    const id = incoming.searchParams.get("id");
+    if (method === "PATCH") {
+      if (!id) return NextResponse.json({ message: "Record ID is required." }, { status: 400 });
+      if (resource === "offer-requests" || resource === "institutions" || resource === "operators" || resource === "quotes" || resource === "subscriptions" || resource === "payments" || resource === "support-grants" || resource === "pricing" || resource === "refunds") path = `${api}/v1/platform/${resource}/${encodeURIComponent(id)}`;
+      else if (resource === "operator-invites") path = `${api}/v1/platform/operator-invites/${encodeURIComponent(id)}`;
+      else return NextResponse.json({ message: "This platform action is not available." }, { status: 405 });
+    }
+    if (method === "POST") {
+      if (resource === "operators") path = `${api}/v1/platform/operators/invites`;
+      else if (["quotes", "subscriptions", "payments", "support-grants", "pricing", "refunds"].includes(resource)) path = `${api}/v1/platform/${resource}`;
+      else return NextResponse.json({ message: "This platform action is not available." }, { status: 405 });
+    }
     try { body = JSON.stringify(await request.json()); } catch { return NextResponse.json({ message: "Invalid request." }, { status: 400 }); }
   }
   const upstream = await fetch(path, { method, headers: { authorization: `Bearer ${token}`, ...(body ? { "content-type": "application/json" } : {}) }, ...(body ? { body } : {}), cache: "no-store" }).catch(() => null);

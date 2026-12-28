@@ -75,6 +75,9 @@ model Tenant {
   division            String       @db.VarChar(100)
   status              TenantStatus @default(PENDING)
   listedPublicly      Boolean      @default(false)
+  verifiedAt          DateTime?
+  verifiedById        String?      @db.Uuid
+  verificationNote    String?      @db.VarChar(500)
   logoAssetId         String?      @db.Uuid
   coverAssetId        String?      @db.Uuid
   createdAt           DateTime     @default(now())
@@ -155,6 +158,171 @@ model PlatformAuditEvent {
   actor       PlatformIdentity? @relation(fields: [actorId], references: [id], onDelete: SetNull)
   @@index([createdAt])
   @@index([actorId, createdAt])
+}
+
+enum PlatformQuoteStatus {
+  DRAFT
+  SENT
+  ACCEPTED
+  DECLINED
+  EXPIRED
+}
+
+enum PlatformSubscriptionStatus {
+  TRIAL
+  ACTIVE
+  PAST_DUE
+  SUSPENDED
+  CANCELLED
+  EXPIRED
+}
+
+enum PlatformPaymentStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum PlatformSupportStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  REVOKED
+  EXPIRED
+}
+
+enum PlatformPriceStatus {
+  DRAFT
+  APPROVED
+  REJECTED
+}
+
+enum PlatformRefundStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model PlatformPriceVersion {
+  id           String             @id @default(uuid()) @db.Uuid
+  planName     String             @db.VarChar(100)
+  version      Int
+  amount       Decimal            @db.Decimal(12, 2)
+  currency     String             @default("XAF") @db.VarChar(3)
+  effectiveAt  DateTime
+  status       PlatformPriceStatus @default(DRAFT)
+  notes        String?            @db.VarChar(1000)
+  createdById  String             @db.Uuid
+  reviewedById String?            @db.Uuid
+  reviewedAt   DateTime?
+  createdAt    DateTime           @default(now())
+  @@unique([planName, version])
+  @@index([status, effectiveAt])
+}
+
+model PlatformRefundApproval {
+  id           String               @id @default(uuid()) @db.Uuid
+  paymentId    String               @db.Uuid
+  tenantId     String               @db.Uuid
+  amount       Decimal              @db.Decimal(12, 2)
+  currency     String               @default("XAF") @db.VarChar(3)
+  reason       String               @db.VarChar(500)
+  status       PlatformRefundStatus @default(PENDING)
+  createdById  String               @db.Uuid
+  reviewedById String?              @db.Uuid
+  reviewedAt   DateTime?
+  reviewNote   String?              @db.VarChar(500)
+  createdAt    DateTime             @default(now())
+  @@index([status, createdAt])
+  @@index([paymentId])
+}
+
+model PlatformOperatorInvite {
+  id          String        @id @default(uuid()) @db.Uuid
+  email       String        @db.VarChar(254)
+  fullName    String        @db.VarChar(160)
+  role        PlatformRole
+  tokenHash   String        @unique @db.VarChar(64)
+  invitedById String        @db.Uuid
+  expiresAt   DateTime
+  acceptedAt  DateTime?
+  revokedAt   DateTime?
+  createdAt   DateTime      @default(now())
+  @@index([email, createdAt])
+  @@index([expiresAt, acceptedAt, revokedAt])
+}
+
+model PlatformQuote {
+  id                String             @id @default(uuid()) @db.Uuid
+  offerRequestId    String?            @db.Uuid
+  tenantId          String?            @db.Uuid
+  institutionName   String             @db.VarChar(160)
+  contactName       String             @db.VarChar(120)
+  email             String             @db.VarChar(254)
+  studentCountBand  String             @db.VarChar(24)
+  amount            Decimal            @db.Decimal(12, 2)
+  currency          String             @default("XAF") @db.VarChar(3)
+  validUntil        DateTime
+  status            PlatformQuoteStatus @default(DRAFT)
+  notes             String?            @db.VarChar(1000)
+  createdById       String             @db.Uuid
+  reviewedById      String?            @db.Uuid
+  reviewedAt        DateTime?
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+  @@index([status, createdAt])
+  @@index([tenantId, createdAt])
+}
+
+model PlatformSubscription {
+  id          String                       @id @default(uuid()) @db.Uuid
+  tenantId    String                       @db.Uuid
+  priceVersionId String?                   @db.Uuid
+  planName    String                       @db.VarChar(100)
+  amount      Decimal                      @db.Decimal(12, 2)
+  currency    String                       @default("XAF") @db.VarChar(3)
+  startsAt    DateTime
+  endsAt      DateTime
+  status      PlatformSubscriptionStatus   @default(TRIAL)
+  version     Int                          @default(1)
+  createdById String                       @db.Uuid
+  createdAt   DateTime                     @default(now())
+  updatedAt   DateTime                     @updatedAt
+  @@index([tenantId, status, endsAt])
+}
+
+model PlatformPaymentApproval {
+  id            String               @id @default(uuid()) @db.Uuid
+  tenantId      String               @db.Uuid
+  subscriptionId String              @db.Uuid
+  amount        Decimal              @db.Decimal(12, 2)
+  currency      String               @default("XAF") @db.VarChar(3)
+  reference     String               @db.VarChar(120)
+  receivedAt    DateTime
+  evidenceNote  String?              @db.VarChar(1000)
+  status        PlatformPaymentStatus @default(PENDING)
+  reviewedById  String?              @db.Uuid
+  reviewNote    String?              @db.VarChar(500)
+  reviewedAt    DateTime?
+  createdById   String               @db.Uuid
+  createdAt     DateTime             @default(now())
+  @@index([status, createdAt])
+  @@index([tenantId, subscriptionId])
+}
+
+model PlatformSupportGrant {
+  id           String               @id @default(uuid()) @db.Uuid
+  tenantId     String               @db.Uuid
+  reason       String               @db.VarChar(500)
+  status       PlatformSupportStatus @default(PENDING)
+  requestedById String              @db.Uuid
+  approvedById String?              @db.Uuid
+  requestedAt  DateTime             @default(now())
+  approvedAt   DateTime?
+  expiresAt    DateTime?
+  revokedAt    DateTime?
+  @@index([tenantId, status, expiresAt])
+  @@index([status, requestedAt])
 }
 
 model AuthSession {
