@@ -209,6 +209,7 @@ h1 span { color: var(--forest); }
 .header-language select option { color:#405147; }
 .header-sign-in { padding:8px 0; border:0; background:transparent; color:var(--forest); font-weight:700; }
 .menu-toggle { display:none; width:42px; height:42px; place-items:center; border:0; border-radius:10px; background:#f2f7f2; color:var(--forest); }
+.mobile-drawer,.mobile-drawer-backdrop { display:none; }
 .hero { min-height:calc(100svh - 78px); padding-top:clamp(70px,9vh,130px); padding-bottom:clamp(70px,9vh,130px); column-gap:clamp(42px,6vw,96px); }
 .hero h1 { max-width:760px; font-size:clamp(54px,6.2vw,82px); line-height:1.02; }
 .hero-photo-wrap,.hero-photo-wrap img { min-height:clamp(420px,58vh,650px); max-height:680px; }
@@ -222,8 +223,8 @@ h1 span { color: var(--forest); }
 .download-copy .google-play-badge { margin-top:22px; }
 .hero .eyebrow { border:0; background:transparent; padding:0; }
 .hero-eyebrow { display:flex; align-items:center; gap:10px; margin-bottom:14px; color:var(--forest); font-size:12px; font-weight:800; letter-spacing:.07em; }
-.hero-flag { width:30px; height:22px; flex:none; margin:0; gap:0; transform:none; }
-.hero-flag i { width:10px; height:22px; }
+.hero-flag { width:24px; height:16px; flex:none; margin:0; gap:0; transform:none; }
+.hero-flag i { width:8px; height:16px; }
 .hero-flag::after { display:none; }
 .section:not(.alt) { border-top:1px solid #e8eee8; }
 .coverage-section { border-top:1px solid #e8eee8; border-bottom:1px solid #e8eee8; }
@@ -344,6 +345,14 @@ h1 span { color: var(--forest); }
 .contact-form>.button { justify-self:start; min-width:205px; }
 .contact-success { margin:0; border:1px solid #c9e3d3; border-radius:12px; padding:20px; color:#15563e; background:#f1faf4; font-weight:650; }
 .contact-error { margin:0; color:#a42219; font-size:13px; }
+.contact-section { min-height:112vh; min-height:112svh; padding-block:clamp(96px,13vh,168px); }
+.contact-details { grid-template-columns:1fr; gap:11px; }
+.contact-details .contact-link { display:flex; min-height:74px; align-items:center; gap:12px; padding:12px 14px; }
+.contact-icon { display:grid; width:42px; height:42px; flex:none; place-items:center; border-radius:12px; background:#edf6ef; color:var(--forest); }
+.contact-link-copy { display:grid; min-width:0; flex:1; gap:3px; }
+.contact-link-copy strong { color:#173326; font-size:14px; }
+.contact-link-copy small { overflow-wrap:anywhere; color:var(--muted); font-size:13px; }
+.contact-link-arrow { flex:none; color:var(--forest); }
 @media (max-width:1000px) {
   .hero { grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(28px,4vw,54px); }
   .coverage-compact { grid-template-columns:minmax(200px,.75fr) minmax(0,1.25fr); gap:42px; }
