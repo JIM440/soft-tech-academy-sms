@@ -6,10 +6,10 @@ This roadmap separates the supplied feature and role prompts into deliverable sl
 
 - NestJS + Prisma school API has tenant-scoped mobile reads, mark saves with version checks and result-lock checks, and scoped parent published-result reads.
 - Platform operator administration, pricing, subscriptions, approvals, support grants, audit, and website content already exist in the current workspace (some files have pre-existing uncommitted edits).
-- School web has a broad workspace UI but its panel data is synthetic/browser-local and is not the school system of record.
+- School web includes tenant backed student, staff, academic, marks, results, profile, audit, fee, request, and document workflows. The platform admin remains a separate institution operations surface.
 - Mobile has role-aware navigation and local SQLite infrastructure, but durable academic outbox/sync and several role workflows are not complete.
 - Academic model currently has one implicit class/subject/year context, one teacher per offering, no sections, and no class teacher assignment.
-- Fees, student/staff lifecycle endpoints, academic result lifecycle, document delivery, and school exports are incomplete.
+- Student/staff lifecycle, result workflow, fee ledger, and school document delivery have initial implementations. School exports, delegated parent access controls, academic policy variants, and offline web sync remain incomplete.
 
 ## Delivery slices and client coverage
 
@@ -26,3 +26,12 @@ This roadmap separates the supplied feature and role prompts into deliverable sl
 ## Data safety
 
 No production database reset or destructive migration is permitted. Existing records must retain identifiers and historical snapshots. Any ambiguous legacy academic section mapping must be marked for administrator review before the affected data can be used in section-specific official results. Pilot school policy and sample report validation are required before claiming official primary or national compliance.
+
+## Implementation progress
+
+- **Result workflow:** API supports creating/retrieving a run, complete-mark submission, examination review recommendation, reasoned return, administrator/principal approval, publication, and reasoned reopening. Approval writes an immutable versioned snapshot. Mark writes and workflow transitions use serializable tenant transactions. School web/PWA and native screens expose role-authorized actions. Parent result payloads read approved snapshots. Platform operator UI remains outside the school academic workflow.
+- **School web conversion:** Web overview, student and staff management, academic setup, mark entry, results, institution profile, audit history, fee accounts, request tracking, and private school documents now use tenant authenticated APIs. Removed seeded demonstration records and browser-local workspace persistence. Responsive PWA routes use the same role checks as the API. Advanced exports and richer role-specific report layouts remain outstanding.
+- **Fees and documents:** Added tenant fee accounts, external payment entries, receipt identifiers, and reasoned payment reversal with audit events. School documents use private object storage with short-lived downloads and audited uploads/deletes. Parent fee access, payment integrations, and report-card documents are not included in this slice.
+- **Student and staff lifecycle:** Admin/principal APIs create students, update profiles, transfer enrollment while retaining prior placements, and create/deactivate/reactivate teacher, exam officer, and bursar accounts. Changes are tenant-scoped, audited, and deactivation revokes sessions. School web has connected student and staff panels; native mobile supports student and staff creation, profile edits, transfers, and staff access controls. Parent linking, validated bulk imports, and staff assignment management remain outstanding.
+- **Marks operations (foundation):** Native and web mark entry use assigned assessment rosters, version-checked online saves, lock enforcement, and teacher assignment checks. Mobile has a tenant and actor scoped SQLite draft outbox. Completion dashboard, batch saves, primary competency mode, policy calculations, mastersheets, honour roll, and comment bank remain outstanding.
+- **Verification:** API, school web, native mobile, and platform admin TypeScript typechecks pass after these changes. Prisma recognizes the new migrations; they remain unapplied to the configured database.

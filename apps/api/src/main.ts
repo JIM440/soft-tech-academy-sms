@@ -2,11 +2,13 @@ import "reflect-metadata";
 import "./load-env.js";
 import { NestFactory } from "@nestjs/core";
 import helmet from "helmet";
+import type { NestExpressApplication } from "@nestjs/platform-express";
 import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger";
 import { AppModule } from "./app.module.js";
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create<NestExpressApplication>(AppModule);
+  app.useBodyParser("json", { limit: "8mb" });
   app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } }));
   const origins = (process.env.WEB_ORIGINS ?? "http://localhost:3000").split(",").map((value) => value.trim());
   app.enableCors({ origin: origins, credentials: true, methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"] });

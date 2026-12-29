@@ -8,7 +8,7 @@ dotenv.config({ path: ["../../.env", ".env"] });
 if (process.env.SEED_SAMPLE_DATA !== "true" || process.env.NODE_ENV === "production") {
   throw new Error("Sample data is disabled. Set SEED_SAMPLE_DATA=true in an isolated non-production environment.");
 }
-const connectionString = process.env.DATABASE_URL_UNPOOLED ?? process.env.DIRECT_URL ?? process.env.DATABASE_URL;
+const connectionString = process.env.DIRECT_URL ?? process.env.DATABASE_URL_UNPOOLED ?? process.env.DATABASE_URL;
 if (!connectionString) throw new Error("DIRECT_URL or DATABASE_URL_UNPOOLED is required for seeding.");
 
 const db = new PrismaClient({ adapter: new PrismaPg({ connectionString }) });
@@ -25,8 +25,8 @@ try {
       await tx.$queryRaw`SELECT set_config('app.tenant_id', ${fixture.id}, true)`;
       await tx.tenant.upsert({
         where: { id: fixture.id },
-        create: { ...fixture, status: "ACTIVE", listedPublicly: true },
-        update: { code: fixture.code, slug: fixture.slug, name: fixture.name, town: fixture.town, region: fixture.region, division: fixture.division, status: "ACTIVE", listedPublicly: true },
+        create: { ...fixture, status: "ACTIVE", listedPublicly: true, ...(fixture.id === "10000000-0000-4000-8000-000000000001" ? { academicSetupReviewRequired: false } : {}) },
+        update: { code: fixture.code, slug: fixture.slug, name: fixture.name, town: fixture.town, region: fixture.region, division: fixture.division, status: "ACTIVE", listedPublicly: true, ...(fixture.id === "10000000-0000-4000-8000-000000000001" ? { academicSetupReviewRequired: false } : {}) },
       });
     });
   }
@@ -40,6 +40,19 @@ try {
     { id: "30000000-0000-4000-8000-000000000005", email: "bursar@softtech.local", fullName: "Finance Officer", role: "BURSAR" as const },
     { id: "30000000-0000-4000-8000-000000000006", email: "parent@softtech.local", fullName: "Aline Manga's Parent", role: "PARENT" as const },
   ];
+  const schoolAdmins = [
+    { tenantId: fixtures[1]!.id, id: "30000000-0000-4000-8000-000000000007", email: "riverstone-admin@softtech.local", fullName: "Riverstone Administrator" },
+    { tenantId: fixtures[2]!.id, id: "30000000-0000-4000-8000-000000000008", email: "greenfield-admin@softtech.local", fullName: "Greenfield Administrator" },
+    { tenantId: fixtures[3]!.id, id: "30000000-0000-4000-8000-000000000009", email: "pinecrest-admin@softtech.local", fullName: "Pinecrest Administrator" },
+  ];
+  for (const member of schoolAdmins) await db.$transaction(async (tx) => {
+    await tx.$queryRaw`SELECT set_config('app.tenant_id', ${member.tenantId}, true)`;
+    await tx.tenantMember.upsert({
+      where: { id: member.id },
+      create: { id: member.id, tenantId: member.tenantId, email: member.email, normalizedEmail: member.email, fullName: member.fullName, passwordHash: demoPasswordHash, role: "SCHOOL_ADMIN", status: "ACTIVE", mustResetPassword: false },
+      update: { email: member.email, normalizedEmail: member.email, fullName: member.fullName, passwordHash: demoPasswordHash, role: "SCHOOL_ADMIN", status: "ACTIVE", mustResetPassword: false },
+    });
+  });
   await db.$transaction(async (tx) => {
     await tx.$queryRaw`SELECT set_config('app.tenant_id', ${demoTenantId}, true)`;
     for (const member of demoMembers) await tx.tenantMember.upsert({
@@ -50,6 +63,7 @@ try {
 
     // Fictional academic records make each school-side demo role land in a usable mobile workspace.
     const yearId = "40000000-0000-4000-8000-000000000001";
+    const sectionId = "3f000000-0000-4000-8000-000000000001";
     const termId = "41000000-0000-4000-8000-000000000001";
     const classes = [
       { id: "42000000-0000-4000-8000-000000000001", name: "Form 3A", level: "Form 3", position: 1 },
@@ -59,16 +73,17 @@ try {
       { id: "43000000-0000-4000-8000-000000000001", code: "CS", name: "Computer Science" },
       { id: "43000000-0000-4000-8000-000000000002", code: "MATH", name: "Mathematics" },
     ];
-    await tx.academicYear.upsert({ where: { id: yearId }, create: { id: yearId, tenantId: demoTenantId, name: "2026/2027", startsOn: new Date("2026-09-01T00:00:00.000Z"), endsOn: new Date("2027-07-31T00:00:00.000Z"), active: true }, update: { active: true } });
-    for (const item of classes) await tx.schoolClass.upsert({ where: { id: item.id }, create: { ...item, tenantId: demoTenantId }, update: { name: item.name, level: item.level, active: true, position: item.position } });
-    await tx.academicPeriod.upsert({ where: { id: termId }, create: { id: termId, tenantId: demoTenantId, academicYearId: yearId, name: "Term 1", kind: "TERM", position: 1 }, update: { name: "Term 1", kind: "TERM", position: 1 } });
-    for (const item of subjects) await tx.subject.upsert({ where: { id: item.id }, create: { ...item, tenantId: demoTenantId }, update: { code: item.code, name: item.name, active: true } });
+    await tx.academicSection.upsert({ where: { id: sectionId }, create: { id: sectionId, tenantId: demoTenantId, name: "Anglophone Secondary", educationLevel: "SECONDARY", subsystem: "ANGLOPHONE", defaultDocumentLanguage: "en", configurationReviewed: true }, update: { name: "Anglophone Secondary", state: "ACTIVE", configurationReviewed: true } });
+    await tx.academicYear.upsert({ where: { id: yearId }, create: { id: yearId, tenantId: demoTenantId, sectionId, name: "2026/2027", startsOn: new Date("2026-09-01T00:00:00.000Z"), endsOn: new Date("2027-07-31T00:00:00.000Z"), active: true }, update: { sectionId, active: true } });
+    for (const item of classes) await tx.schoolClass.upsert({ where: { id: item.id }, create: { ...item, tenantId: demoTenantId, sectionId }, update: { name: item.name, level: item.level, sectionId, active: true, position: item.position } });
+    await tx.academicPeriod.upsert({ where: { id: termId }, create: { id: termId, tenantId: demoTenantId, sectionId, academicYearId: yearId, name: "Term 1", kind: "TERM", position: 1 }, update: { sectionId, name: "Term 1", kind: "TERM", position: 1 } });
+    for (const item of subjects) await tx.subject.upsert({ where: { id: item.id }, create: { ...item, tenantId: demoTenantId, sectionId }, update: { code: item.code, name: item.name, sectionId, active: true } });
 
     const teacherId = demoMembers[3]!.id;
     const offerings = [
-      { id: "44000000-0000-4000-8000-000000000001", classId: classes[0]!.id, subjectId: subjects[0]!.id, coefficient: 2 },
-      { id: "44000000-0000-4000-8000-000000000002", classId: classes[1]!.id, subjectId: subjects[0]!.id, coefficient: 2 },
-      { id: "44000000-0000-4000-8000-000000000003", classId: classes[1]!.id, subjectId: subjects[1]!.id, coefficient: 3 },
+      { id: "44000000-0000-4000-8000-000000000001", sectionId, classId: classes[0]!.id, subjectId: subjects[0]!.id, coefficient: 2 },
+      { id: "44000000-0000-4000-8000-000000000002", sectionId, classId: classes[1]!.id, subjectId: subjects[0]!.id, coefficient: 2 },
+      { id: "44000000-0000-4000-8000-000000000003", sectionId, classId: classes[1]!.id, subjectId: subjects[1]!.id, coefficient: 3 },
     ];
     for (const item of offerings) await tx.subjectOffering.upsert({ where: { id: item.id }, create: { ...item, tenantId: demoTenantId, teacherId, maxMark: 20 }, update: { ...item, teacherId, active: true } });
 
@@ -88,10 +103,10 @@ try {
       await tx.student.upsert({ where: { id: item.id }, create: { id: item.id, tenantId: demoTenantId, matricule: item.matricule, givenName: item.givenName, familyName: item.familyName }, update: { matricule: item.matricule, givenName: item.givenName, familyName: item.familyName } });
       const enrollmentId = `46000000-0000-4000-8000-${String(1 + learners.indexOf(item)).padStart(12, "0")}`;
       enrollmentByStudent.set(item.id, enrollmentId);
-      await tx.enrollment.upsert({ where: { id: enrollmentId }, create: { id: enrollmentId, tenantId: demoTenantId, studentId: item.id, academicYearId: yearId, classId: item.classId, status: "ACTIVE" }, update: { classId: item.classId, status: "ACTIVE" } });
+      await tx.enrollment.upsert({ where: { id: enrollmentId }, create: { id: enrollmentId, tenantId: demoTenantId, sectionId, studentId: item.id, academicYearId: yearId, classId: item.classId, status: "ACTIVE" }, update: { sectionId, classId: item.classId, status: "ACTIVE" } });
     }
-    const assessments = offerings.map((item, index) => ({ id: `47000000-0000-4000-8000-${String(index + 1).padStart(12, "0")}`, offeringId: item.id, name: "Continuous assessment 1" }));
-    for (const item of assessments) await tx.assessment.upsert({ where: { id: item.id }, create: { id: item.id, tenantId: demoTenantId, periodId: termId, offeringId: item.offeringId, name: item.name, maxMark: 20, position: 1 }, update: { periodId: termId, offeringId: item.offeringId, name: item.name, maxMark: 20 } });
+    const assessments = offerings.map((item, index) => ({ id: `47000000-0000-4000-8000-${String(index + 1).padStart(12, "0")}`, sectionId, offeringId: item.id, name: "Continuous assessment 1" }));
+    for (const item of assessments) await tx.assessment.upsert({ where: { id: item.id }, create: { id: item.id, tenantId: demoTenantId, sectionId, periodId: termId, offeringId: item.offeringId, name: item.name, maxMark: 20, position: 1 }, update: { sectionId, periodId: termId, offeringId: item.offeringId, name: item.name, maxMark: 20 } });
     for (let index = 0; index < learners.length; index += 1) {
       const student = learners[index]!;
       const enrollmentId = enrollmentByStudent.get(student.id)!;
@@ -100,15 +115,29 @@ try {
         const assessment = assessments[offerings.indexOf(offering)]!;
         const markId = `48000000-0000-4000-8000-${String(index * 3 + offerings.indexOf(offering) + 1).padStart(12, "0")}`;
         const hasScore = (index === 0 && offerings.indexOf(offering) === 0) || (index + offerings.indexOf(offering)) % 3 !== 0;
-        await tx.mark.upsert({ where: { tenantId_assessmentId_enrollmentId: { tenantId: demoTenantId, assessmentId: assessment.id, enrollmentId } }, create: { id: markId, tenantId: demoTenantId, assessmentId: assessment.id, enrollmentId, score: hasScore ? 11 + ((index * 3) % 9) : null, status: hasScore ? "SCORED" : "MISSING", updatedBy: teacherId }, update: { score: hasScore ? 11 + ((index * 3) % 9) : null, status: hasScore ? "SCORED" : "MISSING", updatedBy: teacherId } });
+        await tx.mark.upsert({ where: { tenantId_assessmentId_enrollmentId: { tenantId: demoTenantId, assessmentId: assessment.id, enrollmentId } }, create: { id: markId, tenantId: demoTenantId, sectionId, assessmentId: assessment.id, enrollmentId, score: hasScore ? 11 + ((index * 3) % 9) : null, status: hasScore ? "SCORED" : "MISSING", updatedBy: teacherId }, update: { sectionId, score: hasScore ? 11 + ((index * 3) % 9) : null, status: hasScore ? "SCORED" : "MISSING", updatedBy: teacherId } });
       }
     }
     await tx.parentStudentAccess.upsert({ where: { tenantId_memberId_studentId: { tenantId: demoTenantId, memberId: demoMembers[5]!.id, studentId: learners[0]!.id } }, create: { tenantId: demoTenantId, memberId: demoMembers[5]!.id, studentId: learners[0]!.id }, update: { active: true } });
     await tx.parentStudentAccess.upsert({ where: { tenantId_memberId_studentId: { tenantId: demoTenantId, memberId: demoMembers[5]!.id, studentId: learners[1]!.id } }, create: { tenantId: demoTenantId, memberId: demoMembers[5]!.id, studentId: learners[1]!.id }, update: { active: true } });
     for (const item of classes) {
       const status = item.id === classes[0]!.id ? "PUBLISHED" as const : "DRAFT" as const;
-      await tx.resultRun.upsert({ where: { tenantId_periodId_classId: { tenantId: demoTenantId, periodId: termId, classId: item.id } }, create: { id: `49000000-0000-4000-8000-${String(classes.indexOf(item) + 1).padStart(12, "0")}`, tenantId: demoTenantId, periodId: termId, classId: item.id, status, approvedAt: status === "PUBLISHED" ? new Date("2026-12-20T09:00:00.000Z") : null, publishedAt: status === "PUBLISHED" ? new Date("2026-12-22T09:00:00.000Z") : null }, update: { status, approvedAt: status === "PUBLISHED" ? new Date("2026-12-20T09:00:00.000Z") : null, publishedAt: status === "PUBLISHED" ? new Date("2026-12-22T09:00:00.000Z") : null } });
+      const run = await tx.resultRun.upsert({ where: { tenantId_periodId_classId: { tenantId: demoTenantId, periodId: termId, classId: item.id } }, create: { id: `49000000-0000-4000-8000-${String(classes.indexOf(item) + 1).padStart(12, "0")}`, tenantId: demoTenantId, sectionId, periodId: termId, classId: item.id, status, version: status === "PUBLISHED" ? 2 : 1, approvedAt: status === "PUBLISHED" ? new Date("2026-12-20T09:00:00.000Z") : null, publishedAt: status === "PUBLISHED" ? new Date("2026-12-22T09:00:00.000Z") : null }, update: { sectionId, status, version: status === "PUBLISHED" ? 2 : 1, approvedAt: status === "PUBLISHED" ? new Date("2026-12-20T09:00:00.000Z") : null, publishedAt: status === "PUBLISHED" ? new Date("2026-12-22T09:00:00.000Z") : null } });
+      if (status === "PUBLISHED") {
+        const classLearners = learners.filter((learner) => learner.classId === item.id);
+        const classAssessments = assessments.filter((assessment) => offerings.find((offering) => offering.id === assessment.offeringId)?.classId === item.id);
+        const classMarks = await tx.mark.findMany({ where: { tenantId: demoTenantId, assessmentId: { in: classAssessments.map((assessment) => assessment.id) }, enrollmentId: { in: classLearners.map((learner) => enrollmentByStudent.get(learner.id)!) } } });
+        const payload = {
+          resultRunId: run.id, version: 2, approvedAt: "2026-12-20T09:00:00.000Z", periodId: termId, classId: item.id,
+          assessments: classAssessments.map((assessment) => { const offering = offerings.find((value) => value.id === assessment.offeringId)!; return { id: assessment.id, name: assessment.name, maxMark: 20, weight: 1, subject: subjects.find((subject) => subject.id === offering.subjectId)!, coefficient: offering.coefficient }; }),
+          learners: classLearners.map((learner) => { const enrollmentId = enrollmentByStudent.get(learner.id)!; return { enrollmentId, studentId: learner.id, matricule: learner.matricule, fullName: `${learner.givenName} ${learner.familyName}`, marks: classMarks.filter((mark) => mark.enrollmentId === enrollmentId).map((mark) => ({ assessmentId: mark.assessmentId, score: mark.score === null ? null : Number(mark.score), status: mark.status, sourceVersion: mark.version })) }; }),
+        };
+        const latestSnapshot = await tx.resultSnapshot.findFirst({ where: { tenantId: demoTenantId, resultRunId: run.id }, orderBy: { version: "desc" }, select: { version: true, sectionId: true } });
+        const snapshotVersion = latestSnapshot?.sectionId === sectionId ? latestSnapshot.version : (latestSnapshot?.version ?? 1) + 1;
+        if (latestSnapshot?.sectionId !== sectionId) await tx.resultSnapshot.create({ data: { tenantId: demoTenantId, sectionId, resultRunId: run.id, version: snapshotVersion, createdBy: demoMembers[1]!.id, payload } });
+        if (run.version !== snapshotVersion) await tx.resultRun.update({ where: { id: run.id }, data: { version: snapshotVersion } });
+      }
     }
   });
-  process.stdout.write("Seeded four institution listings, six staff and parent role accounts, and fictional academic records for the Mount Horizon mobile demo.\n");
+  process.stdout.write("Seeded four institution listings, nine school-role demo accounts, and section-reviewed academic records with a published parent report for Mount Horizon College.\n");
 } finally { await db.$disconnect(); }

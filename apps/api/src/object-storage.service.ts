@@ -12,7 +12,7 @@ const allowedMime: Record<ResourceType, ReadonlySet<string>> = {
   raw: new Set(["application/pdf", "text/csv", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"]),
 };
 const fileExtension: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "video/mp4": "mp4", "video/webm": "webm", "application/pdf": "pdf", "text/csv": "csv", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": "xlsx" };
-const purposes = new Set(["school-logo", "campus-cover", "student-portrait", "report-card", "transcript", "payment-evidence", "import", "export", "contract"]);
+const purposes = new Set(["school-logo", "campus-cover", "student-portrait", "report-card", "transcript", "payment-evidence", "school-document", "import", "export", "contract"]);
 const bucket = process.env.NEON_STORAGE_BUCKET ?? "academy-private";
 
 @Injectable()
@@ -34,7 +34,7 @@ export class ObjectStorageService {
     return this.client;
   }
 
-  async uploadPrivate(input: { tenantId: string; purpose: string; mimeType: string; resourceType: ResourceType; buffer: Buffer }) {
+  async uploadPrivate(input: { tenantId: string; purpose: string; mimeType: string; resourceType: ResourceType; buffer: Buffer; originalName?: string }) {
     const client = this.requireClient();
     const extension = fileExtension[input.mimeType];
     if (!purposes.has(input.purpose) || !allowedMime[input.resourceType].has(input.mimeType) || !extension || input.buffer.byteLength === 0 || input.buffer.byteLength > maxBytes) {
@@ -54,12 +54,22 @@ export class ObjectStorageService {
         checksum,
         visibility: "AUTHENTICATED",
         purpose: input.purpose,
+        ...(input.originalName ? { originalName: input.originalName.slice(0, 255) } : {}),
       }, select: { id: true, resourceType: true, mimeType: true, bytes: true, visibility: true, purpose: true, createdAt: true } }));
       return { ...asset, bytes: asset.bytes.toString() };
     } catch (error) {
       await client.send(new DeleteObjectCommand({ Bucket: bucket, Key: objectKey })).catch(() => undefined);
       throw error;
     }
+  }
+
+  async deletePrivate(tenantId: string, assetId: string) {
+    const client = this.requireClient();
+    const asset = await this.prisma.withTenant(tenantId, (tx) => tx.mediaAsset.findFirst({ where: { tenantId, id: assetId, purpose: "school-document" }, select: { id: true, objectKey: true } }));
+    if (!asset) return false;
+    await client.send(new DeleteObjectCommand({ Bucket: bucket, Key: asset.objectKey }));
+    await this.prisma.withTenant(tenantId, (tx) => tx.mediaAsset.delete({ where: { tenantId_id: { tenantId, id: asset.id } } }));
+    return true;
   }
 
   async issueDownloadGrant(tenantId: string, assetId: string, ttlSeconds = 300) {

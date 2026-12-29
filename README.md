@@ -22,6 +22,8 @@ The generated local credentials are stored only in the ignored `platform/.env` f
 
 The **platform admin** is at `http://localhost:3002/`. It has its own email/password sign-in and first-use authenticator setup; it never asks you to choose an institution. There is no shared admin demo account. Set your own `BOOTSTRAP_ADMIN_EMAIL`, `BOOTSTRAP_ADMIN_NAME`, and `BOOTSTRAP_ADMIN_PASSWORD` values in the ignored root `.env`, then run `pnpm --filter @academy/api admin:bootstrap` once. See [platform admin setup](apps/admin/README.md).
 
+The local seed creates four fictional institution listings and school accounts for all six school roles at Mount Horizon College. Use the local-only [demo account guide](docs/demo-accounts.md) for institution and login details. These shared sample credentials are for isolated development only; platform admin access remains separately bootstrapped.
+
 To stop the workspaces, press Ctrl+C. Stop the isolated database with `& "C:\Program Files\PostgreSQL\18\bin\pg_ctl.exe" -D .local-postgres stop` from this directory.
 
 For other environments, use the Docker Compose setup below:
