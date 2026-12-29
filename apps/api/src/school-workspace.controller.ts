@@ -7,7 +7,7 @@ import { ObjectStorageService } from "./object-storage.service.js";
 
 const profileSchema = z.object({ name: z.string().trim().min(2).max(180), town: z.string().trim().min(1).max(100), region: z.string().trim().min(1).max(100), division: z.string().trim().min(1).max(100) });
 const feeAccountSchema = z.object({ studentId: z.string().uuid(), academicYearId: z.string().uuid(), amountDue: z.number().positive().max(1_000_000_000) });
-const paymentSchema = z.object({ amount: z.number().positive().max(1_000_000_000), method: z.enum(["CASH", "BANK_TRANSFER", "MOBILE_MONEY", "CHEQUE", "OTHER"]), reference: z.string().trim().max(100).optional() });
+const paymentSchema = z.object({ amount: z.number().positive().max(1_000_000_000), payerName: z.string().trim().min(2).max(180), method: z.enum(["CASH", "BANK_TRANSFER", "MOBILE_MONEY", "CHEQUE", "OTHER"]), reference: z.string().trim().max(100).optional() });
 const reversalSchema = z.object({ reason: z.string().trim().min(5).max(500) });
 const requestSchema = z.object({ title: z.string().trim().min(4).max(240), description: z.string().trim().max(2000).optional() });
 const documentSchema = z.object({ fileName: z.string().trim().min(1).max(255), mimeType: z.enum(["application/pdf", "text/csv", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"]), contentBase64: z.string().min(1).max(7_000_000) });
@@ -26,6 +26,33 @@ export class SchoolWorkspaceController {
     const data = await this.prisma.withTenant(actor.tenantId, (tx) => tx.tenant.findUnique({ where: { id: actor.tenantId }, select: { id: true, code: true, slug: true, name: true, town: true, region: true, division: true, status: true, logoAssetId: true, verifiedAt: true } }));
     if (!data) throw new ForbiddenException({ code: "TENANT_NOT_AVAILABLE" });
     return { data };
+  }
+
+  @Get("agreements")
+  async institutionAgreements(@Req() request: SchoolRequest) {
+    const actor = request.principal!; if (!["SCHOOL_ADMIN", "PRINCIPAL"].includes(actor.role)) throw new ForbiddenException({ code: "ROLE_FORBIDDEN" });
+    return this.prisma.withTenant(actor.tenantId, async (tx) => ({ data: await tx.platformAgreementDocument.findMany({ where: { tenantId: actor.tenantId }, orderBy: [{ createdAt: "desc" }], take: 100, select: { id: true, title: true, version: true, terms: true, status: true, validFrom: true, validUntil: true, createdAt: true } }) }));
+  }
+
+  @Post("agreements/:id/respond")
+  async respondToAgreement(@Req() request: SchoolRequest, @Param("id") id: string, @Body() body: unknown) {
+    const actor = request.principal!; if (!["SCHOOL_ADMIN", "PRINCIPAL"].includes(actor.role)) throw new ForbiddenException({ code: "ROLE_FORBIDDEN" });
+    const parsed = z.object({ status: z.enum(["ACCEPTED", "REJECTED"]) }).safeParse(body); if (!parsed.success) throw new BadRequestException({ code: "INVALID_AGREEMENT_RESPONSE" });
+    const existing = await this.prisma.withTenant(actor.tenantId, (tx) => tx.platformAgreementDocument.findFirst({ where: { id, tenantId: actor.tenantId, status: "ISSUED", validUntil: { gt: new Date() } }, select: { id: true, version: true } }));
+    if (!existing) throw new NotFoundException({ code: "ISSUED_AGREEMENT_NOT_FOUND" });
+    const changed = await this.prisma.withTenant(actor.tenantId, (tx) => tx.platformAgreementDocument.updateMany({ where: { id, tenantId: actor.tenantId, status: "ISSUED" }, data: { status: parsed.data.status, reviewedById: actor.memberId, reviewedAt: new Date() } }));
+    if (!changed.count) throw new ConflictException({ code: "AGREEMENT_RESPONSE_CONFLICT" });
+    await this.prisma.withTenant(actor.tenantId, (tx) => tx.auditEvent.create({ data: { tenantId: actor.tenantId, actorId: actor.memberId, action: `INSTITUTION_AGREEMENT_${parsed.data.status}`, targetType: "PlatformAgreementDocument", targetId: id, requestId: request.headers["x-request-id"] ?? "not-provided", metadata: { version: existing.version } } }));
+    return { data: { id, status: parsed.data.status } };
+  }
+
+  @Post("agreements/:id/download")
+  async downloadAgreement(@Req() request: SchoolRequest, @Param("id") id: string) {
+    const actor = request.principal!; if (!["SCHOOL_ADMIN", "PRINCIPAL"].includes(actor.role)) throw new ForbiddenException({ code: "ROLE_FORBIDDEN" });
+    const agreement = await this.prisma.withTenant(actor.tenantId, (tx) => tx.platformAgreementDocument.findFirst({ where: { id, tenantId: actor.tenantId, status: { in: ["ISSUED", "ACCEPTED"] } }, select: { assetId: true, version: true } }));
+    if (!agreement) throw new NotFoundException({ code: "AGREEMENT_NOT_AVAILABLE" }); const grant = await this.storage.issueDownloadGrant(actor.tenantId, agreement.assetId, 300); if (!grant) throw new NotFoundException({ code: "AGREEMENT_FILE_NOT_AVAILABLE" });
+    await this.prisma.withTenant(actor.tenantId, (tx) => tx.auditEvent.create({ data: { tenantId: actor.tenantId, actorId: actor.memberId, action: "INSTITUTION_AGREEMENT_DOWNLOAD_GRANTED", targetType: "PlatformAgreementDocument", targetId: id, requestId: request.headers["x-request-id"] ?? "not-provided", metadata: { version: agreement.version, expiresAt: grant.expiresAt } } }));
+    return { data: grant };
   }
 
   @Patch("profile")
@@ -64,9 +91,12 @@ export class SchoolWorkspaceController {
     const query = queryRaw?.trim().slice(0, 100);
     const accounts = await this.prisma.withTenant(actor.tenantId, (tx) => tx.feeAccount.findMany({
       where: { tenantId: actor.tenantId, ...(academicYearId ? { academicYearId } : {}), ...(query ? { student: { OR: [{ matricule: { contains: query, mode: "insensitive" } }, { givenName: { contains: query, mode: "insensitive" } }, { familyName: { contains: query, mode: "insensitive" } }] } } : {}) },
-      select: { id: true, studentId: true, academicYearId: true, amountDue: true, currency: true, student: { select: { matricule: true, givenName: true, familyName: true, enrollments: { where: { status: "ACTIVE" }, take: 1, select: { schoolClass: { select: { name: true } } } } } }, academicYear: { select: { name: true } }, payments: { orderBy: { createdAt: "desc" }, select: { id: true, amount: true, method: true, reference: true, status: true, reversalReason: true, createdAt: true } } }, orderBy: [{ student: { familyName: "asc" } }, { student: { givenName: "asc" } }], take: 500,
+      select: { id: true, studentId: true, academicYearId: true, amountDue: true, currency: true, student: { select: { matricule: true, givenName: true, familyName: true, enrollments: { where: { status: "ACTIVE" }, take: 1, select: { schoolClass: { select: { name: true } } } } } }, academicYear: { select: { name: true } }, payments: { orderBy: { createdAt: "desc" }, select: { id: true, amount: true, method: true, reference: true, payerName: true, recordedBy: true, status: true, reversalReason: true, createdAt: true } } }, orderBy: [{ student: { familyName: "asc" } }, { student: { givenName: "asc" } }], take: 500,
     }));
-    return { data: accounts.map((account) => { const paid = account.payments.filter((payment) => payment.status === "POSTED").reduce((sum, payment) => sum + Number(payment.amount), 0); return { id: account.id, studentId: account.studentId, academicYearId: account.academicYearId, academicYear: account.academicYear.name, studentName: `${account.student.givenName} ${account.student.familyName}`, matricule: account.student.matricule, className: account.student.enrollments[0]?.schoolClass.name ?? null, amountDue: Number(account.amountDue), amountPaid: paid, balance: Math.max(0, Number(account.amountDue) - paid), currency: account.currency, payments: account.payments.map((payment) => ({ ...payment, amount: Number(payment.amount) })) }; }) };
+    const recorderIds = [...new Set(accounts.flatMap((account) => account.payments.map((payment) => payment.recordedBy)))];
+    const recorders = recorderIds.length ? await this.prisma.withTenant(actor.tenantId, (tx) => tx.tenantMember.findMany({ where: { tenantId: actor.tenantId, id: { in: recorderIds } }, select: { id: true, fullName: true } })) : [];
+    const recorderNames = new Map(recorders.map((recorder) => [recorder.id, recorder.fullName]));
+    return { data: accounts.map((account) => { const paid = account.payments.filter((payment) => payment.status === "POSTED").reduce((sum, payment) => sum + Number(payment.amount), 0); return { id: account.id, studentId: account.studentId, academicYearId: account.academicYearId, academicYear: account.academicYear.name, studentName: `${account.student.givenName} ${account.student.familyName}`, matricule: account.student.matricule, className: account.student.enrollments[0]?.schoolClass.name ?? null, amountDue: Number(account.amountDue), amountPaid: paid, balance: Math.max(0, Number(account.amountDue) - paid), currency: account.currency, payments: account.payments.map((payment) => ({ ...payment, recordedByName: recorderNames.get(payment.recordedBy) ?? null, amount: Number(payment.amount) })) }; }) };
   }
 
   @Post("fees/accounts")
@@ -97,8 +127,8 @@ export class SchoolWorkspaceController {
       if (!account) throw new NotFoundException({ code: "FEE_ACCOUNT_NOT_FOUND" });
       const paid = account.payments.reduce((sum, payment) => sum + Number(payment.amount), 0);
       if (paid + parsed.data.amount > Number(account.amountDue)) throw new ConflictException({ code: "PAYMENT_EXCEEDS_BALANCE", message: "Payment cannot exceed the current account balance." });
-      const payment = await tx.feePayment.create({ data: { tenantId: actor.tenantId, accountId, amount: parsed.data.amount, method: parsed.data.method, ...(parsed.data.reference ? { reference: parsed.data.reference } : {}), recordedBy: actor.memberId }, select: { id: true, amount: true, method: true, reference: true, status: true, createdAt: true } });
-      await tx.auditEvent.create({ data: { tenantId: actor.tenantId, actorId: actor.memberId, action: "FEE_PAYMENT_RECORDED", targetType: "FeePayment", targetId: payment.id, requestId: request.headers["x-request-id"] ?? "not-provided", metadata: { accountId, amount: parsed.data.amount, method: parsed.data.method } } });
+      const payment = await tx.feePayment.create({ data: { tenantId: actor.tenantId, accountId, amount: parsed.data.amount, payerName: parsed.data.payerName, method: parsed.data.method, ...(parsed.data.reference ? { reference: parsed.data.reference } : {}), recordedBy: actor.memberId }, select: { id: true, amount: true, payerName: true, method: true, reference: true, status: true, createdAt: true } });
+      await tx.auditEvent.create({ data: { tenantId: actor.tenantId, actorId: actor.memberId, action: "FEE_PAYMENT_RECORDED", targetType: "FeePayment", targetId: payment.id, requestId: request.headers["x-request-id"] ?? "not-provided", metadata: { accountId, amount: parsed.data.amount, payerName: parsed.data.payerName, method: parsed.data.method } } });
       return { data: { ...payment, amount: Number(payment.amount), receiptNumber: `R-${payment.id.slice(0, 8).toUpperCase()}` } };
     });
   }

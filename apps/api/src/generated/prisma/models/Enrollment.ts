@@ -246,6 +246,7 @@ export type EnrollmentWhereInput = {
   academicYear?: Prisma.XOR<Prisma.AcademicYearScalarRelationFilter, Prisma.AcademicYearWhereInput>
   schoolClass?: Prisma.XOR<Prisma.SchoolClassScalarRelationFilter, Prisma.SchoolClassWhereInput>
   marks?: Prisma.MarkListRelationFilter
+  councilDecisions?: Prisma.ClassCouncilDecisionListRelationFilter
 }
 
 export type EnrollmentOrderByWithRelationInput = {
@@ -263,6 +264,7 @@ export type EnrollmentOrderByWithRelationInput = {
   academicYear?: Prisma.AcademicYearOrderByWithRelationInput
   schoolClass?: Prisma.SchoolClassOrderByWithRelationInput
   marks?: Prisma.MarkOrderByRelationAggregateInput
+  councilDecisions?: Prisma.ClassCouncilDecisionOrderByRelationAggregateInput
 }
 
 export type EnrollmentWhereUniqueInput = Prisma.AtLeast<{
@@ -286,6 +288,7 @@ export type EnrollmentWhereUniqueInput = Prisma.AtLeast<{
   academicYear?: Prisma.XOR<Prisma.AcademicYearScalarRelationFilter, Prisma.AcademicYearWhereInput>
   schoolClass?: Prisma.XOR<Prisma.SchoolClassScalarRelationFilter, Prisma.SchoolClassWhereInput>
   marks?: Prisma.MarkListRelationFilter
+  councilDecisions?: Prisma.ClassCouncilDecisionListRelationFilter
 }, "id" | "tenantId_studentId_academicYearId_sectionId" | "tenantId_id" | "tenantId_sectionId_id">
 
 export type EnrollmentOrderByWithAggregationInput = {
@@ -328,6 +331,7 @@ export type EnrollmentCreateInput = {
   academicYear: Prisma.AcademicYearCreateNestedOneWithoutEnrollmentsInput
   schoolClass: Prisma.SchoolClassCreateNestedOneWithoutEnrollmentsInput
   marks?: Prisma.MarkCreateNestedManyWithoutEnrollmentInput
+  councilDecisions?: Prisma.ClassCouncilDecisionCreateNestedManyWithoutSourceEnrollmentInput
 }
 
 export type EnrollmentUncheckedCreateInput = {
@@ -340,6 +344,7 @@ export type EnrollmentUncheckedCreateInput = {
   status?: $Enums.RecordStatus
   version?: number
   marks?: Prisma.MarkUncheckedCreateNestedManyWithoutEnrollmentInput
+  councilDecisions?: Prisma.ClassCouncilDecisionUncheckedCreateNestedManyWithoutSourceEnrollmentInput
 }
 
 export type EnrollmentUpdateInput = {
@@ -352,6 +357,7 @@ export type EnrollmentUpdateInput = {
   academicYear?: Prisma.AcademicYearUpdateOneRequiredWithoutEnrollmentsNestedInput
   schoolClass?: Prisma.SchoolClassUpdateOneRequiredWithoutEnrollmentsNestedInput
   marks?: Prisma.MarkUpdateManyWithoutEnrollmentNestedInput
+  councilDecisions?: Prisma.ClassCouncilDecisionUpdateManyWithoutSourceEnrollmentNestedInput
 }
 
 export type EnrollmentUncheckedUpdateInput = {
@@ -364,6 +370,7 @@ export type EnrollmentUncheckedUpdateInput = {
   status?: Prisma.EnumRecordStatusFieldUpdateOperationsInput | $Enums.RecordStatus
   version?: Prisma.IntFieldUpdateOperationsInput | number
   marks?: Prisma.MarkUncheckedUpdateManyWithoutEnrollmentNestedInput
+  councilDecisions?: Prisma.ClassCouncilDecisionUncheckedUpdateManyWithoutSourceEnrollmentNestedInput
 }
 
 export type EnrollmentCreateManyInput = {
@@ -678,6 +685,20 @@ export type EnrollmentUncheckedUpdateManyWithoutStudentNestedInput = {
   deleteMany?: Prisma.EnrollmentScalarWhereInput | Prisma.EnrollmentScalarWhereInput[]
 }
 
+export type EnrollmentCreateNestedOneWithoutCouncilDecisionsInput = {
+  create?: Prisma.XOR<Prisma.EnrollmentCreateWithoutCouncilDecisionsInput, Prisma.EnrollmentUncheckedCreateWithoutCouncilDecisionsInput>
+  connectOrCreate?: Prisma.EnrollmentCreateOrConnectWithoutCouncilDecisionsInput
+  connect?: Prisma.EnrollmentWhereUniqueInput
+}
+
+export type EnrollmentUpdateOneRequiredWithoutCouncilDecisionsNestedInput = {
+  create?: Prisma.XOR<Prisma.EnrollmentCreateWithoutCouncilDecisionsInput, Prisma.EnrollmentUncheckedCreateWithoutCouncilDecisionsInput>
+  connectOrCreate?: Prisma.EnrollmentCreateOrConnectWithoutCouncilDecisionsInput
+  upsert?: Prisma.EnrollmentUpsertWithoutCouncilDecisionsInput
+  connect?: Prisma.EnrollmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.EnrollmentUpdateToOneWithWhereWithoutCouncilDecisionsInput, Prisma.EnrollmentUpdateWithoutCouncilDecisionsInput>, Prisma.EnrollmentUncheckedUpdateWithoutCouncilDecisionsInput>
+}
+
 export type EnrollmentCreateNestedOneWithoutMarksInput = {
   create?: Prisma.XOR<Prisma.EnrollmentCreateWithoutMarksInput, Prisma.EnrollmentUncheckedCreateWithoutMarksInput>
   connectOrCreate?: Prisma.EnrollmentCreateOrConnectWithoutMarksInput
@@ -701,6 +722,7 @@ export type EnrollmentCreateWithoutTenantInput = {
   academicYear: Prisma.AcademicYearCreateNestedOneWithoutEnrollmentsInput
   schoolClass: Prisma.SchoolClassCreateNestedOneWithoutEnrollmentsInput
   marks?: Prisma.MarkCreateNestedManyWithoutEnrollmentInput
+  councilDecisions?: Prisma.ClassCouncilDecisionCreateNestedManyWithoutSourceEnrollmentInput
 }
 
 export type EnrollmentUncheckedCreateWithoutTenantInput = {
@@ -712,6 +734,7 @@ export type EnrollmentUncheckedCreateWithoutTenantInput = {
   status?: $Enums.RecordStatus
   version?: number
   marks?: Prisma.MarkUncheckedCreateNestedManyWithoutEnrollmentInput
+  councilDecisions?: Prisma.ClassCouncilDecisionUncheckedCreateNestedManyWithoutSourceEnrollmentInput
 }
 
 export type EnrollmentCreateOrConnectWithoutTenantInput = {
@@ -763,6 +786,7 @@ export type EnrollmentCreateWithoutSectionInput = {
   academicYear: Prisma.AcademicYearCreateNestedOneWithoutEnrollmentsInput
   schoolClass: Prisma.SchoolClassCreateNestedOneWithoutEnrollmentsInput
   marks?: Prisma.MarkCreateNestedManyWithoutEnrollmentInput
+  councilDecisions?: Prisma.ClassCouncilDecisionCreateNestedManyWithoutSourceEnrollmentInput
 }
 
 export type EnrollmentUncheckedCreateWithoutSectionInput = {
@@ -773,6 +797,7 @@ export type EnrollmentUncheckedCreateWithoutSectionInput = {
   status?: $Enums.RecordStatus
   version?: number
   marks?: Prisma.MarkUncheckedCreateNestedManyWithoutEnrollmentInput
+  councilDecisions?: Prisma.ClassCouncilDecisionUncheckedCreateNestedManyWithoutSourceEnrollmentInput
 }
 
 export type EnrollmentCreateOrConnectWithoutSectionInput = {
@@ -810,6 +835,7 @@ export type EnrollmentCreateWithoutAcademicYearInput = {
   student: Prisma.StudentCreateNestedOneWithoutEnrollmentsInput
   schoolClass: Prisma.SchoolClassCreateNestedOneWithoutEnrollmentsInput
   marks?: Prisma.MarkCreateNestedManyWithoutEnrollmentInput
+  councilDecisions?: Prisma.ClassCouncilDecisionCreateNestedManyWithoutSourceEnrollmentInput
 }
 
 export type EnrollmentUncheckedCreateWithoutAcademicYearInput = {
@@ -820,6 +846,7 @@ export type EnrollmentUncheckedCreateWithoutAcademicYearInput = {
   status?: $Enums.RecordStatus
   version?: number
   marks?: Prisma.MarkUncheckedCreateNestedManyWithoutEnrollmentInput
+  councilDecisions?: Prisma.ClassCouncilDecisionUncheckedCreateNestedManyWithoutSourceEnrollmentInput
 }
 
 export type EnrollmentCreateOrConnectWithoutAcademicYearInput = {
@@ -857,6 +884,7 @@ export type EnrollmentCreateWithoutSchoolClassInput = {
   student: Prisma.StudentCreateNestedOneWithoutEnrollmentsInput
   academicYear: Prisma.AcademicYearCreateNestedOneWithoutEnrollmentsInput
   marks?: Prisma.MarkCreateNestedManyWithoutEnrollmentInput
+  councilDecisions?: Prisma.ClassCouncilDecisionCreateNestedManyWithoutSourceEnrollmentInput
 }
 
 export type EnrollmentUncheckedCreateWithoutSchoolClassInput = {
@@ -867,6 +895,7 @@ export type EnrollmentUncheckedCreateWithoutSchoolClassInput = {
   status?: $Enums.RecordStatus
   version?: number
   marks?: Prisma.MarkUncheckedCreateNestedManyWithoutEnrollmentInput
+  councilDecisions?: Prisma.ClassCouncilDecisionUncheckedCreateNestedManyWithoutSourceEnrollmentInput
 }
 
 export type EnrollmentCreateOrConnectWithoutSchoolClassInput = {
@@ -904,6 +933,7 @@ export type EnrollmentCreateWithoutStudentInput = {
   academicYear: Prisma.AcademicYearCreateNestedOneWithoutEnrollmentsInput
   schoolClass: Prisma.SchoolClassCreateNestedOneWithoutEnrollmentsInput
   marks?: Prisma.MarkCreateNestedManyWithoutEnrollmentInput
+  councilDecisions?: Prisma.ClassCouncilDecisionCreateNestedManyWithoutSourceEnrollmentInput
 }
 
 export type EnrollmentUncheckedCreateWithoutStudentInput = {
@@ -914,6 +944,7 @@ export type EnrollmentUncheckedCreateWithoutStudentInput = {
   status?: $Enums.RecordStatus
   version?: number
   marks?: Prisma.MarkUncheckedCreateNestedManyWithoutEnrollmentInput
+  councilDecisions?: Prisma.ClassCouncilDecisionUncheckedCreateNestedManyWithoutSourceEnrollmentInput
 }
 
 export type EnrollmentCreateOrConnectWithoutStudentInput = {
@@ -942,6 +973,70 @@ export type EnrollmentUpdateManyWithWhereWithoutStudentInput = {
   data: Prisma.XOR<Prisma.EnrollmentUpdateManyMutationInput, Prisma.EnrollmentUncheckedUpdateManyWithoutStudentInput>
 }
 
+export type EnrollmentCreateWithoutCouncilDecisionsInput = {
+  id?: string
+  status?: $Enums.RecordStatus
+  version?: number
+  tenant: Prisma.TenantCreateNestedOneWithoutEnrollmentsInput
+  section?: Prisma.AcademicSectionCreateNestedOneWithoutEnrollmentsInput
+  student: Prisma.StudentCreateNestedOneWithoutEnrollmentsInput
+  academicYear: Prisma.AcademicYearCreateNestedOneWithoutEnrollmentsInput
+  schoolClass: Prisma.SchoolClassCreateNestedOneWithoutEnrollmentsInput
+  marks?: Prisma.MarkCreateNestedManyWithoutEnrollmentInput
+}
+
+export type EnrollmentUncheckedCreateWithoutCouncilDecisionsInput = {
+  id?: string
+  tenantId: string
+  sectionId?: string | null
+  studentId: string
+  academicYearId: string
+  classId: string
+  status?: $Enums.RecordStatus
+  version?: number
+  marks?: Prisma.MarkUncheckedCreateNestedManyWithoutEnrollmentInput
+}
+
+export type EnrollmentCreateOrConnectWithoutCouncilDecisionsInput = {
+  where: Prisma.EnrollmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.EnrollmentCreateWithoutCouncilDecisionsInput, Prisma.EnrollmentUncheckedCreateWithoutCouncilDecisionsInput>
+}
+
+export type EnrollmentUpsertWithoutCouncilDecisionsInput = {
+  update: Prisma.XOR<Prisma.EnrollmentUpdateWithoutCouncilDecisionsInput, Prisma.EnrollmentUncheckedUpdateWithoutCouncilDecisionsInput>
+  create: Prisma.XOR<Prisma.EnrollmentCreateWithoutCouncilDecisionsInput, Prisma.EnrollmentUncheckedCreateWithoutCouncilDecisionsInput>
+  where?: Prisma.EnrollmentWhereInput
+}
+
+export type EnrollmentUpdateToOneWithWhereWithoutCouncilDecisionsInput = {
+  where?: Prisma.EnrollmentWhereInput
+  data: Prisma.XOR<Prisma.EnrollmentUpdateWithoutCouncilDecisionsInput, Prisma.EnrollmentUncheckedUpdateWithoutCouncilDecisionsInput>
+}
+
+export type EnrollmentUpdateWithoutCouncilDecisionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumRecordStatusFieldUpdateOperationsInput | $Enums.RecordStatus
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutEnrollmentsNestedInput
+  section?: Prisma.AcademicSectionUpdateOneWithoutEnrollmentsNestedInput
+  student?: Prisma.StudentUpdateOneRequiredWithoutEnrollmentsNestedInput
+  academicYear?: Prisma.AcademicYearUpdateOneRequiredWithoutEnrollmentsNestedInput
+  schoolClass?: Prisma.SchoolClassUpdateOneRequiredWithoutEnrollmentsNestedInput
+  marks?: Prisma.MarkUpdateManyWithoutEnrollmentNestedInput
+}
+
+export type EnrollmentUncheckedUpdateWithoutCouncilDecisionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studentId?: Prisma.StringFieldUpdateOperationsInput | string
+  academicYearId?: Prisma.StringFieldUpdateOperationsInput | string
+  classId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumRecordStatusFieldUpdateOperationsInput | $Enums.RecordStatus
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  marks?: Prisma.MarkUncheckedUpdateManyWithoutEnrollmentNestedInput
+}
+
 export type EnrollmentCreateWithoutMarksInput = {
   id?: string
   status?: $Enums.RecordStatus
@@ -951,6 +1046,7 @@ export type EnrollmentCreateWithoutMarksInput = {
   student: Prisma.StudentCreateNestedOneWithoutEnrollmentsInput
   academicYear: Prisma.AcademicYearCreateNestedOneWithoutEnrollmentsInput
   schoolClass: Prisma.SchoolClassCreateNestedOneWithoutEnrollmentsInput
+  councilDecisions?: Prisma.ClassCouncilDecisionCreateNestedManyWithoutSourceEnrollmentInput
 }
 
 export type EnrollmentUncheckedCreateWithoutMarksInput = {
@@ -962,6 +1058,7 @@ export type EnrollmentUncheckedCreateWithoutMarksInput = {
   classId: string
   status?: $Enums.RecordStatus
   version?: number
+  councilDecisions?: Prisma.ClassCouncilDecisionUncheckedCreateNestedManyWithoutSourceEnrollmentInput
 }
 
 export type EnrollmentCreateOrConnectWithoutMarksInput = {
@@ -989,6 +1086,7 @@ export type EnrollmentUpdateWithoutMarksInput = {
   student?: Prisma.StudentUpdateOneRequiredWithoutEnrollmentsNestedInput
   academicYear?: Prisma.AcademicYearUpdateOneRequiredWithoutEnrollmentsNestedInput
   schoolClass?: Prisma.SchoolClassUpdateOneRequiredWithoutEnrollmentsNestedInput
+  councilDecisions?: Prisma.ClassCouncilDecisionUpdateManyWithoutSourceEnrollmentNestedInput
 }
 
 export type EnrollmentUncheckedUpdateWithoutMarksInput = {
@@ -1000,6 +1098,7 @@ export type EnrollmentUncheckedUpdateWithoutMarksInput = {
   classId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumRecordStatusFieldUpdateOperationsInput | $Enums.RecordStatus
   version?: Prisma.IntFieldUpdateOperationsInput | number
+  councilDecisions?: Prisma.ClassCouncilDecisionUncheckedUpdateManyWithoutSourceEnrollmentNestedInput
 }
 
 export type EnrollmentCreateManyTenantInput = {
@@ -1021,6 +1120,7 @@ export type EnrollmentUpdateWithoutTenantInput = {
   academicYear?: Prisma.AcademicYearUpdateOneRequiredWithoutEnrollmentsNestedInput
   schoolClass?: Prisma.SchoolClassUpdateOneRequiredWithoutEnrollmentsNestedInput
   marks?: Prisma.MarkUpdateManyWithoutEnrollmentNestedInput
+  councilDecisions?: Prisma.ClassCouncilDecisionUpdateManyWithoutSourceEnrollmentNestedInput
 }
 
 export type EnrollmentUncheckedUpdateWithoutTenantInput = {
@@ -1032,6 +1132,7 @@ export type EnrollmentUncheckedUpdateWithoutTenantInput = {
   status?: Prisma.EnumRecordStatusFieldUpdateOperationsInput | $Enums.RecordStatus
   version?: Prisma.IntFieldUpdateOperationsInput | number
   marks?: Prisma.MarkUncheckedUpdateManyWithoutEnrollmentNestedInput
+  councilDecisions?: Prisma.ClassCouncilDecisionUncheckedUpdateManyWithoutSourceEnrollmentNestedInput
 }
 
 export type EnrollmentUncheckedUpdateManyWithoutTenantInput = {
@@ -1062,6 +1163,7 @@ export type EnrollmentUpdateWithoutSectionInput = {
   academicYear?: Prisma.AcademicYearUpdateOneRequiredWithoutEnrollmentsNestedInput
   schoolClass?: Prisma.SchoolClassUpdateOneRequiredWithoutEnrollmentsNestedInput
   marks?: Prisma.MarkUpdateManyWithoutEnrollmentNestedInput
+  councilDecisions?: Prisma.ClassCouncilDecisionUpdateManyWithoutSourceEnrollmentNestedInput
 }
 
 export type EnrollmentUncheckedUpdateWithoutSectionInput = {
@@ -1072,6 +1174,7 @@ export type EnrollmentUncheckedUpdateWithoutSectionInput = {
   status?: Prisma.EnumRecordStatusFieldUpdateOperationsInput | $Enums.RecordStatus
   version?: Prisma.IntFieldUpdateOperationsInput | number
   marks?: Prisma.MarkUncheckedUpdateManyWithoutEnrollmentNestedInput
+  councilDecisions?: Prisma.ClassCouncilDecisionUncheckedUpdateManyWithoutSourceEnrollmentNestedInput
 }
 
 export type EnrollmentUncheckedUpdateManyWithoutSectionInput = {
@@ -1101,6 +1204,7 @@ export type EnrollmentUpdateWithoutAcademicYearInput = {
   student?: Prisma.StudentUpdateOneRequiredWithoutEnrollmentsNestedInput
   schoolClass?: Prisma.SchoolClassUpdateOneRequiredWithoutEnrollmentsNestedInput
   marks?: Prisma.MarkUpdateManyWithoutEnrollmentNestedInput
+  councilDecisions?: Prisma.ClassCouncilDecisionUpdateManyWithoutSourceEnrollmentNestedInput
 }
 
 export type EnrollmentUncheckedUpdateWithoutAcademicYearInput = {
@@ -1111,6 +1215,7 @@ export type EnrollmentUncheckedUpdateWithoutAcademicYearInput = {
   status?: Prisma.EnumRecordStatusFieldUpdateOperationsInput | $Enums.RecordStatus
   version?: Prisma.IntFieldUpdateOperationsInput | number
   marks?: Prisma.MarkUncheckedUpdateManyWithoutEnrollmentNestedInput
+  councilDecisions?: Prisma.ClassCouncilDecisionUncheckedUpdateManyWithoutSourceEnrollmentNestedInput
 }
 
 export type EnrollmentUncheckedUpdateManyWithoutAcademicYearInput = {
@@ -1140,6 +1245,7 @@ export type EnrollmentUpdateWithoutSchoolClassInput = {
   student?: Prisma.StudentUpdateOneRequiredWithoutEnrollmentsNestedInput
   academicYear?: Prisma.AcademicYearUpdateOneRequiredWithoutEnrollmentsNestedInput
   marks?: Prisma.MarkUpdateManyWithoutEnrollmentNestedInput
+  councilDecisions?: Prisma.ClassCouncilDecisionUpdateManyWithoutSourceEnrollmentNestedInput
 }
 
 export type EnrollmentUncheckedUpdateWithoutSchoolClassInput = {
@@ -1150,6 +1256,7 @@ export type EnrollmentUncheckedUpdateWithoutSchoolClassInput = {
   status?: Prisma.EnumRecordStatusFieldUpdateOperationsInput | $Enums.RecordStatus
   version?: Prisma.IntFieldUpdateOperationsInput | number
   marks?: Prisma.MarkUncheckedUpdateManyWithoutEnrollmentNestedInput
+  councilDecisions?: Prisma.ClassCouncilDecisionUncheckedUpdateManyWithoutSourceEnrollmentNestedInput
 }
 
 export type EnrollmentUncheckedUpdateManyWithoutSchoolClassInput = {
@@ -1179,6 +1286,7 @@ export type EnrollmentUpdateWithoutStudentInput = {
   academicYear?: Prisma.AcademicYearUpdateOneRequiredWithoutEnrollmentsNestedInput
   schoolClass?: Prisma.SchoolClassUpdateOneRequiredWithoutEnrollmentsNestedInput
   marks?: Prisma.MarkUpdateManyWithoutEnrollmentNestedInput
+  councilDecisions?: Prisma.ClassCouncilDecisionUpdateManyWithoutSourceEnrollmentNestedInput
 }
 
 export type EnrollmentUncheckedUpdateWithoutStudentInput = {
@@ -1189,6 +1297,7 @@ export type EnrollmentUncheckedUpdateWithoutStudentInput = {
   status?: Prisma.EnumRecordStatusFieldUpdateOperationsInput | $Enums.RecordStatus
   version?: Prisma.IntFieldUpdateOperationsInput | number
   marks?: Prisma.MarkUncheckedUpdateManyWithoutEnrollmentNestedInput
+  councilDecisions?: Prisma.ClassCouncilDecisionUncheckedUpdateManyWithoutSourceEnrollmentNestedInput
 }
 
 export type EnrollmentUncheckedUpdateManyWithoutStudentInput = {
@@ -1207,10 +1316,12 @@ export type EnrollmentUncheckedUpdateManyWithoutStudentInput = {
 
 export type EnrollmentCountOutputType = {
   marks: number
+  councilDecisions: number
 }
 
 export type EnrollmentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   marks?: boolean | EnrollmentCountOutputTypeCountMarksArgs
+  councilDecisions?: boolean | EnrollmentCountOutputTypeCountCouncilDecisionsArgs
 }
 
 /**
@@ -1230,6 +1341,13 @@ export type EnrollmentCountOutputTypeCountMarksArgs<ExtArgs extends runtime.Type
   where?: Prisma.MarkWhereInput
 }
 
+/**
+ * EnrollmentCountOutputType without action
+ */
+export type EnrollmentCountOutputTypeCountCouncilDecisionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ClassCouncilDecisionWhereInput
+}
+
 
 export type EnrollmentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1246,6 +1364,7 @@ export type EnrollmentSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   academicYear?: boolean | Prisma.AcademicYearDefaultArgs<ExtArgs>
   schoolClass?: boolean | Prisma.SchoolClassDefaultArgs<ExtArgs>
   marks?: boolean | Prisma.Enrollment$marksArgs<ExtArgs>
+  councilDecisions?: boolean | Prisma.Enrollment$councilDecisionsArgs<ExtArgs>
   _count?: boolean | Prisma.EnrollmentCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["enrollment"]>
 
@@ -1300,6 +1419,7 @@ export type EnrollmentInclude<ExtArgs extends runtime.Types.Extensions.InternalA
   academicYear?: boolean | Prisma.AcademicYearDefaultArgs<ExtArgs>
   schoolClass?: boolean | Prisma.SchoolClassDefaultArgs<ExtArgs>
   marks?: boolean | Prisma.Enrollment$marksArgs<ExtArgs>
+  councilDecisions?: boolean | Prisma.Enrollment$councilDecisionsArgs<ExtArgs>
   _count?: boolean | Prisma.EnrollmentCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type EnrollmentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1326,6 +1446,7 @@ export type $EnrollmentPayload<ExtArgs extends runtime.Types.Extensions.Internal
     academicYear: Prisma.$AcademicYearPayload<ExtArgs>
     schoolClass: Prisma.$SchoolClassPayload<ExtArgs>
     marks: Prisma.$MarkPayload<ExtArgs>[]
+    councilDecisions: Prisma.$ClassCouncilDecisionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1736,6 +1857,7 @@ export interface Prisma__EnrollmentClient<T, Null = never, ExtArgs extends runti
   academicYear<T extends Prisma.AcademicYearDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AcademicYearDefaultArgs<ExtArgs>>): Prisma.Prisma__AcademicYearClient<runtime.Types.Result.GetResult<Prisma.$AcademicYearPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   schoolClass<T extends Prisma.SchoolClassDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SchoolClassDefaultArgs<ExtArgs>>): Prisma.Prisma__SchoolClassClient<runtime.Types.Result.GetResult<Prisma.$SchoolClassPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   marks<T extends Prisma.Enrollment$marksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Enrollment$marksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MarkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  councilDecisions<T extends Prisma.Enrollment$councilDecisionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Enrollment$councilDecisionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClassCouncilDecisionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2214,6 +2336,30 @@ export type Enrollment$marksArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.MarkScalarFieldEnum | Prisma.MarkScalarFieldEnum[]
+}
+
+/**
+ * Enrollment.councilDecisions
+ */
+export type Enrollment$councilDecisionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ClassCouncilDecision
+   */
+  select?: Prisma.ClassCouncilDecisionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ClassCouncilDecision
+   */
+  omit?: Prisma.ClassCouncilDecisionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ClassCouncilDecisionInclude<ExtArgs> | null
+  where?: Prisma.ClassCouncilDecisionWhereInput
+  orderBy?: Prisma.ClassCouncilDecisionOrderByWithRelationInput | Prisma.ClassCouncilDecisionOrderByWithRelationInput[]
+  cursor?: Prisma.ClassCouncilDecisionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ClassCouncilDecisionScalarFieldEnum | Prisma.ClassCouncilDecisionScalarFieldEnum[]
 }
 
 /**

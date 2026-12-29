@@ -15,10 +15,10 @@ Tracks the supplied `SoftTech_Academy_Landing_and_Feature_Pages_Update_Prompt.md
 - Product images in the repository are school marks and campus photos, not authenticated workspace screenshots. UI panels and the report/Android visuals remain clearly labelled illustrations. A real screenshot carousel, report PDF preview, transcript preview and real walkthrough video require approved product captures from synthetic/demo accounts.
 - No approved brochure/PDF is present. No link is shown until one is supplied.
 - No verified public WhatsApp, phone or email is configured; contact links remain visibly marked placeholders until business details are provided.
-- The current school API does not establish the full feature set in the prompt (including a full fee ledger, offline sync, student/staff lifecycle, complete result/report generation and contract-end data export). Those capabilities stay out of public claims/navigation until implemented and verified.
+- The connected school API now includes fee account/payment records, offline mark-draft sync, student lifecycle and import workflows, result review/publication, and report generation. Public copy must continue to distinguish configured capabilities from school-specific policy, pilot validation and contract-end export terms.
 - There are no consented, fully attributed testimonials or verified adoption totals. Both remain hidden rather than populated with invented content.
 - Legal/privacy policy text and approved handover terms are absent. The site does not invent a legal policy or promise a complete data export.
 
 ## CMS follow-up scope
 
-The platform admin currently offers a safe bilingual content editor with draft/publish/hide, ordering and audit logging. It does not yet provide a Cloudinary media picker, field-by-field preview at desktop/mobile sizes, page visibility controls, revision restore, or explicit unsaved-change confirmation. These require extending the current content contract and are not simulated in the editor.
+The platform admin offers a bilingual content editor with draft/publish/hide, ordering, audited version checks, an allowlisted local-media picker, desktop/mobile previews, an unsaved-change confirmation, and revision snapshots with audited restore-as-draft.

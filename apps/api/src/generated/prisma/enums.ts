@@ -39,6 +39,15 @@ export const RecordStatus = {
 export type RecordStatus = (typeof RecordStatus)[keyof typeof RecordStatus]
 
 
+export const StudentLifecycleStatus = {
+  ACTIVE: 'ACTIVE',
+  ARCHIVED: 'ARCHIVED',
+  GRADUATED: 'GRADUATED'
+} as const
+
+export type StudentLifecycleStatus = (typeof StudentLifecycleStatus)[keyof typeof StudentLifecycleStatus]
+
+
 export const PeriodKind = {
   SEQUENCE: 'SEQUENCE',
   TERM: 'TERM',
@@ -64,6 +73,25 @@ export const CurriculumSubsystem = {
 } as const
 
 export type CurriculumSubsystem = (typeof CurriculumSubsystem)[keyof typeof CurriculumSubsystem]
+
+
+export const AssessmentMode = {
+  NUMERIC: 'NUMERIC',
+  COMPETENCY: 'COMPETENCY',
+  MIXED: 'MIXED'
+} as const
+
+export type AssessmentMode = (typeof AssessmentMode)[keyof typeof AssessmentMode]
+
+
+export const CouncilDecisionAction = {
+  PROMOTE: 'PROMOTE',
+  REPEAT: 'REPEAT',
+  TRANSFER: 'TRANSFER',
+  GRADUATE: 'GRADUATE'
+} as const
+
+export type CouncilDecisionAction = (typeof CouncilDecisionAction)[keyof typeof CouncilDecisionAction]
 
 
 export const AcademicSectionState = {
@@ -162,9 +190,18 @@ export const PlatformRole = {
 export type PlatformRole = (typeof PlatformRole)[keyof typeof PlatformRole]
 
 
+export const PlatformRecoveryDrillStatus = {
+  PASSED: 'PASSED',
+  FAILED: 'FAILED'
+} as const
+
+export type PlatformRecoveryDrillStatus = (typeof PlatformRecoveryDrillStatus)[keyof typeof PlatformRecoveryDrillStatus]
+
+
 export const WebsiteContentType = {
   FEATURE: 'FEATURE',
-  TESTIMONIAL: 'TESTIMONIAL'
+  TESTIMONIAL: 'TESTIMONIAL',
+  METRIC: 'METRIC'
 } as const
 
 export type WebsiteContentType = (typeof WebsiteContentType)[keyof typeof WebsiteContentType]
@@ -177,6 +214,52 @@ export const WebsiteContentStatus = {
 } as const
 
 export type WebsiteContentStatus = (typeof WebsiteContentStatus)[keyof typeof WebsiteContentStatus]
+
+
+export const PlatformAgreementDocumentStatus = {
+  DRAFT: 'DRAFT',
+  ISSUED: 'ISSUED',
+  ACCEPTED: 'ACCEPTED',
+  REJECTED: 'REJECTED',
+  SUPERSEDED: 'SUPERSEDED'
+} as const
+
+export type PlatformAgreementDocumentStatus = (typeof PlatformAgreementDocumentStatus)[keyof typeof PlatformAgreementDocumentStatus]
+
+
+export const PlatformMigrationStatus = {
+  NOT_STARTED: 'NOT_STARTED',
+  IN_PROGRESS: 'IN_PROGRESS',
+  BLOCKED: 'BLOCKED',
+  COMPLETED: 'COMPLETED'
+} as const
+
+export type PlatformMigrationStatus = (typeof PlatformMigrationStatus)[keyof typeof PlatformMigrationStatus]
+
+
+export const PlatformTrainingStatus = {
+  NOT_SCHEDULED: 'NOT_SCHEDULED',
+  SCHEDULED: 'SCHEDULED',
+  IN_PROGRESS: 'IN_PROGRESS',
+  COMPLETED: 'COMPLETED',
+  BLOCKED: 'BLOCKED'
+} as const
+
+export type PlatformTrainingStatus = (typeof PlatformTrainingStatus)[keyof typeof PlatformTrainingStatus]
+
+
+export const PlatformCustomServiceStatus = {
+  REQUESTED: 'REQUESTED',
+  SCOPED: 'SCOPED',
+  PROPOSED: 'PROPOSED',
+  APPROVED: 'APPROVED',
+  IN_PROGRESS: 'IN_PROGRESS',
+  COMPLETED: 'COMPLETED',
+  DECLINED: 'DECLINED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type PlatformCustomServiceStatus = (typeof PlatformCustomServiceStatus)[keyof typeof PlatformCustomServiceStatus]
 
 
 export const PlatformQuoteStatus = {

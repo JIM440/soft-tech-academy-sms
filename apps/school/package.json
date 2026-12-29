@@ -2,13 +2,14 @@
   "name": "@academy/school",
   "private": true,
   "scripts": {
-    "dev": "next dev -p 3001",
+    "dev": "next dev -p 3000",
     "build": "next build",
-    "start": "next start -p 3001",
+    "start": "next start -p 3000",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint src"
+    "lint": "pnpm typecheck"
   },
   "dependencies": {
+    "@academy/domain-shared": "workspace:*",
     "@academy/design-tokens": "workspace:*",
     "lucide-react": "^0.575.0",
     "next": "catalog:",

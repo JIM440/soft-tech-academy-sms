@@ -4,7 +4,7 @@ This is the platform operator app. It is separate from school sign-in and does n
 
 ## Local access
 
-Open `http://localhost:3002/`. The local launcher starts it together with the API and database. To start only this app while the API is already running, use:
+Open `http://localhost:3001/`. The local launcher starts it together with the API and database. To start only this app while the API is already running, use:
 
 ```powershell
 pnpm --filter @academy/admin dev

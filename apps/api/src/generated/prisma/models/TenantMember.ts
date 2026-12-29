@@ -274,8 +274,11 @@ export type TenantMemberWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"TenantMember"> | Date | string
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
   assignments?: Prisma.SubjectOfferingListRelationFilter
+  classTeacherFor?: Prisma.SchoolClassListRelationFilter
   sessions?: Prisma.AuthSessionListRelationFilter
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpListRelationFilter
   parentStudentAccess?: Prisma.ParentStudentAccessListRelationFilter
+  syncOperations?: Prisma.SyncOperationListRelationFilter
 }
 
 export type TenantMemberOrderByWithRelationInput = {
@@ -293,8 +296,11 @@ export type TenantMemberOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   tenant?: Prisma.TenantOrderByWithRelationInput
   assignments?: Prisma.SubjectOfferingOrderByRelationAggregateInput
+  classTeacherFor?: Prisma.SchoolClassOrderByRelationAggregateInput
   sessions?: Prisma.AuthSessionOrderByRelationAggregateInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpOrderByRelationAggregateInput
   parentStudentAccess?: Prisma.ParentStudentAccessOrderByRelationAggregateInput
+  syncOperations?: Prisma.SyncOperationOrderByRelationAggregateInput
 }
 
 export type TenantMemberWhereUniqueInput = Prisma.AtLeast<{
@@ -317,8 +323,11 @@ export type TenantMemberWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"TenantMember"> | Date | string
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
   assignments?: Prisma.SubjectOfferingListRelationFilter
+  classTeacherFor?: Prisma.SchoolClassListRelationFilter
   sessions?: Prisma.AuthSessionListRelationFilter
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpListRelationFilter
   parentStudentAccess?: Prisma.ParentStudentAccessListRelationFilter
+  syncOperations?: Prisma.SyncOperationListRelationFilter
 }, "id" | "tenantId_normalizedEmail" | "tenantId_id">
 
 export type TenantMemberOrderByWithAggregationInput = {
@@ -373,8 +382,11 @@ export type TenantMemberCreateInput = {
   updatedAt?: Date | string
   tenant: Prisma.TenantCreateNestedOneWithoutMembersInput
   assignments?: Prisma.SubjectOfferingCreateNestedManyWithoutTeacherInput
+  classTeacherFor?: Prisma.SchoolClassCreateNestedManyWithoutClassTeacherInput
   sessions?: Prisma.AuthSessionCreateNestedManyWithoutMemberInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpCreateNestedManyWithoutMemberInput
   parentStudentAccess?: Prisma.ParentStudentAccessCreateNestedManyWithoutMemberInput
+  syncOperations?: Prisma.SyncOperationCreateNestedManyWithoutActorInput
 }
 
 export type TenantMemberUncheckedCreateInput = {
@@ -391,8 +403,11 @@ export type TenantMemberUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   assignments?: Prisma.SubjectOfferingUncheckedCreateNestedManyWithoutTeacherInput
+  classTeacherFor?: Prisma.SchoolClassUncheckedCreateNestedManyWithoutClassTeacherInput
   sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutMemberInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedCreateNestedManyWithoutMemberInput
   parentStudentAccess?: Prisma.ParentStudentAccessUncheckedCreateNestedManyWithoutMemberInput
+  syncOperations?: Prisma.SyncOperationUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type TenantMemberUpdateInput = {
@@ -409,8 +424,11 @@ export type TenantMemberUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tenant?: Prisma.TenantUpdateOneRequiredWithoutMembersNestedInput
   assignments?: Prisma.SubjectOfferingUpdateManyWithoutTeacherNestedInput
+  classTeacherFor?: Prisma.SchoolClassUpdateManyWithoutClassTeacherNestedInput
   sessions?: Prisma.AuthSessionUpdateManyWithoutMemberNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUpdateManyWithoutMemberNestedInput
   parentStudentAccess?: Prisma.ParentStudentAccessUpdateManyWithoutMemberNestedInput
+  syncOperations?: Prisma.SyncOperationUpdateManyWithoutActorNestedInput
 }
 
 export type TenantMemberUncheckedUpdateInput = {
@@ -427,8 +445,11 @@ export type TenantMemberUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   assignments?: Prisma.SubjectOfferingUncheckedUpdateManyWithoutTeacherNestedInput
+  classTeacherFor?: Prisma.SchoolClassUncheckedUpdateManyWithoutClassTeacherNestedInput
   sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutMemberNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedUpdateManyWithoutMemberNestedInput
   parentStudentAccess?: Prisma.ParentStudentAccessUncheckedUpdateManyWithoutMemberNestedInput
+  syncOperations?: Prisma.SyncOperationUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type TenantMemberCreateManyInput = {
@@ -616,6 +637,34 @@ export type IntFieldUpdateOperationsInput = {
   divide?: number
 }
 
+export type TenantMemberCreateNestedOneWithoutPasswordResetOtpsInput = {
+  create?: Prisma.XOR<Prisma.TenantMemberCreateWithoutPasswordResetOtpsInput, Prisma.TenantMemberUncheckedCreateWithoutPasswordResetOtpsInput>
+  connectOrCreate?: Prisma.TenantMemberCreateOrConnectWithoutPasswordResetOtpsInput
+  connect?: Prisma.TenantMemberWhereUniqueInput
+}
+
+export type TenantMemberUpdateOneRequiredWithoutPasswordResetOtpsNestedInput = {
+  create?: Prisma.XOR<Prisma.TenantMemberCreateWithoutPasswordResetOtpsInput, Prisma.TenantMemberUncheckedCreateWithoutPasswordResetOtpsInput>
+  connectOrCreate?: Prisma.TenantMemberCreateOrConnectWithoutPasswordResetOtpsInput
+  upsert?: Prisma.TenantMemberUpsertWithoutPasswordResetOtpsInput
+  connect?: Prisma.TenantMemberWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantMemberUpdateToOneWithWhereWithoutPasswordResetOtpsInput, Prisma.TenantMemberUpdateWithoutPasswordResetOtpsInput>, Prisma.TenantMemberUncheckedUpdateWithoutPasswordResetOtpsInput>
+}
+
+export type TenantMemberCreateNestedOneWithoutSyncOperationsInput = {
+  create?: Prisma.XOR<Prisma.TenantMemberCreateWithoutSyncOperationsInput, Prisma.TenantMemberUncheckedCreateWithoutSyncOperationsInput>
+  connectOrCreate?: Prisma.TenantMemberCreateOrConnectWithoutSyncOperationsInput
+  connect?: Prisma.TenantMemberWhereUniqueInput
+}
+
+export type TenantMemberUpdateOneRequiredWithoutSyncOperationsNestedInput = {
+  create?: Prisma.XOR<Prisma.TenantMemberCreateWithoutSyncOperationsInput, Prisma.TenantMemberUncheckedCreateWithoutSyncOperationsInput>
+  connectOrCreate?: Prisma.TenantMemberCreateOrConnectWithoutSyncOperationsInput
+  upsert?: Prisma.TenantMemberUpsertWithoutSyncOperationsInput
+  connect?: Prisma.TenantMemberWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantMemberUpdateToOneWithWhereWithoutSyncOperationsInput, Prisma.TenantMemberUpdateWithoutSyncOperationsInput>, Prisma.TenantMemberUncheckedUpdateWithoutSyncOperationsInput>
+}
+
 export type TenantMemberCreateNestedOneWithoutSessionsInput = {
   create?: Prisma.XOR<Prisma.TenantMemberCreateWithoutSessionsInput, Prisma.TenantMemberUncheckedCreateWithoutSessionsInput>
   connectOrCreate?: Prisma.TenantMemberCreateOrConnectWithoutSessionsInput
@@ -628,6 +677,22 @@ export type TenantMemberUpdateOneRequiredWithoutSessionsNestedInput = {
   upsert?: Prisma.TenantMemberUpsertWithoutSessionsInput
   connect?: Prisma.TenantMemberWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.TenantMemberUpdateToOneWithWhereWithoutSessionsInput, Prisma.TenantMemberUpdateWithoutSessionsInput>, Prisma.TenantMemberUncheckedUpdateWithoutSessionsInput>
+}
+
+export type TenantMemberCreateNestedOneWithoutClassTeacherForInput = {
+  create?: Prisma.XOR<Prisma.TenantMemberCreateWithoutClassTeacherForInput, Prisma.TenantMemberUncheckedCreateWithoutClassTeacherForInput>
+  connectOrCreate?: Prisma.TenantMemberCreateOrConnectWithoutClassTeacherForInput
+  connect?: Prisma.TenantMemberWhereUniqueInput
+}
+
+export type TenantMemberUpdateOneWithoutClassTeacherForNestedInput = {
+  create?: Prisma.XOR<Prisma.TenantMemberCreateWithoutClassTeacherForInput, Prisma.TenantMemberUncheckedCreateWithoutClassTeacherForInput>
+  connectOrCreate?: Prisma.TenantMemberCreateOrConnectWithoutClassTeacherForInput
+  upsert?: Prisma.TenantMemberUpsertWithoutClassTeacherForInput
+  disconnect?: Prisma.TenantMemberWhereInput | boolean
+  delete?: Prisma.TenantMemberWhereInput | boolean
+  connect?: Prisma.TenantMemberWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantMemberUpdateToOneWithWhereWithoutClassTeacherForInput, Prisma.TenantMemberUpdateWithoutClassTeacherForInput>, Prisma.TenantMemberUncheckedUpdateWithoutClassTeacherForInput>
 }
 
 export type TenantMemberCreateNestedOneWithoutParentStudentAccessInput = {
@@ -673,8 +738,11 @@ export type TenantMemberCreateWithoutTenantInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   assignments?: Prisma.SubjectOfferingCreateNestedManyWithoutTeacherInput
+  classTeacherFor?: Prisma.SchoolClassCreateNestedManyWithoutClassTeacherInput
   sessions?: Prisma.AuthSessionCreateNestedManyWithoutMemberInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpCreateNestedManyWithoutMemberInput
   parentStudentAccess?: Prisma.ParentStudentAccessCreateNestedManyWithoutMemberInput
+  syncOperations?: Prisma.SyncOperationCreateNestedManyWithoutActorInput
 }
 
 export type TenantMemberUncheckedCreateWithoutTenantInput = {
@@ -690,8 +758,11 @@ export type TenantMemberUncheckedCreateWithoutTenantInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   assignments?: Prisma.SubjectOfferingUncheckedCreateNestedManyWithoutTeacherInput
+  classTeacherFor?: Prisma.SchoolClassUncheckedCreateNestedManyWithoutClassTeacherInput
   sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutMemberInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedCreateNestedManyWithoutMemberInput
   parentStudentAccess?: Prisma.ParentStudentAccessUncheckedCreateNestedManyWithoutMemberInput
+  syncOperations?: Prisma.SyncOperationUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type TenantMemberCreateOrConnectWithoutTenantInput = {
@@ -738,6 +809,198 @@ export type TenantMemberScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"TenantMember"> | Date | string
 }
 
+export type TenantMemberCreateWithoutPasswordResetOtpsInput = {
+  id?: string
+  email: string
+  normalizedEmail: string
+  fullName: string
+  passwordHash: string
+  role: $Enums.MemberRole
+  status?: $Enums.RecordStatus
+  mustResetPassword?: boolean
+  version?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  tenant: Prisma.TenantCreateNestedOneWithoutMembersInput
+  assignments?: Prisma.SubjectOfferingCreateNestedManyWithoutTeacherInput
+  classTeacherFor?: Prisma.SchoolClassCreateNestedManyWithoutClassTeacherInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutMemberInput
+  parentStudentAccess?: Prisma.ParentStudentAccessCreateNestedManyWithoutMemberInput
+  syncOperations?: Prisma.SyncOperationCreateNestedManyWithoutActorInput
+}
+
+export type TenantMemberUncheckedCreateWithoutPasswordResetOtpsInput = {
+  id?: string
+  tenantId: string
+  email: string
+  normalizedEmail: string
+  fullName: string
+  passwordHash: string
+  role: $Enums.MemberRole
+  status?: $Enums.RecordStatus
+  mustResetPassword?: boolean
+  version?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  assignments?: Prisma.SubjectOfferingUncheckedCreateNestedManyWithoutTeacherInput
+  classTeacherFor?: Prisma.SchoolClassUncheckedCreateNestedManyWithoutClassTeacherInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutMemberInput
+  parentStudentAccess?: Prisma.ParentStudentAccessUncheckedCreateNestedManyWithoutMemberInput
+  syncOperations?: Prisma.SyncOperationUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type TenantMemberCreateOrConnectWithoutPasswordResetOtpsInput = {
+  where: Prisma.TenantMemberWhereUniqueInput
+  create: Prisma.XOR<Prisma.TenantMemberCreateWithoutPasswordResetOtpsInput, Prisma.TenantMemberUncheckedCreateWithoutPasswordResetOtpsInput>
+}
+
+export type TenantMemberUpsertWithoutPasswordResetOtpsInput = {
+  update: Prisma.XOR<Prisma.TenantMemberUpdateWithoutPasswordResetOtpsInput, Prisma.TenantMemberUncheckedUpdateWithoutPasswordResetOtpsInput>
+  create: Prisma.XOR<Prisma.TenantMemberCreateWithoutPasswordResetOtpsInput, Prisma.TenantMemberUncheckedCreateWithoutPasswordResetOtpsInput>
+  where?: Prisma.TenantMemberWhereInput
+}
+
+export type TenantMemberUpdateToOneWithWhereWithoutPasswordResetOtpsInput = {
+  where?: Prisma.TenantMemberWhereInput
+  data: Prisma.XOR<Prisma.TenantMemberUpdateWithoutPasswordResetOtpsInput, Prisma.TenantMemberUncheckedUpdateWithoutPasswordResetOtpsInput>
+}
+
+export type TenantMemberUpdateWithoutPasswordResetOtpsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  normalizedEmail?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumMemberRoleFieldUpdateOperationsInput | $Enums.MemberRole
+  status?: Prisma.EnumRecordStatusFieldUpdateOperationsInput | $Enums.RecordStatus
+  mustResetPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutMembersNestedInput
+  assignments?: Prisma.SubjectOfferingUpdateManyWithoutTeacherNestedInput
+  classTeacherFor?: Prisma.SchoolClassUpdateManyWithoutClassTeacherNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutMemberNestedInput
+  parentStudentAccess?: Prisma.ParentStudentAccessUpdateManyWithoutMemberNestedInput
+  syncOperations?: Prisma.SyncOperationUpdateManyWithoutActorNestedInput
+}
+
+export type TenantMemberUncheckedUpdateWithoutPasswordResetOtpsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  normalizedEmail?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumMemberRoleFieldUpdateOperationsInput | $Enums.MemberRole
+  status?: Prisma.EnumRecordStatusFieldUpdateOperationsInput | $Enums.RecordStatus
+  mustResetPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  assignments?: Prisma.SubjectOfferingUncheckedUpdateManyWithoutTeacherNestedInput
+  classTeacherFor?: Prisma.SchoolClassUncheckedUpdateManyWithoutClassTeacherNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutMemberNestedInput
+  parentStudentAccess?: Prisma.ParentStudentAccessUncheckedUpdateManyWithoutMemberNestedInput
+  syncOperations?: Prisma.SyncOperationUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type TenantMemberCreateWithoutSyncOperationsInput = {
+  id?: string
+  email: string
+  normalizedEmail: string
+  fullName: string
+  passwordHash: string
+  role: $Enums.MemberRole
+  status?: $Enums.RecordStatus
+  mustResetPassword?: boolean
+  version?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  tenant: Prisma.TenantCreateNestedOneWithoutMembersInput
+  assignments?: Prisma.SubjectOfferingCreateNestedManyWithoutTeacherInput
+  classTeacherFor?: Prisma.SchoolClassCreateNestedManyWithoutClassTeacherInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutMemberInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpCreateNestedManyWithoutMemberInput
+  parentStudentAccess?: Prisma.ParentStudentAccessCreateNestedManyWithoutMemberInput
+}
+
+export type TenantMemberUncheckedCreateWithoutSyncOperationsInput = {
+  id?: string
+  tenantId: string
+  email: string
+  normalizedEmail: string
+  fullName: string
+  passwordHash: string
+  role: $Enums.MemberRole
+  status?: $Enums.RecordStatus
+  mustResetPassword?: boolean
+  version?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  assignments?: Prisma.SubjectOfferingUncheckedCreateNestedManyWithoutTeacherInput
+  classTeacherFor?: Prisma.SchoolClassUncheckedCreateNestedManyWithoutClassTeacherInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutMemberInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedCreateNestedManyWithoutMemberInput
+  parentStudentAccess?: Prisma.ParentStudentAccessUncheckedCreateNestedManyWithoutMemberInput
+}
+
+export type TenantMemberCreateOrConnectWithoutSyncOperationsInput = {
+  where: Prisma.TenantMemberWhereUniqueInput
+  create: Prisma.XOR<Prisma.TenantMemberCreateWithoutSyncOperationsInput, Prisma.TenantMemberUncheckedCreateWithoutSyncOperationsInput>
+}
+
+export type TenantMemberUpsertWithoutSyncOperationsInput = {
+  update: Prisma.XOR<Prisma.TenantMemberUpdateWithoutSyncOperationsInput, Prisma.TenantMemberUncheckedUpdateWithoutSyncOperationsInput>
+  create: Prisma.XOR<Prisma.TenantMemberCreateWithoutSyncOperationsInput, Prisma.TenantMemberUncheckedCreateWithoutSyncOperationsInput>
+  where?: Prisma.TenantMemberWhereInput
+}
+
+export type TenantMemberUpdateToOneWithWhereWithoutSyncOperationsInput = {
+  where?: Prisma.TenantMemberWhereInput
+  data: Prisma.XOR<Prisma.TenantMemberUpdateWithoutSyncOperationsInput, Prisma.TenantMemberUncheckedUpdateWithoutSyncOperationsInput>
+}
+
+export type TenantMemberUpdateWithoutSyncOperationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  normalizedEmail?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumMemberRoleFieldUpdateOperationsInput | $Enums.MemberRole
+  status?: Prisma.EnumRecordStatusFieldUpdateOperationsInput | $Enums.RecordStatus
+  mustResetPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutMembersNestedInput
+  assignments?: Prisma.SubjectOfferingUpdateManyWithoutTeacherNestedInput
+  classTeacherFor?: Prisma.SchoolClassUpdateManyWithoutClassTeacherNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutMemberNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUpdateManyWithoutMemberNestedInput
+  parentStudentAccess?: Prisma.ParentStudentAccessUpdateManyWithoutMemberNestedInput
+}
+
+export type TenantMemberUncheckedUpdateWithoutSyncOperationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  normalizedEmail?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumMemberRoleFieldUpdateOperationsInput | $Enums.MemberRole
+  status?: Prisma.EnumRecordStatusFieldUpdateOperationsInput | $Enums.RecordStatus
+  mustResetPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  assignments?: Prisma.SubjectOfferingUncheckedUpdateManyWithoutTeacherNestedInput
+  classTeacherFor?: Prisma.SchoolClassUncheckedUpdateManyWithoutClassTeacherNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutMemberNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedUpdateManyWithoutMemberNestedInput
+  parentStudentAccess?: Prisma.ParentStudentAccessUncheckedUpdateManyWithoutMemberNestedInput
+}
+
 export type TenantMemberCreateWithoutSessionsInput = {
   id?: string
   email: string
@@ -752,7 +1015,10 @@ export type TenantMemberCreateWithoutSessionsInput = {
   updatedAt?: Date | string
   tenant: Prisma.TenantCreateNestedOneWithoutMembersInput
   assignments?: Prisma.SubjectOfferingCreateNestedManyWithoutTeacherInput
+  classTeacherFor?: Prisma.SchoolClassCreateNestedManyWithoutClassTeacherInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpCreateNestedManyWithoutMemberInput
   parentStudentAccess?: Prisma.ParentStudentAccessCreateNestedManyWithoutMemberInput
+  syncOperations?: Prisma.SyncOperationCreateNestedManyWithoutActorInput
 }
 
 export type TenantMemberUncheckedCreateWithoutSessionsInput = {
@@ -769,7 +1035,10 @@ export type TenantMemberUncheckedCreateWithoutSessionsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   assignments?: Prisma.SubjectOfferingUncheckedCreateNestedManyWithoutTeacherInput
+  classTeacherFor?: Prisma.SchoolClassUncheckedCreateNestedManyWithoutClassTeacherInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedCreateNestedManyWithoutMemberInput
   parentStudentAccess?: Prisma.ParentStudentAccessUncheckedCreateNestedManyWithoutMemberInput
+  syncOperations?: Prisma.SyncOperationUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type TenantMemberCreateOrConnectWithoutSessionsInput = {
@@ -802,7 +1071,10 @@ export type TenantMemberUpdateWithoutSessionsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tenant?: Prisma.TenantUpdateOneRequiredWithoutMembersNestedInput
   assignments?: Prisma.SubjectOfferingUpdateManyWithoutTeacherNestedInput
+  classTeacherFor?: Prisma.SchoolClassUpdateManyWithoutClassTeacherNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUpdateManyWithoutMemberNestedInput
   parentStudentAccess?: Prisma.ParentStudentAccessUpdateManyWithoutMemberNestedInput
+  syncOperations?: Prisma.SyncOperationUpdateManyWithoutActorNestedInput
 }
 
 export type TenantMemberUncheckedUpdateWithoutSessionsInput = {
@@ -819,7 +1091,106 @@ export type TenantMemberUncheckedUpdateWithoutSessionsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   assignments?: Prisma.SubjectOfferingUncheckedUpdateManyWithoutTeacherNestedInput
+  classTeacherFor?: Prisma.SchoolClassUncheckedUpdateManyWithoutClassTeacherNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedUpdateManyWithoutMemberNestedInput
   parentStudentAccess?: Prisma.ParentStudentAccessUncheckedUpdateManyWithoutMemberNestedInput
+  syncOperations?: Prisma.SyncOperationUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type TenantMemberCreateWithoutClassTeacherForInput = {
+  id?: string
+  email: string
+  normalizedEmail: string
+  fullName: string
+  passwordHash: string
+  role: $Enums.MemberRole
+  status?: $Enums.RecordStatus
+  mustResetPassword?: boolean
+  version?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  tenant: Prisma.TenantCreateNestedOneWithoutMembersInput
+  assignments?: Prisma.SubjectOfferingCreateNestedManyWithoutTeacherInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutMemberInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpCreateNestedManyWithoutMemberInput
+  parentStudentAccess?: Prisma.ParentStudentAccessCreateNestedManyWithoutMemberInput
+  syncOperations?: Prisma.SyncOperationCreateNestedManyWithoutActorInput
+}
+
+export type TenantMemberUncheckedCreateWithoutClassTeacherForInput = {
+  id?: string
+  tenantId: string
+  email: string
+  normalizedEmail: string
+  fullName: string
+  passwordHash: string
+  role: $Enums.MemberRole
+  status?: $Enums.RecordStatus
+  mustResetPassword?: boolean
+  version?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  assignments?: Prisma.SubjectOfferingUncheckedCreateNestedManyWithoutTeacherInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutMemberInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedCreateNestedManyWithoutMemberInput
+  parentStudentAccess?: Prisma.ParentStudentAccessUncheckedCreateNestedManyWithoutMemberInput
+  syncOperations?: Prisma.SyncOperationUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type TenantMemberCreateOrConnectWithoutClassTeacherForInput = {
+  where: Prisma.TenantMemberWhereUniqueInput
+  create: Prisma.XOR<Prisma.TenantMemberCreateWithoutClassTeacherForInput, Prisma.TenantMemberUncheckedCreateWithoutClassTeacherForInput>
+}
+
+export type TenantMemberUpsertWithoutClassTeacherForInput = {
+  update: Prisma.XOR<Prisma.TenantMemberUpdateWithoutClassTeacherForInput, Prisma.TenantMemberUncheckedUpdateWithoutClassTeacherForInput>
+  create: Prisma.XOR<Prisma.TenantMemberCreateWithoutClassTeacherForInput, Prisma.TenantMemberUncheckedCreateWithoutClassTeacherForInput>
+  where?: Prisma.TenantMemberWhereInput
+}
+
+export type TenantMemberUpdateToOneWithWhereWithoutClassTeacherForInput = {
+  where?: Prisma.TenantMemberWhereInput
+  data: Prisma.XOR<Prisma.TenantMemberUpdateWithoutClassTeacherForInput, Prisma.TenantMemberUncheckedUpdateWithoutClassTeacherForInput>
+}
+
+export type TenantMemberUpdateWithoutClassTeacherForInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  normalizedEmail?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumMemberRoleFieldUpdateOperationsInput | $Enums.MemberRole
+  status?: Prisma.EnumRecordStatusFieldUpdateOperationsInput | $Enums.RecordStatus
+  mustResetPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutMembersNestedInput
+  assignments?: Prisma.SubjectOfferingUpdateManyWithoutTeacherNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutMemberNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUpdateManyWithoutMemberNestedInput
+  parentStudentAccess?: Prisma.ParentStudentAccessUpdateManyWithoutMemberNestedInput
+  syncOperations?: Prisma.SyncOperationUpdateManyWithoutActorNestedInput
+}
+
+export type TenantMemberUncheckedUpdateWithoutClassTeacherForInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  normalizedEmail?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumMemberRoleFieldUpdateOperationsInput | $Enums.MemberRole
+  status?: Prisma.EnumRecordStatusFieldUpdateOperationsInput | $Enums.RecordStatus
+  mustResetPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  assignments?: Prisma.SubjectOfferingUncheckedUpdateManyWithoutTeacherNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutMemberNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedUpdateManyWithoutMemberNestedInput
+  parentStudentAccess?: Prisma.ParentStudentAccessUncheckedUpdateManyWithoutMemberNestedInput
+  syncOperations?: Prisma.SyncOperationUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type TenantMemberCreateWithoutParentStudentAccessInput = {
@@ -836,7 +1207,10 @@ export type TenantMemberCreateWithoutParentStudentAccessInput = {
   updatedAt?: Date | string
   tenant: Prisma.TenantCreateNestedOneWithoutMembersInput
   assignments?: Prisma.SubjectOfferingCreateNestedManyWithoutTeacherInput
+  classTeacherFor?: Prisma.SchoolClassCreateNestedManyWithoutClassTeacherInput
   sessions?: Prisma.AuthSessionCreateNestedManyWithoutMemberInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpCreateNestedManyWithoutMemberInput
+  syncOperations?: Prisma.SyncOperationCreateNestedManyWithoutActorInput
 }
 
 export type TenantMemberUncheckedCreateWithoutParentStudentAccessInput = {
@@ -853,7 +1227,10 @@ export type TenantMemberUncheckedCreateWithoutParentStudentAccessInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   assignments?: Prisma.SubjectOfferingUncheckedCreateNestedManyWithoutTeacherInput
+  classTeacherFor?: Prisma.SchoolClassUncheckedCreateNestedManyWithoutClassTeacherInput
   sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutMemberInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedCreateNestedManyWithoutMemberInput
+  syncOperations?: Prisma.SyncOperationUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type TenantMemberCreateOrConnectWithoutParentStudentAccessInput = {
@@ -886,7 +1263,10 @@ export type TenantMemberUpdateWithoutParentStudentAccessInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tenant?: Prisma.TenantUpdateOneRequiredWithoutMembersNestedInput
   assignments?: Prisma.SubjectOfferingUpdateManyWithoutTeacherNestedInput
+  classTeacherFor?: Prisma.SchoolClassUpdateManyWithoutClassTeacherNestedInput
   sessions?: Prisma.AuthSessionUpdateManyWithoutMemberNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUpdateManyWithoutMemberNestedInput
+  syncOperations?: Prisma.SyncOperationUpdateManyWithoutActorNestedInput
 }
 
 export type TenantMemberUncheckedUpdateWithoutParentStudentAccessInput = {
@@ -903,7 +1283,10 @@ export type TenantMemberUncheckedUpdateWithoutParentStudentAccessInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   assignments?: Prisma.SubjectOfferingUncheckedUpdateManyWithoutTeacherNestedInput
+  classTeacherFor?: Prisma.SchoolClassUncheckedUpdateManyWithoutClassTeacherNestedInput
   sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutMemberNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedUpdateManyWithoutMemberNestedInput
+  syncOperations?: Prisma.SyncOperationUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type TenantMemberCreateWithoutAssignmentsInput = {
@@ -919,8 +1302,11 @@ export type TenantMemberCreateWithoutAssignmentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   tenant: Prisma.TenantCreateNestedOneWithoutMembersInput
+  classTeacherFor?: Prisma.SchoolClassCreateNestedManyWithoutClassTeacherInput
   sessions?: Prisma.AuthSessionCreateNestedManyWithoutMemberInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpCreateNestedManyWithoutMemberInput
   parentStudentAccess?: Prisma.ParentStudentAccessCreateNestedManyWithoutMemberInput
+  syncOperations?: Prisma.SyncOperationCreateNestedManyWithoutActorInput
 }
 
 export type TenantMemberUncheckedCreateWithoutAssignmentsInput = {
@@ -936,8 +1322,11 @@ export type TenantMemberUncheckedCreateWithoutAssignmentsInput = {
   version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  classTeacherFor?: Prisma.SchoolClassUncheckedCreateNestedManyWithoutClassTeacherInput
   sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutMemberInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedCreateNestedManyWithoutMemberInput
   parentStudentAccess?: Prisma.ParentStudentAccessUncheckedCreateNestedManyWithoutMemberInput
+  syncOperations?: Prisma.SyncOperationUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type TenantMemberCreateOrConnectWithoutAssignmentsInput = {
@@ -969,8 +1358,11 @@ export type TenantMemberUpdateWithoutAssignmentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tenant?: Prisma.TenantUpdateOneRequiredWithoutMembersNestedInput
+  classTeacherFor?: Prisma.SchoolClassUpdateManyWithoutClassTeacherNestedInput
   sessions?: Prisma.AuthSessionUpdateManyWithoutMemberNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUpdateManyWithoutMemberNestedInput
   parentStudentAccess?: Prisma.ParentStudentAccessUpdateManyWithoutMemberNestedInput
+  syncOperations?: Prisma.SyncOperationUpdateManyWithoutActorNestedInput
 }
 
 export type TenantMemberUncheckedUpdateWithoutAssignmentsInput = {
@@ -986,8 +1378,11 @@ export type TenantMemberUncheckedUpdateWithoutAssignmentsInput = {
   version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  classTeacherFor?: Prisma.SchoolClassUncheckedUpdateManyWithoutClassTeacherNestedInput
   sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutMemberNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedUpdateManyWithoutMemberNestedInput
   parentStudentAccess?: Prisma.ParentStudentAccessUncheckedUpdateManyWithoutMemberNestedInput
+  syncOperations?: Prisma.SyncOperationUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type TenantMemberCreateManyTenantInput = {
@@ -1017,8 +1412,11 @@ export type TenantMemberUpdateWithoutTenantInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   assignments?: Prisma.SubjectOfferingUpdateManyWithoutTeacherNestedInput
+  classTeacherFor?: Prisma.SchoolClassUpdateManyWithoutClassTeacherNestedInput
   sessions?: Prisma.AuthSessionUpdateManyWithoutMemberNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUpdateManyWithoutMemberNestedInput
   parentStudentAccess?: Prisma.ParentStudentAccessUpdateManyWithoutMemberNestedInput
+  syncOperations?: Prisma.SyncOperationUpdateManyWithoutActorNestedInput
 }
 
 export type TenantMemberUncheckedUpdateWithoutTenantInput = {
@@ -1034,8 +1432,11 @@ export type TenantMemberUncheckedUpdateWithoutTenantInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   assignments?: Prisma.SubjectOfferingUncheckedUpdateManyWithoutTeacherNestedInput
+  classTeacherFor?: Prisma.SchoolClassUncheckedUpdateManyWithoutClassTeacherNestedInput
   sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutMemberNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedUpdateManyWithoutMemberNestedInput
   parentStudentAccess?: Prisma.ParentStudentAccessUncheckedUpdateManyWithoutMemberNestedInput
+  syncOperations?: Prisma.SyncOperationUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type TenantMemberUncheckedUpdateManyWithoutTenantInput = {
@@ -1059,14 +1460,20 @@ export type TenantMemberUncheckedUpdateManyWithoutTenantInput = {
 
 export type TenantMemberCountOutputType = {
   assignments: number
+  classTeacherFor: number
   sessions: number
+  passwordResetOtps: number
   parentStudentAccess: number
+  syncOperations: number
 }
 
 export type TenantMemberCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   assignments?: boolean | TenantMemberCountOutputTypeCountAssignmentsArgs
+  classTeacherFor?: boolean | TenantMemberCountOutputTypeCountClassTeacherForArgs
   sessions?: boolean | TenantMemberCountOutputTypeCountSessionsArgs
+  passwordResetOtps?: boolean | TenantMemberCountOutputTypeCountPasswordResetOtpsArgs
   parentStudentAccess?: boolean | TenantMemberCountOutputTypeCountParentStudentAccessArgs
+  syncOperations?: boolean | TenantMemberCountOutputTypeCountSyncOperationsArgs
 }
 
 /**
@@ -1089,6 +1496,13 @@ export type TenantMemberCountOutputTypeCountAssignmentsArgs<ExtArgs extends runt
 /**
  * TenantMemberCountOutputType without action
  */
+export type TenantMemberCountOutputTypeCountClassTeacherForArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SchoolClassWhereInput
+}
+
+/**
+ * TenantMemberCountOutputType without action
+ */
 export type TenantMemberCountOutputTypeCountSessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.AuthSessionWhereInput
 }
@@ -1096,8 +1510,22 @@ export type TenantMemberCountOutputTypeCountSessionsArgs<ExtArgs extends runtime
 /**
  * TenantMemberCountOutputType without action
  */
+export type TenantMemberCountOutputTypeCountPasswordResetOtpsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TeacherPasswordResetOtpWhereInput
+}
+
+/**
+ * TenantMemberCountOutputType without action
+ */
 export type TenantMemberCountOutputTypeCountParentStudentAccessArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ParentStudentAccessWhereInput
+}
+
+/**
+ * TenantMemberCountOutputType without action
+ */
+export type TenantMemberCountOutputTypeCountSyncOperationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SyncOperationWhereInput
 }
 
 
@@ -1116,8 +1544,11 @@ export type TenantMemberSelect<ExtArgs extends runtime.Types.Extensions.Internal
   updatedAt?: boolean
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   assignments?: boolean | Prisma.TenantMember$assignmentsArgs<ExtArgs>
+  classTeacherFor?: boolean | Prisma.TenantMember$classTeacherForArgs<ExtArgs>
   sessions?: boolean | Prisma.TenantMember$sessionsArgs<ExtArgs>
+  passwordResetOtps?: boolean | Prisma.TenantMember$passwordResetOtpsArgs<ExtArgs>
   parentStudentAccess?: boolean | Prisma.TenantMember$parentStudentAccessArgs<ExtArgs>
+  syncOperations?: boolean | Prisma.TenantMember$syncOperationsArgs<ExtArgs>
   _count?: boolean | Prisma.TenantMemberCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["tenantMember"]>
 
@@ -1172,8 +1603,11 @@ export type TenantMemberOmit<ExtArgs extends runtime.Types.Extensions.InternalAr
 export type TenantMemberInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   assignments?: boolean | Prisma.TenantMember$assignmentsArgs<ExtArgs>
+  classTeacherFor?: boolean | Prisma.TenantMember$classTeacherForArgs<ExtArgs>
   sessions?: boolean | Prisma.TenantMember$sessionsArgs<ExtArgs>
+  passwordResetOtps?: boolean | Prisma.TenantMember$passwordResetOtpsArgs<ExtArgs>
   parentStudentAccess?: boolean | Prisma.TenantMember$parentStudentAccessArgs<ExtArgs>
+  syncOperations?: boolean | Prisma.TenantMember$syncOperationsArgs<ExtArgs>
   _count?: boolean | Prisma.TenantMemberCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type TenantMemberIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1188,8 +1622,11 @@ export type $TenantMemberPayload<ExtArgs extends runtime.Types.Extensions.Intern
   objects: {
     tenant: Prisma.$TenantPayload<ExtArgs>
     assignments: Prisma.$SubjectOfferingPayload<ExtArgs>[]
+    classTeacherFor: Prisma.$SchoolClassPayload<ExtArgs>[]
     sessions: Prisma.$AuthSessionPayload<ExtArgs>[]
+    passwordResetOtps: Prisma.$TeacherPasswordResetOtpPayload<ExtArgs>[]
     parentStudentAccess: Prisma.$ParentStudentAccessPayload<ExtArgs>[]
+    syncOperations: Prisma.$SyncOperationPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1600,8 +2037,11 @@ export interface Prisma__TenantMemberClient<T, Null = never, ExtArgs extends run
   readonly [Symbol.toStringTag]: "PrismaPromise"
   tenant<T extends Prisma.TenantDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TenantDefaultArgs<ExtArgs>>): Prisma.Prisma__TenantClient<runtime.Types.Result.GetResult<Prisma.$TenantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   assignments<T extends Prisma.TenantMember$assignmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TenantMember$assignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SubjectOfferingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  classTeacherFor<T extends Prisma.TenantMember$classTeacherForArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TenantMember$classTeacherForArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SchoolClassPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   sessions<T extends Prisma.TenantMember$sessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TenantMember$sessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuthSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  passwordResetOtps<T extends Prisma.TenantMember$passwordResetOtpsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TenantMember$passwordResetOtpsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TeacherPasswordResetOtpPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   parentStudentAccess<T extends Prisma.TenantMember$parentStudentAccessArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TenantMember$parentStudentAccessArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ParentStudentAccessPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  syncOperations<T extends Prisma.TenantMember$syncOperationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TenantMember$syncOperationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SyncOperationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2068,6 +2508,30 @@ export type TenantMember$assignmentsArgs<ExtArgs extends runtime.Types.Extension
 }
 
 /**
+ * TenantMember.classTeacherFor
+ */
+export type TenantMember$classTeacherForArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SchoolClass
+   */
+  select?: Prisma.SchoolClassSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SchoolClass
+   */
+  omit?: Prisma.SchoolClassOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SchoolClassInclude<ExtArgs> | null
+  where?: Prisma.SchoolClassWhereInput
+  orderBy?: Prisma.SchoolClassOrderByWithRelationInput | Prisma.SchoolClassOrderByWithRelationInput[]
+  cursor?: Prisma.SchoolClassWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SchoolClassScalarFieldEnum | Prisma.SchoolClassScalarFieldEnum[]
+}
+
+/**
  * TenantMember.sessions
  */
 export type TenantMember$sessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2092,6 +2556,30 @@ export type TenantMember$sessionsArgs<ExtArgs extends runtime.Types.Extensions.I
 }
 
 /**
+ * TenantMember.passwordResetOtps
+ */
+export type TenantMember$passwordResetOtpsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TeacherPasswordResetOtp
+   */
+  select?: Prisma.TeacherPasswordResetOtpSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TeacherPasswordResetOtp
+   */
+  omit?: Prisma.TeacherPasswordResetOtpOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TeacherPasswordResetOtpInclude<ExtArgs> | null
+  where?: Prisma.TeacherPasswordResetOtpWhereInput
+  orderBy?: Prisma.TeacherPasswordResetOtpOrderByWithRelationInput | Prisma.TeacherPasswordResetOtpOrderByWithRelationInput[]
+  cursor?: Prisma.TeacherPasswordResetOtpWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TeacherPasswordResetOtpScalarFieldEnum | Prisma.TeacherPasswordResetOtpScalarFieldEnum[]
+}
+
+/**
  * TenantMember.parentStudentAccess
  */
 export type TenantMember$parentStudentAccessArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2113,6 +2601,30 @@ export type TenantMember$parentStudentAccessArgs<ExtArgs extends runtime.Types.E
   take?: number
   skip?: number
   distinct?: Prisma.ParentStudentAccessScalarFieldEnum | Prisma.ParentStudentAccessScalarFieldEnum[]
+}
+
+/**
+ * TenantMember.syncOperations
+ */
+export type TenantMember$syncOperationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SyncOperation
+   */
+  select?: Prisma.SyncOperationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SyncOperation
+   */
+  omit?: Prisma.SyncOperationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SyncOperationInclude<ExtArgs> | null
+  where?: Prisma.SyncOperationWhereInput
+  orderBy?: Prisma.SyncOperationOrderByWithRelationInput | Prisma.SyncOperationOrderByWithRelationInput[]
+  cursor?: Prisma.SyncOperationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SyncOperationScalarFieldEnum | Prisma.SyncOperationScalarFieldEnum[]
 }
 
 /**

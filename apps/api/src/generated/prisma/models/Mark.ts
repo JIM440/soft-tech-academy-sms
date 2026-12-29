@@ -43,6 +43,7 @@ export type MarkMinAggregateOutputType = {
   assessmentId: string | null
   enrollmentId: string | null
   score: runtime.Decimal | null
+  competencyCode: string | null
   status: $Enums.MarkStatus | null
   version: number | null
   updatedBy: string | null
@@ -56,6 +57,7 @@ export type MarkMaxAggregateOutputType = {
   assessmentId: string | null
   enrollmentId: string | null
   score: runtime.Decimal | null
+  competencyCode: string | null
   status: $Enums.MarkStatus | null
   version: number | null
   updatedBy: string | null
@@ -69,6 +71,7 @@ export type MarkCountAggregateOutputType = {
   assessmentId: number
   enrollmentId: number
   score: number
+  competencyCode: number
   status: number
   version: number
   updatedBy: number
@@ -94,6 +97,7 @@ export type MarkMinAggregateInputType = {
   assessmentId?: true
   enrollmentId?: true
   score?: true
+  competencyCode?: true
   status?: true
   version?: true
   updatedBy?: true
@@ -107,6 +111,7 @@ export type MarkMaxAggregateInputType = {
   assessmentId?: true
   enrollmentId?: true
   score?: true
+  competencyCode?: true
   status?: true
   version?: true
   updatedBy?: true
@@ -120,6 +125,7 @@ export type MarkCountAggregateInputType = {
   assessmentId?: true
   enrollmentId?: true
   score?: true
+  competencyCode?: true
   status?: true
   version?: true
   updatedBy?: true
@@ -220,6 +226,7 @@ export type MarkGroupByOutputType = {
   assessmentId: string
   enrollmentId: string
   score: runtime.Decimal | null
+  competencyCode: string | null
   status: $Enums.MarkStatus
   version: number
   updatedBy: string
@@ -256,6 +263,7 @@ export type MarkWhereInput = {
   assessmentId?: Prisma.UuidFilter<"Mark"> | string
   enrollmentId?: Prisma.UuidFilter<"Mark"> | string
   score?: Prisma.DecimalNullableFilter<"Mark"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  competencyCode?: Prisma.StringNullableFilter<"Mark"> | string | null
   status?: Prisma.EnumMarkStatusFilter<"Mark"> | $Enums.MarkStatus
   version?: Prisma.IntFilter<"Mark"> | number
   updatedBy?: Prisma.UuidFilter<"Mark"> | string
@@ -273,6 +281,7 @@ export type MarkOrderByWithRelationInput = {
   assessmentId?: Prisma.SortOrder
   enrollmentId?: Prisma.SortOrder
   score?: Prisma.SortOrderInput | Prisma.SortOrder
+  competencyCode?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   version?: Prisma.SortOrder
   updatedBy?: Prisma.SortOrder
@@ -294,6 +303,7 @@ export type MarkWhereUniqueInput = Prisma.AtLeast<{
   assessmentId?: Prisma.UuidFilter<"Mark"> | string
   enrollmentId?: Prisma.UuidFilter<"Mark"> | string
   score?: Prisma.DecimalNullableFilter<"Mark"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  competencyCode?: Prisma.StringNullableFilter<"Mark"> | string | null
   status?: Prisma.EnumMarkStatusFilter<"Mark"> | $Enums.MarkStatus
   version?: Prisma.IntFilter<"Mark"> | number
   updatedBy?: Prisma.UuidFilter<"Mark"> | string
@@ -311,6 +321,7 @@ export type MarkOrderByWithAggregationInput = {
   assessmentId?: Prisma.SortOrder
   enrollmentId?: Prisma.SortOrder
   score?: Prisma.SortOrderInput | Prisma.SortOrder
+  competencyCode?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   version?: Prisma.SortOrder
   updatedBy?: Prisma.SortOrder
@@ -332,6 +343,7 @@ export type MarkScalarWhereWithAggregatesInput = {
   assessmentId?: Prisma.UuidWithAggregatesFilter<"Mark"> | string
   enrollmentId?: Prisma.UuidWithAggregatesFilter<"Mark"> | string
   score?: Prisma.DecimalNullableWithAggregatesFilter<"Mark"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  competencyCode?: Prisma.StringNullableWithAggregatesFilter<"Mark"> | string | null
   status?: Prisma.EnumMarkStatusWithAggregatesFilter<"Mark"> | $Enums.MarkStatus
   version?: Prisma.IntWithAggregatesFilter<"Mark"> | number
   updatedBy?: Prisma.UuidWithAggregatesFilter<"Mark"> | string
@@ -341,6 +353,7 @@ export type MarkScalarWhereWithAggregatesInput = {
 export type MarkCreateInput = {
   id?: string
   score?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  competencyCode?: string | null
   status?: $Enums.MarkStatus
   version?: number
   updatedBy: string
@@ -358,6 +371,7 @@ export type MarkUncheckedCreateInput = {
   assessmentId: string
   enrollmentId: string
   score?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  competencyCode?: string | null
   status?: $Enums.MarkStatus
   version?: number
   updatedBy: string
@@ -367,6 +381,7 @@ export type MarkUncheckedCreateInput = {
 export type MarkUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   score?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  competencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumMarkStatusFieldUpdateOperationsInput | $Enums.MarkStatus
   version?: Prisma.IntFieldUpdateOperationsInput | number
   updatedBy?: Prisma.StringFieldUpdateOperationsInput | string
@@ -384,6 +399,7 @@ export type MarkUncheckedUpdateInput = {
   assessmentId?: Prisma.StringFieldUpdateOperationsInput | string
   enrollmentId?: Prisma.StringFieldUpdateOperationsInput | string
   score?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  competencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumMarkStatusFieldUpdateOperationsInput | $Enums.MarkStatus
   version?: Prisma.IntFieldUpdateOperationsInput | number
   updatedBy?: Prisma.StringFieldUpdateOperationsInput | string
@@ -397,6 +413,7 @@ export type MarkCreateManyInput = {
   assessmentId: string
   enrollmentId: string
   score?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  competencyCode?: string | null
   status?: $Enums.MarkStatus
   version?: number
   updatedBy: string
@@ -406,6 +423,7 @@ export type MarkCreateManyInput = {
 export type MarkUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   score?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  competencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumMarkStatusFieldUpdateOperationsInput | $Enums.MarkStatus
   version?: Prisma.IntFieldUpdateOperationsInput | number
   updatedBy?: Prisma.StringFieldUpdateOperationsInput | string
@@ -419,6 +437,7 @@ export type MarkUncheckedUpdateManyInput = {
   assessmentId?: Prisma.StringFieldUpdateOperationsInput | string
   enrollmentId?: Prisma.StringFieldUpdateOperationsInput | string
   score?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  competencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumMarkStatusFieldUpdateOperationsInput | $Enums.MarkStatus
   version?: Prisma.IntFieldUpdateOperationsInput | number
   updatedBy?: Prisma.StringFieldUpdateOperationsInput | string
@@ -448,6 +467,7 @@ export type MarkCountOrderByAggregateInput = {
   assessmentId?: Prisma.SortOrder
   enrollmentId?: Prisma.SortOrder
   score?: Prisma.SortOrder
+  competencyCode?: Prisma.SortOrder
   status?: Prisma.SortOrder
   version?: Prisma.SortOrder
   updatedBy?: Prisma.SortOrder
@@ -466,6 +486,7 @@ export type MarkMaxOrderByAggregateInput = {
   assessmentId?: Prisma.SortOrder
   enrollmentId?: Prisma.SortOrder
   score?: Prisma.SortOrder
+  competencyCode?: Prisma.SortOrder
   status?: Prisma.SortOrder
   version?: Prisma.SortOrder
   updatedBy?: Prisma.SortOrder
@@ -479,6 +500,7 @@ export type MarkMinOrderByAggregateInput = {
   assessmentId?: Prisma.SortOrder
   enrollmentId?: Prisma.SortOrder
   score?: Prisma.SortOrder
+  competencyCode?: Prisma.SortOrder
   status?: Prisma.SortOrder
   version?: Prisma.SortOrder
   updatedBy?: Prisma.SortOrder
@@ -658,14 +680,6 @@ export type MarkUncheckedUpdateManyWithoutAssessmentNestedInput = {
   deleteMany?: Prisma.MarkScalarWhereInput | Prisma.MarkScalarWhereInput[]
 }
 
-export type NullableDecimalFieldUpdateOperationsInput = {
-  set?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  increment?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  decrement?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  multiply?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  divide?: runtime.Decimal | runtime.DecimalJsLike | number | string
-}
-
 export type EnumMarkStatusFieldUpdateOperationsInput = {
   set?: $Enums.MarkStatus
 }
@@ -673,6 +687,7 @@ export type EnumMarkStatusFieldUpdateOperationsInput = {
 export type MarkCreateWithoutTenantInput = {
   id?: string
   score?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  competencyCode?: string | null
   status?: $Enums.MarkStatus
   version?: number
   updatedBy: string
@@ -688,6 +703,7 @@ export type MarkUncheckedCreateWithoutTenantInput = {
   assessmentId: string
   enrollmentId: string
   score?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  competencyCode?: string | null
   status?: $Enums.MarkStatus
   version?: number
   updatedBy: string
@@ -730,6 +746,7 @@ export type MarkScalarWhereInput = {
   assessmentId?: Prisma.UuidFilter<"Mark"> | string
   enrollmentId?: Prisma.UuidFilter<"Mark"> | string
   score?: Prisma.DecimalNullableFilter<"Mark"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  competencyCode?: Prisma.StringNullableFilter<"Mark"> | string | null
   status?: Prisma.EnumMarkStatusFilter<"Mark"> | $Enums.MarkStatus
   version?: Prisma.IntFilter<"Mark"> | number
   updatedBy?: Prisma.UuidFilter<"Mark"> | string
@@ -739,6 +756,7 @@ export type MarkScalarWhereInput = {
 export type MarkCreateWithoutSectionInput = {
   id?: string
   score?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  competencyCode?: string | null
   status?: $Enums.MarkStatus
   version?: number
   updatedBy: string
@@ -753,6 +771,7 @@ export type MarkUncheckedCreateWithoutSectionInput = {
   assessmentId: string
   enrollmentId: string
   score?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  competencyCode?: string | null
   status?: $Enums.MarkStatus
   version?: number
   updatedBy: string
@@ -788,6 +807,7 @@ export type MarkUpdateManyWithWhereWithoutSectionInput = {
 export type MarkCreateWithoutEnrollmentInput = {
   id?: string
   score?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  competencyCode?: string | null
   status?: $Enums.MarkStatus
   version?: number
   updatedBy: string
@@ -802,6 +822,7 @@ export type MarkUncheckedCreateWithoutEnrollmentInput = {
   sectionId?: string | null
   assessmentId: string
   score?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  competencyCode?: string | null
   status?: $Enums.MarkStatus
   version?: number
   updatedBy: string
@@ -837,6 +858,7 @@ export type MarkUpdateManyWithWhereWithoutEnrollmentInput = {
 export type MarkCreateWithoutAssessmentInput = {
   id?: string
   score?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  competencyCode?: string | null
   status?: $Enums.MarkStatus
   version?: number
   updatedBy: string
@@ -851,6 +873,7 @@ export type MarkUncheckedCreateWithoutAssessmentInput = {
   sectionId?: string | null
   enrollmentId: string
   score?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  competencyCode?: string | null
   status?: $Enums.MarkStatus
   version?: number
   updatedBy: string
@@ -889,6 +912,7 @@ export type MarkCreateManyTenantInput = {
   assessmentId: string
   enrollmentId: string
   score?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  competencyCode?: string | null
   status?: $Enums.MarkStatus
   version?: number
   updatedBy: string
@@ -898,6 +922,7 @@ export type MarkCreateManyTenantInput = {
 export type MarkUpdateWithoutTenantInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   score?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  competencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumMarkStatusFieldUpdateOperationsInput | $Enums.MarkStatus
   version?: Prisma.IntFieldUpdateOperationsInput | number
   updatedBy?: Prisma.StringFieldUpdateOperationsInput | string
@@ -913,6 +938,7 @@ export type MarkUncheckedUpdateWithoutTenantInput = {
   assessmentId?: Prisma.StringFieldUpdateOperationsInput | string
   enrollmentId?: Prisma.StringFieldUpdateOperationsInput | string
   score?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  competencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumMarkStatusFieldUpdateOperationsInput | $Enums.MarkStatus
   version?: Prisma.IntFieldUpdateOperationsInput | number
   updatedBy?: Prisma.StringFieldUpdateOperationsInput | string
@@ -925,6 +951,7 @@ export type MarkUncheckedUpdateManyWithoutTenantInput = {
   assessmentId?: Prisma.StringFieldUpdateOperationsInput | string
   enrollmentId?: Prisma.StringFieldUpdateOperationsInput | string
   score?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  competencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumMarkStatusFieldUpdateOperationsInput | $Enums.MarkStatus
   version?: Prisma.IntFieldUpdateOperationsInput | number
   updatedBy?: Prisma.StringFieldUpdateOperationsInput | string
@@ -936,6 +963,7 @@ export type MarkCreateManySectionInput = {
   assessmentId: string
   enrollmentId: string
   score?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  competencyCode?: string | null
   status?: $Enums.MarkStatus
   version?: number
   updatedBy: string
@@ -945,6 +973,7 @@ export type MarkCreateManySectionInput = {
 export type MarkUpdateWithoutSectionInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   score?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  competencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumMarkStatusFieldUpdateOperationsInput | $Enums.MarkStatus
   version?: Prisma.IntFieldUpdateOperationsInput | number
   updatedBy?: Prisma.StringFieldUpdateOperationsInput | string
@@ -959,6 +988,7 @@ export type MarkUncheckedUpdateWithoutSectionInput = {
   assessmentId?: Prisma.StringFieldUpdateOperationsInput | string
   enrollmentId?: Prisma.StringFieldUpdateOperationsInput | string
   score?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  competencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumMarkStatusFieldUpdateOperationsInput | $Enums.MarkStatus
   version?: Prisma.IntFieldUpdateOperationsInput | number
   updatedBy?: Prisma.StringFieldUpdateOperationsInput | string
@@ -970,6 +1000,7 @@ export type MarkUncheckedUpdateManyWithoutSectionInput = {
   assessmentId?: Prisma.StringFieldUpdateOperationsInput | string
   enrollmentId?: Prisma.StringFieldUpdateOperationsInput | string
   score?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  competencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumMarkStatusFieldUpdateOperationsInput | $Enums.MarkStatus
   version?: Prisma.IntFieldUpdateOperationsInput | number
   updatedBy?: Prisma.StringFieldUpdateOperationsInput | string
@@ -981,6 +1012,7 @@ export type MarkCreateManyEnrollmentInput = {
   sectionId?: string | null
   assessmentId: string
   score?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  competencyCode?: string | null
   status?: $Enums.MarkStatus
   version?: number
   updatedBy: string
@@ -990,6 +1022,7 @@ export type MarkCreateManyEnrollmentInput = {
 export type MarkUpdateWithoutEnrollmentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   score?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  competencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumMarkStatusFieldUpdateOperationsInput | $Enums.MarkStatus
   version?: Prisma.IntFieldUpdateOperationsInput | number
   updatedBy?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1004,6 +1037,7 @@ export type MarkUncheckedUpdateWithoutEnrollmentInput = {
   sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assessmentId?: Prisma.StringFieldUpdateOperationsInput | string
   score?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  competencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumMarkStatusFieldUpdateOperationsInput | $Enums.MarkStatus
   version?: Prisma.IntFieldUpdateOperationsInput | number
   updatedBy?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1015,6 +1049,7 @@ export type MarkUncheckedUpdateManyWithoutEnrollmentInput = {
   sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assessmentId?: Prisma.StringFieldUpdateOperationsInput | string
   score?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  competencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumMarkStatusFieldUpdateOperationsInput | $Enums.MarkStatus
   version?: Prisma.IntFieldUpdateOperationsInput | number
   updatedBy?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1026,6 +1061,7 @@ export type MarkCreateManyAssessmentInput = {
   sectionId?: string | null
   enrollmentId: string
   score?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  competencyCode?: string | null
   status?: $Enums.MarkStatus
   version?: number
   updatedBy: string
@@ -1035,6 +1071,7 @@ export type MarkCreateManyAssessmentInput = {
 export type MarkUpdateWithoutAssessmentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   score?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  competencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumMarkStatusFieldUpdateOperationsInput | $Enums.MarkStatus
   version?: Prisma.IntFieldUpdateOperationsInput | number
   updatedBy?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1049,6 +1086,7 @@ export type MarkUncheckedUpdateWithoutAssessmentInput = {
   sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   enrollmentId?: Prisma.StringFieldUpdateOperationsInput | string
   score?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  competencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumMarkStatusFieldUpdateOperationsInput | $Enums.MarkStatus
   version?: Prisma.IntFieldUpdateOperationsInput | number
   updatedBy?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1060,6 +1098,7 @@ export type MarkUncheckedUpdateManyWithoutAssessmentInput = {
   sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   enrollmentId?: Prisma.StringFieldUpdateOperationsInput | string
   score?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  competencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumMarkStatusFieldUpdateOperationsInput | $Enums.MarkStatus
   version?: Prisma.IntFieldUpdateOperationsInput | number
   updatedBy?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1075,6 +1114,7 @@ export type MarkSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   assessmentId?: boolean
   enrollmentId?: boolean
   score?: boolean
+  competencyCode?: boolean
   status?: boolean
   version?: boolean
   updatedBy?: boolean
@@ -1092,6 +1132,7 @@ export type MarkSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   assessmentId?: boolean
   enrollmentId?: boolean
   score?: boolean
+  competencyCode?: boolean
   status?: boolean
   version?: boolean
   updatedBy?: boolean
@@ -1109,6 +1150,7 @@ export type MarkSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   assessmentId?: boolean
   enrollmentId?: boolean
   score?: boolean
+  competencyCode?: boolean
   status?: boolean
   version?: boolean
   updatedBy?: boolean
@@ -1126,13 +1168,14 @@ export type MarkSelectScalar = {
   assessmentId?: boolean
   enrollmentId?: boolean
   score?: boolean
+  competencyCode?: boolean
   status?: boolean
   version?: boolean
   updatedBy?: boolean
   updatedAt?: boolean
 }
 
-export type MarkOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "sectionId" | "assessmentId" | "enrollmentId" | "score" | "status" | "version" | "updatedBy" | "updatedAt", ExtArgs["result"]["mark"]>
+export type MarkOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "sectionId" | "assessmentId" | "enrollmentId" | "score" | "competencyCode" | "status" | "version" | "updatedBy" | "updatedAt", ExtArgs["result"]["mark"]>
 export type MarkInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   section?: boolean | Prisma.Mark$sectionArgs<ExtArgs>
@@ -1167,6 +1210,7 @@ export type $MarkPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     assessmentId: string
     enrollmentId: string
     score: runtime.Decimal | null
+    competencyCode: string | null
     status: $Enums.MarkStatus
     version: number
     updatedBy: string
@@ -1604,6 +1648,7 @@ export interface MarkFieldRefs {
   readonly assessmentId: Prisma.FieldRef<"Mark", 'String'>
   readonly enrollmentId: Prisma.FieldRef<"Mark", 'String'>
   readonly score: Prisma.FieldRef<"Mark", 'Decimal'>
+  readonly competencyCode: Prisma.FieldRef<"Mark", 'String'>
   readonly status: Prisma.FieldRef<"Mark", 'MarkStatus'>
   readonly version: Prisma.FieldRef<"Mark", 'Int'>
   readonly updatedBy: Prisma.FieldRef<"Mark", 'String'>

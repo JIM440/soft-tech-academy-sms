@@ -5,8 +5,8 @@ import { z } from "zod";
 import { PlatformAuthService } from "./platform-auth.service.js";
 import { PlatformJwtGuard, type PlatformRequest } from "./platform-auth.guard.js";
 
-const signInSchema = z.object({ email: z.string().trim().email().max(254), password: z.string().min(1).max(200), code: z.string().regex(/^\d{6}$/).optional() });
-const setupSchema = z.object({ email: z.string().trim().email().max(254), password: z.string().min(1).max(200) });
+const signInSchema = z.object({ email: z.string().trim().email().max(254), password: z.string().min(1).max(200), code: z.string().regex(/^(?:\d{6}|\d{6}-?\d{6})$/).optional() });
+const setupSchema = z.object({ email: z.string().trim().email().max(254), password: z.string().min(1).max(200), secret: z.string().regex(/^[A-Z2-7]{32}$/i).optional(), code: z.string().regex(/^\d{6}$/).optional() });
 const acceptInviteSchema = z.object({ token: z.string().min(32).max(128), password: z.string().min(16).max(200) });
 
 @ApiTags("platform-auth")

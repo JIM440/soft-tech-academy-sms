@@ -33,6 +33,10 @@ function validTotp(secret: string, code: string) {
   return [-30_000, 0, 30_000].some((offset) => currentTotp(secret, now + offset) === code);
 }
 
+function recoveryCodeHash(code: string) {
+  return createHash("sha256").update(code.replaceAll("-", "").toUpperCase()).digest("hex");
+}
+
 function encryptionKey() {
   const secret = process.env.JWT_ACCESS_SECRET;
   if (!secret || secret.length < 32) throw new Error("JWT_ACCESS_SECRET must be configured before platform MFA is used.");
@@ -67,16 +71,27 @@ export class PlatformAuthService {
     return identity;
   }
 
-  async setupMfa(input: { email: string; password: string }) {
+  async setupMfa(input: { email: string; password: string; secret?: string | undefined; code?: string | undefined }) {
     const identity = await this.verifiedIdentity(input.email, input.password);
     if (identity.mfaSecretEncrypted) throw new ConflictException({ code: "MFA_ALREADY_ENROLLED", message: "An authenticator is already enrolled for this account." });
+    if (input.secret) {
+      if (!/^[A-Z2-7]{32}$/i.test(input.secret) || !input.code || !validTotp(input.secret, input.code)) {
+        throw new UnauthorizedException({ code: "MFA_INVALID", message: "Enter the current six-digit code from the authenticator app to finish setup." });
+      }
+      const recoveryCodes = Array.from({ length: 10 }, () => {
+        const value = String(randomBytes(5).readUIntBE(0, 5) % 1_000_000_000_000).padStart(12, "0");
+        return `${value.slice(0, 6)}-${value.slice(6)}`;
+      });
+      const recoveryCodeHashes = recoveryCodes.map(recoveryCodeHash);
+      const enrolled = await this.prisma.platformIdentity.updateMany({ where: { id: identity.id, mfaSecretEncrypted: null }, data: { mfaSecretEncrypted: encryptSecret(input.secret), mfaRecoveryCodeHashes: recoveryCodeHashes, mfaRequired: true } });
+      if (enrolled.count !== 1) throw new ConflictException({ code: "MFA_ALREADY_ENROLLED", message: "An authenticator is already enrolled for this account." });
+      await this.prisma.platformAuditEvent.create({ data: { actorId: identity.id, action: "PLATFORM_MFA_ENROLLED", targetType: "PlatformIdentity", targetId: identity.id } });
+      return { enrolled: true, recoveryCodes };
+    }
     const secret = encodeBase32(randomBytes(20));
     const issuer = "SoftTech Platform";
     const label = encodeURIComponent(`${issuer}:${identity.email}`);
     const otpauthUri = `otpauth://totp/${label}?secret=${secret}&issuer=${encodeURIComponent(issuer)}&algorithm=SHA1&digits=6&period=30`;
-    const enrolled = await this.prisma.platformIdentity.updateMany({ where: { id: identity.id, mfaSecretEncrypted: null }, data: { mfaSecretEncrypted: encryptSecret(secret), mfaRequired: true } });
-    if (enrolled.count !== 1) throw new ConflictException({ code: "MFA_ALREADY_ENROLLED", message: "An authenticator is already enrolled for this account." });
-    await this.prisma.platformAuditEvent.create({ data: { actorId: identity.id, action: "PLATFORM_MFA_ENROLLED", targetType: "PlatformIdentity", targetId: identity.id } });
     return { secret, otpauthUri, account: { email: identity.email, fullName: identity.fullName } };
   }
 
@@ -106,7 +121,16 @@ export class PlatformAuthService {
       if (!identity.mfaSecretEncrypted) throw new ConflictException({ code: "MFA_SETUP_REQUIRED", message: "Set up an authenticator to finish platform sign-in." });
       let secret = "";
       try { secret = decryptSecret(identity.mfaSecretEncrypted); } catch { throw new UnauthorizedException({ code: "MFA_UNAVAILABLE", message: "The account authenticator could not be read. Contact a platform administrator." }); }
-      if (!input.code || !validTotp(secret, input.code)) throw new UnauthorizedException({ code: "MFA_INVALID", message: "Enter the current six-digit authenticator code." });
+      if (!input.code || !validTotp(secret, input.code)) {
+        const suppliedHash = input.code ? recoveryCodeHash(input.code) : "";
+        const hashes = identity.mfaRecoveryCodeHashes ?? [];
+        if (!suppliedHash || !hashes.includes(suppliedHash)) throw new UnauthorizedException({ code: "MFA_INVALID", message: "Enter the current authenticator code or an unused recovery code." });
+        await this.prisma.$transaction(async (tx) => {
+          const consumed = await tx.platformIdentity.updateMany({ where: { id: identity.id, active: true, mfaRecoveryCodeHashes: { has: suppliedHash } }, data: { mfaRecoveryCodeHashes: { set: hashes.filter((hash) => hash !== suppliedHash) } } });
+          if (consumed.count !== 1) throw new UnauthorizedException({ code: "MFA_INVALID", message: "That recovery code has already been used. Enter another code." });
+          await tx.platformAuditEvent.create({ data: { actorId: identity.id, action: "PLATFORM_MFA_RECOVERY_CODE_USED", targetType: "PlatformIdentity", targetId: identity.id } });
+        });
+      }
     }
     const session = await this.prisma.platformAuthSession.create({ data: { identityId: identity.id, expiresAt: new Date(Date.now() + SESSION_HOURS * 3_600_000) } });
     const accessToken = await this.jwt.signAsync({ sub: identity.email, sid: session.id, identityId: identity.id, aud: "platform" }, { expiresIn: SESSION_HOURS * 60 * 60 });

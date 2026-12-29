@@ -8,6 +8,7 @@ export const institutionSearchSchema = z.object({
   slug: z.string().trim().max(80).optional(),
   town: z.string().trim().max(80).optional(),
   region: z.string().trim().max(80).optional(),
+  division: z.string().trim().max(80).optional(),
   page: z.coerce.number().int().min(1).max(100_000).default(1),
   pageSize: z.coerce.number().int().min(1).max(30).default(12),
 });
@@ -41,6 +42,7 @@ export const markValueSchema = z.object({
   assessmentId: z.string().uuid(),
   enrollmentId: z.string().uuid(),
   score: z.number().min(0).max(100).nullable(),
+  competencyCode: z.string().trim().min(1).max(24).nullable().optional(),
   status: z.enum(["SCORED", "ABSENT", "EXEMPT", "MISSING"]),
   expectedVersion: z.number().int().nonnegative(),
 });

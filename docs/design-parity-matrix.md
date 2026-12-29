@@ -1,12 +1,12 @@
-# SoftTech Academy UI parity notes
+# Visual and interaction review status
 
-The supplied HTML/CSS is treated as the visual source. Its prototype behaviors and old business rules are not used as production logic.
+This file records what exists in the current clients and what still needs a human browser/device review. Old prototype screenshots referenced by earlier versions of this matrix are not part of this workspace and are not treated as current acceptance evidence.
 
-| Screen | Reference | Implemented | Verification |
-| --- | --- | --- | --- |
-| Marketing homepage | `reference/screenshots/homepage-earlier.png` and Section 4.5C | SoftTech identity, forest-green palette, original hero image, offer/demo actions, responsive feature and sample-institution sections | Browser review at 1280 × 720, English, 100% zoom; HTTP 200 |
-| Institution entry and finder | `reference/finder-open.html` and `demo-styles.css` | Equal desktop columns, campus image, selected language control, finder dialog, region/town filters, fictional school crests, server pagination, mobile bottom sheet | Browser review at 1280 × 720 and 390 × 844, English, 100% zoom; pagination and region filter exercised |
-| Selected institution sign-in | `reference/sign-in-selected.html` and Section 4.5A | Resolved school identity card, locale selector, credentials, demo action, responsive stacked layout | Browser review at 1280 × 720 and 390 × 844; demo login returned to workspace |
-| School overview | `reference/screenshots/preview-overview-en.jpg` and Section 4.5D | White school sidebar, crest and tenant identity, green welcome panel, compact KPI cards, academic activity and quick task surfaces; absent records display as zero or unavailable | Visual shell reviewed at 1280 × 720, 390 × 844, and 320 × 800. The actual student, marks, results, and report workflows are still not implemented; unbuilt navigation stays disabled. |
+| Surface | Current implementation | Verification still needed |
+| --- | --- | --- |
+| Public marketing and institution finder | Bilingual marketing routes, CMS-backed published content, institution discovery, responsive navigation and sign-in entry in `apps/school` | Browser review at desktop, 390px, and 320px; keyboard, screen-reader, zoom, finder dialog, and error-state review |
+| School workspace | Tenant-aware role panels, loading/empty/error states, imports, academic workflows, results, reports, fees, documents, exports, and IndexedDB mark drafts | Complete browser workflow and role matrix; responsive reflow and accessibility review |
+| Platform admin | Separate operator sign-in, MFA/recovery, institution/commercial operations, audit, CMS preview, and revision restore | Browser workflow/role matrix; verify approval separation, MFA recovery, and narrow viewport behavior |
+| Native mobile | Role-aware Expo app, SQLCipher draft database, SecureStore session, refresh/sync/retry states | Android/iOS build, 20-day refresh and process-restart behavior, offline conflicts, safe areas, accessibility, and draft migration on devices |
 
-Responsive CSS includes the 760px sign-in/finder breakpoint and reduced-motion handling. A separate 320px and zoom/text-scaling pass remains to be done.
+Current automated verification and production blockers are maintained in [feature-audit.md](feature-audit.md) and [production-readiness-checklist.md](production-readiness-checklist.md).

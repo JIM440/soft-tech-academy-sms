@@ -4,7 +4,7 @@ These accounts are seeded by `pnpm db:seed` only when `SEED_SAMPLE_DATA=true` an
 
 ## School workspace
 
-- Sign in: `http://localhost:3001/s/mount-horizon-college/sign-in`
+- Sign in: `http://localhost:3000/s/mount-horizon-college/sign-in`
 - Institution: Mount Horizon College (`mount-horizon-college`)
 - Shared demo password: `SoftTechDemo2026!`
 
@@ -17,7 +17,7 @@ These accounts are seeded by `pnpm db:seed` only when `SEED_SAMPLE_DATA=true` an
 | Bursar | `bursar@softtech.local` |
 | Parent | `parent@softtech.local` |
 
-The demo tenant has fictional students, classes, assignments, marks, and one published report linked to the parent account. Riverstone Academy, Greenfield Bilingual School, and Pinecrest Learning Centre are also seeded as institution directory entries.
+The demo tenant has fictional learners and staff, class and subject assignments, a mix of completed and missing marks, one published report linked to the parent account, fee accounts with paid and outstanding balances, and school requests in open, in-review, and resolved states. The names are fictional and reflect a typical Cameroonian school community. Riverstone Academy, Greenfield Bilingual School, and Pinecrest Learning Centre are also seeded as institution directory entries.
 
 Each of the other three listed demo schools has a school administrator account:
 
@@ -37,7 +37,7 @@ There is deliberately no shared platform-admin password. Create a local administ
 pnpm --filter @academy/api admin:bootstrap
 ```
 
-Open `http://localhost:3002/` and follow the first-use authenticator setup. Keep platform-admin credentials separate from school demo accounts.
+Open `http://localhost:3001/` and follow the first-use authenticator setup. Keep platform-admin credentials separate from school demo accounts.
 
 ## Scope
 

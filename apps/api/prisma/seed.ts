@@ -33,12 +33,12 @@ try {
   const demoTenantId = fixtures[0]!.id;
   const demoPasswordHash = await argon2.hash("SoftTechDemo2026!");
   const demoMembers = [
-    { id: "30000000-0000-4000-8000-000000000001", email: "administrator@softtech.local", fullName: "School Administrator", role: "SCHOOL_ADMIN" as const },
-    { id: "30000000-0000-4000-8000-000000000002", email: "principal@softtech.local", fullName: "Academic Principal", role: "PRINCIPAL" as const },
-    { id: "30000000-0000-4000-8000-000000000003", email: "exams@softtech.local", fullName: "Examination Officer", role: "EXAM_OFFICER" as const },
-    { id: "30000000-0000-4000-8000-000000000004", email: "teacher@softtech.local", fullName: "Class Teacher", role: "TEACHER" as const },
-    { id: "30000000-0000-4000-8000-000000000005", email: "bursar@softtech.local", fullName: "Finance Officer", role: "BURSAR" as const },
-    { id: "30000000-0000-4000-8000-000000000006", email: "parent@softtech.local", fullName: "Aline Manga's Parent", role: "PARENT" as const },
+    { id: "30000000-0000-4000-8000-000000000001", email: "administrator@softtech.local", fullName: "Miriam Tchoumi", role: "SCHOOL_ADMIN" as const },
+    { id: "30000000-0000-4000-8000-000000000002", email: "principal@softtech.local", fullName: "Peter Mvondo", role: "PRINCIPAL" as const },
+    { id: "30000000-0000-4000-8000-000000000003", email: "exams@softtech.local", fullName: "Grace Nkem", role: "EXAM_OFFICER" as const },
+    { id: "30000000-0000-4000-8000-000000000004", email: "teacher@softtech.local", fullName: "Samuel Fongang", role: "TEACHER" as const },
+    { id: "30000000-0000-4000-8000-000000000005", email: "bursar@softtech.local", fullName: "Carine Mbarga", role: "BURSAR" as const },
+    { id: "30000000-0000-4000-8000-000000000006", email: "parent@softtech.local", fullName: "Jean Manga", role: "PARENT" as const },
   ];
   const schoolAdmins = [
     { tenantId: fixtures[1]!.id, id: "30000000-0000-4000-8000-000000000007", email: "riverstone-admin@softtech.local", fullName: "Riverstone Administrator" },
@@ -76,6 +76,7 @@ try {
     await tx.academicSection.upsert({ where: { id: sectionId }, create: { id: sectionId, tenantId: demoTenantId, name: "Anglophone Secondary", educationLevel: "SECONDARY", subsystem: "ANGLOPHONE", defaultDocumentLanguage: "en", configurationReviewed: true }, update: { name: "Anglophone Secondary", state: "ACTIVE", configurationReviewed: true } });
     await tx.academicYear.upsert({ where: { id: yearId }, create: { id: yearId, tenantId: demoTenantId, sectionId, name: "2026/2027", startsOn: new Date("2026-09-01T00:00:00.000Z"), endsOn: new Date("2027-07-31T00:00:00.000Z"), active: true }, update: { sectionId, active: true } });
     for (const item of classes) await tx.schoolClass.upsert({ where: { id: item.id }, create: { ...item, tenantId: demoTenantId, sectionId }, update: { name: item.name, level: item.level, sectionId, active: true, position: item.position } });
+    await tx.schoolClass.update({ where: { id: classes[0]!.id }, data: { classTeacherId: demoMembers[3]!.id } });
     await tx.academicPeriod.upsert({ where: { id: termId }, create: { id: termId, tenantId: demoTenantId, sectionId, academicYearId: yearId, name: "Term 1", kind: "TERM", position: 1 }, update: { sectionId, name: "Term 1", kind: "TERM", position: 1 } });
     for (const item of subjects) await tx.subject.upsert({ where: { id: item.id }, create: { ...item, tenantId: demoTenantId, sectionId }, update: { code: item.code, name: item.name, sectionId, active: true } });
 
@@ -104,7 +105,17 @@ try {
       const enrollmentId = `46000000-0000-4000-8000-${String(1 + learners.indexOf(item)).padStart(12, "0")}`;
       enrollmentByStudent.set(item.id, enrollmentId);
       await tx.enrollment.upsert({ where: { id: enrollmentId }, create: { id: enrollmentId, tenantId: demoTenantId, sectionId, studentId: item.id, academicYearId: yearId, classId: item.classId, status: "ACTIVE" }, update: { sectionId, classId: item.classId, status: "ACTIVE" } });
+      const feeAccountId = `4a000000-0000-4000-8000-${String(1 + learners.indexOf(item)).padStart(12, "0")}`;
+      await tx.feeAccount.upsert({ where: { tenantId_studentId_academicYearId: { tenantId: demoTenantId, studentId: item.id, academicYearId: yearId } }, create: { id: feeAccountId, tenantId: demoTenantId, studentId: item.id, academicYearId: yearId, amountDue: 450000, currency: "XAF" }, update: { amountDue: 450000, currency: "XAF" } });
+      const paid = [300000, 450000, 150000, 250000, 450000, 0][learners.indexOf(item)]!;
+      if (paid > 0) await tx.feePayment.upsert({ where: { tenantId_id: { tenantId: demoTenantId, id: `4b000000-0000-4000-8000-${String(1 + learners.indexOf(item)).padStart(12, "0")}` } }, create: { id: `4b000000-0000-4000-8000-${String(1 + learners.indexOf(item)).padStart(12, "0")}`, tenantId: demoTenantId, accountId: feeAccountId, amount: paid, payerName: `${item.familyName} household`, method: learners.indexOf(item) % 2 ? "MOBILE_MONEY" : "BANK_TRANSFER", reference: `MH-T1-${String(2601 + learners.indexOf(item))}`, recordedBy: demoMembers[4]!.id }, update: { accountId: feeAccountId, amount: paid, payerName: `${item.familyName} household`, method: learners.indexOf(item) % 2 ? "MOBILE_MONEY" : "BANK_TRANSFER", reference: `MH-T1-${String(2601 + learners.indexOf(item))}`, recordedBy: demoMembers[4]!.id, status: "POSTED" } });
     }
+    const requests = [
+      { id: "4c000000-0000-4000-8000-000000000001", title: "Repair projector in Form 4B classroom", description: "Projector powers on but does not display an image. Needed for lessons this week.", status: "OPEN" as const },
+      { id: "4c000000-0000-4000-8000-000000000002", title: "Request additional science laboratory materials", description: "Please review the attached term requirements for practical Biology and Chemistry lessons.", status: "IN_REVIEW" as const },
+      { id: "4c000000-0000-4000-8000-000000000003", title: "Replace damaged library shelves", description: "Two shelves need repair before new textbooks are distributed.", status: "RESOLVED" as const },
+    ];
+    for (const item of requests) await tx.schoolRequest.upsert({ where: { tenantId_id: { tenantId: demoTenantId, id: item.id } }, create: { ...item, tenantId: demoTenantId, createdBy: demoMembers[0]!.id, ...(item.status !== "OPEN" ? { updatedBy: demoMembers[0]!.id } : {}) }, update: { title: item.title, description: item.description, status: item.status, ...(item.status !== "OPEN" ? { updatedBy: demoMembers[0]!.id } : {}) } });
     const assessments = offerings.map((item, index) => ({ id: `47000000-0000-4000-8000-${String(index + 1).padStart(12, "0")}`, sectionId, offeringId: item.id, name: "Continuous assessment 1" }));
     for (const item of assessments) await tx.assessment.upsert({ where: { id: item.id }, create: { id: item.id, tenantId: demoTenantId, sectionId, periodId: termId, offeringId: item.offeringId, name: item.name, maxMark: 20, position: 1 }, update: { sectionId, periodId: termId, offeringId: item.offeringId, name: item.name, maxMark: 20 } });
     for (let index = 0; index < learners.length; index += 1) {

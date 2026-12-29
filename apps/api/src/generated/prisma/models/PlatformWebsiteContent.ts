@@ -256,6 +256,7 @@ export type PlatformWebsiteContentWhereInput = {
   updatedById?: Prisma.UuidFilter<"PlatformWebsiteContent"> | string
   createdAt?: Prisma.DateTimeFilter<"PlatformWebsiteContent"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PlatformWebsiteContent"> | Date | string
+  revisions?: Prisma.PlatformWebsiteContentRevisionListRelationFilter
 }
 
 export type PlatformWebsiteContentOrderByWithRelationInput = {
@@ -269,6 +270,7 @@ export type PlatformWebsiteContentOrderByWithRelationInput = {
   updatedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  revisions?: Prisma.PlatformWebsiteContentRevisionOrderByRelationAggregateInput
 }
 
 export type PlatformWebsiteContentWhereUniqueInput = Prisma.AtLeast<{
@@ -286,6 +288,7 @@ export type PlatformWebsiteContentWhereUniqueInput = Prisma.AtLeast<{
   updatedById?: Prisma.UuidFilter<"PlatformWebsiteContent"> | string
   createdAt?: Prisma.DateTimeFilter<"PlatformWebsiteContent"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PlatformWebsiteContent"> | Date | string
+  revisions?: Prisma.PlatformWebsiteContentRevisionListRelationFilter
 }, "id" | "type_slug">
 
 export type PlatformWebsiteContentOrderByWithAggregationInput = {
@@ -333,6 +336,7 @@ export type PlatformWebsiteContentCreateInput = {
   updatedById: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  revisions?: Prisma.PlatformWebsiteContentRevisionCreateNestedManyWithoutContentInput
 }
 
 export type PlatformWebsiteContentUncheckedCreateInput = {
@@ -346,6 +350,7 @@ export type PlatformWebsiteContentUncheckedCreateInput = {
   updatedById: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  revisions?: Prisma.PlatformWebsiteContentRevisionUncheckedCreateNestedManyWithoutContentInput
 }
 
 export type PlatformWebsiteContentUpdateInput = {
@@ -359,6 +364,7 @@ export type PlatformWebsiteContentUpdateInput = {
   updatedById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  revisions?: Prisma.PlatformWebsiteContentRevisionUpdateManyWithoutContentNestedInput
 }
 
 export type PlatformWebsiteContentUncheckedUpdateInput = {
@@ -372,6 +378,7 @@ export type PlatformWebsiteContentUncheckedUpdateInput = {
   updatedById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  revisions?: Prisma.PlatformWebsiteContentRevisionUncheckedUpdateManyWithoutContentNestedInput
 }
 
 export type PlatformWebsiteContentCreateManyInput = {
@@ -465,6 +472,11 @@ export type PlatformWebsiteContentSumOrderByAggregateInput = {
   version?: Prisma.SortOrder
 }
 
+export type PlatformWebsiteContentScalarRelationFilter = {
+  is?: Prisma.PlatformWebsiteContentWhereInput
+  isNot?: Prisma.PlatformWebsiteContentWhereInput
+}
+
 export type EnumWebsiteContentTypeFieldUpdateOperationsInput = {
   set?: $Enums.WebsiteContentType
 }
@@ -473,6 +485,117 @@ export type EnumWebsiteContentStatusFieldUpdateOperationsInput = {
   set?: $Enums.WebsiteContentStatus
 }
 
+export type PlatformWebsiteContentCreateNestedOneWithoutRevisionsInput = {
+  create?: Prisma.XOR<Prisma.PlatformWebsiteContentCreateWithoutRevisionsInput, Prisma.PlatformWebsiteContentUncheckedCreateWithoutRevisionsInput>
+  connectOrCreate?: Prisma.PlatformWebsiteContentCreateOrConnectWithoutRevisionsInput
+  connect?: Prisma.PlatformWebsiteContentWhereUniqueInput
+}
+
+export type PlatformWebsiteContentUpdateOneRequiredWithoutRevisionsNestedInput = {
+  create?: Prisma.XOR<Prisma.PlatformWebsiteContentCreateWithoutRevisionsInput, Prisma.PlatformWebsiteContentUncheckedCreateWithoutRevisionsInput>
+  connectOrCreate?: Prisma.PlatformWebsiteContentCreateOrConnectWithoutRevisionsInput
+  upsert?: Prisma.PlatformWebsiteContentUpsertWithoutRevisionsInput
+  connect?: Prisma.PlatformWebsiteContentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PlatformWebsiteContentUpdateToOneWithWhereWithoutRevisionsInput, Prisma.PlatformWebsiteContentUpdateWithoutRevisionsInput>, Prisma.PlatformWebsiteContentUncheckedUpdateWithoutRevisionsInput>
+}
+
+export type PlatformWebsiteContentCreateWithoutRevisionsInput = {
+  id?: string
+  type: $Enums.WebsiteContentType
+  slug: string
+  status?: $Enums.WebsiteContentStatus
+  position?: number
+  payload: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  version?: number
+  updatedById: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type PlatformWebsiteContentUncheckedCreateWithoutRevisionsInput = {
+  id?: string
+  type: $Enums.WebsiteContentType
+  slug: string
+  status?: $Enums.WebsiteContentStatus
+  position?: number
+  payload: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  version?: number
+  updatedById: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type PlatformWebsiteContentCreateOrConnectWithoutRevisionsInput = {
+  where: Prisma.PlatformWebsiteContentWhereUniqueInput
+  create: Prisma.XOR<Prisma.PlatformWebsiteContentCreateWithoutRevisionsInput, Prisma.PlatformWebsiteContentUncheckedCreateWithoutRevisionsInput>
+}
+
+export type PlatformWebsiteContentUpsertWithoutRevisionsInput = {
+  update: Prisma.XOR<Prisma.PlatformWebsiteContentUpdateWithoutRevisionsInput, Prisma.PlatformWebsiteContentUncheckedUpdateWithoutRevisionsInput>
+  create: Prisma.XOR<Prisma.PlatformWebsiteContentCreateWithoutRevisionsInput, Prisma.PlatformWebsiteContentUncheckedCreateWithoutRevisionsInput>
+  where?: Prisma.PlatformWebsiteContentWhereInput
+}
+
+export type PlatformWebsiteContentUpdateToOneWithWhereWithoutRevisionsInput = {
+  where?: Prisma.PlatformWebsiteContentWhereInput
+  data: Prisma.XOR<Prisma.PlatformWebsiteContentUpdateWithoutRevisionsInput, Prisma.PlatformWebsiteContentUncheckedUpdateWithoutRevisionsInput>
+}
+
+export type PlatformWebsiteContentUpdateWithoutRevisionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumWebsiteContentTypeFieldUpdateOperationsInput | $Enums.WebsiteContentType
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumWebsiteContentStatusFieldUpdateOperationsInput | $Enums.WebsiteContentStatus
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  payload?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  updatedById?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type PlatformWebsiteContentUncheckedUpdateWithoutRevisionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumWebsiteContentTypeFieldUpdateOperationsInput | $Enums.WebsiteContentType
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumWebsiteContentStatusFieldUpdateOperationsInput | $Enums.WebsiteContentStatus
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  payload?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  updatedById?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+
+/**
+ * Count Type PlatformWebsiteContentCountOutputType
+ */
+
+export type PlatformWebsiteContentCountOutputType = {
+  revisions: number
+}
+
+export type PlatformWebsiteContentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  revisions?: boolean | PlatformWebsiteContentCountOutputTypeCountRevisionsArgs
+}
+
+/**
+ * PlatformWebsiteContentCountOutputType without action
+ */
+export type PlatformWebsiteContentCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PlatformWebsiteContentCountOutputType
+   */
+  select?: Prisma.PlatformWebsiteContentCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * PlatformWebsiteContentCountOutputType without action
+ */
+export type PlatformWebsiteContentCountOutputTypeCountRevisionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PlatformWebsiteContentRevisionWhereInput
+}
 
 
 export type PlatformWebsiteContentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -486,6 +609,8 @@ export type PlatformWebsiteContentSelect<ExtArgs extends runtime.Types.Extension
   updatedById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  revisions?: boolean | Prisma.PlatformWebsiteContent$revisionsArgs<ExtArgs>
+  _count?: boolean | Prisma.PlatformWebsiteContentCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["platformWebsiteContent"]>
 
 export type PlatformWebsiteContentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -528,10 +653,18 @@ export type PlatformWebsiteContentSelectScalar = {
 }
 
 export type PlatformWebsiteContentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "type" | "slug" | "status" | "position" | "payload" | "version" | "updatedById" | "createdAt" | "updatedAt", ExtArgs["result"]["platformWebsiteContent"]>
+export type PlatformWebsiteContentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  revisions?: boolean | Prisma.PlatformWebsiteContent$revisionsArgs<ExtArgs>
+  _count?: boolean | Prisma.PlatformWebsiteContentCountOutputTypeDefaultArgs<ExtArgs>
+}
+export type PlatformWebsiteContentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type PlatformWebsiteContentIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
 
 export type $PlatformWebsiteContentPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "PlatformWebsiteContent"
-  objects: {}
+  objects: {
+    revisions: Prisma.$PlatformWebsiteContentRevisionPayload<ExtArgs>[]
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     type: $Enums.WebsiteContentType
@@ -937,6 +1070,7 @@ readonly fields: PlatformWebsiteContentFieldRefs;
  */
 export interface Prisma__PlatformWebsiteContentClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  revisions<T extends Prisma.PlatformWebsiteContent$revisionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PlatformWebsiteContent$revisionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlatformWebsiteContentRevisionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -993,6 +1127,10 @@ export type PlatformWebsiteContentFindUniqueArgs<ExtArgs extends runtime.Types.E
    */
   omit?: Prisma.PlatformWebsiteContentOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PlatformWebsiteContentInclude<ExtArgs> | null
+  /**
    * Filter, which PlatformWebsiteContent to fetch.
    */
   where: Prisma.PlatformWebsiteContentWhereUniqueInput
@@ -1011,6 +1149,10 @@ export type PlatformWebsiteContentFindUniqueOrThrowArgs<ExtArgs extends runtime.
    */
   omit?: Prisma.PlatformWebsiteContentOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PlatformWebsiteContentInclude<ExtArgs> | null
+  /**
    * Filter, which PlatformWebsiteContent to fetch.
    */
   where: Prisma.PlatformWebsiteContentWhereUniqueInput
@@ -1028,6 +1170,10 @@ export type PlatformWebsiteContentFindFirstArgs<ExtArgs extends runtime.Types.Ex
    * Omit specific fields from the PlatformWebsiteContent
    */
   omit?: Prisma.PlatformWebsiteContentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PlatformWebsiteContentInclude<ExtArgs> | null
   /**
    * Filter, which PlatformWebsiteContent to fetch.
    */
@@ -1077,6 +1223,10 @@ export type PlatformWebsiteContentFindFirstOrThrowArgs<ExtArgs extends runtime.T
    */
   omit?: Prisma.PlatformWebsiteContentOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PlatformWebsiteContentInclude<ExtArgs> | null
+  /**
    * Filter, which PlatformWebsiteContent to fetch.
    */
   where?: Prisma.PlatformWebsiteContentWhereInput
@@ -1124,6 +1274,10 @@ export type PlatformWebsiteContentFindManyArgs<ExtArgs extends runtime.Types.Ext
    * Omit specific fields from the PlatformWebsiteContent
    */
   omit?: Prisma.PlatformWebsiteContentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PlatformWebsiteContentInclude<ExtArgs> | null
   /**
    * Filter, which PlatformWebsiteContents to fetch.
    */
@@ -1173,6 +1327,10 @@ export type PlatformWebsiteContentCreateArgs<ExtArgs extends runtime.Types.Exten
    */
   omit?: Prisma.PlatformWebsiteContentOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PlatformWebsiteContentInclude<ExtArgs> | null
+  /**
    * The data needed to create a PlatformWebsiteContent.
    */
   data: Prisma.XOR<Prisma.PlatformWebsiteContentCreateInput, Prisma.PlatformWebsiteContentUncheckedCreateInput>
@@ -1220,6 +1378,10 @@ export type PlatformWebsiteContentUpdateArgs<ExtArgs extends runtime.Types.Exten
    * Omit specific fields from the PlatformWebsiteContent
    */
   omit?: Prisma.PlatformWebsiteContentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PlatformWebsiteContentInclude<ExtArgs> | null
   /**
    * The data needed to update a PlatformWebsiteContent.
    */
@@ -1287,6 +1449,10 @@ export type PlatformWebsiteContentUpsertArgs<ExtArgs extends runtime.Types.Exten
    */
   omit?: Prisma.PlatformWebsiteContentOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PlatformWebsiteContentInclude<ExtArgs> | null
+  /**
    * The filter to search for the PlatformWebsiteContent to update in case it exists.
    */
   where: Prisma.PlatformWebsiteContentWhereUniqueInput
@@ -1313,6 +1479,10 @@ export type PlatformWebsiteContentDeleteArgs<ExtArgs extends runtime.Types.Exten
    */
   omit?: Prisma.PlatformWebsiteContentOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PlatformWebsiteContentInclude<ExtArgs> | null
+  /**
    * Filter which PlatformWebsiteContent to delete.
    */
   where: Prisma.PlatformWebsiteContentWhereUniqueInput
@@ -1333,6 +1503,30 @@ export type PlatformWebsiteContentDeleteManyArgs<ExtArgs extends runtime.Types.E
 }
 
 /**
+ * PlatformWebsiteContent.revisions
+ */
+export type PlatformWebsiteContent$revisionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PlatformWebsiteContentRevision
+   */
+  select?: Prisma.PlatformWebsiteContentRevisionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PlatformWebsiteContentRevision
+   */
+  omit?: Prisma.PlatformWebsiteContentRevisionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PlatformWebsiteContentRevisionInclude<ExtArgs> | null
+  where?: Prisma.PlatformWebsiteContentRevisionWhereInput
+  orderBy?: Prisma.PlatformWebsiteContentRevisionOrderByWithRelationInput | Prisma.PlatformWebsiteContentRevisionOrderByWithRelationInput[]
+  cursor?: Prisma.PlatformWebsiteContentRevisionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PlatformWebsiteContentRevisionScalarFieldEnum | Prisma.PlatformWebsiteContentRevisionScalarFieldEnum[]
+}
+
+/**
  * PlatformWebsiteContent without action
  */
 export type PlatformWebsiteContentDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1344,4 +1538,8 @@ export type PlatformWebsiteContentDefaultArgs<ExtArgs extends runtime.Types.Exte
    * Omit specific fields from the PlatformWebsiteContent
    */
   omit?: Prisma.PlatformWebsiteContentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PlatformWebsiteContentInclude<ExtArgs> | null
 }

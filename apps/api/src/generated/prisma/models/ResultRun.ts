@@ -325,6 +325,8 @@ export type ResultRunWhereInput = {
   period?: Prisma.XOR<Prisma.AcademicPeriodScalarRelationFilter, Prisma.AcademicPeriodWhereInput>
   schoolClass?: Prisma.XOR<Prisma.SchoolClassScalarRelationFilter, Prisma.SchoolClassWhereInput>
   snapshots?: Prisma.ResultSnapshotListRelationFilter
+  councilSessions?: Prisma.ClassCouncilSessionListRelationFilter
+  reportIssuances?: Prisma.ReportIssuanceListRelationFilter
 }
 
 export type ResultRunOrderByWithRelationInput = {
@@ -351,6 +353,8 @@ export type ResultRunOrderByWithRelationInput = {
   period?: Prisma.AcademicPeriodOrderByWithRelationInput
   schoolClass?: Prisma.SchoolClassOrderByWithRelationInput
   snapshots?: Prisma.ResultSnapshotOrderByRelationAggregateInput
+  councilSessions?: Prisma.ClassCouncilSessionOrderByRelationAggregateInput
+  reportIssuances?: Prisma.ReportIssuanceOrderByRelationAggregateInput
 }
 
 export type ResultRunWhereUniqueInput = Prisma.AtLeast<{
@@ -383,6 +387,8 @@ export type ResultRunWhereUniqueInput = Prisma.AtLeast<{
   period?: Prisma.XOR<Prisma.AcademicPeriodScalarRelationFilter, Prisma.AcademicPeriodWhereInput>
   schoolClass?: Prisma.XOR<Prisma.SchoolClassScalarRelationFilter, Prisma.SchoolClassWhereInput>
   snapshots?: Prisma.ResultSnapshotListRelationFilter
+  councilSessions?: Prisma.ClassCouncilSessionListRelationFilter
+  reportIssuances?: Prisma.ReportIssuanceListRelationFilter
 }, "id" | "tenantId_periodId_classId" | "tenantId_id" | "tenantId_sectionId_id">
 
 export type ResultRunOrderByWithAggregationInput = {
@@ -455,6 +461,8 @@ export type ResultRunCreateInput = {
   period: Prisma.AcademicPeriodCreateNestedOneWithoutResultRunsInput
   schoolClass: Prisma.SchoolClassCreateNestedOneWithoutResultRunsInput
   snapshots?: Prisma.ResultSnapshotCreateNestedManyWithoutResultRunInput
+  councilSessions?: Prisma.ClassCouncilSessionCreateNestedManyWithoutResultRunInput
+  reportIssuances?: Prisma.ReportIssuanceCreateNestedManyWithoutResultRunInput
 }
 
 export type ResultRunUncheckedCreateInput = {
@@ -477,6 +485,8 @@ export type ResultRunUncheckedCreateInput = {
   reopenedAt?: Date | string | null
   reopenReason?: string | null
   snapshots?: Prisma.ResultSnapshotUncheckedCreateNestedManyWithoutResultRunInput
+  councilSessions?: Prisma.ClassCouncilSessionUncheckedCreateNestedManyWithoutResultRunInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedCreateNestedManyWithoutResultRunInput
 }
 
 export type ResultRunUpdateInput = {
@@ -499,6 +509,8 @@ export type ResultRunUpdateInput = {
   period?: Prisma.AcademicPeriodUpdateOneRequiredWithoutResultRunsNestedInput
   schoolClass?: Prisma.SchoolClassUpdateOneRequiredWithoutResultRunsNestedInput
   snapshots?: Prisma.ResultSnapshotUpdateManyWithoutResultRunNestedInput
+  councilSessions?: Prisma.ClassCouncilSessionUpdateManyWithoutResultRunNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUpdateManyWithoutResultRunNestedInput
 }
 
 export type ResultRunUncheckedUpdateInput = {
@@ -521,6 +533,8 @@ export type ResultRunUncheckedUpdateInput = {
   reopenedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reopenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   snapshots?: Prisma.ResultSnapshotUncheckedUpdateManyWithoutResultRunNestedInput
+  councilSessions?: Prisma.ClassCouncilSessionUncheckedUpdateManyWithoutResultRunNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedUpdateManyWithoutResultRunNestedInput
 }
 
 export type ResultRunCreateManyInput = {
@@ -590,6 +604,11 @@ export type ResultRunListRelationFilter = {
 
 export type ResultRunOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type ResultRunScalarRelationFilter = {
+  is?: Prisma.ResultRunWhereInput
+  isNot?: Prisma.ResultRunWhereInput
 }
 
 export type ResultRunTenantIdPeriodIdClassIdCompoundUniqueInput = {
@@ -680,11 +699,6 @@ export type ResultRunSumOrderByAggregateInput = {
   version?: Prisma.SortOrder
 }
 
-export type ResultRunScalarRelationFilter = {
-  is?: Prisma.ResultRunWhereInput
-  isNot?: Prisma.ResultRunWhereInput
-}
-
 export type ResultRunCreateNestedManyWithoutTenantInput = {
   create?: Prisma.XOR<Prisma.ResultRunCreateWithoutTenantInput, Prisma.ResultRunUncheckedCreateWithoutTenantInput> | Prisma.ResultRunCreateWithoutTenantInput[] | Prisma.ResultRunUncheckedCreateWithoutTenantInput[]
   connectOrCreate?: Prisma.ResultRunCreateOrConnectWithoutTenantInput | Prisma.ResultRunCreateOrConnectWithoutTenantInput[]
@@ -767,6 +781,20 @@ export type ResultRunUncheckedUpdateManyWithoutSectionNestedInput = {
   update?: Prisma.ResultRunUpdateWithWhereUniqueWithoutSectionInput | Prisma.ResultRunUpdateWithWhereUniqueWithoutSectionInput[]
   updateMany?: Prisma.ResultRunUpdateManyWithWhereWithoutSectionInput | Prisma.ResultRunUpdateManyWithWhereWithoutSectionInput[]
   deleteMany?: Prisma.ResultRunScalarWhereInput | Prisma.ResultRunScalarWhereInput[]
+}
+
+export type ResultRunCreateNestedOneWithoutReportIssuancesInput = {
+  create?: Prisma.XOR<Prisma.ResultRunCreateWithoutReportIssuancesInput, Prisma.ResultRunUncheckedCreateWithoutReportIssuancesInput>
+  connectOrCreate?: Prisma.ResultRunCreateOrConnectWithoutReportIssuancesInput
+  connect?: Prisma.ResultRunWhereUniqueInput
+}
+
+export type ResultRunUpdateOneRequiredWithoutReportIssuancesNestedInput = {
+  create?: Prisma.XOR<Prisma.ResultRunCreateWithoutReportIssuancesInput, Prisma.ResultRunUncheckedCreateWithoutReportIssuancesInput>
+  connectOrCreate?: Prisma.ResultRunCreateOrConnectWithoutReportIssuancesInput
+  upsert?: Prisma.ResultRunUpsertWithoutReportIssuancesInput
+  connect?: Prisma.ResultRunWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ResultRunUpdateToOneWithWhereWithoutReportIssuancesInput, Prisma.ResultRunUpdateWithoutReportIssuancesInput>, Prisma.ResultRunUncheckedUpdateWithoutReportIssuancesInput>
 }
 
 export type ResultRunCreateNestedManyWithoutSchoolClassInput = {
@@ -871,6 +899,20 @@ export type ResultRunUpdateOneRequiredWithoutSnapshotsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ResultRunUpdateToOneWithWhereWithoutSnapshotsInput, Prisma.ResultRunUpdateWithoutSnapshotsInput>, Prisma.ResultRunUncheckedUpdateWithoutSnapshotsInput>
 }
 
+export type ResultRunCreateNestedOneWithoutCouncilSessionsInput = {
+  create?: Prisma.XOR<Prisma.ResultRunCreateWithoutCouncilSessionsInput, Prisma.ResultRunUncheckedCreateWithoutCouncilSessionsInput>
+  connectOrCreate?: Prisma.ResultRunCreateOrConnectWithoutCouncilSessionsInput
+  connect?: Prisma.ResultRunWhereUniqueInput
+}
+
+export type ResultRunUpdateOneRequiredWithoutCouncilSessionsNestedInput = {
+  create?: Prisma.XOR<Prisma.ResultRunCreateWithoutCouncilSessionsInput, Prisma.ResultRunUncheckedCreateWithoutCouncilSessionsInput>
+  connectOrCreate?: Prisma.ResultRunCreateOrConnectWithoutCouncilSessionsInput
+  upsert?: Prisma.ResultRunUpsertWithoutCouncilSessionsInput
+  connect?: Prisma.ResultRunWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ResultRunUpdateToOneWithWhereWithoutCouncilSessionsInput, Prisma.ResultRunUpdateWithoutCouncilSessionsInput>, Prisma.ResultRunUncheckedUpdateWithoutCouncilSessionsInput>
+}
+
 export type ResultRunCreateWithoutTenantInput = {
   id?: string
   status?: $Enums.ResultRunStatus
@@ -890,6 +932,8 @@ export type ResultRunCreateWithoutTenantInput = {
   period: Prisma.AcademicPeriodCreateNestedOneWithoutResultRunsInput
   schoolClass: Prisma.SchoolClassCreateNestedOneWithoutResultRunsInput
   snapshots?: Prisma.ResultSnapshotCreateNestedManyWithoutResultRunInput
+  councilSessions?: Prisma.ClassCouncilSessionCreateNestedManyWithoutResultRunInput
+  reportIssuances?: Prisma.ReportIssuanceCreateNestedManyWithoutResultRunInput
 }
 
 export type ResultRunUncheckedCreateWithoutTenantInput = {
@@ -911,6 +955,8 @@ export type ResultRunUncheckedCreateWithoutTenantInput = {
   reopenedAt?: Date | string | null
   reopenReason?: string | null
   snapshots?: Prisma.ResultSnapshotUncheckedCreateNestedManyWithoutResultRunInput
+  councilSessions?: Prisma.ClassCouncilSessionUncheckedCreateNestedManyWithoutResultRunInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedCreateNestedManyWithoutResultRunInput
 }
 
 export type ResultRunCreateOrConnectWithoutTenantInput = {
@@ -982,6 +1028,8 @@ export type ResultRunCreateWithoutSectionInput = {
   period: Prisma.AcademicPeriodCreateNestedOneWithoutResultRunsInput
   schoolClass: Prisma.SchoolClassCreateNestedOneWithoutResultRunsInput
   snapshots?: Prisma.ResultSnapshotCreateNestedManyWithoutResultRunInput
+  councilSessions?: Prisma.ClassCouncilSessionCreateNestedManyWithoutResultRunInput
+  reportIssuances?: Prisma.ReportIssuanceCreateNestedManyWithoutResultRunInput
 }
 
 export type ResultRunUncheckedCreateWithoutSectionInput = {
@@ -1002,6 +1050,8 @@ export type ResultRunUncheckedCreateWithoutSectionInput = {
   reopenedAt?: Date | string | null
   reopenReason?: string | null
   snapshots?: Prisma.ResultSnapshotUncheckedCreateNestedManyWithoutResultRunInput
+  councilSessions?: Prisma.ClassCouncilSessionUncheckedCreateNestedManyWithoutResultRunInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedCreateNestedManyWithoutResultRunInput
 }
 
 export type ResultRunCreateOrConnectWithoutSectionInput = {
@@ -1030,6 +1080,114 @@ export type ResultRunUpdateManyWithWhereWithoutSectionInput = {
   data: Prisma.XOR<Prisma.ResultRunUpdateManyMutationInput, Prisma.ResultRunUncheckedUpdateManyWithoutSectionInput>
 }
 
+export type ResultRunCreateWithoutReportIssuancesInput = {
+  id?: string
+  status?: $Enums.ResultRunStatus
+  version?: number
+  submittedAt?: Date | string | null
+  reviewedAt?: Date | string | null
+  reviewedBy?: string | null
+  returnedAt?: Date | string | null
+  returnedBy?: string | null
+  returnReason?: string | null
+  approvedAt?: Date | string | null
+  publishedAt?: Date | string | null
+  approvedBy?: string | null
+  reopenedAt?: Date | string | null
+  reopenReason?: string | null
+  tenant: Prisma.TenantCreateNestedOneWithoutResultRunsInput
+  section?: Prisma.AcademicSectionCreateNestedOneWithoutResultRunsInput
+  period: Prisma.AcademicPeriodCreateNestedOneWithoutResultRunsInput
+  schoolClass: Prisma.SchoolClassCreateNestedOneWithoutResultRunsInput
+  snapshots?: Prisma.ResultSnapshotCreateNestedManyWithoutResultRunInput
+  councilSessions?: Prisma.ClassCouncilSessionCreateNestedManyWithoutResultRunInput
+}
+
+export type ResultRunUncheckedCreateWithoutReportIssuancesInput = {
+  id?: string
+  tenantId: string
+  sectionId?: string | null
+  periodId: string
+  classId: string
+  status?: $Enums.ResultRunStatus
+  version?: number
+  submittedAt?: Date | string | null
+  reviewedAt?: Date | string | null
+  reviewedBy?: string | null
+  returnedAt?: Date | string | null
+  returnedBy?: string | null
+  returnReason?: string | null
+  approvedAt?: Date | string | null
+  publishedAt?: Date | string | null
+  approvedBy?: string | null
+  reopenedAt?: Date | string | null
+  reopenReason?: string | null
+  snapshots?: Prisma.ResultSnapshotUncheckedCreateNestedManyWithoutResultRunInput
+  councilSessions?: Prisma.ClassCouncilSessionUncheckedCreateNestedManyWithoutResultRunInput
+}
+
+export type ResultRunCreateOrConnectWithoutReportIssuancesInput = {
+  where: Prisma.ResultRunWhereUniqueInput
+  create: Prisma.XOR<Prisma.ResultRunCreateWithoutReportIssuancesInput, Prisma.ResultRunUncheckedCreateWithoutReportIssuancesInput>
+}
+
+export type ResultRunUpsertWithoutReportIssuancesInput = {
+  update: Prisma.XOR<Prisma.ResultRunUpdateWithoutReportIssuancesInput, Prisma.ResultRunUncheckedUpdateWithoutReportIssuancesInput>
+  create: Prisma.XOR<Prisma.ResultRunCreateWithoutReportIssuancesInput, Prisma.ResultRunUncheckedCreateWithoutReportIssuancesInput>
+  where?: Prisma.ResultRunWhereInput
+}
+
+export type ResultRunUpdateToOneWithWhereWithoutReportIssuancesInput = {
+  where?: Prisma.ResultRunWhereInput
+  data: Prisma.XOR<Prisma.ResultRunUpdateWithoutReportIssuancesInput, Prisma.ResultRunUncheckedUpdateWithoutReportIssuancesInput>
+}
+
+export type ResultRunUpdateWithoutReportIssuancesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumResultRunStatusFieldUpdateOperationsInput | $Enums.ResultRunStatus
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  returnedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  returnedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  returnReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reopenedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reopenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutResultRunsNestedInput
+  section?: Prisma.AcademicSectionUpdateOneWithoutResultRunsNestedInput
+  period?: Prisma.AcademicPeriodUpdateOneRequiredWithoutResultRunsNestedInput
+  schoolClass?: Prisma.SchoolClassUpdateOneRequiredWithoutResultRunsNestedInput
+  snapshots?: Prisma.ResultSnapshotUpdateManyWithoutResultRunNestedInput
+  councilSessions?: Prisma.ClassCouncilSessionUpdateManyWithoutResultRunNestedInput
+}
+
+export type ResultRunUncheckedUpdateWithoutReportIssuancesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  periodId?: Prisma.StringFieldUpdateOperationsInput | string
+  classId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumResultRunStatusFieldUpdateOperationsInput | $Enums.ResultRunStatus
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  returnedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  returnedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  returnReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reopenedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reopenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  snapshots?: Prisma.ResultSnapshotUncheckedUpdateManyWithoutResultRunNestedInput
+  councilSessions?: Prisma.ClassCouncilSessionUncheckedUpdateManyWithoutResultRunNestedInput
+}
+
 export type ResultRunCreateWithoutSchoolClassInput = {
   id?: string
   status?: $Enums.ResultRunStatus
@@ -1049,6 +1207,8 @@ export type ResultRunCreateWithoutSchoolClassInput = {
   section?: Prisma.AcademicSectionCreateNestedOneWithoutResultRunsInput
   period: Prisma.AcademicPeriodCreateNestedOneWithoutResultRunsInput
   snapshots?: Prisma.ResultSnapshotCreateNestedManyWithoutResultRunInput
+  councilSessions?: Prisma.ClassCouncilSessionCreateNestedManyWithoutResultRunInput
+  reportIssuances?: Prisma.ReportIssuanceCreateNestedManyWithoutResultRunInput
 }
 
 export type ResultRunUncheckedCreateWithoutSchoolClassInput = {
@@ -1069,6 +1229,8 @@ export type ResultRunUncheckedCreateWithoutSchoolClassInput = {
   reopenedAt?: Date | string | null
   reopenReason?: string | null
   snapshots?: Prisma.ResultSnapshotUncheckedCreateNestedManyWithoutResultRunInput
+  councilSessions?: Prisma.ClassCouncilSessionUncheckedCreateNestedManyWithoutResultRunInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedCreateNestedManyWithoutResultRunInput
 }
 
 export type ResultRunCreateOrConnectWithoutSchoolClassInput = {
@@ -1116,6 +1278,8 @@ export type ResultRunCreateWithoutPeriodInput = {
   section?: Prisma.AcademicSectionCreateNestedOneWithoutResultRunsInput
   schoolClass: Prisma.SchoolClassCreateNestedOneWithoutResultRunsInput
   snapshots?: Prisma.ResultSnapshotCreateNestedManyWithoutResultRunInput
+  councilSessions?: Prisma.ClassCouncilSessionCreateNestedManyWithoutResultRunInput
+  reportIssuances?: Prisma.ReportIssuanceCreateNestedManyWithoutResultRunInput
 }
 
 export type ResultRunUncheckedCreateWithoutPeriodInput = {
@@ -1136,6 +1300,8 @@ export type ResultRunUncheckedCreateWithoutPeriodInput = {
   reopenedAt?: Date | string | null
   reopenReason?: string | null
   snapshots?: Prisma.ResultSnapshotUncheckedCreateNestedManyWithoutResultRunInput
+  councilSessions?: Prisma.ClassCouncilSessionUncheckedCreateNestedManyWithoutResultRunInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedCreateNestedManyWithoutResultRunInput
 }
 
 export type ResultRunCreateOrConnectWithoutPeriodInput = {
@@ -1183,6 +1349,8 @@ export type ResultRunCreateWithoutSnapshotsInput = {
   section?: Prisma.AcademicSectionCreateNestedOneWithoutResultRunsInput
   period: Prisma.AcademicPeriodCreateNestedOneWithoutResultRunsInput
   schoolClass: Prisma.SchoolClassCreateNestedOneWithoutResultRunsInput
+  councilSessions?: Prisma.ClassCouncilSessionCreateNestedManyWithoutResultRunInput
+  reportIssuances?: Prisma.ReportIssuanceCreateNestedManyWithoutResultRunInput
 }
 
 export type ResultRunUncheckedCreateWithoutSnapshotsInput = {
@@ -1204,6 +1372,8 @@ export type ResultRunUncheckedCreateWithoutSnapshotsInput = {
   approvedBy?: string | null
   reopenedAt?: Date | string | null
   reopenReason?: string | null
+  councilSessions?: Prisma.ClassCouncilSessionUncheckedCreateNestedManyWithoutResultRunInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedCreateNestedManyWithoutResultRunInput
 }
 
 export type ResultRunCreateOrConnectWithoutSnapshotsInput = {
@@ -1241,6 +1411,8 @@ export type ResultRunUpdateWithoutSnapshotsInput = {
   section?: Prisma.AcademicSectionUpdateOneWithoutResultRunsNestedInput
   period?: Prisma.AcademicPeriodUpdateOneRequiredWithoutResultRunsNestedInput
   schoolClass?: Prisma.SchoolClassUpdateOneRequiredWithoutResultRunsNestedInput
+  councilSessions?: Prisma.ClassCouncilSessionUpdateManyWithoutResultRunNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUpdateManyWithoutResultRunNestedInput
 }
 
 export type ResultRunUncheckedUpdateWithoutSnapshotsInput = {
@@ -1262,6 +1434,116 @@ export type ResultRunUncheckedUpdateWithoutSnapshotsInput = {
   approvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reopenedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reopenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  councilSessions?: Prisma.ClassCouncilSessionUncheckedUpdateManyWithoutResultRunNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedUpdateManyWithoutResultRunNestedInput
+}
+
+export type ResultRunCreateWithoutCouncilSessionsInput = {
+  id?: string
+  status?: $Enums.ResultRunStatus
+  version?: number
+  submittedAt?: Date | string | null
+  reviewedAt?: Date | string | null
+  reviewedBy?: string | null
+  returnedAt?: Date | string | null
+  returnedBy?: string | null
+  returnReason?: string | null
+  approvedAt?: Date | string | null
+  publishedAt?: Date | string | null
+  approvedBy?: string | null
+  reopenedAt?: Date | string | null
+  reopenReason?: string | null
+  tenant: Prisma.TenantCreateNestedOneWithoutResultRunsInput
+  section?: Prisma.AcademicSectionCreateNestedOneWithoutResultRunsInput
+  period: Prisma.AcademicPeriodCreateNestedOneWithoutResultRunsInput
+  schoolClass: Prisma.SchoolClassCreateNestedOneWithoutResultRunsInput
+  snapshots?: Prisma.ResultSnapshotCreateNestedManyWithoutResultRunInput
+  reportIssuances?: Prisma.ReportIssuanceCreateNestedManyWithoutResultRunInput
+}
+
+export type ResultRunUncheckedCreateWithoutCouncilSessionsInput = {
+  id?: string
+  tenantId: string
+  sectionId?: string | null
+  periodId: string
+  classId: string
+  status?: $Enums.ResultRunStatus
+  version?: number
+  submittedAt?: Date | string | null
+  reviewedAt?: Date | string | null
+  reviewedBy?: string | null
+  returnedAt?: Date | string | null
+  returnedBy?: string | null
+  returnReason?: string | null
+  approvedAt?: Date | string | null
+  publishedAt?: Date | string | null
+  approvedBy?: string | null
+  reopenedAt?: Date | string | null
+  reopenReason?: string | null
+  snapshots?: Prisma.ResultSnapshotUncheckedCreateNestedManyWithoutResultRunInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedCreateNestedManyWithoutResultRunInput
+}
+
+export type ResultRunCreateOrConnectWithoutCouncilSessionsInput = {
+  where: Prisma.ResultRunWhereUniqueInput
+  create: Prisma.XOR<Prisma.ResultRunCreateWithoutCouncilSessionsInput, Prisma.ResultRunUncheckedCreateWithoutCouncilSessionsInput>
+}
+
+export type ResultRunUpsertWithoutCouncilSessionsInput = {
+  update: Prisma.XOR<Prisma.ResultRunUpdateWithoutCouncilSessionsInput, Prisma.ResultRunUncheckedUpdateWithoutCouncilSessionsInput>
+  create: Prisma.XOR<Prisma.ResultRunCreateWithoutCouncilSessionsInput, Prisma.ResultRunUncheckedCreateWithoutCouncilSessionsInput>
+  where?: Prisma.ResultRunWhereInput
+}
+
+export type ResultRunUpdateToOneWithWhereWithoutCouncilSessionsInput = {
+  where?: Prisma.ResultRunWhereInput
+  data: Prisma.XOR<Prisma.ResultRunUpdateWithoutCouncilSessionsInput, Prisma.ResultRunUncheckedUpdateWithoutCouncilSessionsInput>
+}
+
+export type ResultRunUpdateWithoutCouncilSessionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumResultRunStatusFieldUpdateOperationsInput | $Enums.ResultRunStatus
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  returnedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  returnedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  returnReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reopenedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reopenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutResultRunsNestedInput
+  section?: Prisma.AcademicSectionUpdateOneWithoutResultRunsNestedInput
+  period?: Prisma.AcademicPeriodUpdateOneRequiredWithoutResultRunsNestedInput
+  schoolClass?: Prisma.SchoolClassUpdateOneRequiredWithoutResultRunsNestedInput
+  snapshots?: Prisma.ResultSnapshotUpdateManyWithoutResultRunNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUpdateManyWithoutResultRunNestedInput
+}
+
+export type ResultRunUncheckedUpdateWithoutCouncilSessionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  periodId?: Prisma.StringFieldUpdateOperationsInput | string
+  classId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumResultRunStatusFieldUpdateOperationsInput | $Enums.ResultRunStatus
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  returnedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  returnedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  returnReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reopenedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reopenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  snapshots?: Prisma.ResultSnapshotUncheckedUpdateManyWithoutResultRunNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedUpdateManyWithoutResultRunNestedInput
 }
 
 export type ResultRunCreateManyTenantInput = {
@@ -1303,6 +1585,8 @@ export type ResultRunUpdateWithoutTenantInput = {
   period?: Prisma.AcademicPeriodUpdateOneRequiredWithoutResultRunsNestedInput
   schoolClass?: Prisma.SchoolClassUpdateOneRequiredWithoutResultRunsNestedInput
   snapshots?: Prisma.ResultSnapshotUpdateManyWithoutResultRunNestedInput
+  councilSessions?: Prisma.ClassCouncilSessionUpdateManyWithoutResultRunNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUpdateManyWithoutResultRunNestedInput
 }
 
 export type ResultRunUncheckedUpdateWithoutTenantInput = {
@@ -1324,6 +1608,8 @@ export type ResultRunUncheckedUpdateWithoutTenantInput = {
   reopenedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reopenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   snapshots?: Prisma.ResultSnapshotUncheckedUpdateManyWithoutResultRunNestedInput
+  councilSessions?: Prisma.ClassCouncilSessionUncheckedUpdateManyWithoutResultRunNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedUpdateManyWithoutResultRunNestedInput
 }
 
 export type ResultRunUncheckedUpdateManyWithoutTenantInput = {
@@ -1384,6 +1670,8 @@ export type ResultRunUpdateWithoutSectionInput = {
   period?: Prisma.AcademicPeriodUpdateOneRequiredWithoutResultRunsNestedInput
   schoolClass?: Prisma.SchoolClassUpdateOneRequiredWithoutResultRunsNestedInput
   snapshots?: Prisma.ResultSnapshotUpdateManyWithoutResultRunNestedInput
+  councilSessions?: Prisma.ClassCouncilSessionUpdateManyWithoutResultRunNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUpdateManyWithoutResultRunNestedInput
 }
 
 export type ResultRunUncheckedUpdateWithoutSectionInput = {
@@ -1404,6 +1692,8 @@ export type ResultRunUncheckedUpdateWithoutSectionInput = {
   reopenedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reopenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   snapshots?: Prisma.ResultSnapshotUncheckedUpdateManyWithoutResultRunNestedInput
+  councilSessions?: Prisma.ClassCouncilSessionUncheckedUpdateManyWithoutResultRunNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedUpdateManyWithoutResultRunNestedInput
 }
 
 export type ResultRunUncheckedUpdateManyWithoutSectionInput = {
@@ -1463,6 +1753,8 @@ export type ResultRunUpdateWithoutSchoolClassInput = {
   section?: Prisma.AcademicSectionUpdateOneWithoutResultRunsNestedInput
   period?: Prisma.AcademicPeriodUpdateOneRequiredWithoutResultRunsNestedInput
   snapshots?: Prisma.ResultSnapshotUpdateManyWithoutResultRunNestedInput
+  councilSessions?: Prisma.ClassCouncilSessionUpdateManyWithoutResultRunNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUpdateManyWithoutResultRunNestedInput
 }
 
 export type ResultRunUncheckedUpdateWithoutSchoolClassInput = {
@@ -1483,6 +1775,8 @@ export type ResultRunUncheckedUpdateWithoutSchoolClassInput = {
   reopenedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reopenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   snapshots?: Prisma.ResultSnapshotUncheckedUpdateManyWithoutResultRunNestedInput
+  councilSessions?: Prisma.ClassCouncilSessionUncheckedUpdateManyWithoutResultRunNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedUpdateManyWithoutResultRunNestedInput
 }
 
 export type ResultRunUncheckedUpdateManyWithoutSchoolClassInput = {
@@ -1542,6 +1836,8 @@ export type ResultRunUpdateWithoutPeriodInput = {
   section?: Prisma.AcademicSectionUpdateOneWithoutResultRunsNestedInput
   schoolClass?: Prisma.SchoolClassUpdateOneRequiredWithoutResultRunsNestedInput
   snapshots?: Prisma.ResultSnapshotUpdateManyWithoutResultRunNestedInput
+  councilSessions?: Prisma.ClassCouncilSessionUpdateManyWithoutResultRunNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUpdateManyWithoutResultRunNestedInput
 }
 
 export type ResultRunUncheckedUpdateWithoutPeriodInput = {
@@ -1562,6 +1858,8 @@ export type ResultRunUncheckedUpdateWithoutPeriodInput = {
   reopenedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reopenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   snapshots?: Prisma.ResultSnapshotUncheckedUpdateManyWithoutResultRunNestedInput
+  councilSessions?: Prisma.ClassCouncilSessionUncheckedUpdateManyWithoutResultRunNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedUpdateManyWithoutResultRunNestedInput
 }
 
 export type ResultRunUncheckedUpdateManyWithoutPeriodInput = {
@@ -1590,10 +1888,14 @@ export type ResultRunUncheckedUpdateManyWithoutPeriodInput = {
 
 export type ResultRunCountOutputType = {
   snapshots: number
+  councilSessions: number
+  reportIssuances: number
 }
 
 export type ResultRunCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   snapshots?: boolean | ResultRunCountOutputTypeCountSnapshotsArgs
+  councilSessions?: boolean | ResultRunCountOutputTypeCountCouncilSessionsArgs
+  reportIssuances?: boolean | ResultRunCountOutputTypeCountReportIssuancesArgs
 }
 
 /**
@@ -1611,6 +1913,20 @@ export type ResultRunCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Ex
  */
 export type ResultRunCountOutputTypeCountSnapshotsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ResultSnapshotWhereInput
+}
+
+/**
+ * ResultRunCountOutputType without action
+ */
+export type ResultRunCountOutputTypeCountCouncilSessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ClassCouncilSessionWhereInput
+}
+
+/**
+ * ResultRunCountOutputType without action
+ */
+export type ResultRunCountOutputTypeCountReportIssuancesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ReportIssuanceWhereInput
 }
 
 
@@ -1638,6 +1954,8 @@ export type ResultRunSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   period?: boolean | Prisma.AcademicPeriodDefaultArgs<ExtArgs>
   schoolClass?: boolean | Prisma.SchoolClassDefaultArgs<ExtArgs>
   snapshots?: boolean | Prisma.ResultRun$snapshotsArgs<ExtArgs>
+  councilSessions?: boolean | Prisma.ResultRun$councilSessionsArgs<ExtArgs>
+  reportIssuances?: boolean | Prisma.ResultRun$reportIssuancesArgs<ExtArgs>
   _count?: boolean | Prisma.ResultRunCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["resultRun"]>
 
@@ -1719,6 +2037,8 @@ export type ResultRunInclude<ExtArgs extends runtime.Types.Extensions.InternalAr
   period?: boolean | Prisma.AcademicPeriodDefaultArgs<ExtArgs>
   schoolClass?: boolean | Prisma.SchoolClassDefaultArgs<ExtArgs>
   snapshots?: boolean | Prisma.ResultRun$snapshotsArgs<ExtArgs>
+  councilSessions?: boolean | Prisma.ResultRun$councilSessionsArgs<ExtArgs>
+  reportIssuances?: boolean | Prisma.ResultRun$reportIssuancesArgs<ExtArgs>
   _count?: boolean | Prisma.ResultRunCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ResultRunIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1742,6 +2062,8 @@ export type $ResultRunPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     period: Prisma.$AcademicPeriodPayload<ExtArgs>
     schoolClass: Prisma.$SchoolClassPayload<ExtArgs>
     snapshots: Prisma.$ResultSnapshotPayload<ExtArgs>[]
+    councilSessions: Prisma.$ClassCouncilSessionPayload<ExtArgs>[]
+    reportIssuances: Prisma.$ReportIssuancePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2161,6 +2483,8 @@ export interface Prisma__ResultRunClient<T, Null = never, ExtArgs extends runtim
   period<T extends Prisma.AcademicPeriodDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AcademicPeriodDefaultArgs<ExtArgs>>): Prisma.Prisma__AcademicPeriodClient<runtime.Types.Result.GetResult<Prisma.$AcademicPeriodPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   schoolClass<T extends Prisma.SchoolClassDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SchoolClassDefaultArgs<ExtArgs>>): Prisma.Prisma__SchoolClassClient<runtime.Types.Result.GetResult<Prisma.$SchoolClassPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   snapshots<T extends Prisma.ResultRun$snapshotsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ResultRun$snapshotsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ResultSnapshotPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  councilSessions<T extends Prisma.ResultRun$councilSessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ResultRun$councilSessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClassCouncilSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  reportIssuances<T extends Prisma.ResultRun$reportIssuancesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ResultRun$reportIssuancesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReportIssuancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2649,6 +2973,54 @@ export type ResultRun$snapshotsArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.ResultSnapshotScalarFieldEnum | Prisma.ResultSnapshotScalarFieldEnum[]
+}
+
+/**
+ * ResultRun.councilSessions
+ */
+export type ResultRun$councilSessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ClassCouncilSession
+   */
+  select?: Prisma.ClassCouncilSessionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ClassCouncilSession
+   */
+  omit?: Prisma.ClassCouncilSessionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ClassCouncilSessionInclude<ExtArgs> | null
+  where?: Prisma.ClassCouncilSessionWhereInput
+  orderBy?: Prisma.ClassCouncilSessionOrderByWithRelationInput | Prisma.ClassCouncilSessionOrderByWithRelationInput[]
+  cursor?: Prisma.ClassCouncilSessionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ClassCouncilSessionScalarFieldEnum | Prisma.ClassCouncilSessionScalarFieldEnum[]
+}
+
+/**
+ * ResultRun.reportIssuances
+ */
+export type ResultRun$reportIssuancesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ReportIssuance
+   */
+  select?: Prisma.ReportIssuanceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ReportIssuance
+   */
+  omit?: Prisma.ReportIssuanceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ReportIssuanceInclude<ExtArgs> | null
+  where?: Prisma.ReportIssuanceWhereInput
+  orderBy?: Prisma.ReportIssuanceOrderByWithRelationInput | Prisma.ReportIssuanceOrderByWithRelationInput[]
+  cursor?: Prisma.ReportIssuanceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ReportIssuanceScalarFieldEnum | Prisma.ReportIssuanceScalarFieldEnum[]
 }
 
 /**

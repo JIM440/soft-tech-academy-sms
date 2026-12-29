@@ -52,10 +52,40 @@ export type Tenant = Prisma.TenantModel
  */
 export type TenantMember = Prisma.TenantMemberModel
 /**
+ * Model TeacherPasswordResetOtp
+ * 
+ */
+export type TeacherPasswordResetOtp = Prisma.TeacherPasswordResetOtpModel
+/**
  * Model AcademicSection
  * 
  */
 export type AcademicSection = Prisma.AcademicSectionModel
+/**
+ * Model GradingPolicy
+ * 
+ */
+export type GradingPolicy = Prisma.GradingPolicyModel
+/**
+ * Model AcademicComment
+ * 
+ */
+export type AcademicComment = Prisma.AcademicCommentModel
+/**
+ * Model ReportTemplate
+ * 
+ */
+export type ReportTemplate = Prisma.ReportTemplateModel
+/**
+ * Model ReportIssuance
+ * 
+ */
+export type ReportIssuance = Prisma.ReportIssuanceModel
+/**
+ * Model SyncOperation
+ * 
+ */
+export type SyncOperation = Prisma.SyncOperationModel
 /**
  * Model AcademicSectionBackfillReview
  * 
@@ -77,10 +107,35 @@ export type PlatformAuthSession = Prisma.PlatformAuthSessionModel
  */
 export type PlatformAuditEvent = Prisma.PlatformAuditEventModel
 /**
+ * Model PlatformRecoveryDrill
+ * 
+ */
+export type PlatformRecoveryDrill = Prisma.PlatformRecoveryDrillModel
+/**
  * Model PlatformWebsiteContent
  * 
  */
 export type PlatformWebsiteContent = Prisma.PlatformWebsiteContentModel
+/**
+ * Model PlatformWebsiteContentRevision
+ * 
+ */
+export type PlatformWebsiteContentRevision = Prisma.PlatformWebsiteContentRevisionModel
+/**
+ * Model PlatformAgreementDocument
+ * 
+ */
+export type PlatformAgreementDocument = Prisma.PlatformAgreementDocumentModel
+/**
+ * Model PlatformOnboardingTrack
+ * 
+ */
+export type PlatformOnboardingTrack = Prisma.PlatformOnboardingTrackModel
+/**
+ * Model PlatformCustomService
+ * 
+ */
+export type PlatformCustomService = Prisma.PlatformCustomServiceModel
 /**
  * Model PlatformPriceVersion
  * 
@@ -201,6 +256,16 @@ export type ResultRun = Prisma.ResultRunModel
  * 
  */
 export type ResultSnapshot = Prisma.ResultSnapshotModel
+/**
+ * Model ClassCouncilSession
+ * 
+ */
+export type ClassCouncilSession = Prisma.ClassCouncilSessionModel
+/**
+ * Model ClassCouncilDecision
+ * 
+ */
+export type ClassCouncilDecision = Prisma.ClassCouncilDecisionModel
 /**
  * Model Mark
  * 

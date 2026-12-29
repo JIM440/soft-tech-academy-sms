@@ -1,36 +1,43 @@
-# Role and feature audit
+# Current feature audit
 
-Reviewed against `docs/mobile-admin-web-plan.md`, the marketing page, school web workspace, mobile workspace, platform admin workspace, and current API controllers.
+This audit reflects the current workspace source and automated checks. A feature being present in the code does not replace browser, device, pilot-school, or production-infrastructure validation.
 
-## Landing page overflow
+## School roles and panels
 
-Checked the marketing page at viewport widths 320, 375, 390, 560, 760, 761, 850, 851, 1000, 1001, 1280, 1366 and 1900 pixels. The document `scrollWidth` stayed within the viewport at every width, and no visible child extended past the document edge. Horizontal overflow could not be reproduced in the current build. This does not verify every browser zoom level, translated string, or device browser.
+| Role | Web panels | Mobile panels and API-backed work | Remaining validation |
+| --- | --- | --- | --- |
+| School administrator | Overview, students, staff, parent access, academic setup, marks, results, documents, fees, profile, requests, audit | Overview, students, staff, classes, academics, marks, results, fees, documents, exports and offline mark drafts | Role-by-role browser/device tests, pilot policy checks, and staged migration/backup rehearsal |
+| Principal | Overview, students, staff, parent access, academic setup, results, documents, fees, profile, requests, audit | Overview, people, academics, results, fees and reports | Validate approval and promotion policies with a pilot school; browser/device role checks |
+| Examination officer | Overview, roster/student views, marks, results, reports/documents, audit | Assigned academic work, marks, results and report access | Verify the complete review path and permissions in browser/device tests |
+| Teacher | Overview, assigned marks and results | Assigned assessments, version-checked marks, queued offline drafts, reconnect sync, conflicts and retry | Verify airplane-mode/process-restart behavior on native devices and complete browser tests |
+| Bursar | Overview, learner lookup, fee accounts/payments and documents | Fee work and authorized learner lookups | Validate receipt/payment rules and role boundaries with school operators |
+| Parent | Overview, linked children and published results/reports | Linked-child results and authorized report access | Pilot parent onboarding and report delivery; verify role isolation end to end |
 
-## School roles and panel coverage
+School navigation now renders persisted API-backed panels. The retired local-state panel fallback is not reachable from navigation. Web offline mark drafts use IndexedDB; native mobile drafts use SQLCipher backed by a device-only SecureStore key, and first-start migration copies prior plaintext drafts into encrypted storage. Queued drafts remain until server acceptance; conflict/rejected drafts remain until user action. Native upgrade behavior still needs device verification.
 
-| Role | School web panels | Mobile panels | Current backed behavior | Gaps against the starting plan |
-| --- | --- | --- | --- | --- |
-| School administrator | Overview, students, staff, academic setup, marks, results, documents, fees, school profile, requests, audit | Home, people, marks, results, fees | Mobile overview, student/staff/class/assignment/result reads and versioned mark save use tenant-scoped APIs. | School web data is seeded and stored in `localStorage`; most edits are not school database records. Mobile fee ledger, receipt records, admin lifecycle operations, result controls and document delivery are absent. |
-| Principal | Overview, students, staff, academic setup, results, documents, fees, school profile, requests, audit | Home, people, results, academics | Mobile overview and tenant-scoped student/staff/class/result reads. | Result approval, reopen, publish and academic configuration workflows are not exposed by the current mobile/API surface. Web data remains demo state. |
-| Exam officer | Overview, students, marks, results, documents, audit | Home, academic work, students, results | Mobile assessment/assignment, roster and result reads; role is prevented from mark saves. | Validation/calculation review, correction recommendation, document preview and result workflow actions are absent. Web records are demo state. |
-| Teacher | Overview, marks, results | Home, classes, marks, results | Assigned class/assessment scoping, result reads and optimistic-version mark saves are implemented in mobile/API. | Offline drafts/outbox and sync, submission/review flow and report/document delivery are absent. Web records are demo state. |
-| Bursar | Overview, students, fees | Home, students, fees | Mobile learner reads and overview; role is denied mark editing and result API access. | No persistent fee ledger, payment recording, reversal, receipts or fee reports. The mobile fee panel is an explicit empty state. Web fee figures are seeded browser data. |
-| Parent | Overview, results | Home, results | Parent-linked child lookup and published-result reads are scoped to active parent-child access. | Production parent grant/re-authentication flow and protected report-card delivery are absent. The marketing parent screenshot is illustrative. |
+## Platform admin panels
 
-## Platform operator panels
+The platform app includes overview, institutions, introductory offers, service requests, quotes, pricing, subscriptions, payment and refund approvals, partnership finance, partner distributions, support grants, website content, customer operations, operators, activity, recovery drills, system health, and account settings.
 
-The separate platform app now has overview, institution directory, offer requests, quote handoff, versioned pricing proposals, subscriptions, payment approvals, refund approvals, support access, operator management, activity, health and account panels. These workflows use platform-authenticated API routes and database records.
+Platform access uses separate identities and sessions. Operator invites require MFA; enrollment validates a TOTP before saving the secret and provides single-use recovery codes. Approval routes enforce role allowlists and distinct-actor checks in the supported workflows. Admin-browser/API role-matrix tests are still missing.
 
-Operator invitations are one-time links that expire after 48 hours. Invite acceptance sets a password and requires MFA at first sign-in. Super administrators can change roles and deactivate accounts; deactivation revokes sessions, and the last active super administrator cannot be removed.
+Website content has bilingual drafts, publication controls, approved local media selection, desktop/mobile previews, unsaved-change confirmation, version checks, and audited revision restore as draft. Production media allowlists and public business contact values still need configuration.
 
-Only super administrators can verify institutions or change institution status. Activation requires verification, while suspension and archive require a reason. Commercial staff can prepare quote and price drafts; a different super administrator or finance approver must approve quote handoff and price versions. Subscription terms can reference an approved price version. Payment evidence must be reviewed by someone other than its submitter; approval activates the linked subscription. Refund decisions also require a separate reviewer and authorize external processing only.
+## Verified in this workspace
 
-Support access requests require a different super administrator’s approval, expire after one hour, and expose institution metadata only. They do not open school records. Every new operator, institution, quote, pricing, payment, refund and support action is written to the platform audit log.
+- API unit/controller plus PostgreSQL RLS suite: 27 tests pass, including school refresh expiry/rotation, MFA enrollment/recovery, tenant isolation, website-content restore/stale-version checks, support-grant safeguards, price-review separation/atomic audit, and representative platform role boundaries.
+- API, school web, and platform-admin typechecks/builds pass; mobile TypeScript check passes.
+- `pnpm lint` passes, but frontend `lint` scripts currently run TypeScript checks only; a real ESLint configuration/dependency is not present.
+- An isolated test database is migrated through the current migration set. The main development database has not had the current release migrations rehearsed.
 
-## Cross-cutting findings
+## Still open for production
 
-- The school web workspace currently initializes synthetic records and saves panel changes in browser `localStorage`; panel labels such as marks, fees, requests and audit log must not be treated as persisted school workflows.
-- Mobile has a narrower real-data boundary: list/read APIs cover students, staff, classes, assignments and results; marks can be saved with tenant/assignment checks and version conflicts. Several visible tabs intentionally show empty states because their APIs are not implemented.
-- The school fee ledger, receipts, full result lifecycle, academic setup, student/staff lifecycle, document generation/delivery, offline sync and production parent grants remain outstanding.
-- Platform quote delivery, payment verification artifacts/file uploads, the external payout step for approved refunds, and support access to school diagnostic screens are not automated. Operators must complete the contact, bank verification and payout steps outside the app; platform records and approvals capture the audit trail.
-- The school web workspace still uses synthetic records in browser storage. Its next functional milestone is replacing those panels with tenant APIs, then completing result and fee workflows with matching role checks.
+- Browser end-to-end coverage for sign-in/session routing, role separation, imports, marks/results, reports, exports, content publication, and offline recovery.
+- Keyboard, screen-reader, zoom, responsive interaction and real Android/iOS device verification. A prior Android JavaScript bundle export is not a native release build.
+- Production domains, HTTPS, secrets, API/storage separation, operator invitation delivery, public-media allowlist, legal/support/contact links, hosted CI confirmation, and staged release settings.
+- Provider-managed database/object backups and the first isolated restore drill.
+- Staging migration/rollback rehearsal with a verified backup; never apply pending migrations to production from this development workspace.
+- Pilot-school validation of grading, promotion, report templates and official-output rules.
+- Native SQLCipher binary and database-upgrade verification on Android/iOS devices.
+
+The ordered release checklist is in `docs/production-readiness-checklist.md`; the feature inventory is in `docs/feature-completion-checklist.md`.

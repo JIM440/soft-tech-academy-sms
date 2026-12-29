@@ -30,6 +30,7 @@ export type StudentMinAggregateOutputType = {
   matricule: string | null
   givenName: string | null
   familyName: string | null
+  lifecycleStatus: $Enums.StudentLifecycleStatus | null
   gender: string | null
   portraitAssetId: string | null
   createdAt: Date | null
@@ -41,6 +42,7 @@ export type StudentMaxAggregateOutputType = {
   matricule: string | null
   givenName: string | null
   familyName: string | null
+  lifecycleStatus: $Enums.StudentLifecycleStatus | null
   gender: string | null
   portraitAssetId: string | null
   createdAt: Date | null
@@ -52,7 +54,9 @@ export type StudentCountAggregateOutputType = {
   matricule: number
   givenName: number
   familyName: number
+  lifecycleStatus: number
   gender: number
+  customFields: number
   portraitAssetId: number
   createdAt: number
   _all: number
@@ -65,6 +69,7 @@ export type StudentMinAggregateInputType = {
   matricule?: true
   givenName?: true
   familyName?: true
+  lifecycleStatus?: true
   gender?: true
   portraitAssetId?: true
   createdAt?: true
@@ -76,6 +81,7 @@ export type StudentMaxAggregateInputType = {
   matricule?: true
   givenName?: true
   familyName?: true
+  lifecycleStatus?: true
   gender?: true
   portraitAssetId?: true
   createdAt?: true
@@ -87,7 +93,9 @@ export type StudentCountAggregateInputType = {
   matricule?: true
   givenName?: true
   familyName?: true
+  lifecycleStatus?: true
   gender?: true
+  customFields?: true
   portraitAssetId?: true
   createdAt?: true
   _all?: true
@@ -171,7 +179,9 @@ export type StudentGroupByOutputType = {
   matricule: string
   givenName: string
   familyName: string
+  lifecycleStatus: $Enums.StudentLifecycleStatus
   gender: string | null
+  customFields: runtime.JsonValue | null
   portraitAssetId: string | null
   createdAt: Date
   _count: StudentCountAggregateOutputType | null
@@ -203,13 +213,16 @@ export type StudentWhereInput = {
   matricule?: Prisma.StringFilter<"Student"> | string
   givenName?: Prisma.StringFilter<"Student"> | string
   familyName?: Prisma.StringFilter<"Student"> | string
+  lifecycleStatus?: Prisma.EnumStudentLifecycleStatusFilter<"Student"> | $Enums.StudentLifecycleStatus
   gender?: Prisma.StringNullableFilter<"Student"> | string | null
+  customFields?: Prisma.JsonNullableFilter<"Student">
   portraitAssetId?: Prisma.UuidNullableFilter<"Student"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Student"> | Date | string
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
   enrollments?: Prisma.EnrollmentListRelationFilter
   parentAccess?: Prisma.ParentStudentAccessListRelationFilter
   feeAccounts?: Prisma.FeeAccountListRelationFilter
+  councilDecisions?: Prisma.ClassCouncilDecisionListRelationFilter
 }
 
 export type StudentOrderByWithRelationInput = {
@@ -218,13 +231,16 @@ export type StudentOrderByWithRelationInput = {
   matricule?: Prisma.SortOrder
   givenName?: Prisma.SortOrder
   familyName?: Prisma.SortOrder
+  lifecycleStatus?: Prisma.SortOrder
   gender?: Prisma.SortOrderInput | Prisma.SortOrder
+  customFields?: Prisma.SortOrderInput | Prisma.SortOrder
   portraitAssetId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   tenant?: Prisma.TenantOrderByWithRelationInput
   enrollments?: Prisma.EnrollmentOrderByRelationAggregateInput
   parentAccess?: Prisma.ParentStudentAccessOrderByRelationAggregateInput
   feeAccounts?: Prisma.FeeAccountOrderByRelationAggregateInput
+  councilDecisions?: Prisma.ClassCouncilDecisionOrderByRelationAggregateInput
 }
 
 export type StudentWhereUniqueInput = Prisma.AtLeast<{
@@ -238,13 +254,16 @@ export type StudentWhereUniqueInput = Prisma.AtLeast<{
   matricule?: Prisma.StringFilter<"Student"> | string
   givenName?: Prisma.StringFilter<"Student"> | string
   familyName?: Prisma.StringFilter<"Student"> | string
+  lifecycleStatus?: Prisma.EnumStudentLifecycleStatusFilter<"Student"> | $Enums.StudentLifecycleStatus
   gender?: Prisma.StringNullableFilter<"Student"> | string | null
+  customFields?: Prisma.JsonNullableFilter<"Student">
   portraitAssetId?: Prisma.UuidNullableFilter<"Student"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Student"> | Date | string
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
   enrollments?: Prisma.EnrollmentListRelationFilter
   parentAccess?: Prisma.ParentStudentAccessListRelationFilter
   feeAccounts?: Prisma.FeeAccountListRelationFilter
+  councilDecisions?: Prisma.ClassCouncilDecisionListRelationFilter
 }, "id" | "tenantId_matricule" | "tenantId_id">
 
 export type StudentOrderByWithAggregationInput = {
@@ -253,7 +272,9 @@ export type StudentOrderByWithAggregationInput = {
   matricule?: Prisma.SortOrder
   givenName?: Prisma.SortOrder
   familyName?: Prisma.SortOrder
+  lifecycleStatus?: Prisma.SortOrder
   gender?: Prisma.SortOrderInput | Prisma.SortOrder
+  customFields?: Prisma.SortOrderInput | Prisma.SortOrder
   portraitAssetId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.StudentCountOrderByAggregateInput
@@ -270,7 +291,9 @@ export type StudentScalarWhereWithAggregatesInput = {
   matricule?: Prisma.StringWithAggregatesFilter<"Student"> | string
   givenName?: Prisma.StringWithAggregatesFilter<"Student"> | string
   familyName?: Prisma.StringWithAggregatesFilter<"Student"> | string
+  lifecycleStatus?: Prisma.EnumStudentLifecycleStatusWithAggregatesFilter<"Student"> | $Enums.StudentLifecycleStatus
   gender?: Prisma.StringNullableWithAggregatesFilter<"Student"> | string | null
+  customFields?: Prisma.JsonNullableWithAggregatesFilter<"Student">
   portraitAssetId?: Prisma.UuidNullableWithAggregatesFilter<"Student"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Student"> | Date | string
 }
@@ -280,13 +303,16 @@ export type StudentCreateInput = {
   matricule: string
   givenName: string
   familyName: string
+  lifecycleStatus?: $Enums.StudentLifecycleStatus
   gender?: string | null
+  customFields?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   portraitAssetId?: string | null
   createdAt?: Date | string
   tenant: Prisma.TenantCreateNestedOneWithoutStudentsInput
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutStudentInput
   parentAccess?: Prisma.ParentStudentAccessCreateNestedManyWithoutStudentInput
   feeAccounts?: Prisma.FeeAccountCreateNestedManyWithoutStudentInput
+  councilDecisions?: Prisma.ClassCouncilDecisionCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUncheckedCreateInput = {
@@ -295,12 +321,15 @@ export type StudentUncheckedCreateInput = {
   matricule: string
   givenName: string
   familyName: string
+  lifecycleStatus?: $Enums.StudentLifecycleStatus
   gender?: string | null
+  customFields?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   portraitAssetId?: string | null
   createdAt?: Date | string
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutStudentInput
   parentAccess?: Prisma.ParentStudentAccessUncheckedCreateNestedManyWithoutStudentInput
   feeAccounts?: Prisma.FeeAccountUncheckedCreateNestedManyWithoutStudentInput
+  councilDecisions?: Prisma.ClassCouncilDecisionUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUpdateInput = {
@@ -308,13 +337,16 @@ export type StudentUpdateInput = {
   matricule?: Prisma.StringFieldUpdateOperationsInput | string
   givenName?: Prisma.StringFieldUpdateOperationsInput | string
   familyName?: Prisma.StringFieldUpdateOperationsInput | string
+  lifecycleStatus?: Prisma.EnumStudentLifecycleStatusFieldUpdateOperationsInput | $Enums.StudentLifecycleStatus
   gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customFields?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   portraitAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tenant?: Prisma.TenantUpdateOneRequiredWithoutStudentsNestedInput
   enrollments?: Prisma.EnrollmentUpdateManyWithoutStudentNestedInput
   parentAccess?: Prisma.ParentStudentAccessUpdateManyWithoutStudentNestedInput
   feeAccounts?: Prisma.FeeAccountUpdateManyWithoutStudentNestedInput
+  councilDecisions?: Prisma.ClassCouncilDecisionUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateInput = {
@@ -323,12 +355,15 @@ export type StudentUncheckedUpdateInput = {
   matricule?: Prisma.StringFieldUpdateOperationsInput | string
   givenName?: Prisma.StringFieldUpdateOperationsInput | string
   familyName?: Prisma.StringFieldUpdateOperationsInput | string
+  lifecycleStatus?: Prisma.EnumStudentLifecycleStatusFieldUpdateOperationsInput | $Enums.StudentLifecycleStatus
   gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customFields?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   portraitAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutStudentNestedInput
   parentAccess?: Prisma.ParentStudentAccessUncheckedUpdateManyWithoutStudentNestedInput
   feeAccounts?: Prisma.FeeAccountUncheckedUpdateManyWithoutStudentNestedInput
+  councilDecisions?: Prisma.ClassCouncilDecisionUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentCreateManyInput = {
@@ -337,7 +372,9 @@ export type StudentCreateManyInput = {
   matricule: string
   givenName: string
   familyName: string
+  lifecycleStatus?: $Enums.StudentLifecycleStatus
   gender?: string | null
+  customFields?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   portraitAssetId?: string | null
   createdAt?: Date | string
 }
@@ -347,7 +384,9 @@ export type StudentUpdateManyMutationInput = {
   matricule?: Prisma.StringFieldUpdateOperationsInput | string
   givenName?: Prisma.StringFieldUpdateOperationsInput | string
   familyName?: Prisma.StringFieldUpdateOperationsInput | string
+  lifecycleStatus?: Prisma.EnumStudentLifecycleStatusFieldUpdateOperationsInput | $Enums.StudentLifecycleStatus
   gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customFields?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   portraitAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -358,7 +397,9 @@ export type StudentUncheckedUpdateManyInput = {
   matricule?: Prisma.StringFieldUpdateOperationsInput | string
   givenName?: Prisma.StringFieldUpdateOperationsInput | string
   familyName?: Prisma.StringFieldUpdateOperationsInput | string
+  lifecycleStatus?: Prisma.EnumStudentLifecycleStatusFieldUpdateOperationsInput | $Enums.StudentLifecycleStatus
   gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customFields?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   portraitAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -389,7 +430,9 @@ export type StudentCountOrderByAggregateInput = {
   matricule?: Prisma.SortOrder
   givenName?: Prisma.SortOrder
   familyName?: Prisma.SortOrder
+  lifecycleStatus?: Prisma.SortOrder
   gender?: Prisma.SortOrder
+  customFields?: Prisma.SortOrder
   portraitAssetId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
@@ -400,6 +443,7 @@ export type StudentMaxOrderByAggregateInput = {
   matricule?: Prisma.SortOrder
   givenName?: Prisma.SortOrder
   familyName?: Prisma.SortOrder
+  lifecycleStatus?: Prisma.SortOrder
   gender?: Prisma.SortOrder
   portraitAssetId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -411,6 +455,7 @@ export type StudentMinOrderByAggregateInput = {
   matricule?: Prisma.SortOrder
   givenName?: Prisma.SortOrder
   familyName?: Prisma.SortOrder
+  lifecycleStatus?: Prisma.SortOrder
   gender?: Prisma.SortOrder
   portraitAssetId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -463,6 +508,10 @@ export type StudentUncheckedUpdateManyWithoutTenantNestedInput = {
   deleteMany?: Prisma.StudentScalarWhereInput | Prisma.StudentScalarWhereInput[]
 }
 
+export type EnumStudentLifecycleStatusFieldUpdateOperationsInput = {
+  set?: $Enums.StudentLifecycleStatus
+}
+
 export type StudentCreateNestedOneWithoutParentAccessInput = {
   create?: Prisma.XOR<Prisma.StudentCreateWithoutParentAccessInput, Prisma.StudentUncheckedCreateWithoutParentAccessInput>
   connectOrCreate?: Prisma.StudentCreateOrConnectWithoutParentAccessInput
@@ -491,6 +540,20 @@ export type StudentUpdateOneRequiredWithoutEnrollmentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.StudentUpdateToOneWithWhereWithoutEnrollmentsInput, Prisma.StudentUpdateWithoutEnrollmentsInput>, Prisma.StudentUncheckedUpdateWithoutEnrollmentsInput>
 }
 
+export type StudentCreateNestedOneWithoutCouncilDecisionsInput = {
+  create?: Prisma.XOR<Prisma.StudentCreateWithoutCouncilDecisionsInput, Prisma.StudentUncheckedCreateWithoutCouncilDecisionsInput>
+  connectOrCreate?: Prisma.StudentCreateOrConnectWithoutCouncilDecisionsInput
+  connect?: Prisma.StudentWhereUniqueInput
+}
+
+export type StudentUpdateOneRequiredWithoutCouncilDecisionsNestedInput = {
+  create?: Prisma.XOR<Prisma.StudentCreateWithoutCouncilDecisionsInput, Prisma.StudentUncheckedCreateWithoutCouncilDecisionsInput>
+  connectOrCreate?: Prisma.StudentCreateOrConnectWithoutCouncilDecisionsInput
+  upsert?: Prisma.StudentUpsertWithoutCouncilDecisionsInput
+  connect?: Prisma.StudentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.StudentUpdateToOneWithWhereWithoutCouncilDecisionsInput, Prisma.StudentUpdateWithoutCouncilDecisionsInput>, Prisma.StudentUncheckedUpdateWithoutCouncilDecisionsInput>
+}
+
 export type StudentCreateNestedOneWithoutFeeAccountsInput = {
   create?: Prisma.XOR<Prisma.StudentCreateWithoutFeeAccountsInput, Prisma.StudentUncheckedCreateWithoutFeeAccountsInput>
   connectOrCreate?: Prisma.StudentCreateOrConnectWithoutFeeAccountsInput
@@ -510,12 +573,15 @@ export type StudentCreateWithoutTenantInput = {
   matricule: string
   givenName: string
   familyName: string
+  lifecycleStatus?: $Enums.StudentLifecycleStatus
   gender?: string | null
+  customFields?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   portraitAssetId?: string | null
   createdAt?: Date | string
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutStudentInput
   parentAccess?: Prisma.ParentStudentAccessCreateNestedManyWithoutStudentInput
   feeAccounts?: Prisma.FeeAccountCreateNestedManyWithoutStudentInput
+  councilDecisions?: Prisma.ClassCouncilDecisionCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUncheckedCreateWithoutTenantInput = {
@@ -523,12 +589,15 @@ export type StudentUncheckedCreateWithoutTenantInput = {
   matricule: string
   givenName: string
   familyName: string
+  lifecycleStatus?: $Enums.StudentLifecycleStatus
   gender?: string | null
+  customFields?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   portraitAssetId?: string | null
   createdAt?: Date | string
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutStudentInput
   parentAccess?: Prisma.ParentStudentAccessUncheckedCreateNestedManyWithoutStudentInput
   feeAccounts?: Prisma.FeeAccountUncheckedCreateNestedManyWithoutStudentInput
+  councilDecisions?: Prisma.ClassCouncilDecisionUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type StudentCreateOrConnectWithoutTenantInput = {
@@ -566,7 +635,9 @@ export type StudentScalarWhereInput = {
   matricule?: Prisma.StringFilter<"Student"> | string
   givenName?: Prisma.StringFilter<"Student"> | string
   familyName?: Prisma.StringFilter<"Student"> | string
+  lifecycleStatus?: Prisma.EnumStudentLifecycleStatusFilter<"Student"> | $Enums.StudentLifecycleStatus
   gender?: Prisma.StringNullableFilter<"Student"> | string | null
+  customFields?: Prisma.JsonNullableFilter<"Student">
   portraitAssetId?: Prisma.UuidNullableFilter<"Student"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Student"> | Date | string
 }
@@ -576,12 +647,15 @@ export type StudentCreateWithoutParentAccessInput = {
   matricule: string
   givenName: string
   familyName: string
+  lifecycleStatus?: $Enums.StudentLifecycleStatus
   gender?: string | null
+  customFields?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   portraitAssetId?: string | null
   createdAt?: Date | string
   tenant: Prisma.TenantCreateNestedOneWithoutStudentsInput
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutStudentInput
   feeAccounts?: Prisma.FeeAccountCreateNestedManyWithoutStudentInput
+  councilDecisions?: Prisma.ClassCouncilDecisionCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUncheckedCreateWithoutParentAccessInput = {
@@ -590,11 +664,14 @@ export type StudentUncheckedCreateWithoutParentAccessInput = {
   matricule: string
   givenName: string
   familyName: string
+  lifecycleStatus?: $Enums.StudentLifecycleStatus
   gender?: string | null
+  customFields?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   portraitAssetId?: string | null
   createdAt?: Date | string
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutStudentInput
   feeAccounts?: Prisma.FeeAccountUncheckedCreateNestedManyWithoutStudentInput
+  councilDecisions?: Prisma.ClassCouncilDecisionUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type StudentCreateOrConnectWithoutParentAccessInput = {
@@ -618,12 +695,15 @@ export type StudentUpdateWithoutParentAccessInput = {
   matricule?: Prisma.StringFieldUpdateOperationsInput | string
   givenName?: Prisma.StringFieldUpdateOperationsInput | string
   familyName?: Prisma.StringFieldUpdateOperationsInput | string
+  lifecycleStatus?: Prisma.EnumStudentLifecycleStatusFieldUpdateOperationsInput | $Enums.StudentLifecycleStatus
   gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customFields?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   portraitAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tenant?: Prisma.TenantUpdateOneRequiredWithoutStudentsNestedInput
   enrollments?: Prisma.EnrollmentUpdateManyWithoutStudentNestedInput
   feeAccounts?: Prisma.FeeAccountUpdateManyWithoutStudentNestedInput
+  councilDecisions?: Prisma.ClassCouncilDecisionUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateWithoutParentAccessInput = {
@@ -632,11 +712,14 @@ export type StudentUncheckedUpdateWithoutParentAccessInput = {
   matricule?: Prisma.StringFieldUpdateOperationsInput | string
   givenName?: Prisma.StringFieldUpdateOperationsInput | string
   familyName?: Prisma.StringFieldUpdateOperationsInput | string
+  lifecycleStatus?: Prisma.EnumStudentLifecycleStatusFieldUpdateOperationsInput | $Enums.StudentLifecycleStatus
   gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customFields?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   portraitAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutStudentNestedInput
   feeAccounts?: Prisma.FeeAccountUncheckedUpdateManyWithoutStudentNestedInput
+  councilDecisions?: Prisma.ClassCouncilDecisionUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentCreateWithoutEnrollmentsInput = {
@@ -644,12 +727,15 @@ export type StudentCreateWithoutEnrollmentsInput = {
   matricule: string
   givenName: string
   familyName: string
+  lifecycleStatus?: $Enums.StudentLifecycleStatus
   gender?: string | null
+  customFields?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   portraitAssetId?: string | null
   createdAt?: Date | string
   tenant: Prisma.TenantCreateNestedOneWithoutStudentsInput
   parentAccess?: Prisma.ParentStudentAccessCreateNestedManyWithoutStudentInput
   feeAccounts?: Prisma.FeeAccountCreateNestedManyWithoutStudentInput
+  councilDecisions?: Prisma.ClassCouncilDecisionCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUncheckedCreateWithoutEnrollmentsInput = {
@@ -658,11 +744,14 @@ export type StudentUncheckedCreateWithoutEnrollmentsInput = {
   matricule: string
   givenName: string
   familyName: string
+  lifecycleStatus?: $Enums.StudentLifecycleStatus
   gender?: string | null
+  customFields?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   portraitAssetId?: string | null
   createdAt?: Date | string
   parentAccess?: Prisma.ParentStudentAccessUncheckedCreateNestedManyWithoutStudentInput
   feeAccounts?: Prisma.FeeAccountUncheckedCreateNestedManyWithoutStudentInput
+  councilDecisions?: Prisma.ClassCouncilDecisionUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type StudentCreateOrConnectWithoutEnrollmentsInput = {
@@ -686,12 +775,15 @@ export type StudentUpdateWithoutEnrollmentsInput = {
   matricule?: Prisma.StringFieldUpdateOperationsInput | string
   givenName?: Prisma.StringFieldUpdateOperationsInput | string
   familyName?: Prisma.StringFieldUpdateOperationsInput | string
+  lifecycleStatus?: Prisma.EnumStudentLifecycleStatusFieldUpdateOperationsInput | $Enums.StudentLifecycleStatus
   gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customFields?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   portraitAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tenant?: Prisma.TenantUpdateOneRequiredWithoutStudentsNestedInput
   parentAccess?: Prisma.ParentStudentAccessUpdateManyWithoutStudentNestedInput
   feeAccounts?: Prisma.FeeAccountUpdateManyWithoutStudentNestedInput
+  councilDecisions?: Prisma.ClassCouncilDecisionUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateWithoutEnrollmentsInput = {
@@ -700,9 +792,92 @@ export type StudentUncheckedUpdateWithoutEnrollmentsInput = {
   matricule?: Prisma.StringFieldUpdateOperationsInput | string
   givenName?: Prisma.StringFieldUpdateOperationsInput | string
   familyName?: Prisma.StringFieldUpdateOperationsInput | string
+  lifecycleStatus?: Prisma.EnumStudentLifecycleStatusFieldUpdateOperationsInput | $Enums.StudentLifecycleStatus
   gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customFields?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   portraitAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  parentAccess?: Prisma.ParentStudentAccessUncheckedUpdateManyWithoutStudentNestedInput
+  feeAccounts?: Prisma.FeeAccountUncheckedUpdateManyWithoutStudentNestedInput
+  councilDecisions?: Prisma.ClassCouncilDecisionUncheckedUpdateManyWithoutStudentNestedInput
+}
+
+export type StudentCreateWithoutCouncilDecisionsInput = {
+  id?: string
+  matricule: string
+  givenName: string
+  familyName: string
+  lifecycleStatus?: $Enums.StudentLifecycleStatus
+  gender?: string | null
+  customFields?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  portraitAssetId?: string | null
+  createdAt?: Date | string
+  tenant: Prisma.TenantCreateNestedOneWithoutStudentsInput
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutStudentInput
+  parentAccess?: Prisma.ParentStudentAccessCreateNestedManyWithoutStudentInput
+  feeAccounts?: Prisma.FeeAccountCreateNestedManyWithoutStudentInput
+}
+
+export type StudentUncheckedCreateWithoutCouncilDecisionsInput = {
+  id?: string
+  tenantId: string
+  matricule: string
+  givenName: string
+  familyName: string
+  lifecycleStatus?: $Enums.StudentLifecycleStatus
+  gender?: string | null
+  customFields?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  portraitAssetId?: string | null
+  createdAt?: Date | string
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutStudentInput
+  parentAccess?: Prisma.ParentStudentAccessUncheckedCreateNestedManyWithoutStudentInput
+  feeAccounts?: Prisma.FeeAccountUncheckedCreateNestedManyWithoutStudentInput
+}
+
+export type StudentCreateOrConnectWithoutCouncilDecisionsInput = {
+  where: Prisma.StudentWhereUniqueInput
+  create: Prisma.XOR<Prisma.StudentCreateWithoutCouncilDecisionsInput, Prisma.StudentUncheckedCreateWithoutCouncilDecisionsInput>
+}
+
+export type StudentUpsertWithoutCouncilDecisionsInput = {
+  update: Prisma.XOR<Prisma.StudentUpdateWithoutCouncilDecisionsInput, Prisma.StudentUncheckedUpdateWithoutCouncilDecisionsInput>
+  create: Prisma.XOR<Prisma.StudentCreateWithoutCouncilDecisionsInput, Prisma.StudentUncheckedCreateWithoutCouncilDecisionsInput>
+  where?: Prisma.StudentWhereInput
+}
+
+export type StudentUpdateToOneWithWhereWithoutCouncilDecisionsInput = {
+  where?: Prisma.StudentWhereInput
+  data: Prisma.XOR<Prisma.StudentUpdateWithoutCouncilDecisionsInput, Prisma.StudentUncheckedUpdateWithoutCouncilDecisionsInput>
+}
+
+export type StudentUpdateWithoutCouncilDecisionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  matricule?: Prisma.StringFieldUpdateOperationsInput | string
+  givenName?: Prisma.StringFieldUpdateOperationsInput | string
+  familyName?: Prisma.StringFieldUpdateOperationsInput | string
+  lifecycleStatus?: Prisma.EnumStudentLifecycleStatusFieldUpdateOperationsInput | $Enums.StudentLifecycleStatus
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customFields?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  portraitAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutStudentsNestedInput
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutStudentNestedInput
+  parentAccess?: Prisma.ParentStudentAccessUpdateManyWithoutStudentNestedInput
+  feeAccounts?: Prisma.FeeAccountUpdateManyWithoutStudentNestedInput
+}
+
+export type StudentUncheckedUpdateWithoutCouncilDecisionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  matricule?: Prisma.StringFieldUpdateOperationsInput | string
+  givenName?: Prisma.StringFieldUpdateOperationsInput | string
+  familyName?: Prisma.StringFieldUpdateOperationsInput | string
+  lifecycleStatus?: Prisma.EnumStudentLifecycleStatusFieldUpdateOperationsInput | $Enums.StudentLifecycleStatus
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customFields?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  portraitAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutStudentNestedInput
   parentAccess?: Prisma.ParentStudentAccessUncheckedUpdateManyWithoutStudentNestedInput
   feeAccounts?: Prisma.FeeAccountUncheckedUpdateManyWithoutStudentNestedInput
 }
@@ -712,12 +887,15 @@ export type StudentCreateWithoutFeeAccountsInput = {
   matricule: string
   givenName: string
   familyName: string
+  lifecycleStatus?: $Enums.StudentLifecycleStatus
   gender?: string | null
+  customFields?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   portraitAssetId?: string | null
   createdAt?: Date | string
   tenant: Prisma.TenantCreateNestedOneWithoutStudentsInput
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutStudentInput
   parentAccess?: Prisma.ParentStudentAccessCreateNestedManyWithoutStudentInput
+  councilDecisions?: Prisma.ClassCouncilDecisionCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUncheckedCreateWithoutFeeAccountsInput = {
@@ -726,11 +904,14 @@ export type StudentUncheckedCreateWithoutFeeAccountsInput = {
   matricule: string
   givenName: string
   familyName: string
+  lifecycleStatus?: $Enums.StudentLifecycleStatus
   gender?: string | null
+  customFields?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   portraitAssetId?: string | null
   createdAt?: Date | string
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutStudentInput
   parentAccess?: Prisma.ParentStudentAccessUncheckedCreateNestedManyWithoutStudentInput
+  councilDecisions?: Prisma.ClassCouncilDecisionUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type StudentCreateOrConnectWithoutFeeAccountsInput = {
@@ -754,12 +935,15 @@ export type StudentUpdateWithoutFeeAccountsInput = {
   matricule?: Prisma.StringFieldUpdateOperationsInput | string
   givenName?: Prisma.StringFieldUpdateOperationsInput | string
   familyName?: Prisma.StringFieldUpdateOperationsInput | string
+  lifecycleStatus?: Prisma.EnumStudentLifecycleStatusFieldUpdateOperationsInput | $Enums.StudentLifecycleStatus
   gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customFields?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   portraitAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tenant?: Prisma.TenantUpdateOneRequiredWithoutStudentsNestedInput
   enrollments?: Prisma.EnrollmentUpdateManyWithoutStudentNestedInput
   parentAccess?: Prisma.ParentStudentAccessUpdateManyWithoutStudentNestedInput
+  councilDecisions?: Prisma.ClassCouncilDecisionUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateWithoutFeeAccountsInput = {
@@ -768,11 +952,14 @@ export type StudentUncheckedUpdateWithoutFeeAccountsInput = {
   matricule?: Prisma.StringFieldUpdateOperationsInput | string
   givenName?: Prisma.StringFieldUpdateOperationsInput | string
   familyName?: Prisma.StringFieldUpdateOperationsInput | string
+  lifecycleStatus?: Prisma.EnumStudentLifecycleStatusFieldUpdateOperationsInput | $Enums.StudentLifecycleStatus
   gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customFields?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   portraitAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutStudentNestedInput
   parentAccess?: Prisma.ParentStudentAccessUncheckedUpdateManyWithoutStudentNestedInput
+  councilDecisions?: Prisma.ClassCouncilDecisionUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentCreateManyTenantInput = {
@@ -780,7 +967,9 @@ export type StudentCreateManyTenantInput = {
   matricule: string
   givenName: string
   familyName: string
+  lifecycleStatus?: $Enums.StudentLifecycleStatus
   gender?: string | null
+  customFields?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   portraitAssetId?: string | null
   createdAt?: Date | string
 }
@@ -790,12 +979,15 @@ export type StudentUpdateWithoutTenantInput = {
   matricule?: Prisma.StringFieldUpdateOperationsInput | string
   givenName?: Prisma.StringFieldUpdateOperationsInput | string
   familyName?: Prisma.StringFieldUpdateOperationsInput | string
+  lifecycleStatus?: Prisma.EnumStudentLifecycleStatusFieldUpdateOperationsInput | $Enums.StudentLifecycleStatus
   gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customFields?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   portraitAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   enrollments?: Prisma.EnrollmentUpdateManyWithoutStudentNestedInput
   parentAccess?: Prisma.ParentStudentAccessUpdateManyWithoutStudentNestedInput
   feeAccounts?: Prisma.FeeAccountUpdateManyWithoutStudentNestedInput
+  councilDecisions?: Prisma.ClassCouncilDecisionUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateWithoutTenantInput = {
@@ -803,12 +995,15 @@ export type StudentUncheckedUpdateWithoutTenantInput = {
   matricule?: Prisma.StringFieldUpdateOperationsInput | string
   givenName?: Prisma.StringFieldUpdateOperationsInput | string
   familyName?: Prisma.StringFieldUpdateOperationsInput | string
+  lifecycleStatus?: Prisma.EnumStudentLifecycleStatusFieldUpdateOperationsInput | $Enums.StudentLifecycleStatus
   gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customFields?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   portraitAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutStudentNestedInput
   parentAccess?: Prisma.ParentStudentAccessUncheckedUpdateManyWithoutStudentNestedInput
   feeAccounts?: Prisma.FeeAccountUncheckedUpdateManyWithoutStudentNestedInput
+  councilDecisions?: Prisma.ClassCouncilDecisionUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateManyWithoutTenantInput = {
@@ -816,7 +1011,9 @@ export type StudentUncheckedUpdateManyWithoutTenantInput = {
   matricule?: Prisma.StringFieldUpdateOperationsInput | string
   givenName?: Prisma.StringFieldUpdateOperationsInput | string
   familyName?: Prisma.StringFieldUpdateOperationsInput | string
+  lifecycleStatus?: Prisma.EnumStudentLifecycleStatusFieldUpdateOperationsInput | $Enums.StudentLifecycleStatus
   gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customFields?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   portraitAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -830,12 +1027,14 @@ export type StudentCountOutputType = {
   enrollments: number
   parentAccess: number
   feeAccounts: number
+  councilDecisions: number
 }
 
 export type StudentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   enrollments?: boolean | StudentCountOutputTypeCountEnrollmentsArgs
   parentAccess?: boolean | StudentCountOutputTypeCountParentAccessArgs
   feeAccounts?: boolean | StudentCountOutputTypeCountFeeAccountsArgs
+  councilDecisions?: boolean | StudentCountOutputTypeCountCouncilDecisionsArgs
 }
 
 /**
@@ -869,6 +1068,13 @@ export type StudentCountOutputTypeCountFeeAccountsArgs<ExtArgs extends runtime.T
   where?: Prisma.FeeAccountWhereInput
 }
 
+/**
+ * StudentCountOutputType without action
+ */
+export type StudentCountOutputTypeCountCouncilDecisionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ClassCouncilDecisionWhereInput
+}
+
 
 export type StudentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -876,13 +1082,16 @@ export type StudentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   matricule?: boolean
   givenName?: boolean
   familyName?: boolean
+  lifecycleStatus?: boolean
   gender?: boolean
+  customFields?: boolean
   portraitAssetId?: boolean
   createdAt?: boolean
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   enrollments?: boolean | Prisma.Student$enrollmentsArgs<ExtArgs>
   parentAccess?: boolean | Prisma.Student$parentAccessArgs<ExtArgs>
   feeAccounts?: boolean | Prisma.Student$feeAccountsArgs<ExtArgs>
+  councilDecisions?: boolean | Prisma.Student$councilDecisionsArgs<ExtArgs>
   _count?: boolean | Prisma.StudentCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["student"]>
 
@@ -892,7 +1101,9 @@ export type StudentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   matricule?: boolean
   givenName?: boolean
   familyName?: boolean
+  lifecycleStatus?: boolean
   gender?: boolean
+  customFields?: boolean
   portraitAssetId?: boolean
   createdAt?: boolean
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
@@ -904,7 +1115,9 @@ export type StudentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   matricule?: boolean
   givenName?: boolean
   familyName?: boolean
+  lifecycleStatus?: boolean
   gender?: boolean
+  customFields?: boolean
   portraitAssetId?: boolean
   createdAt?: boolean
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
@@ -916,17 +1129,20 @@ export type StudentSelectScalar = {
   matricule?: boolean
   givenName?: boolean
   familyName?: boolean
+  lifecycleStatus?: boolean
   gender?: boolean
+  customFields?: boolean
   portraitAssetId?: boolean
   createdAt?: boolean
 }
 
-export type StudentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "matricule" | "givenName" | "familyName" | "gender" | "portraitAssetId" | "createdAt", ExtArgs["result"]["student"]>
+export type StudentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "matricule" | "givenName" | "familyName" | "lifecycleStatus" | "gender" | "customFields" | "portraitAssetId" | "createdAt", ExtArgs["result"]["student"]>
 export type StudentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   enrollments?: boolean | Prisma.Student$enrollmentsArgs<ExtArgs>
   parentAccess?: boolean | Prisma.Student$parentAccessArgs<ExtArgs>
   feeAccounts?: boolean | Prisma.Student$feeAccountsArgs<ExtArgs>
+  councilDecisions?: boolean | Prisma.Student$councilDecisionsArgs<ExtArgs>
   _count?: boolean | Prisma.StudentCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type StudentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -943,6 +1159,7 @@ export type $StudentPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     enrollments: Prisma.$EnrollmentPayload<ExtArgs>[]
     parentAccess: Prisma.$ParentStudentAccessPayload<ExtArgs>[]
     feeAccounts: Prisma.$FeeAccountPayload<ExtArgs>[]
+    councilDecisions: Prisma.$ClassCouncilDecisionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -950,7 +1167,9 @@ export type $StudentPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     matricule: string
     givenName: string
     familyName: string
+    lifecycleStatus: $Enums.StudentLifecycleStatus
     gender: string | null
+    customFields: runtime.JsonValue | null
     portraitAssetId: string | null
     createdAt: Date
   }, ExtArgs["result"]["student"]>
@@ -1351,6 +1570,7 @@ export interface Prisma__StudentClient<T, Null = never, ExtArgs extends runtime.
   enrollments<T extends Prisma.Student$enrollmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Student$enrollmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EnrollmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   parentAccess<T extends Prisma.Student$parentAccessArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Student$parentAccessArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ParentStudentAccessPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   feeAccounts<T extends Prisma.Student$feeAccountsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Student$feeAccountsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FeeAccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  councilDecisions<T extends Prisma.Student$councilDecisionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Student$councilDecisionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClassCouncilDecisionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1385,7 +1605,9 @@ export interface StudentFieldRefs {
   readonly matricule: Prisma.FieldRef<"Student", 'String'>
   readonly givenName: Prisma.FieldRef<"Student", 'String'>
   readonly familyName: Prisma.FieldRef<"Student", 'String'>
+  readonly lifecycleStatus: Prisma.FieldRef<"Student", 'StudentLifecycleStatus'>
   readonly gender: Prisma.FieldRef<"Student", 'String'>
+  readonly customFields: Prisma.FieldRef<"Student", 'Json'>
   readonly portraitAssetId: Prisma.FieldRef<"Student", 'String'>
   readonly createdAt: Prisma.FieldRef<"Student", 'DateTime'>
 }
@@ -1858,6 +2080,30 @@ export type Student$feeAccountsArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.FeeAccountScalarFieldEnum | Prisma.FeeAccountScalarFieldEnum[]
+}
+
+/**
+ * Student.councilDecisions
+ */
+export type Student$councilDecisionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ClassCouncilDecision
+   */
+  select?: Prisma.ClassCouncilDecisionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ClassCouncilDecision
+   */
+  omit?: Prisma.ClassCouncilDecisionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ClassCouncilDecisionInclude<ExtArgs> | null
+  where?: Prisma.ClassCouncilDecisionWhereInput
+  orderBy?: Prisma.ClassCouncilDecisionOrderByWithRelationInput | Prisma.ClassCouncilDecisionOrderByWithRelationInput[]
+  cursor?: Prisma.ClassCouncilDecisionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ClassCouncilDecisionScalarFieldEnum | Prisma.ClassCouncilDecisionScalarFieldEnum[]
 }
 
 /**

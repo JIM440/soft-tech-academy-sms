@@ -41,6 +41,7 @@ export type FeePaymentMinAggregateOutputType = {
   amount: runtime.Decimal | null
   method: $Enums.FeePaymentMethod | null
   reference: string | null
+  payerName: string | null
   status: $Enums.FeePaymentStatus | null
   recordedBy: string | null
   reversedBy: string | null
@@ -56,6 +57,7 @@ export type FeePaymentMaxAggregateOutputType = {
   amount: runtime.Decimal | null
   method: $Enums.FeePaymentMethod | null
   reference: string | null
+  payerName: string | null
   status: $Enums.FeePaymentStatus | null
   recordedBy: string | null
   reversedBy: string | null
@@ -71,6 +73,7 @@ export type FeePaymentCountAggregateOutputType = {
   amount: number
   method: number
   reference: number
+  payerName: number
   status: number
   recordedBy: number
   reversedBy: number
@@ -96,6 +99,7 @@ export type FeePaymentMinAggregateInputType = {
   amount?: true
   method?: true
   reference?: true
+  payerName?: true
   status?: true
   recordedBy?: true
   reversedBy?: true
@@ -111,6 +115,7 @@ export type FeePaymentMaxAggregateInputType = {
   amount?: true
   method?: true
   reference?: true
+  payerName?: true
   status?: true
   recordedBy?: true
   reversedBy?: true
@@ -126,6 +131,7 @@ export type FeePaymentCountAggregateInputType = {
   amount?: true
   method?: true
   reference?: true
+  payerName?: true
   status?: true
   recordedBy?: true
   reversedBy?: true
@@ -228,6 +234,7 @@ export type FeePaymentGroupByOutputType = {
   amount: runtime.Decimal
   method: $Enums.FeePaymentMethod
   reference: string | null
+  payerName: string | null
   status: $Enums.FeePaymentStatus
   recordedBy: string
   reversedBy: string | null
@@ -266,6 +273,7 @@ export type FeePaymentWhereInput = {
   amount?: Prisma.DecimalFilter<"FeePayment"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   method?: Prisma.EnumFeePaymentMethodFilter<"FeePayment"> | $Enums.FeePaymentMethod
   reference?: Prisma.StringNullableFilter<"FeePayment"> | string | null
+  payerName?: Prisma.StringNullableFilter<"FeePayment"> | string | null
   status?: Prisma.EnumFeePaymentStatusFilter<"FeePayment"> | $Enums.FeePaymentStatus
   recordedBy?: Prisma.UuidFilter<"FeePayment"> | string
   reversedBy?: Prisma.UuidNullableFilter<"FeePayment"> | string | null
@@ -283,6 +291,7 @@ export type FeePaymentOrderByWithRelationInput = {
   amount?: Prisma.SortOrder
   method?: Prisma.SortOrder
   reference?: Prisma.SortOrderInput | Prisma.SortOrder
+  payerName?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   recordedBy?: Prisma.SortOrder
   reversedBy?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -304,6 +313,7 @@ export type FeePaymentWhereUniqueInput = Prisma.AtLeast<{
   amount?: Prisma.DecimalFilter<"FeePayment"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   method?: Prisma.EnumFeePaymentMethodFilter<"FeePayment"> | $Enums.FeePaymentMethod
   reference?: Prisma.StringNullableFilter<"FeePayment"> | string | null
+  payerName?: Prisma.StringNullableFilter<"FeePayment"> | string | null
   status?: Prisma.EnumFeePaymentStatusFilter<"FeePayment"> | $Enums.FeePaymentStatus
   recordedBy?: Prisma.UuidFilter<"FeePayment"> | string
   reversedBy?: Prisma.UuidNullableFilter<"FeePayment"> | string | null
@@ -321,6 +331,7 @@ export type FeePaymentOrderByWithAggregationInput = {
   amount?: Prisma.SortOrder
   method?: Prisma.SortOrder
   reference?: Prisma.SortOrderInput | Prisma.SortOrder
+  payerName?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   recordedBy?: Prisma.SortOrder
   reversedBy?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -344,6 +355,7 @@ export type FeePaymentScalarWhereWithAggregatesInput = {
   amount?: Prisma.DecimalWithAggregatesFilter<"FeePayment"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   method?: Prisma.EnumFeePaymentMethodWithAggregatesFilter<"FeePayment"> | $Enums.FeePaymentMethod
   reference?: Prisma.StringNullableWithAggregatesFilter<"FeePayment"> | string | null
+  payerName?: Prisma.StringNullableWithAggregatesFilter<"FeePayment"> | string | null
   status?: Prisma.EnumFeePaymentStatusWithAggregatesFilter<"FeePayment"> | $Enums.FeePaymentStatus
   recordedBy?: Prisma.UuidWithAggregatesFilter<"FeePayment"> | string
   reversedBy?: Prisma.UuidNullableWithAggregatesFilter<"FeePayment"> | string | null
@@ -357,6 +369,7 @@ export type FeePaymentCreateInput = {
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   method: $Enums.FeePaymentMethod
   reference?: string | null
+  payerName?: string | null
   status?: $Enums.FeePaymentStatus
   recordedBy: string
   reversedBy?: string | null
@@ -374,6 +387,7 @@ export type FeePaymentUncheckedCreateInput = {
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   method: $Enums.FeePaymentMethod
   reference?: string | null
+  payerName?: string | null
   status?: $Enums.FeePaymentStatus
   recordedBy: string
   reversedBy?: string | null
@@ -387,6 +401,7 @@ export type FeePaymentUpdateInput = {
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   method?: Prisma.EnumFeePaymentMethodFieldUpdateOperationsInput | $Enums.FeePaymentMethod
   reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumFeePaymentStatusFieldUpdateOperationsInput | $Enums.FeePaymentStatus
   recordedBy?: Prisma.StringFieldUpdateOperationsInput | string
   reversedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -404,6 +419,7 @@ export type FeePaymentUncheckedUpdateInput = {
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   method?: Prisma.EnumFeePaymentMethodFieldUpdateOperationsInput | $Enums.FeePaymentMethod
   reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumFeePaymentStatusFieldUpdateOperationsInput | $Enums.FeePaymentStatus
   recordedBy?: Prisma.StringFieldUpdateOperationsInput | string
   reversedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -419,6 +435,7 @@ export type FeePaymentCreateManyInput = {
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   method: $Enums.FeePaymentMethod
   reference?: string | null
+  payerName?: string | null
   status?: $Enums.FeePaymentStatus
   recordedBy: string
   reversedBy?: string | null
@@ -432,6 +449,7 @@ export type FeePaymentUpdateManyMutationInput = {
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   method?: Prisma.EnumFeePaymentMethodFieldUpdateOperationsInput | $Enums.FeePaymentMethod
   reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumFeePaymentStatusFieldUpdateOperationsInput | $Enums.FeePaymentStatus
   recordedBy?: Prisma.StringFieldUpdateOperationsInput | string
   reversedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -447,6 +465,7 @@ export type FeePaymentUncheckedUpdateManyInput = {
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   method?: Prisma.EnumFeePaymentMethodFieldUpdateOperationsInput | $Enums.FeePaymentMethod
   reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumFeePaymentStatusFieldUpdateOperationsInput | $Enums.FeePaymentStatus
   recordedBy?: Prisma.StringFieldUpdateOperationsInput | string
   reversedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -477,6 +496,7 @@ export type FeePaymentCountOrderByAggregateInput = {
   amount?: Prisma.SortOrder
   method?: Prisma.SortOrder
   reference?: Prisma.SortOrder
+  payerName?: Prisma.SortOrder
   status?: Prisma.SortOrder
   recordedBy?: Prisma.SortOrder
   reversedBy?: Prisma.SortOrder
@@ -496,6 +516,7 @@ export type FeePaymentMaxOrderByAggregateInput = {
   amount?: Prisma.SortOrder
   method?: Prisma.SortOrder
   reference?: Prisma.SortOrder
+  payerName?: Prisma.SortOrder
   status?: Prisma.SortOrder
   recordedBy?: Prisma.SortOrder
   reversedBy?: Prisma.SortOrder
@@ -511,6 +532,7 @@ export type FeePaymentMinOrderByAggregateInput = {
   amount?: Prisma.SortOrder
   method?: Prisma.SortOrder
   reference?: Prisma.SortOrder
+  payerName?: Prisma.SortOrder
   status?: Prisma.SortOrder
   recordedBy?: Prisma.SortOrder
   reversedBy?: Prisma.SortOrder
@@ -620,6 +642,7 @@ export type FeePaymentCreateWithoutTenantInput = {
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   method: $Enums.FeePaymentMethod
   reference?: string | null
+  payerName?: string | null
   status?: $Enums.FeePaymentStatus
   recordedBy: string
   reversedBy?: string | null
@@ -635,6 +658,7 @@ export type FeePaymentUncheckedCreateWithoutTenantInput = {
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   method: $Enums.FeePaymentMethod
   reference?: string | null
+  payerName?: string | null
   status?: $Enums.FeePaymentStatus
   recordedBy: string
   reversedBy?: string | null
@@ -679,6 +703,7 @@ export type FeePaymentScalarWhereInput = {
   amount?: Prisma.DecimalFilter<"FeePayment"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   method?: Prisma.EnumFeePaymentMethodFilter<"FeePayment"> | $Enums.FeePaymentMethod
   reference?: Prisma.StringNullableFilter<"FeePayment"> | string | null
+  payerName?: Prisma.StringNullableFilter<"FeePayment"> | string | null
   status?: Prisma.EnumFeePaymentStatusFilter<"FeePayment"> | $Enums.FeePaymentStatus
   recordedBy?: Prisma.UuidFilter<"FeePayment"> | string
   reversedBy?: Prisma.UuidNullableFilter<"FeePayment"> | string | null
@@ -692,6 +717,7 @@ export type FeePaymentCreateWithoutAccountInput = {
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   method: $Enums.FeePaymentMethod
   reference?: string | null
+  payerName?: string | null
   status?: $Enums.FeePaymentStatus
   recordedBy: string
   reversedBy?: string | null
@@ -706,6 +732,7 @@ export type FeePaymentUncheckedCreateWithoutAccountInput = {
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   method: $Enums.FeePaymentMethod
   reference?: string | null
+  payerName?: string | null
   status?: $Enums.FeePaymentStatus
   recordedBy: string
   reversedBy?: string | null
@@ -746,6 +773,7 @@ export type FeePaymentCreateManyTenantInput = {
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   method: $Enums.FeePaymentMethod
   reference?: string | null
+  payerName?: string | null
   status?: $Enums.FeePaymentStatus
   recordedBy: string
   reversedBy?: string | null
@@ -759,6 +787,7 @@ export type FeePaymentUpdateWithoutTenantInput = {
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   method?: Prisma.EnumFeePaymentMethodFieldUpdateOperationsInput | $Enums.FeePaymentMethod
   reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumFeePaymentStatusFieldUpdateOperationsInput | $Enums.FeePaymentStatus
   recordedBy?: Prisma.StringFieldUpdateOperationsInput | string
   reversedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -774,6 +803,7 @@ export type FeePaymentUncheckedUpdateWithoutTenantInput = {
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   method?: Prisma.EnumFeePaymentMethodFieldUpdateOperationsInput | $Enums.FeePaymentMethod
   reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumFeePaymentStatusFieldUpdateOperationsInput | $Enums.FeePaymentStatus
   recordedBy?: Prisma.StringFieldUpdateOperationsInput | string
   reversedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -788,6 +818,7 @@ export type FeePaymentUncheckedUpdateManyWithoutTenantInput = {
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   method?: Prisma.EnumFeePaymentMethodFieldUpdateOperationsInput | $Enums.FeePaymentMethod
   reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumFeePaymentStatusFieldUpdateOperationsInput | $Enums.FeePaymentStatus
   recordedBy?: Prisma.StringFieldUpdateOperationsInput | string
   reversedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -801,6 +832,7 @@ export type FeePaymentCreateManyAccountInput = {
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   method: $Enums.FeePaymentMethod
   reference?: string | null
+  payerName?: string | null
   status?: $Enums.FeePaymentStatus
   recordedBy: string
   reversedBy?: string | null
@@ -814,6 +846,7 @@ export type FeePaymentUpdateWithoutAccountInput = {
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   method?: Prisma.EnumFeePaymentMethodFieldUpdateOperationsInput | $Enums.FeePaymentMethod
   reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumFeePaymentStatusFieldUpdateOperationsInput | $Enums.FeePaymentStatus
   recordedBy?: Prisma.StringFieldUpdateOperationsInput | string
   reversedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -828,6 +861,7 @@ export type FeePaymentUncheckedUpdateWithoutAccountInput = {
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   method?: Prisma.EnumFeePaymentMethodFieldUpdateOperationsInput | $Enums.FeePaymentMethod
   reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumFeePaymentStatusFieldUpdateOperationsInput | $Enums.FeePaymentStatus
   recordedBy?: Prisma.StringFieldUpdateOperationsInput | string
   reversedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -841,6 +875,7 @@ export type FeePaymentUncheckedUpdateManyWithoutAccountInput = {
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   method?: Prisma.EnumFeePaymentMethodFieldUpdateOperationsInput | $Enums.FeePaymentMethod
   reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumFeePaymentStatusFieldUpdateOperationsInput | $Enums.FeePaymentStatus
   recordedBy?: Prisma.StringFieldUpdateOperationsInput | string
   reversedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -858,6 +893,7 @@ export type FeePaymentSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   amount?: boolean
   method?: boolean
   reference?: boolean
+  payerName?: boolean
   status?: boolean
   recordedBy?: boolean
   reversedBy?: boolean
@@ -875,6 +911,7 @@ export type FeePaymentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   amount?: boolean
   method?: boolean
   reference?: boolean
+  payerName?: boolean
   status?: boolean
   recordedBy?: boolean
   reversedBy?: boolean
@@ -892,6 +929,7 @@ export type FeePaymentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   amount?: boolean
   method?: boolean
   reference?: boolean
+  payerName?: boolean
   status?: boolean
   recordedBy?: boolean
   reversedBy?: boolean
@@ -909,6 +947,7 @@ export type FeePaymentSelectScalar = {
   amount?: boolean
   method?: boolean
   reference?: boolean
+  payerName?: boolean
   status?: boolean
   recordedBy?: boolean
   reversedBy?: boolean
@@ -917,7 +956,7 @@ export type FeePaymentSelectScalar = {
   reversedAt?: boolean
 }
 
-export type FeePaymentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "accountId" | "amount" | "method" | "reference" | "status" | "recordedBy" | "reversedBy" | "reversalReason" | "createdAt" | "reversedAt", ExtArgs["result"]["feePayment"]>
+export type FeePaymentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "accountId" | "amount" | "method" | "reference" | "payerName" | "status" | "recordedBy" | "reversedBy" | "reversalReason" | "createdAt" | "reversedAt", ExtArgs["result"]["feePayment"]>
 export type FeePaymentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   account?: boolean | Prisma.FeeAccountDefaultArgs<ExtArgs>
@@ -944,6 +983,7 @@ export type $FeePaymentPayload<ExtArgs extends runtime.Types.Extensions.Internal
     amount: runtime.Decimal
     method: $Enums.FeePaymentMethod
     reference: string | null
+    payerName: string | null
     status: $Enums.FeePaymentStatus
     recordedBy: string
     reversedBy: string | null
@@ -1381,6 +1421,7 @@ export interface FeePaymentFieldRefs {
   readonly amount: Prisma.FieldRef<"FeePayment", 'Decimal'>
   readonly method: Prisma.FieldRef<"FeePayment", 'FeePaymentMethod'>
   readonly reference: Prisma.FieldRef<"FeePayment", 'String'>
+  readonly payerName: Prisma.FieldRef<"FeePayment", 'String'>
   readonly status: Prisma.FieldRef<"FeePayment", 'FeePaymentStatus'>
   readonly recordedBy: Prisma.FieldRef<"FeePayment", 'String'>
   readonly reversedBy: Prisma.FieldRef<"FeePayment", 'String'>

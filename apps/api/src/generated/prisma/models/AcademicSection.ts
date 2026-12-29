@@ -233,6 +233,11 @@ export type AcademicSectionWhereInput = {
   resultRuns?: Prisma.ResultRunListRelationFilter
   resultSnapshots?: Prisma.ResultSnapshotListRelationFilter
   marks?: Prisma.MarkListRelationFilter
+  gradingPolicies?: Prisma.GradingPolicyListRelationFilter
+  academicComments?: Prisma.AcademicCommentListRelationFilter
+  reportTemplates?: Prisma.ReportTemplateListRelationFilter
+  reportIssuances?: Prisma.ReportIssuanceListRelationFilter
+  councilSessions?: Prisma.ClassCouncilSessionListRelationFilter
 }
 
 export type AcademicSectionOrderByWithRelationInput = {
@@ -257,6 +262,11 @@ export type AcademicSectionOrderByWithRelationInput = {
   resultRuns?: Prisma.ResultRunOrderByRelationAggregateInput
   resultSnapshots?: Prisma.ResultSnapshotOrderByRelationAggregateInput
   marks?: Prisma.MarkOrderByRelationAggregateInput
+  gradingPolicies?: Prisma.GradingPolicyOrderByRelationAggregateInput
+  academicComments?: Prisma.AcademicCommentOrderByRelationAggregateInput
+  reportTemplates?: Prisma.ReportTemplateOrderByRelationAggregateInput
+  reportIssuances?: Prisma.ReportIssuanceOrderByRelationAggregateInput
+  councilSessions?: Prisma.ClassCouncilSessionOrderByRelationAggregateInput
 }
 
 export type AcademicSectionWhereUniqueInput = Prisma.AtLeast<{
@@ -286,6 +296,11 @@ export type AcademicSectionWhereUniqueInput = Prisma.AtLeast<{
   resultRuns?: Prisma.ResultRunListRelationFilter
   resultSnapshots?: Prisma.ResultSnapshotListRelationFilter
   marks?: Prisma.MarkListRelationFilter
+  gradingPolicies?: Prisma.GradingPolicyListRelationFilter
+  academicComments?: Prisma.AcademicCommentListRelationFilter
+  reportTemplates?: Prisma.ReportTemplateListRelationFilter
+  reportIssuances?: Prisma.ReportIssuanceListRelationFilter
+  councilSessions?: Prisma.ClassCouncilSessionListRelationFilter
 }, "id" | "tenantId_id" | "tenantId_name">
 
 export type AcademicSectionOrderByWithAggregationInput = {
@@ -341,6 +356,11 @@ export type AcademicSectionCreateInput = {
   resultRuns?: Prisma.ResultRunCreateNestedManyWithoutSectionInput
   resultSnapshots?: Prisma.ResultSnapshotCreateNestedManyWithoutSectionInput
   marks?: Prisma.MarkCreateNestedManyWithoutSectionInput
+  gradingPolicies?: Prisma.GradingPolicyCreateNestedManyWithoutSectionInput
+  academicComments?: Prisma.AcademicCommentCreateNestedManyWithoutSectionInput
+  reportTemplates?: Prisma.ReportTemplateCreateNestedManyWithoutSectionInput
+  reportIssuances?: Prisma.ReportIssuanceCreateNestedManyWithoutSectionInput
+  councilSessions?: Prisma.ClassCouncilSessionCreateNestedManyWithoutSectionInput
 }
 
 export type AcademicSectionUncheckedCreateInput = {
@@ -364,6 +384,11 @@ export type AcademicSectionUncheckedCreateInput = {
   resultRuns?: Prisma.ResultRunUncheckedCreateNestedManyWithoutSectionInput
   resultSnapshots?: Prisma.ResultSnapshotUncheckedCreateNestedManyWithoutSectionInput
   marks?: Prisma.MarkUncheckedCreateNestedManyWithoutSectionInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedCreateNestedManyWithoutSectionInput
+  academicComments?: Prisma.AcademicCommentUncheckedCreateNestedManyWithoutSectionInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedCreateNestedManyWithoutSectionInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedCreateNestedManyWithoutSectionInput
+  councilSessions?: Prisma.ClassCouncilSessionUncheckedCreateNestedManyWithoutSectionInput
 }
 
 export type AcademicSectionUpdateInput = {
@@ -387,6 +412,11 @@ export type AcademicSectionUpdateInput = {
   resultRuns?: Prisma.ResultRunUpdateManyWithoutSectionNestedInput
   resultSnapshots?: Prisma.ResultSnapshotUpdateManyWithoutSectionNestedInput
   marks?: Prisma.MarkUpdateManyWithoutSectionNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUpdateManyWithoutSectionNestedInput
+  academicComments?: Prisma.AcademicCommentUpdateManyWithoutSectionNestedInput
+  reportTemplates?: Prisma.ReportTemplateUpdateManyWithoutSectionNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUpdateManyWithoutSectionNestedInput
+  councilSessions?: Prisma.ClassCouncilSessionUpdateManyWithoutSectionNestedInput
 }
 
 export type AcademicSectionUncheckedUpdateInput = {
@@ -410,6 +440,11 @@ export type AcademicSectionUncheckedUpdateInput = {
   resultRuns?: Prisma.ResultRunUncheckedUpdateManyWithoutSectionNestedInput
   resultSnapshots?: Prisma.ResultSnapshotUncheckedUpdateManyWithoutSectionNestedInput
   marks?: Prisma.MarkUncheckedUpdateManyWithoutSectionNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedUpdateManyWithoutSectionNestedInput
+  academicComments?: Prisma.AcademicCommentUncheckedUpdateManyWithoutSectionNestedInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedUpdateManyWithoutSectionNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedUpdateManyWithoutSectionNestedInput
+  councilSessions?: Prisma.ClassCouncilSessionUncheckedUpdateManyWithoutSectionNestedInput
 }
 
 export type AcademicSectionCreateManyInput = {
@@ -509,6 +544,11 @@ export type AcademicSectionMinOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
 }
 
+export type AcademicSectionScalarRelationFilter = {
+  is?: Prisma.AcademicSectionWhereInput
+  isNot?: Prisma.AcademicSectionWhereInput
+}
+
 export type AcademicSectionNullableScalarRelationFilter = {
   is?: Prisma.AcademicSectionWhereInput | null
   isNot?: Prisma.AcademicSectionWhereInput | null
@@ -566,6 +606,62 @@ export type EnumCurriculumSubsystemFieldUpdateOperationsInput = {
 
 export type EnumAcademicSectionStateFieldUpdateOperationsInput = {
   set?: $Enums.AcademicSectionState
+}
+
+export type AcademicSectionCreateNestedOneWithoutGradingPoliciesInput = {
+  create?: Prisma.XOR<Prisma.AcademicSectionCreateWithoutGradingPoliciesInput, Prisma.AcademicSectionUncheckedCreateWithoutGradingPoliciesInput>
+  connectOrCreate?: Prisma.AcademicSectionCreateOrConnectWithoutGradingPoliciesInput
+  connect?: Prisma.AcademicSectionWhereUniqueInput
+}
+
+export type AcademicSectionUpdateOneRequiredWithoutGradingPoliciesNestedInput = {
+  create?: Prisma.XOR<Prisma.AcademicSectionCreateWithoutGradingPoliciesInput, Prisma.AcademicSectionUncheckedCreateWithoutGradingPoliciesInput>
+  connectOrCreate?: Prisma.AcademicSectionCreateOrConnectWithoutGradingPoliciesInput
+  upsert?: Prisma.AcademicSectionUpsertWithoutGradingPoliciesInput
+  connect?: Prisma.AcademicSectionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AcademicSectionUpdateToOneWithWhereWithoutGradingPoliciesInput, Prisma.AcademicSectionUpdateWithoutGradingPoliciesInput>, Prisma.AcademicSectionUncheckedUpdateWithoutGradingPoliciesInput>
+}
+
+export type AcademicSectionCreateNestedOneWithoutAcademicCommentsInput = {
+  create?: Prisma.XOR<Prisma.AcademicSectionCreateWithoutAcademicCommentsInput, Prisma.AcademicSectionUncheckedCreateWithoutAcademicCommentsInput>
+  connectOrCreate?: Prisma.AcademicSectionCreateOrConnectWithoutAcademicCommentsInput
+  connect?: Prisma.AcademicSectionWhereUniqueInput
+}
+
+export type AcademicSectionUpdateOneRequiredWithoutAcademicCommentsNestedInput = {
+  create?: Prisma.XOR<Prisma.AcademicSectionCreateWithoutAcademicCommentsInput, Prisma.AcademicSectionUncheckedCreateWithoutAcademicCommentsInput>
+  connectOrCreate?: Prisma.AcademicSectionCreateOrConnectWithoutAcademicCommentsInput
+  upsert?: Prisma.AcademicSectionUpsertWithoutAcademicCommentsInput
+  connect?: Prisma.AcademicSectionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AcademicSectionUpdateToOneWithWhereWithoutAcademicCommentsInput, Prisma.AcademicSectionUpdateWithoutAcademicCommentsInput>, Prisma.AcademicSectionUncheckedUpdateWithoutAcademicCommentsInput>
+}
+
+export type AcademicSectionCreateNestedOneWithoutReportTemplatesInput = {
+  create?: Prisma.XOR<Prisma.AcademicSectionCreateWithoutReportTemplatesInput, Prisma.AcademicSectionUncheckedCreateWithoutReportTemplatesInput>
+  connectOrCreate?: Prisma.AcademicSectionCreateOrConnectWithoutReportTemplatesInput
+  connect?: Prisma.AcademicSectionWhereUniqueInput
+}
+
+export type AcademicSectionUpdateOneRequiredWithoutReportTemplatesNestedInput = {
+  create?: Prisma.XOR<Prisma.AcademicSectionCreateWithoutReportTemplatesInput, Prisma.AcademicSectionUncheckedCreateWithoutReportTemplatesInput>
+  connectOrCreate?: Prisma.AcademicSectionCreateOrConnectWithoutReportTemplatesInput
+  upsert?: Prisma.AcademicSectionUpsertWithoutReportTemplatesInput
+  connect?: Prisma.AcademicSectionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AcademicSectionUpdateToOneWithWhereWithoutReportTemplatesInput, Prisma.AcademicSectionUpdateWithoutReportTemplatesInput>, Prisma.AcademicSectionUncheckedUpdateWithoutReportTemplatesInput>
+}
+
+export type AcademicSectionCreateNestedOneWithoutReportIssuancesInput = {
+  create?: Prisma.XOR<Prisma.AcademicSectionCreateWithoutReportIssuancesInput, Prisma.AcademicSectionUncheckedCreateWithoutReportIssuancesInput>
+  connectOrCreate?: Prisma.AcademicSectionCreateOrConnectWithoutReportIssuancesInput
+  connect?: Prisma.AcademicSectionWhereUniqueInput
+}
+
+export type AcademicSectionUpdateOneRequiredWithoutReportIssuancesNestedInput = {
+  create?: Prisma.XOR<Prisma.AcademicSectionCreateWithoutReportIssuancesInput, Prisma.AcademicSectionUncheckedCreateWithoutReportIssuancesInput>
+  connectOrCreate?: Prisma.AcademicSectionCreateOrConnectWithoutReportIssuancesInput
+  upsert?: Prisma.AcademicSectionUpsertWithoutReportIssuancesInput
+  connect?: Prisma.AcademicSectionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AcademicSectionUpdateToOneWithWhereWithoutReportIssuancesInput, Prisma.AcademicSectionUpdateWithoutReportIssuancesInput>, Prisma.AcademicSectionUncheckedUpdateWithoutReportIssuancesInput>
 }
 
 export type AcademicSectionCreateNestedOneWithoutAcademicYearsInput = {
@@ -712,6 +808,20 @@ export type AcademicSectionUpdateOneWithoutResultSnapshotsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.AcademicSectionUpdateToOneWithWhereWithoutResultSnapshotsInput, Prisma.AcademicSectionUpdateWithoutResultSnapshotsInput>, Prisma.AcademicSectionUncheckedUpdateWithoutResultSnapshotsInput>
 }
 
+export type AcademicSectionCreateNestedOneWithoutCouncilSessionsInput = {
+  create?: Prisma.XOR<Prisma.AcademicSectionCreateWithoutCouncilSessionsInput, Prisma.AcademicSectionUncheckedCreateWithoutCouncilSessionsInput>
+  connectOrCreate?: Prisma.AcademicSectionCreateOrConnectWithoutCouncilSessionsInput
+  connect?: Prisma.AcademicSectionWhereUniqueInput
+}
+
+export type AcademicSectionUpdateOneRequiredWithoutCouncilSessionsNestedInput = {
+  create?: Prisma.XOR<Prisma.AcademicSectionCreateWithoutCouncilSessionsInput, Prisma.AcademicSectionUncheckedCreateWithoutCouncilSessionsInput>
+  connectOrCreate?: Prisma.AcademicSectionCreateOrConnectWithoutCouncilSessionsInput
+  upsert?: Prisma.AcademicSectionUpsertWithoutCouncilSessionsInput
+  connect?: Prisma.AcademicSectionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AcademicSectionUpdateToOneWithWhereWithoutCouncilSessionsInput, Prisma.AcademicSectionUpdateWithoutCouncilSessionsInput>, Prisma.AcademicSectionUncheckedUpdateWithoutCouncilSessionsInput>
+}
+
 export type AcademicSectionCreateNestedOneWithoutMarksInput = {
   create?: Prisma.XOR<Prisma.AcademicSectionCreateWithoutMarksInput, Prisma.AcademicSectionUncheckedCreateWithoutMarksInput>
   connectOrCreate?: Prisma.AcademicSectionCreateOrConnectWithoutMarksInput
@@ -748,6 +858,11 @@ export type AcademicSectionCreateWithoutTenantInput = {
   resultRuns?: Prisma.ResultRunCreateNestedManyWithoutSectionInput
   resultSnapshots?: Prisma.ResultSnapshotCreateNestedManyWithoutSectionInput
   marks?: Prisma.MarkCreateNestedManyWithoutSectionInput
+  gradingPolicies?: Prisma.GradingPolicyCreateNestedManyWithoutSectionInput
+  academicComments?: Prisma.AcademicCommentCreateNestedManyWithoutSectionInput
+  reportTemplates?: Prisma.ReportTemplateCreateNestedManyWithoutSectionInput
+  reportIssuances?: Prisma.ReportIssuanceCreateNestedManyWithoutSectionInput
+  councilSessions?: Prisma.ClassCouncilSessionCreateNestedManyWithoutSectionInput
 }
 
 export type AcademicSectionUncheckedCreateWithoutTenantInput = {
@@ -770,6 +885,11 @@ export type AcademicSectionUncheckedCreateWithoutTenantInput = {
   resultRuns?: Prisma.ResultRunUncheckedCreateNestedManyWithoutSectionInput
   resultSnapshots?: Prisma.ResultSnapshotUncheckedCreateNestedManyWithoutSectionInput
   marks?: Prisma.MarkUncheckedCreateNestedManyWithoutSectionInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedCreateNestedManyWithoutSectionInput
+  academicComments?: Prisma.AcademicCommentUncheckedCreateNestedManyWithoutSectionInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedCreateNestedManyWithoutSectionInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedCreateNestedManyWithoutSectionInput
+  councilSessions?: Prisma.ClassCouncilSessionUncheckedCreateNestedManyWithoutSectionInput
 }
 
 export type AcademicSectionCreateOrConnectWithoutTenantInput = {
@@ -814,6 +934,502 @@ export type AcademicSectionScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"AcademicSection"> | Date | string
 }
 
+export type AcademicSectionCreateWithoutGradingPoliciesInput = {
+  id?: string
+  name: string
+  educationLevel: $Enums.AcademicEducationLevel
+  subsystem: $Enums.CurriculumSubsystem
+  state?: $Enums.AcademicSectionState
+  defaultDocumentLanguage?: string
+  configurationReviewed?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  tenant: Prisma.TenantCreateNestedOneWithoutAcademicSectionsInput
+  schoolClasses?: Prisma.SchoolClassCreateNestedManyWithoutSectionInput
+  academicYears?: Prisma.AcademicYearCreateNestedManyWithoutSectionInput
+  subjects?: Prisma.SubjectCreateNestedManyWithoutSectionInput
+  offerings?: Prisma.SubjectOfferingCreateNestedManyWithoutSectionInput
+  periods?: Prisma.AcademicPeriodCreateNestedManyWithoutSectionInput
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutSectionInput
+  assessments?: Prisma.AssessmentCreateNestedManyWithoutSectionInput
+  resultRuns?: Prisma.ResultRunCreateNestedManyWithoutSectionInput
+  resultSnapshots?: Prisma.ResultSnapshotCreateNestedManyWithoutSectionInput
+  marks?: Prisma.MarkCreateNestedManyWithoutSectionInput
+  academicComments?: Prisma.AcademicCommentCreateNestedManyWithoutSectionInput
+  reportTemplates?: Prisma.ReportTemplateCreateNestedManyWithoutSectionInput
+  reportIssuances?: Prisma.ReportIssuanceCreateNestedManyWithoutSectionInput
+  councilSessions?: Prisma.ClassCouncilSessionCreateNestedManyWithoutSectionInput
+}
+
+export type AcademicSectionUncheckedCreateWithoutGradingPoliciesInput = {
+  id?: string
+  tenantId: string
+  name: string
+  educationLevel: $Enums.AcademicEducationLevel
+  subsystem: $Enums.CurriculumSubsystem
+  state?: $Enums.AcademicSectionState
+  defaultDocumentLanguage?: string
+  configurationReviewed?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  schoolClasses?: Prisma.SchoolClassUncheckedCreateNestedManyWithoutSectionInput
+  academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutSectionInput
+  subjects?: Prisma.SubjectUncheckedCreateNestedManyWithoutSectionInput
+  offerings?: Prisma.SubjectOfferingUncheckedCreateNestedManyWithoutSectionInput
+  periods?: Prisma.AcademicPeriodUncheckedCreateNestedManyWithoutSectionInput
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutSectionInput
+  assessments?: Prisma.AssessmentUncheckedCreateNestedManyWithoutSectionInput
+  resultRuns?: Prisma.ResultRunUncheckedCreateNestedManyWithoutSectionInput
+  resultSnapshots?: Prisma.ResultSnapshotUncheckedCreateNestedManyWithoutSectionInput
+  marks?: Prisma.MarkUncheckedCreateNestedManyWithoutSectionInput
+  academicComments?: Prisma.AcademicCommentUncheckedCreateNestedManyWithoutSectionInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedCreateNestedManyWithoutSectionInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedCreateNestedManyWithoutSectionInput
+  councilSessions?: Prisma.ClassCouncilSessionUncheckedCreateNestedManyWithoutSectionInput
+}
+
+export type AcademicSectionCreateOrConnectWithoutGradingPoliciesInput = {
+  where: Prisma.AcademicSectionWhereUniqueInput
+  create: Prisma.XOR<Prisma.AcademicSectionCreateWithoutGradingPoliciesInput, Prisma.AcademicSectionUncheckedCreateWithoutGradingPoliciesInput>
+}
+
+export type AcademicSectionUpsertWithoutGradingPoliciesInput = {
+  update: Prisma.XOR<Prisma.AcademicSectionUpdateWithoutGradingPoliciesInput, Prisma.AcademicSectionUncheckedUpdateWithoutGradingPoliciesInput>
+  create: Prisma.XOR<Prisma.AcademicSectionCreateWithoutGradingPoliciesInput, Prisma.AcademicSectionUncheckedCreateWithoutGradingPoliciesInput>
+  where?: Prisma.AcademicSectionWhereInput
+}
+
+export type AcademicSectionUpdateToOneWithWhereWithoutGradingPoliciesInput = {
+  where?: Prisma.AcademicSectionWhereInput
+  data: Prisma.XOR<Prisma.AcademicSectionUpdateWithoutGradingPoliciesInput, Prisma.AcademicSectionUncheckedUpdateWithoutGradingPoliciesInput>
+}
+
+export type AcademicSectionUpdateWithoutGradingPoliciesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  educationLevel?: Prisma.EnumAcademicEducationLevelFieldUpdateOperationsInput | $Enums.AcademicEducationLevel
+  subsystem?: Prisma.EnumCurriculumSubsystemFieldUpdateOperationsInput | $Enums.CurriculumSubsystem
+  state?: Prisma.EnumAcademicSectionStateFieldUpdateOperationsInput | $Enums.AcademicSectionState
+  defaultDocumentLanguage?: Prisma.StringFieldUpdateOperationsInput | string
+  configurationReviewed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutAcademicSectionsNestedInput
+  schoolClasses?: Prisma.SchoolClassUpdateManyWithoutSectionNestedInput
+  academicYears?: Prisma.AcademicYearUpdateManyWithoutSectionNestedInput
+  subjects?: Prisma.SubjectUpdateManyWithoutSectionNestedInput
+  offerings?: Prisma.SubjectOfferingUpdateManyWithoutSectionNestedInput
+  periods?: Prisma.AcademicPeriodUpdateManyWithoutSectionNestedInput
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutSectionNestedInput
+  assessments?: Prisma.AssessmentUpdateManyWithoutSectionNestedInput
+  resultRuns?: Prisma.ResultRunUpdateManyWithoutSectionNestedInput
+  resultSnapshots?: Prisma.ResultSnapshotUpdateManyWithoutSectionNestedInput
+  marks?: Prisma.MarkUpdateManyWithoutSectionNestedInput
+  academicComments?: Prisma.AcademicCommentUpdateManyWithoutSectionNestedInput
+  reportTemplates?: Prisma.ReportTemplateUpdateManyWithoutSectionNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUpdateManyWithoutSectionNestedInput
+  councilSessions?: Prisma.ClassCouncilSessionUpdateManyWithoutSectionNestedInput
+}
+
+export type AcademicSectionUncheckedUpdateWithoutGradingPoliciesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  educationLevel?: Prisma.EnumAcademicEducationLevelFieldUpdateOperationsInput | $Enums.AcademicEducationLevel
+  subsystem?: Prisma.EnumCurriculumSubsystemFieldUpdateOperationsInput | $Enums.CurriculumSubsystem
+  state?: Prisma.EnumAcademicSectionStateFieldUpdateOperationsInput | $Enums.AcademicSectionState
+  defaultDocumentLanguage?: Prisma.StringFieldUpdateOperationsInput | string
+  configurationReviewed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  schoolClasses?: Prisma.SchoolClassUncheckedUpdateManyWithoutSectionNestedInput
+  academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutSectionNestedInput
+  subjects?: Prisma.SubjectUncheckedUpdateManyWithoutSectionNestedInput
+  offerings?: Prisma.SubjectOfferingUncheckedUpdateManyWithoutSectionNestedInput
+  periods?: Prisma.AcademicPeriodUncheckedUpdateManyWithoutSectionNestedInput
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutSectionNestedInput
+  assessments?: Prisma.AssessmentUncheckedUpdateManyWithoutSectionNestedInput
+  resultRuns?: Prisma.ResultRunUncheckedUpdateManyWithoutSectionNestedInput
+  resultSnapshots?: Prisma.ResultSnapshotUncheckedUpdateManyWithoutSectionNestedInput
+  marks?: Prisma.MarkUncheckedUpdateManyWithoutSectionNestedInput
+  academicComments?: Prisma.AcademicCommentUncheckedUpdateManyWithoutSectionNestedInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedUpdateManyWithoutSectionNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedUpdateManyWithoutSectionNestedInput
+  councilSessions?: Prisma.ClassCouncilSessionUncheckedUpdateManyWithoutSectionNestedInput
+}
+
+export type AcademicSectionCreateWithoutAcademicCommentsInput = {
+  id?: string
+  name: string
+  educationLevel: $Enums.AcademicEducationLevel
+  subsystem: $Enums.CurriculumSubsystem
+  state?: $Enums.AcademicSectionState
+  defaultDocumentLanguage?: string
+  configurationReviewed?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  tenant: Prisma.TenantCreateNestedOneWithoutAcademicSectionsInput
+  schoolClasses?: Prisma.SchoolClassCreateNestedManyWithoutSectionInput
+  academicYears?: Prisma.AcademicYearCreateNestedManyWithoutSectionInput
+  subjects?: Prisma.SubjectCreateNestedManyWithoutSectionInput
+  offerings?: Prisma.SubjectOfferingCreateNestedManyWithoutSectionInput
+  periods?: Prisma.AcademicPeriodCreateNestedManyWithoutSectionInput
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutSectionInput
+  assessments?: Prisma.AssessmentCreateNestedManyWithoutSectionInput
+  resultRuns?: Prisma.ResultRunCreateNestedManyWithoutSectionInput
+  resultSnapshots?: Prisma.ResultSnapshotCreateNestedManyWithoutSectionInput
+  marks?: Prisma.MarkCreateNestedManyWithoutSectionInput
+  gradingPolicies?: Prisma.GradingPolicyCreateNestedManyWithoutSectionInput
+  reportTemplates?: Prisma.ReportTemplateCreateNestedManyWithoutSectionInput
+  reportIssuances?: Prisma.ReportIssuanceCreateNestedManyWithoutSectionInput
+  councilSessions?: Prisma.ClassCouncilSessionCreateNestedManyWithoutSectionInput
+}
+
+export type AcademicSectionUncheckedCreateWithoutAcademicCommentsInput = {
+  id?: string
+  tenantId: string
+  name: string
+  educationLevel: $Enums.AcademicEducationLevel
+  subsystem: $Enums.CurriculumSubsystem
+  state?: $Enums.AcademicSectionState
+  defaultDocumentLanguage?: string
+  configurationReviewed?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  schoolClasses?: Prisma.SchoolClassUncheckedCreateNestedManyWithoutSectionInput
+  academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutSectionInput
+  subjects?: Prisma.SubjectUncheckedCreateNestedManyWithoutSectionInput
+  offerings?: Prisma.SubjectOfferingUncheckedCreateNestedManyWithoutSectionInput
+  periods?: Prisma.AcademicPeriodUncheckedCreateNestedManyWithoutSectionInput
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutSectionInput
+  assessments?: Prisma.AssessmentUncheckedCreateNestedManyWithoutSectionInput
+  resultRuns?: Prisma.ResultRunUncheckedCreateNestedManyWithoutSectionInput
+  resultSnapshots?: Prisma.ResultSnapshotUncheckedCreateNestedManyWithoutSectionInput
+  marks?: Prisma.MarkUncheckedCreateNestedManyWithoutSectionInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedCreateNestedManyWithoutSectionInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedCreateNestedManyWithoutSectionInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedCreateNestedManyWithoutSectionInput
+  councilSessions?: Prisma.ClassCouncilSessionUncheckedCreateNestedManyWithoutSectionInput
+}
+
+export type AcademicSectionCreateOrConnectWithoutAcademicCommentsInput = {
+  where: Prisma.AcademicSectionWhereUniqueInput
+  create: Prisma.XOR<Prisma.AcademicSectionCreateWithoutAcademicCommentsInput, Prisma.AcademicSectionUncheckedCreateWithoutAcademicCommentsInput>
+}
+
+export type AcademicSectionUpsertWithoutAcademicCommentsInput = {
+  update: Prisma.XOR<Prisma.AcademicSectionUpdateWithoutAcademicCommentsInput, Prisma.AcademicSectionUncheckedUpdateWithoutAcademicCommentsInput>
+  create: Prisma.XOR<Prisma.AcademicSectionCreateWithoutAcademicCommentsInput, Prisma.AcademicSectionUncheckedCreateWithoutAcademicCommentsInput>
+  where?: Prisma.AcademicSectionWhereInput
+}
+
+export type AcademicSectionUpdateToOneWithWhereWithoutAcademicCommentsInput = {
+  where?: Prisma.AcademicSectionWhereInput
+  data: Prisma.XOR<Prisma.AcademicSectionUpdateWithoutAcademicCommentsInput, Prisma.AcademicSectionUncheckedUpdateWithoutAcademicCommentsInput>
+}
+
+export type AcademicSectionUpdateWithoutAcademicCommentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  educationLevel?: Prisma.EnumAcademicEducationLevelFieldUpdateOperationsInput | $Enums.AcademicEducationLevel
+  subsystem?: Prisma.EnumCurriculumSubsystemFieldUpdateOperationsInput | $Enums.CurriculumSubsystem
+  state?: Prisma.EnumAcademicSectionStateFieldUpdateOperationsInput | $Enums.AcademicSectionState
+  defaultDocumentLanguage?: Prisma.StringFieldUpdateOperationsInput | string
+  configurationReviewed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutAcademicSectionsNestedInput
+  schoolClasses?: Prisma.SchoolClassUpdateManyWithoutSectionNestedInput
+  academicYears?: Prisma.AcademicYearUpdateManyWithoutSectionNestedInput
+  subjects?: Prisma.SubjectUpdateManyWithoutSectionNestedInput
+  offerings?: Prisma.SubjectOfferingUpdateManyWithoutSectionNestedInput
+  periods?: Prisma.AcademicPeriodUpdateManyWithoutSectionNestedInput
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutSectionNestedInput
+  assessments?: Prisma.AssessmentUpdateManyWithoutSectionNestedInput
+  resultRuns?: Prisma.ResultRunUpdateManyWithoutSectionNestedInput
+  resultSnapshots?: Prisma.ResultSnapshotUpdateManyWithoutSectionNestedInput
+  marks?: Prisma.MarkUpdateManyWithoutSectionNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUpdateManyWithoutSectionNestedInput
+  reportTemplates?: Prisma.ReportTemplateUpdateManyWithoutSectionNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUpdateManyWithoutSectionNestedInput
+  councilSessions?: Prisma.ClassCouncilSessionUpdateManyWithoutSectionNestedInput
+}
+
+export type AcademicSectionUncheckedUpdateWithoutAcademicCommentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  educationLevel?: Prisma.EnumAcademicEducationLevelFieldUpdateOperationsInput | $Enums.AcademicEducationLevel
+  subsystem?: Prisma.EnumCurriculumSubsystemFieldUpdateOperationsInput | $Enums.CurriculumSubsystem
+  state?: Prisma.EnumAcademicSectionStateFieldUpdateOperationsInput | $Enums.AcademicSectionState
+  defaultDocumentLanguage?: Prisma.StringFieldUpdateOperationsInput | string
+  configurationReviewed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  schoolClasses?: Prisma.SchoolClassUncheckedUpdateManyWithoutSectionNestedInput
+  academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutSectionNestedInput
+  subjects?: Prisma.SubjectUncheckedUpdateManyWithoutSectionNestedInput
+  offerings?: Prisma.SubjectOfferingUncheckedUpdateManyWithoutSectionNestedInput
+  periods?: Prisma.AcademicPeriodUncheckedUpdateManyWithoutSectionNestedInput
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutSectionNestedInput
+  assessments?: Prisma.AssessmentUncheckedUpdateManyWithoutSectionNestedInput
+  resultRuns?: Prisma.ResultRunUncheckedUpdateManyWithoutSectionNestedInput
+  resultSnapshots?: Prisma.ResultSnapshotUncheckedUpdateManyWithoutSectionNestedInput
+  marks?: Prisma.MarkUncheckedUpdateManyWithoutSectionNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedUpdateManyWithoutSectionNestedInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedUpdateManyWithoutSectionNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedUpdateManyWithoutSectionNestedInput
+  councilSessions?: Prisma.ClassCouncilSessionUncheckedUpdateManyWithoutSectionNestedInput
+}
+
+export type AcademicSectionCreateWithoutReportTemplatesInput = {
+  id?: string
+  name: string
+  educationLevel: $Enums.AcademicEducationLevel
+  subsystem: $Enums.CurriculumSubsystem
+  state?: $Enums.AcademicSectionState
+  defaultDocumentLanguage?: string
+  configurationReviewed?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  tenant: Prisma.TenantCreateNestedOneWithoutAcademicSectionsInput
+  schoolClasses?: Prisma.SchoolClassCreateNestedManyWithoutSectionInput
+  academicYears?: Prisma.AcademicYearCreateNestedManyWithoutSectionInput
+  subjects?: Prisma.SubjectCreateNestedManyWithoutSectionInput
+  offerings?: Prisma.SubjectOfferingCreateNestedManyWithoutSectionInput
+  periods?: Prisma.AcademicPeriodCreateNestedManyWithoutSectionInput
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutSectionInput
+  assessments?: Prisma.AssessmentCreateNestedManyWithoutSectionInput
+  resultRuns?: Prisma.ResultRunCreateNestedManyWithoutSectionInput
+  resultSnapshots?: Prisma.ResultSnapshotCreateNestedManyWithoutSectionInput
+  marks?: Prisma.MarkCreateNestedManyWithoutSectionInput
+  gradingPolicies?: Prisma.GradingPolicyCreateNestedManyWithoutSectionInput
+  academicComments?: Prisma.AcademicCommentCreateNestedManyWithoutSectionInput
+  reportIssuances?: Prisma.ReportIssuanceCreateNestedManyWithoutSectionInput
+  councilSessions?: Prisma.ClassCouncilSessionCreateNestedManyWithoutSectionInput
+}
+
+export type AcademicSectionUncheckedCreateWithoutReportTemplatesInput = {
+  id?: string
+  tenantId: string
+  name: string
+  educationLevel: $Enums.AcademicEducationLevel
+  subsystem: $Enums.CurriculumSubsystem
+  state?: $Enums.AcademicSectionState
+  defaultDocumentLanguage?: string
+  configurationReviewed?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  schoolClasses?: Prisma.SchoolClassUncheckedCreateNestedManyWithoutSectionInput
+  academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutSectionInput
+  subjects?: Prisma.SubjectUncheckedCreateNestedManyWithoutSectionInput
+  offerings?: Prisma.SubjectOfferingUncheckedCreateNestedManyWithoutSectionInput
+  periods?: Prisma.AcademicPeriodUncheckedCreateNestedManyWithoutSectionInput
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutSectionInput
+  assessments?: Prisma.AssessmentUncheckedCreateNestedManyWithoutSectionInput
+  resultRuns?: Prisma.ResultRunUncheckedCreateNestedManyWithoutSectionInput
+  resultSnapshots?: Prisma.ResultSnapshotUncheckedCreateNestedManyWithoutSectionInput
+  marks?: Prisma.MarkUncheckedCreateNestedManyWithoutSectionInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedCreateNestedManyWithoutSectionInput
+  academicComments?: Prisma.AcademicCommentUncheckedCreateNestedManyWithoutSectionInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedCreateNestedManyWithoutSectionInput
+  councilSessions?: Prisma.ClassCouncilSessionUncheckedCreateNestedManyWithoutSectionInput
+}
+
+export type AcademicSectionCreateOrConnectWithoutReportTemplatesInput = {
+  where: Prisma.AcademicSectionWhereUniqueInput
+  create: Prisma.XOR<Prisma.AcademicSectionCreateWithoutReportTemplatesInput, Prisma.AcademicSectionUncheckedCreateWithoutReportTemplatesInput>
+}
+
+export type AcademicSectionUpsertWithoutReportTemplatesInput = {
+  update: Prisma.XOR<Prisma.AcademicSectionUpdateWithoutReportTemplatesInput, Prisma.AcademicSectionUncheckedUpdateWithoutReportTemplatesInput>
+  create: Prisma.XOR<Prisma.AcademicSectionCreateWithoutReportTemplatesInput, Prisma.AcademicSectionUncheckedCreateWithoutReportTemplatesInput>
+  where?: Prisma.AcademicSectionWhereInput
+}
+
+export type AcademicSectionUpdateToOneWithWhereWithoutReportTemplatesInput = {
+  where?: Prisma.AcademicSectionWhereInput
+  data: Prisma.XOR<Prisma.AcademicSectionUpdateWithoutReportTemplatesInput, Prisma.AcademicSectionUncheckedUpdateWithoutReportTemplatesInput>
+}
+
+export type AcademicSectionUpdateWithoutReportTemplatesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  educationLevel?: Prisma.EnumAcademicEducationLevelFieldUpdateOperationsInput | $Enums.AcademicEducationLevel
+  subsystem?: Prisma.EnumCurriculumSubsystemFieldUpdateOperationsInput | $Enums.CurriculumSubsystem
+  state?: Prisma.EnumAcademicSectionStateFieldUpdateOperationsInput | $Enums.AcademicSectionState
+  defaultDocumentLanguage?: Prisma.StringFieldUpdateOperationsInput | string
+  configurationReviewed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutAcademicSectionsNestedInput
+  schoolClasses?: Prisma.SchoolClassUpdateManyWithoutSectionNestedInput
+  academicYears?: Prisma.AcademicYearUpdateManyWithoutSectionNestedInput
+  subjects?: Prisma.SubjectUpdateManyWithoutSectionNestedInput
+  offerings?: Prisma.SubjectOfferingUpdateManyWithoutSectionNestedInput
+  periods?: Prisma.AcademicPeriodUpdateManyWithoutSectionNestedInput
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutSectionNestedInput
+  assessments?: Prisma.AssessmentUpdateManyWithoutSectionNestedInput
+  resultRuns?: Prisma.ResultRunUpdateManyWithoutSectionNestedInput
+  resultSnapshots?: Prisma.ResultSnapshotUpdateManyWithoutSectionNestedInput
+  marks?: Prisma.MarkUpdateManyWithoutSectionNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUpdateManyWithoutSectionNestedInput
+  academicComments?: Prisma.AcademicCommentUpdateManyWithoutSectionNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUpdateManyWithoutSectionNestedInput
+  councilSessions?: Prisma.ClassCouncilSessionUpdateManyWithoutSectionNestedInput
+}
+
+export type AcademicSectionUncheckedUpdateWithoutReportTemplatesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  educationLevel?: Prisma.EnumAcademicEducationLevelFieldUpdateOperationsInput | $Enums.AcademicEducationLevel
+  subsystem?: Prisma.EnumCurriculumSubsystemFieldUpdateOperationsInput | $Enums.CurriculumSubsystem
+  state?: Prisma.EnumAcademicSectionStateFieldUpdateOperationsInput | $Enums.AcademicSectionState
+  defaultDocumentLanguage?: Prisma.StringFieldUpdateOperationsInput | string
+  configurationReviewed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  schoolClasses?: Prisma.SchoolClassUncheckedUpdateManyWithoutSectionNestedInput
+  academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutSectionNestedInput
+  subjects?: Prisma.SubjectUncheckedUpdateManyWithoutSectionNestedInput
+  offerings?: Prisma.SubjectOfferingUncheckedUpdateManyWithoutSectionNestedInput
+  periods?: Prisma.AcademicPeriodUncheckedUpdateManyWithoutSectionNestedInput
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutSectionNestedInput
+  assessments?: Prisma.AssessmentUncheckedUpdateManyWithoutSectionNestedInput
+  resultRuns?: Prisma.ResultRunUncheckedUpdateManyWithoutSectionNestedInput
+  resultSnapshots?: Prisma.ResultSnapshotUncheckedUpdateManyWithoutSectionNestedInput
+  marks?: Prisma.MarkUncheckedUpdateManyWithoutSectionNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedUpdateManyWithoutSectionNestedInput
+  academicComments?: Prisma.AcademicCommentUncheckedUpdateManyWithoutSectionNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedUpdateManyWithoutSectionNestedInput
+  councilSessions?: Prisma.ClassCouncilSessionUncheckedUpdateManyWithoutSectionNestedInput
+}
+
+export type AcademicSectionCreateWithoutReportIssuancesInput = {
+  id?: string
+  name: string
+  educationLevel: $Enums.AcademicEducationLevel
+  subsystem: $Enums.CurriculumSubsystem
+  state?: $Enums.AcademicSectionState
+  defaultDocumentLanguage?: string
+  configurationReviewed?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  tenant: Prisma.TenantCreateNestedOneWithoutAcademicSectionsInput
+  schoolClasses?: Prisma.SchoolClassCreateNestedManyWithoutSectionInput
+  academicYears?: Prisma.AcademicYearCreateNestedManyWithoutSectionInput
+  subjects?: Prisma.SubjectCreateNestedManyWithoutSectionInput
+  offerings?: Prisma.SubjectOfferingCreateNestedManyWithoutSectionInput
+  periods?: Prisma.AcademicPeriodCreateNestedManyWithoutSectionInput
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutSectionInput
+  assessments?: Prisma.AssessmentCreateNestedManyWithoutSectionInput
+  resultRuns?: Prisma.ResultRunCreateNestedManyWithoutSectionInput
+  resultSnapshots?: Prisma.ResultSnapshotCreateNestedManyWithoutSectionInput
+  marks?: Prisma.MarkCreateNestedManyWithoutSectionInput
+  gradingPolicies?: Prisma.GradingPolicyCreateNestedManyWithoutSectionInput
+  academicComments?: Prisma.AcademicCommentCreateNestedManyWithoutSectionInput
+  reportTemplates?: Prisma.ReportTemplateCreateNestedManyWithoutSectionInput
+  councilSessions?: Prisma.ClassCouncilSessionCreateNestedManyWithoutSectionInput
+}
+
+export type AcademicSectionUncheckedCreateWithoutReportIssuancesInput = {
+  id?: string
+  tenantId: string
+  name: string
+  educationLevel: $Enums.AcademicEducationLevel
+  subsystem: $Enums.CurriculumSubsystem
+  state?: $Enums.AcademicSectionState
+  defaultDocumentLanguage?: string
+  configurationReviewed?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  schoolClasses?: Prisma.SchoolClassUncheckedCreateNestedManyWithoutSectionInput
+  academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutSectionInput
+  subjects?: Prisma.SubjectUncheckedCreateNestedManyWithoutSectionInput
+  offerings?: Prisma.SubjectOfferingUncheckedCreateNestedManyWithoutSectionInput
+  periods?: Prisma.AcademicPeriodUncheckedCreateNestedManyWithoutSectionInput
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutSectionInput
+  assessments?: Prisma.AssessmentUncheckedCreateNestedManyWithoutSectionInput
+  resultRuns?: Prisma.ResultRunUncheckedCreateNestedManyWithoutSectionInput
+  resultSnapshots?: Prisma.ResultSnapshotUncheckedCreateNestedManyWithoutSectionInput
+  marks?: Prisma.MarkUncheckedCreateNestedManyWithoutSectionInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedCreateNestedManyWithoutSectionInput
+  academicComments?: Prisma.AcademicCommentUncheckedCreateNestedManyWithoutSectionInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedCreateNestedManyWithoutSectionInput
+  councilSessions?: Prisma.ClassCouncilSessionUncheckedCreateNestedManyWithoutSectionInput
+}
+
+export type AcademicSectionCreateOrConnectWithoutReportIssuancesInput = {
+  where: Prisma.AcademicSectionWhereUniqueInput
+  create: Prisma.XOR<Prisma.AcademicSectionCreateWithoutReportIssuancesInput, Prisma.AcademicSectionUncheckedCreateWithoutReportIssuancesInput>
+}
+
+export type AcademicSectionUpsertWithoutReportIssuancesInput = {
+  update: Prisma.XOR<Prisma.AcademicSectionUpdateWithoutReportIssuancesInput, Prisma.AcademicSectionUncheckedUpdateWithoutReportIssuancesInput>
+  create: Prisma.XOR<Prisma.AcademicSectionCreateWithoutReportIssuancesInput, Prisma.AcademicSectionUncheckedCreateWithoutReportIssuancesInput>
+  where?: Prisma.AcademicSectionWhereInput
+}
+
+export type AcademicSectionUpdateToOneWithWhereWithoutReportIssuancesInput = {
+  where?: Prisma.AcademicSectionWhereInput
+  data: Prisma.XOR<Prisma.AcademicSectionUpdateWithoutReportIssuancesInput, Prisma.AcademicSectionUncheckedUpdateWithoutReportIssuancesInput>
+}
+
+export type AcademicSectionUpdateWithoutReportIssuancesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  educationLevel?: Prisma.EnumAcademicEducationLevelFieldUpdateOperationsInput | $Enums.AcademicEducationLevel
+  subsystem?: Prisma.EnumCurriculumSubsystemFieldUpdateOperationsInput | $Enums.CurriculumSubsystem
+  state?: Prisma.EnumAcademicSectionStateFieldUpdateOperationsInput | $Enums.AcademicSectionState
+  defaultDocumentLanguage?: Prisma.StringFieldUpdateOperationsInput | string
+  configurationReviewed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutAcademicSectionsNestedInput
+  schoolClasses?: Prisma.SchoolClassUpdateManyWithoutSectionNestedInput
+  academicYears?: Prisma.AcademicYearUpdateManyWithoutSectionNestedInput
+  subjects?: Prisma.SubjectUpdateManyWithoutSectionNestedInput
+  offerings?: Prisma.SubjectOfferingUpdateManyWithoutSectionNestedInput
+  periods?: Prisma.AcademicPeriodUpdateManyWithoutSectionNestedInput
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutSectionNestedInput
+  assessments?: Prisma.AssessmentUpdateManyWithoutSectionNestedInput
+  resultRuns?: Prisma.ResultRunUpdateManyWithoutSectionNestedInput
+  resultSnapshots?: Prisma.ResultSnapshotUpdateManyWithoutSectionNestedInput
+  marks?: Prisma.MarkUpdateManyWithoutSectionNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUpdateManyWithoutSectionNestedInput
+  academicComments?: Prisma.AcademicCommentUpdateManyWithoutSectionNestedInput
+  reportTemplates?: Prisma.ReportTemplateUpdateManyWithoutSectionNestedInput
+  councilSessions?: Prisma.ClassCouncilSessionUpdateManyWithoutSectionNestedInput
+}
+
+export type AcademicSectionUncheckedUpdateWithoutReportIssuancesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  educationLevel?: Prisma.EnumAcademicEducationLevelFieldUpdateOperationsInput | $Enums.AcademicEducationLevel
+  subsystem?: Prisma.EnumCurriculumSubsystemFieldUpdateOperationsInput | $Enums.CurriculumSubsystem
+  state?: Prisma.EnumAcademicSectionStateFieldUpdateOperationsInput | $Enums.AcademicSectionState
+  defaultDocumentLanguage?: Prisma.StringFieldUpdateOperationsInput | string
+  configurationReviewed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  schoolClasses?: Prisma.SchoolClassUncheckedUpdateManyWithoutSectionNestedInput
+  academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutSectionNestedInput
+  subjects?: Prisma.SubjectUncheckedUpdateManyWithoutSectionNestedInput
+  offerings?: Prisma.SubjectOfferingUncheckedUpdateManyWithoutSectionNestedInput
+  periods?: Prisma.AcademicPeriodUncheckedUpdateManyWithoutSectionNestedInput
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutSectionNestedInput
+  assessments?: Prisma.AssessmentUncheckedUpdateManyWithoutSectionNestedInput
+  resultRuns?: Prisma.ResultRunUncheckedUpdateManyWithoutSectionNestedInput
+  resultSnapshots?: Prisma.ResultSnapshotUncheckedUpdateManyWithoutSectionNestedInput
+  marks?: Prisma.MarkUncheckedUpdateManyWithoutSectionNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedUpdateManyWithoutSectionNestedInput
+  academicComments?: Prisma.AcademicCommentUncheckedUpdateManyWithoutSectionNestedInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedUpdateManyWithoutSectionNestedInput
+  councilSessions?: Prisma.ClassCouncilSessionUncheckedUpdateManyWithoutSectionNestedInput
+}
+
 export type AcademicSectionCreateWithoutAcademicYearsInput = {
   id?: string
   name: string
@@ -834,6 +1450,11 @@ export type AcademicSectionCreateWithoutAcademicYearsInput = {
   resultRuns?: Prisma.ResultRunCreateNestedManyWithoutSectionInput
   resultSnapshots?: Prisma.ResultSnapshotCreateNestedManyWithoutSectionInput
   marks?: Prisma.MarkCreateNestedManyWithoutSectionInput
+  gradingPolicies?: Prisma.GradingPolicyCreateNestedManyWithoutSectionInput
+  academicComments?: Prisma.AcademicCommentCreateNestedManyWithoutSectionInput
+  reportTemplates?: Prisma.ReportTemplateCreateNestedManyWithoutSectionInput
+  reportIssuances?: Prisma.ReportIssuanceCreateNestedManyWithoutSectionInput
+  councilSessions?: Prisma.ClassCouncilSessionCreateNestedManyWithoutSectionInput
 }
 
 export type AcademicSectionUncheckedCreateWithoutAcademicYearsInput = {
@@ -856,6 +1477,11 @@ export type AcademicSectionUncheckedCreateWithoutAcademicYearsInput = {
   resultRuns?: Prisma.ResultRunUncheckedCreateNestedManyWithoutSectionInput
   resultSnapshots?: Prisma.ResultSnapshotUncheckedCreateNestedManyWithoutSectionInput
   marks?: Prisma.MarkUncheckedCreateNestedManyWithoutSectionInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedCreateNestedManyWithoutSectionInput
+  academicComments?: Prisma.AcademicCommentUncheckedCreateNestedManyWithoutSectionInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedCreateNestedManyWithoutSectionInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedCreateNestedManyWithoutSectionInput
+  councilSessions?: Prisma.ClassCouncilSessionUncheckedCreateNestedManyWithoutSectionInput
 }
 
 export type AcademicSectionCreateOrConnectWithoutAcademicYearsInput = {
@@ -894,6 +1520,11 @@ export type AcademicSectionUpdateWithoutAcademicYearsInput = {
   resultRuns?: Prisma.ResultRunUpdateManyWithoutSectionNestedInput
   resultSnapshots?: Prisma.ResultSnapshotUpdateManyWithoutSectionNestedInput
   marks?: Prisma.MarkUpdateManyWithoutSectionNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUpdateManyWithoutSectionNestedInput
+  academicComments?: Prisma.AcademicCommentUpdateManyWithoutSectionNestedInput
+  reportTemplates?: Prisma.ReportTemplateUpdateManyWithoutSectionNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUpdateManyWithoutSectionNestedInput
+  councilSessions?: Prisma.ClassCouncilSessionUpdateManyWithoutSectionNestedInput
 }
 
 export type AcademicSectionUncheckedUpdateWithoutAcademicYearsInput = {
@@ -916,6 +1547,11 @@ export type AcademicSectionUncheckedUpdateWithoutAcademicYearsInput = {
   resultRuns?: Prisma.ResultRunUncheckedUpdateManyWithoutSectionNestedInput
   resultSnapshots?: Prisma.ResultSnapshotUncheckedUpdateManyWithoutSectionNestedInput
   marks?: Prisma.MarkUncheckedUpdateManyWithoutSectionNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedUpdateManyWithoutSectionNestedInput
+  academicComments?: Prisma.AcademicCommentUncheckedUpdateManyWithoutSectionNestedInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedUpdateManyWithoutSectionNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedUpdateManyWithoutSectionNestedInput
+  councilSessions?: Prisma.ClassCouncilSessionUncheckedUpdateManyWithoutSectionNestedInput
 }
 
 export type AcademicSectionCreateWithoutSchoolClassesInput = {
@@ -938,6 +1574,11 @@ export type AcademicSectionCreateWithoutSchoolClassesInput = {
   resultRuns?: Prisma.ResultRunCreateNestedManyWithoutSectionInput
   resultSnapshots?: Prisma.ResultSnapshotCreateNestedManyWithoutSectionInput
   marks?: Prisma.MarkCreateNestedManyWithoutSectionInput
+  gradingPolicies?: Prisma.GradingPolicyCreateNestedManyWithoutSectionInput
+  academicComments?: Prisma.AcademicCommentCreateNestedManyWithoutSectionInput
+  reportTemplates?: Prisma.ReportTemplateCreateNestedManyWithoutSectionInput
+  reportIssuances?: Prisma.ReportIssuanceCreateNestedManyWithoutSectionInput
+  councilSessions?: Prisma.ClassCouncilSessionCreateNestedManyWithoutSectionInput
 }
 
 export type AcademicSectionUncheckedCreateWithoutSchoolClassesInput = {
@@ -960,6 +1601,11 @@ export type AcademicSectionUncheckedCreateWithoutSchoolClassesInput = {
   resultRuns?: Prisma.ResultRunUncheckedCreateNestedManyWithoutSectionInput
   resultSnapshots?: Prisma.ResultSnapshotUncheckedCreateNestedManyWithoutSectionInput
   marks?: Prisma.MarkUncheckedCreateNestedManyWithoutSectionInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedCreateNestedManyWithoutSectionInput
+  academicComments?: Prisma.AcademicCommentUncheckedCreateNestedManyWithoutSectionInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedCreateNestedManyWithoutSectionInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedCreateNestedManyWithoutSectionInput
+  councilSessions?: Prisma.ClassCouncilSessionUncheckedCreateNestedManyWithoutSectionInput
 }
 
 export type AcademicSectionCreateOrConnectWithoutSchoolClassesInput = {
@@ -998,6 +1644,11 @@ export type AcademicSectionUpdateWithoutSchoolClassesInput = {
   resultRuns?: Prisma.ResultRunUpdateManyWithoutSectionNestedInput
   resultSnapshots?: Prisma.ResultSnapshotUpdateManyWithoutSectionNestedInput
   marks?: Prisma.MarkUpdateManyWithoutSectionNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUpdateManyWithoutSectionNestedInput
+  academicComments?: Prisma.AcademicCommentUpdateManyWithoutSectionNestedInput
+  reportTemplates?: Prisma.ReportTemplateUpdateManyWithoutSectionNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUpdateManyWithoutSectionNestedInput
+  councilSessions?: Prisma.ClassCouncilSessionUpdateManyWithoutSectionNestedInput
 }
 
 export type AcademicSectionUncheckedUpdateWithoutSchoolClassesInput = {
@@ -1020,6 +1671,11 @@ export type AcademicSectionUncheckedUpdateWithoutSchoolClassesInput = {
   resultRuns?: Prisma.ResultRunUncheckedUpdateManyWithoutSectionNestedInput
   resultSnapshots?: Prisma.ResultSnapshotUncheckedUpdateManyWithoutSectionNestedInput
   marks?: Prisma.MarkUncheckedUpdateManyWithoutSectionNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedUpdateManyWithoutSectionNestedInput
+  academicComments?: Prisma.AcademicCommentUncheckedUpdateManyWithoutSectionNestedInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedUpdateManyWithoutSectionNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedUpdateManyWithoutSectionNestedInput
+  councilSessions?: Prisma.ClassCouncilSessionUncheckedUpdateManyWithoutSectionNestedInput
 }
 
 export type AcademicSectionCreateWithoutEnrollmentsInput = {
@@ -1042,6 +1698,11 @@ export type AcademicSectionCreateWithoutEnrollmentsInput = {
   resultRuns?: Prisma.ResultRunCreateNestedManyWithoutSectionInput
   resultSnapshots?: Prisma.ResultSnapshotCreateNestedManyWithoutSectionInput
   marks?: Prisma.MarkCreateNestedManyWithoutSectionInput
+  gradingPolicies?: Prisma.GradingPolicyCreateNestedManyWithoutSectionInput
+  academicComments?: Prisma.AcademicCommentCreateNestedManyWithoutSectionInput
+  reportTemplates?: Prisma.ReportTemplateCreateNestedManyWithoutSectionInput
+  reportIssuances?: Prisma.ReportIssuanceCreateNestedManyWithoutSectionInput
+  councilSessions?: Prisma.ClassCouncilSessionCreateNestedManyWithoutSectionInput
 }
 
 export type AcademicSectionUncheckedCreateWithoutEnrollmentsInput = {
@@ -1064,6 +1725,11 @@ export type AcademicSectionUncheckedCreateWithoutEnrollmentsInput = {
   resultRuns?: Prisma.ResultRunUncheckedCreateNestedManyWithoutSectionInput
   resultSnapshots?: Prisma.ResultSnapshotUncheckedCreateNestedManyWithoutSectionInput
   marks?: Prisma.MarkUncheckedCreateNestedManyWithoutSectionInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedCreateNestedManyWithoutSectionInput
+  academicComments?: Prisma.AcademicCommentUncheckedCreateNestedManyWithoutSectionInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedCreateNestedManyWithoutSectionInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedCreateNestedManyWithoutSectionInput
+  councilSessions?: Prisma.ClassCouncilSessionUncheckedCreateNestedManyWithoutSectionInput
 }
 
 export type AcademicSectionCreateOrConnectWithoutEnrollmentsInput = {
@@ -1102,6 +1768,11 @@ export type AcademicSectionUpdateWithoutEnrollmentsInput = {
   resultRuns?: Prisma.ResultRunUpdateManyWithoutSectionNestedInput
   resultSnapshots?: Prisma.ResultSnapshotUpdateManyWithoutSectionNestedInput
   marks?: Prisma.MarkUpdateManyWithoutSectionNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUpdateManyWithoutSectionNestedInput
+  academicComments?: Prisma.AcademicCommentUpdateManyWithoutSectionNestedInput
+  reportTemplates?: Prisma.ReportTemplateUpdateManyWithoutSectionNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUpdateManyWithoutSectionNestedInput
+  councilSessions?: Prisma.ClassCouncilSessionUpdateManyWithoutSectionNestedInput
 }
 
 export type AcademicSectionUncheckedUpdateWithoutEnrollmentsInput = {
@@ -1124,6 +1795,11 @@ export type AcademicSectionUncheckedUpdateWithoutEnrollmentsInput = {
   resultRuns?: Prisma.ResultRunUncheckedUpdateManyWithoutSectionNestedInput
   resultSnapshots?: Prisma.ResultSnapshotUncheckedUpdateManyWithoutSectionNestedInput
   marks?: Prisma.MarkUncheckedUpdateManyWithoutSectionNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedUpdateManyWithoutSectionNestedInput
+  academicComments?: Prisma.AcademicCommentUncheckedUpdateManyWithoutSectionNestedInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedUpdateManyWithoutSectionNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedUpdateManyWithoutSectionNestedInput
+  councilSessions?: Prisma.ClassCouncilSessionUncheckedUpdateManyWithoutSectionNestedInput
 }
 
 export type AcademicSectionCreateWithoutSubjectsInput = {
@@ -1146,6 +1822,11 @@ export type AcademicSectionCreateWithoutSubjectsInput = {
   resultRuns?: Prisma.ResultRunCreateNestedManyWithoutSectionInput
   resultSnapshots?: Prisma.ResultSnapshotCreateNestedManyWithoutSectionInput
   marks?: Prisma.MarkCreateNestedManyWithoutSectionInput
+  gradingPolicies?: Prisma.GradingPolicyCreateNestedManyWithoutSectionInput
+  academicComments?: Prisma.AcademicCommentCreateNestedManyWithoutSectionInput
+  reportTemplates?: Prisma.ReportTemplateCreateNestedManyWithoutSectionInput
+  reportIssuances?: Prisma.ReportIssuanceCreateNestedManyWithoutSectionInput
+  councilSessions?: Prisma.ClassCouncilSessionCreateNestedManyWithoutSectionInput
 }
 
 export type AcademicSectionUncheckedCreateWithoutSubjectsInput = {
@@ -1168,6 +1849,11 @@ export type AcademicSectionUncheckedCreateWithoutSubjectsInput = {
   resultRuns?: Prisma.ResultRunUncheckedCreateNestedManyWithoutSectionInput
   resultSnapshots?: Prisma.ResultSnapshotUncheckedCreateNestedManyWithoutSectionInput
   marks?: Prisma.MarkUncheckedCreateNestedManyWithoutSectionInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedCreateNestedManyWithoutSectionInput
+  academicComments?: Prisma.AcademicCommentUncheckedCreateNestedManyWithoutSectionInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedCreateNestedManyWithoutSectionInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedCreateNestedManyWithoutSectionInput
+  councilSessions?: Prisma.ClassCouncilSessionUncheckedCreateNestedManyWithoutSectionInput
 }
 
 export type AcademicSectionCreateOrConnectWithoutSubjectsInput = {
@@ -1206,6 +1892,11 @@ export type AcademicSectionUpdateWithoutSubjectsInput = {
   resultRuns?: Prisma.ResultRunUpdateManyWithoutSectionNestedInput
   resultSnapshots?: Prisma.ResultSnapshotUpdateManyWithoutSectionNestedInput
   marks?: Prisma.MarkUpdateManyWithoutSectionNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUpdateManyWithoutSectionNestedInput
+  academicComments?: Prisma.AcademicCommentUpdateManyWithoutSectionNestedInput
+  reportTemplates?: Prisma.ReportTemplateUpdateManyWithoutSectionNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUpdateManyWithoutSectionNestedInput
+  councilSessions?: Prisma.ClassCouncilSessionUpdateManyWithoutSectionNestedInput
 }
 
 export type AcademicSectionUncheckedUpdateWithoutSubjectsInput = {
@@ -1228,6 +1919,11 @@ export type AcademicSectionUncheckedUpdateWithoutSubjectsInput = {
   resultRuns?: Prisma.ResultRunUncheckedUpdateManyWithoutSectionNestedInput
   resultSnapshots?: Prisma.ResultSnapshotUncheckedUpdateManyWithoutSectionNestedInput
   marks?: Prisma.MarkUncheckedUpdateManyWithoutSectionNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedUpdateManyWithoutSectionNestedInput
+  academicComments?: Prisma.AcademicCommentUncheckedUpdateManyWithoutSectionNestedInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedUpdateManyWithoutSectionNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedUpdateManyWithoutSectionNestedInput
+  councilSessions?: Prisma.ClassCouncilSessionUncheckedUpdateManyWithoutSectionNestedInput
 }
 
 export type AcademicSectionCreateWithoutOfferingsInput = {
@@ -1250,6 +1946,11 @@ export type AcademicSectionCreateWithoutOfferingsInput = {
   resultRuns?: Prisma.ResultRunCreateNestedManyWithoutSectionInput
   resultSnapshots?: Prisma.ResultSnapshotCreateNestedManyWithoutSectionInput
   marks?: Prisma.MarkCreateNestedManyWithoutSectionInput
+  gradingPolicies?: Prisma.GradingPolicyCreateNestedManyWithoutSectionInput
+  academicComments?: Prisma.AcademicCommentCreateNestedManyWithoutSectionInput
+  reportTemplates?: Prisma.ReportTemplateCreateNestedManyWithoutSectionInput
+  reportIssuances?: Prisma.ReportIssuanceCreateNestedManyWithoutSectionInput
+  councilSessions?: Prisma.ClassCouncilSessionCreateNestedManyWithoutSectionInput
 }
 
 export type AcademicSectionUncheckedCreateWithoutOfferingsInput = {
@@ -1272,6 +1973,11 @@ export type AcademicSectionUncheckedCreateWithoutOfferingsInput = {
   resultRuns?: Prisma.ResultRunUncheckedCreateNestedManyWithoutSectionInput
   resultSnapshots?: Prisma.ResultSnapshotUncheckedCreateNestedManyWithoutSectionInput
   marks?: Prisma.MarkUncheckedCreateNestedManyWithoutSectionInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedCreateNestedManyWithoutSectionInput
+  academicComments?: Prisma.AcademicCommentUncheckedCreateNestedManyWithoutSectionInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedCreateNestedManyWithoutSectionInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedCreateNestedManyWithoutSectionInput
+  councilSessions?: Prisma.ClassCouncilSessionUncheckedCreateNestedManyWithoutSectionInput
 }
 
 export type AcademicSectionCreateOrConnectWithoutOfferingsInput = {
@@ -1310,6 +2016,11 @@ export type AcademicSectionUpdateWithoutOfferingsInput = {
   resultRuns?: Prisma.ResultRunUpdateManyWithoutSectionNestedInput
   resultSnapshots?: Prisma.ResultSnapshotUpdateManyWithoutSectionNestedInput
   marks?: Prisma.MarkUpdateManyWithoutSectionNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUpdateManyWithoutSectionNestedInput
+  academicComments?: Prisma.AcademicCommentUpdateManyWithoutSectionNestedInput
+  reportTemplates?: Prisma.ReportTemplateUpdateManyWithoutSectionNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUpdateManyWithoutSectionNestedInput
+  councilSessions?: Prisma.ClassCouncilSessionUpdateManyWithoutSectionNestedInput
 }
 
 export type AcademicSectionUncheckedUpdateWithoutOfferingsInput = {
@@ -1332,6 +2043,11 @@ export type AcademicSectionUncheckedUpdateWithoutOfferingsInput = {
   resultRuns?: Prisma.ResultRunUncheckedUpdateManyWithoutSectionNestedInput
   resultSnapshots?: Prisma.ResultSnapshotUncheckedUpdateManyWithoutSectionNestedInput
   marks?: Prisma.MarkUncheckedUpdateManyWithoutSectionNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedUpdateManyWithoutSectionNestedInput
+  academicComments?: Prisma.AcademicCommentUncheckedUpdateManyWithoutSectionNestedInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedUpdateManyWithoutSectionNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedUpdateManyWithoutSectionNestedInput
+  councilSessions?: Prisma.ClassCouncilSessionUncheckedUpdateManyWithoutSectionNestedInput
 }
 
 export type AcademicSectionCreateWithoutPeriodsInput = {
@@ -1354,6 +2070,11 @@ export type AcademicSectionCreateWithoutPeriodsInput = {
   resultRuns?: Prisma.ResultRunCreateNestedManyWithoutSectionInput
   resultSnapshots?: Prisma.ResultSnapshotCreateNestedManyWithoutSectionInput
   marks?: Prisma.MarkCreateNestedManyWithoutSectionInput
+  gradingPolicies?: Prisma.GradingPolicyCreateNestedManyWithoutSectionInput
+  academicComments?: Prisma.AcademicCommentCreateNestedManyWithoutSectionInput
+  reportTemplates?: Prisma.ReportTemplateCreateNestedManyWithoutSectionInput
+  reportIssuances?: Prisma.ReportIssuanceCreateNestedManyWithoutSectionInput
+  councilSessions?: Prisma.ClassCouncilSessionCreateNestedManyWithoutSectionInput
 }
 
 export type AcademicSectionUncheckedCreateWithoutPeriodsInput = {
@@ -1376,6 +2097,11 @@ export type AcademicSectionUncheckedCreateWithoutPeriodsInput = {
   resultRuns?: Prisma.ResultRunUncheckedCreateNestedManyWithoutSectionInput
   resultSnapshots?: Prisma.ResultSnapshotUncheckedCreateNestedManyWithoutSectionInput
   marks?: Prisma.MarkUncheckedCreateNestedManyWithoutSectionInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedCreateNestedManyWithoutSectionInput
+  academicComments?: Prisma.AcademicCommentUncheckedCreateNestedManyWithoutSectionInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedCreateNestedManyWithoutSectionInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedCreateNestedManyWithoutSectionInput
+  councilSessions?: Prisma.ClassCouncilSessionUncheckedCreateNestedManyWithoutSectionInput
 }
 
 export type AcademicSectionCreateOrConnectWithoutPeriodsInput = {
@@ -1414,6 +2140,11 @@ export type AcademicSectionUpdateWithoutPeriodsInput = {
   resultRuns?: Prisma.ResultRunUpdateManyWithoutSectionNestedInput
   resultSnapshots?: Prisma.ResultSnapshotUpdateManyWithoutSectionNestedInput
   marks?: Prisma.MarkUpdateManyWithoutSectionNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUpdateManyWithoutSectionNestedInput
+  academicComments?: Prisma.AcademicCommentUpdateManyWithoutSectionNestedInput
+  reportTemplates?: Prisma.ReportTemplateUpdateManyWithoutSectionNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUpdateManyWithoutSectionNestedInput
+  councilSessions?: Prisma.ClassCouncilSessionUpdateManyWithoutSectionNestedInput
 }
 
 export type AcademicSectionUncheckedUpdateWithoutPeriodsInput = {
@@ -1436,6 +2167,11 @@ export type AcademicSectionUncheckedUpdateWithoutPeriodsInput = {
   resultRuns?: Prisma.ResultRunUncheckedUpdateManyWithoutSectionNestedInput
   resultSnapshots?: Prisma.ResultSnapshotUncheckedUpdateManyWithoutSectionNestedInput
   marks?: Prisma.MarkUncheckedUpdateManyWithoutSectionNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedUpdateManyWithoutSectionNestedInput
+  academicComments?: Prisma.AcademicCommentUncheckedUpdateManyWithoutSectionNestedInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedUpdateManyWithoutSectionNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedUpdateManyWithoutSectionNestedInput
+  councilSessions?: Prisma.ClassCouncilSessionUncheckedUpdateManyWithoutSectionNestedInput
 }
 
 export type AcademicSectionCreateWithoutAssessmentsInput = {
@@ -1458,6 +2194,11 @@ export type AcademicSectionCreateWithoutAssessmentsInput = {
   resultRuns?: Prisma.ResultRunCreateNestedManyWithoutSectionInput
   resultSnapshots?: Prisma.ResultSnapshotCreateNestedManyWithoutSectionInput
   marks?: Prisma.MarkCreateNestedManyWithoutSectionInput
+  gradingPolicies?: Prisma.GradingPolicyCreateNestedManyWithoutSectionInput
+  academicComments?: Prisma.AcademicCommentCreateNestedManyWithoutSectionInput
+  reportTemplates?: Prisma.ReportTemplateCreateNestedManyWithoutSectionInput
+  reportIssuances?: Prisma.ReportIssuanceCreateNestedManyWithoutSectionInput
+  councilSessions?: Prisma.ClassCouncilSessionCreateNestedManyWithoutSectionInput
 }
 
 export type AcademicSectionUncheckedCreateWithoutAssessmentsInput = {
@@ -1480,6 +2221,11 @@ export type AcademicSectionUncheckedCreateWithoutAssessmentsInput = {
   resultRuns?: Prisma.ResultRunUncheckedCreateNestedManyWithoutSectionInput
   resultSnapshots?: Prisma.ResultSnapshotUncheckedCreateNestedManyWithoutSectionInput
   marks?: Prisma.MarkUncheckedCreateNestedManyWithoutSectionInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedCreateNestedManyWithoutSectionInput
+  academicComments?: Prisma.AcademicCommentUncheckedCreateNestedManyWithoutSectionInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedCreateNestedManyWithoutSectionInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedCreateNestedManyWithoutSectionInput
+  councilSessions?: Prisma.ClassCouncilSessionUncheckedCreateNestedManyWithoutSectionInput
 }
 
 export type AcademicSectionCreateOrConnectWithoutAssessmentsInput = {
@@ -1518,6 +2264,11 @@ export type AcademicSectionUpdateWithoutAssessmentsInput = {
   resultRuns?: Prisma.ResultRunUpdateManyWithoutSectionNestedInput
   resultSnapshots?: Prisma.ResultSnapshotUpdateManyWithoutSectionNestedInput
   marks?: Prisma.MarkUpdateManyWithoutSectionNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUpdateManyWithoutSectionNestedInput
+  academicComments?: Prisma.AcademicCommentUpdateManyWithoutSectionNestedInput
+  reportTemplates?: Prisma.ReportTemplateUpdateManyWithoutSectionNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUpdateManyWithoutSectionNestedInput
+  councilSessions?: Prisma.ClassCouncilSessionUpdateManyWithoutSectionNestedInput
 }
 
 export type AcademicSectionUncheckedUpdateWithoutAssessmentsInput = {
@@ -1540,6 +2291,11 @@ export type AcademicSectionUncheckedUpdateWithoutAssessmentsInput = {
   resultRuns?: Prisma.ResultRunUncheckedUpdateManyWithoutSectionNestedInput
   resultSnapshots?: Prisma.ResultSnapshotUncheckedUpdateManyWithoutSectionNestedInput
   marks?: Prisma.MarkUncheckedUpdateManyWithoutSectionNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedUpdateManyWithoutSectionNestedInput
+  academicComments?: Prisma.AcademicCommentUncheckedUpdateManyWithoutSectionNestedInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedUpdateManyWithoutSectionNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedUpdateManyWithoutSectionNestedInput
+  councilSessions?: Prisma.ClassCouncilSessionUncheckedUpdateManyWithoutSectionNestedInput
 }
 
 export type AcademicSectionCreateWithoutResultRunsInput = {
@@ -1562,6 +2318,11 @@ export type AcademicSectionCreateWithoutResultRunsInput = {
   assessments?: Prisma.AssessmentCreateNestedManyWithoutSectionInput
   resultSnapshots?: Prisma.ResultSnapshotCreateNestedManyWithoutSectionInput
   marks?: Prisma.MarkCreateNestedManyWithoutSectionInput
+  gradingPolicies?: Prisma.GradingPolicyCreateNestedManyWithoutSectionInput
+  academicComments?: Prisma.AcademicCommentCreateNestedManyWithoutSectionInput
+  reportTemplates?: Prisma.ReportTemplateCreateNestedManyWithoutSectionInput
+  reportIssuances?: Prisma.ReportIssuanceCreateNestedManyWithoutSectionInput
+  councilSessions?: Prisma.ClassCouncilSessionCreateNestedManyWithoutSectionInput
 }
 
 export type AcademicSectionUncheckedCreateWithoutResultRunsInput = {
@@ -1584,6 +2345,11 @@ export type AcademicSectionUncheckedCreateWithoutResultRunsInput = {
   assessments?: Prisma.AssessmentUncheckedCreateNestedManyWithoutSectionInput
   resultSnapshots?: Prisma.ResultSnapshotUncheckedCreateNestedManyWithoutSectionInput
   marks?: Prisma.MarkUncheckedCreateNestedManyWithoutSectionInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedCreateNestedManyWithoutSectionInput
+  academicComments?: Prisma.AcademicCommentUncheckedCreateNestedManyWithoutSectionInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedCreateNestedManyWithoutSectionInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedCreateNestedManyWithoutSectionInput
+  councilSessions?: Prisma.ClassCouncilSessionUncheckedCreateNestedManyWithoutSectionInput
 }
 
 export type AcademicSectionCreateOrConnectWithoutResultRunsInput = {
@@ -1622,6 +2388,11 @@ export type AcademicSectionUpdateWithoutResultRunsInput = {
   assessments?: Prisma.AssessmentUpdateManyWithoutSectionNestedInput
   resultSnapshots?: Prisma.ResultSnapshotUpdateManyWithoutSectionNestedInput
   marks?: Prisma.MarkUpdateManyWithoutSectionNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUpdateManyWithoutSectionNestedInput
+  academicComments?: Prisma.AcademicCommentUpdateManyWithoutSectionNestedInput
+  reportTemplates?: Prisma.ReportTemplateUpdateManyWithoutSectionNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUpdateManyWithoutSectionNestedInput
+  councilSessions?: Prisma.ClassCouncilSessionUpdateManyWithoutSectionNestedInput
 }
 
 export type AcademicSectionUncheckedUpdateWithoutResultRunsInput = {
@@ -1644,6 +2415,11 @@ export type AcademicSectionUncheckedUpdateWithoutResultRunsInput = {
   assessments?: Prisma.AssessmentUncheckedUpdateManyWithoutSectionNestedInput
   resultSnapshots?: Prisma.ResultSnapshotUncheckedUpdateManyWithoutSectionNestedInput
   marks?: Prisma.MarkUncheckedUpdateManyWithoutSectionNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedUpdateManyWithoutSectionNestedInput
+  academicComments?: Prisma.AcademicCommentUncheckedUpdateManyWithoutSectionNestedInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedUpdateManyWithoutSectionNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedUpdateManyWithoutSectionNestedInput
+  councilSessions?: Prisma.ClassCouncilSessionUncheckedUpdateManyWithoutSectionNestedInput
 }
 
 export type AcademicSectionCreateWithoutResultSnapshotsInput = {
@@ -1666,6 +2442,11 @@ export type AcademicSectionCreateWithoutResultSnapshotsInput = {
   assessments?: Prisma.AssessmentCreateNestedManyWithoutSectionInput
   resultRuns?: Prisma.ResultRunCreateNestedManyWithoutSectionInput
   marks?: Prisma.MarkCreateNestedManyWithoutSectionInput
+  gradingPolicies?: Prisma.GradingPolicyCreateNestedManyWithoutSectionInput
+  academicComments?: Prisma.AcademicCommentCreateNestedManyWithoutSectionInput
+  reportTemplates?: Prisma.ReportTemplateCreateNestedManyWithoutSectionInput
+  reportIssuances?: Prisma.ReportIssuanceCreateNestedManyWithoutSectionInput
+  councilSessions?: Prisma.ClassCouncilSessionCreateNestedManyWithoutSectionInput
 }
 
 export type AcademicSectionUncheckedCreateWithoutResultSnapshotsInput = {
@@ -1688,6 +2469,11 @@ export type AcademicSectionUncheckedCreateWithoutResultSnapshotsInput = {
   assessments?: Prisma.AssessmentUncheckedCreateNestedManyWithoutSectionInput
   resultRuns?: Prisma.ResultRunUncheckedCreateNestedManyWithoutSectionInput
   marks?: Prisma.MarkUncheckedCreateNestedManyWithoutSectionInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedCreateNestedManyWithoutSectionInput
+  academicComments?: Prisma.AcademicCommentUncheckedCreateNestedManyWithoutSectionInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedCreateNestedManyWithoutSectionInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedCreateNestedManyWithoutSectionInput
+  councilSessions?: Prisma.ClassCouncilSessionUncheckedCreateNestedManyWithoutSectionInput
 }
 
 export type AcademicSectionCreateOrConnectWithoutResultSnapshotsInput = {
@@ -1726,6 +2512,11 @@ export type AcademicSectionUpdateWithoutResultSnapshotsInput = {
   assessments?: Prisma.AssessmentUpdateManyWithoutSectionNestedInput
   resultRuns?: Prisma.ResultRunUpdateManyWithoutSectionNestedInput
   marks?: Prisma.MarkUpdateManyWithoutSectionNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUpdateManyWithoutSectionNestedInput
+  academicComments?: Prisma.AcademicCommentUpdateManyWithoutSectionNestedInput
+  reportTemplates?: Prisma.ReportTemplateUpdateManyWithoutSectionNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUpdateManyWithoutSectionNestedInput
+  councilSessions?: Prisma.ClassCouncilSessionUpdateManyWithoutSectionNestedInput
 }
 
 export type AcademicSectionUncheckedUpdateWithoutResultSnapshotsInput = {
@@ -1748,6 +2539,135 @@ export type AcademicSectionUncheckedUpdateWithoutResultSnapshotsInput = {
   assessments?: Prisma.AssessmentUncheckedUpdateManyWithoutSectionNestedInput
   resultRuns?: Prisma.ResultRunUncheckedUpdateManyWithoutSectionNestedInput
   marks?: Prisma.MarkUncheckedUpdateManyWithoutSectionNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedUpdateManyWithoutSectionNestedInput
+  academicComments?: Prisma.AcademicCommentUncheckedUpdateManyWithoutSectionNestedInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedUpdateManyWithoutSectionNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedUpdateManyWithoutSectionNestedInput
+  councilSessions?: Prisma.ClassCouncilSessionUncheckedUpdateManyWithoutSectionNestedInput
+}
+
+export type AcademicSectionCreateWithoutCouncilSessionsInput = {
+  id?: string
+  name: string
+  educationLevel: $Enums.AcademicEducationLevel
+  subsystem: $Enums.CurriculumSubsystem
+  state?: $Enums.AcademicSectionState
+  defaultDocumentLanguage?: string
+  configurationReviewed?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  tenant: Prisma.TenantCreateNestedOneWithoutAcademicSectionsInput
+  schoolClasses?: Prisma.SchoolClassCreateNestedManyWithoutSectionInput
+  academicYears?: Prisma.AcademicYearCreateNestedManyWithoutSectionInput
+  subjects?: Prisma.SubjectCreateNestedManyWithoutSectionInput
+  offerings?: Prisma.SubjectOfferingCreateNestedManyWithoutSectionInput
+  periods?: Prisma.AcademicPeriodCreateNestedManyWithoutSectionInput
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutSectionInput
+  assessments?: Prisma.AssessmentCreateNestedManyWithoutSectionInput
+  resultRuns?: Prisma.ResultRunCreateNestedManyWithoutSectionInput
+  resultSnapshots?: Prisma.ResultSnapshotCreateNestedManyWithoutSectionInput
+  marks?: Prisma.MarkCreateNestedManyWithoutSectionInput
+  gradingPolicies?: Prisma.GradingPolicyCreateNestedManyWithoutSectionInput
+  academicComments?: Prisma.AcademicCommentCreateNestedManyWithoutSectionInput
+  reportTemplates?: Prisma.ReportTemplateCreateNestedManyWithoutSectionInput
+  reportIssuances?: Prisma.ReportIssuanceCreateNestedManyWithoutSectionInput
+}
+
+export type AcademicSectionUncheckedCreateWithoutCouncilSessionsInput = {
+  id?: string
+  tenantId: string
+  name: string
+  educationLevel: $Enums.AcademicEducationLevel
+  subsystem: $Enums.CurriculumSubsystem
+  state?: $Enums.AcademicSectionState
+  defaultDocumentLanguage?: string
+  configurationReviewed?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  schoolClasses?: Prisma.SchoolClassUncheckedCreateNestedManyWithoutSectionInput
+  academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutSectionInput
+  subjects?: Prisma.SubjectUncheckedCreateNestedManyWithoutSectionInput
+  offerings?: Prisma.SubjectOfferingUncheckedCreateNestedManyWithoutSectionInput
+  periods?: Prisma.AcademicPeriodUncheckedCreateNestedManyWithoutSectionInput
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutSectionInput
+  assessments?: Prisma.AssessmentUncheckedCreateNestedManyWithoutSectionInput
+  resultRuns?: Prisma.ResultRunUncheckedCreateNestedManyWithoutSectionInput
+  resultSnapshots?: Prisma.ResultSnapshotUncheckedCreateNestedManyWithoutSectionInput
+  marks?: Prisma.MarkUncheckedCreateNestedManyWithoutSectionInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedCreateNestedManyWithoutSectionInput
+  academicComments?: Prisma.AcademicCommentUncheckedCreateNestedManyWithoutSectionInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedCreateNestedManyWithoutSectionInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedCreateNestedManyWithoutSectionInput
+}
+
+export type AcademicSectionCreateOrConnectWithoutCouncilSessionsInput = {
+  where: Prisma.AcademicSectionWhereUniqueInput
+  create: Prisma.XOR<Prisma.AcademicSectionCreateWithoutCouncilSessionsInput, Prisma.AcademicSectionUncheckedCreateWithoutCouncilSessionsInput>
+}
+
+export type AcademicSectionUpsertWithoutCouncilSessionsInput = {
+  update: Prisma.XOR<Prisma.AcademicSectionUpdateWithoutCouncilSessionsInput, Prisma.AcademicSectionUncheckedUpdateWithoutCouncilSessionsInput>
+  create: Prisma.XOR<Prisma.AcademicSectionCreateWithoutCouncilSessionsInput, Prisma.AcademicSectionUncheckedCreateWithoutCouncilSessionsInput>
+  where?: Prisma.AcademicSectionWhereInput
+}
+
+export type AcademicSectionUpdateToOneWithWhereWithoutCouncilSessionsInput = {
+  where?: Prisma.AcademicSectionWhereInput
+  data: Prisma.XOR<Prisma.AcademicSectionUpdateWithoutCouncilSessionsInput, Prisma.AcademicSectionUncheckedUpdateWithoutCouncilSessionsInput>
+}
+
+export type AcademicSectionUpdateWithoutCouncilSessionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  educationLevel?: Prisma.EnumAcademicEducationLevelFieldUpdateOperationsInput | $Enums.AcademicEducationLevel
+  subsystem?: Prisma.EnumCurriculumSubsystemFieldUpdateOperationsInput | $Enums.CurriculumSubsystem
+  state?: Prisma.EnumAcademicSectionStateFieldUpdateOperationsInput | $Enums.AcademicSectionState
+  defaultDocumentLanguage?: Prisma.StringFieldUpdateOperationsInput | string
+  configurationReviewed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutAcademicSectionsNestedInput
+  schoolClasses?: Prisma.SchoolClassUpdateManyWithoutSectionNestedInput
+  academicYears?: Prisma.AcademicYearUpdateManyWithoutSectionNestedInput
+  subjects?: Prisma.SubjectUpdateManyWithoutSectionNestedInput
+  offerings?: Prisma.SubjectOfferingUpdateManyWithoutSectionNestedInput
+  periods?: Prisma.AcademicPeriodUpdateManyWithoutSectionNestedInput
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutSectionNestedInput
+  assessments?: Prisma.AssessmentUpdateManyWithoutSectionNestedInput
+  resultRuns?: Prisma.ResultRunUpdateManyWithoutSectionNestedInput
+  resultSnapshots?: Prisma.ResultSnapshotUpdateManyWithoutSectionNestedInput
+  marks?: Prisma.MarkUpdateManyWithoutSectionNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUpdateManyWithoutSectionNestedInput
+  academicComments?: Prisma.AcademicCommentUpdateManyWithoutSectionNestedInput
+  reportTemplates?: Prisma.ReportTemplateUpdateManyWithoutSectionNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUpdateManyWithoutSectionNestedInput
+}
+
+export type AcademicSectionUncheckedUpdateWithoutCouncilSessionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  educationLevel?: Prisma.EnumAcademicEducationLevelFieldUpdateOperationsInput | $Enums.AcademicEducationLevel
+  subsystem?: Prisma.EnumCurriculumSubsystemFieldUpdateOperationsInput | $Enums.CurriculumSubsystem
+  state?: Prisma.EnumAcademicSectionStateFieldUpdateOperationsInput | $Enums.AcademicSectionState
+  defaultDocumentLanguage?: Prisma.StringFieldUpdateOperationsInput | string
+  configurationReviewed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  schoolClasses?: Prisma.SchoolClassUncheckedUpdateManyWithoutSectionNestedInput
+  academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutSectionNestedInput
+  subjects?: Prisma.SubjectUncheckedUpdateManyWithoutSectionNestedInput
+  offerings?: Prisma.SubjectOfferingUncheckedUpdateManyWithoutSectionNestedInput
+  periods?: Prisma.AcademicPeriodUncheckedUpdateManyWithoutSectionNestedInput
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutSectionNestedInput
+  assessments?: Prisma.AssessmentUncheckedUpdateManyWithoutSectionNestedInput
+  resultRuns?: Prisma.ResultRunUncheckedUpdateManyWithoutSectionNestedInput
+  resultSnapshots?: Prisma.ResultSnapshotUncheckedUpdateManyWithoutSectionNestedInput
+  marks?: Prisma.MarkUncheckedUpdateManyWithoutSectionNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedUpdateManyWithoutSectionNestedInput
+  academicComments?: Prisma.AcademicCommentUncheckedUpdateManyWithoutSectionNestedInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedUpdateManyWithoutSectionNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedUpdateManyWithoutSectionNestedInput
 }
 
 export type AcademicSectionCreateWithoutMarksInput = {
@@ -1770,6 +2690,11 @@ export type AcademicSectionCreateWithoutMarksInput = {
   assessments?: Prisma.AssessmentCreateNestedManyWithoutSectionInput
   resultRuns?: Prisma.ResultRunCreateNestedManyWithoutSectionInput
   resultSnapshots?: Prisma.ResultSnapshotCreateNestedManyWithoutSectionInput
+  gradingPolicies?: Prisma.GradingPolicyCreateNestedManyWithoutSectionInput
+  academicComments?: Prisma.AcademicCommentCreateNestedManyWithoutSectionInput
+  reportTemplates?: Prisma.ReportTemplateCreateNestedManyWithoutSectionInput
+  reportIssuances?: Prisma.ReportIssuanceCreateNestedManyWithoutSectionInput
+  councilSessions?: Prisma.ClassCouncilSessionCreateNestedManyWithoutSectionInput
 }
 
 export type AcademicSectionUncheckedCreateWithoutMarksInput = {
@@ -1792,6 +2717,11 @@ export type AcademicSectionUncheckedCreateWithoutMarksInput = {
   assessments?: Prisma.AssessmentUncheckedCreateNestedManyWithoutSectionInput
   resultRuns?: Prisma.ResultRunUncheckedCreateNestedManyWithoutSectionInput
   resultSnapshots?: Prisma.ResultSnapshotUncheckedCreateNestedManyWithoutSectionInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedCreateNestedManyWithoutSectionInput
+  academicComments?: Prisma.AcademicCommentUncheckedCreateNestedManyWithoutSectionInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedCreateNestedManyWithoutSectionInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedCreateNestedManyWithoutSectionInput
+  councilSessions?: Prisma.ClassCouncilSessionUncheckedCreateNestedManyWithoutSectionInput
 }
 
 export type AcademicSectionCreateOrConnectWithoutMarksInput = {
@@ -1830,6 +2760,11 @@ export type AcademicSectionUpdateWithoutMarksInput = {
   assessments?: Prisma.AssessmentUpdateManyWithoutSectionNestedInput
   resultRuns?: Prisma.ResultRunUpdateManyWithoutSectionNestedInput
   resultSnapshots?: Prisma.ResultSnapshotUpdateManyWithoutSectionNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUpdateManyWithoutSectionNestedInput
+  academicComments?: Prisma.AcademicCommentUpdateManyWithoutSectionNestedInput
+  reportTemplates?: Prisma.ReportTemplateUpdateManyWithoutSectionNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUpdateManyWithoutSectionNestedInput
+  councilSessions?: Prisma.ClassCouncilSessionUpdateManyWithoutSectionNestedInput
 }
 
 export type AcademicSectionUncheckedUpdateWithoutMarksInput = {
@@ -1852,6 +2787,11 @@ export type AcademicSectionUncheckedUpdateWithoutMarksInput = {
   assessments?: Prisma.AssessmentUncheckedUpdateManyWithoutSectionNestedInput
   resultRuns?: Prisma.ResultRunUncheckedUpdateManyWithoutSectionNestedInput
   resultSnapshots?: Prisma.ResultSnapshotUncheckedUpdateManyWithoutSectionNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedUpdateManyWithoutSectionNestedInput
+  academicComments?: Prisma.AcademicCommentUncheckedUpdateManyWithoutSectionNestedInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedUpdateManyWithoutSectionNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedUpdateManyWithoutSectionNestedInput
+  councilSessions?: Prisma.ClassCouncilSessionUncheckedUpdateManyWithoutSectionNestedInput
 }
 
 export type AcademicSectionCreateManyTenantInput = {
@@ -1886,6 +2826,11 @@ export type AcademicSectionUpdateWithoutTenantInput = {
   resultRuns?: Prisma.ResultRunUpdateManyWithoutSectionNestedInput
   resultSnapshots?: Prisma.ResultSnapshotUpdateManyWithoutSectionNestedInput
   marks?: Prisma.MarkUpdateManyWithoutSectionNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUpdateManyWithoutSectionNestedInput
+  academicComments?: Prisma.AcademicCommentUpdateManyWithoutSectionNestedInput
+  reportTemplates?: Prisma.ReportTemplateUpdateManyWithoutSectionNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUpdateManyWithoutSectionNestedInput
+  councilSessions?: Prisma.ClassCouncilSessionUpdateManyWithoutSectionNestedInput
 }
 
 export type AcademicSectionUncheckedUpdateWithoutTenantInput = {
@@ -1908,6 +2853,11 @@ export type AcademicSectionUncheckedUpdateWithoutTenantInput = {
   resultRuns?: Prisma.ResultRunUncheckedUpdateManyWithoutSectionNestedInput
   resultSnapshots?: Prisma.ResultSnapshotUncheckedUpdateManyWithoutSectionNestedInput
   marks?: Prisma.MarkUncheckedUpdateManyWithoutSectionNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedUpdateManyWithoutSectionNestedInput
+  academicComments?: Prisma.AcademicCommentUncheckedUpdateManyWithoutSectionNestedInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedUpdateManyWithoutSectionNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedUpdateManyWithoutSectionNestedInput
+  councilSessions?: Prisma.ClassCouncilSessionUncheckedUpdateManyWithoutSectionNestedInput
 }
 
 export type AcademicSectionUncheckedUpdateManyWithoutTenantInput = {
@@ -1938,6 +2888,11 @@ export type AcademicSectionCountOutputType = {
   resultRuns: number
   resultSnapshots: number
   marks: number
+  gradingPolicies: number
+  academicComments: number
+  reportTemplates: number
+  reportIssuances: number
+  councilSessions: number
 }
 
 export type AcademicSectionCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1951,6 +2906,11 @@ export type AcademicSectionCountOutputTypeSelect<ExtArgs extends runtime.Types.E
   resultRuns?: boolean | AcademicSectionCountOutputTypeCountResultRunsArgs
   resultSnapshots?: boolean | AcademicSectionCountOutputTypeCountResultSnapshotsArgs
   marks?: boolean | AcademicSectionCountOutputTypeCountMarksArgs
+  gradingPolicies?: boolean | AcademicSectionCountOutputTypeCountGradingPoliciesArgs
+  academicComments?: boolean | AcademicSectionCountOutputTypeCountAcademicCommentsArgs
+  reportTemplates?: boolean | AcademicSectionCountOutputTypeCountReportTemplatesArgs
+  reportIssuances?: boolean | AcademicSectionCountOutputTypeCountReportIssuancesArgs
+  councilSessions?: boolean | AcademicSectionCountOutputTypeCountCouncilSessionsArgs
 }
 
 /**
@@ -2033,6 +2993,41 @@ export type AcademicSectionCountOutputTypeCountMarksArgs<ExtArgs extends runtime
   where?: Prisma.MarkWhereInput
 }
 
+/**
+ * AcademicSectionCountOutputType without action
+ */
+export type AcademicSectionCountOutputTypeCountGradingPoliciesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.GradingPolicyWhereInput
+}
+
+/**
+ * AcademicSectionCountOutputType without action
+ */
+export type AcademicSectionCountOutputTypeCountAcademicCommentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AcademicCommentWhereInput
+}
+
+/**
+ * AcademicSectionCountOutputType without action
+ */
+export type AcademicSectionCountOutputTypeCountReportTemplatesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ReportTemplateWhereInput
+}
+
+/**
+ * AcademicSectionCountOutputType without action
+ */
+export type AcademicSectionCountOutputTypeCountReportIssuancesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ReportIssuanceWhereInput
+}
+
+/**
+ * AcademicSectionCountOutputType without action
+ */
+export type AcademicSectionCountOutputTypeCountCouncilSessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ClassCouncilSessionWhereInput
+}
+
 
 export type AcademicSectionSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2056,6 +3051,11 @@ export type AcademicSectionSelect<ExtArgs extends runtime.Types.Extensions.Inter
   resultRuns?: boolean | Prisma.AcademicSection$resultRunsArgs<ExtArgs>
   resultSnapshots?: boolean | Prisma.AcademicSection$resultSnapshotsArgs<ExtArgs>
   marks?: boolean | Prisma.AcademicSection$marksArgs<ExtArgs>
+  gradingPolicies?: boolean | Prisma.AcademicSection$gradingPoliciesArgs<ExtArgs>
+  academicComments?: boolean | Prisma.AcademicSection$academicCommentsArgs<ExtArgs>
+  reportTemplates?: boolean | Prisma.AcademicSection$reportTemplatesArgs<ExtArgs>
+  reportIssuances?: boolean | Prisma.AcademicSection$reportIssuancesArgs<ExtArgs>
+  councilSessions?: boolean | Prisma.AcademicSection$councilSessionsArgs<ExtArgs>
   _count?: boolean | Prisma.AcademicSectionCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["academicSection"]>
 
@@ -2113,6 +3113,11 @@ export type AcademicSectionInclude<ExtArgs extends runtime.Types.Extensions.Inte
   resultRuns?: boolean | Prisma.AcademicSection$resultRunsArgs<ExtArgs>
   resultSnapshots?: boolean | Prisma.AcademicSection$resultSnapshotsArgs<ExtArgs>
   marks?: boolean | Prisma.AcademicSection$marksArgs<ExtArgs>
+  gradingPolicies?: boolean | Prisma.AcademicSection$gradingPoliciesArgs<ExtArgs>
+  academicComments?: boolean | Prisma.AcademicSection$academicCommentsArgs<ExtArgs>
+  reportTemplates?: boolean | Prisma.AcademicSection$reportTemplatesArgs<ExtArgs>
+  reportIssuances?: boolean | Prisma.AcademicSection$reportIssuancesArgs<ExtArgs>
+  councilSessions?: boolean | Prisma.AcademicSection$councilSessionsArgs<ExtArgs>
   _count?: boolean | Prisma.AcademicSectionCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type AcademicSectionIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2136,6 +3141,11 @@ export type $AcademicSectionPayload<ExtArgs extends runtime.Types.Extensions.Int
     resultRuns: Prisma.$ResultRunPayload<ExtArgs>[]
     resultSnapshots: Prisma.$ResultSnapshotPayload<ExtArgs>[]
     marks: Prisma.$MarkPayload<ExtArgs>[]
+    gradingPolicies: Prisma.$GradingPolicyPayload<ExtArgs>[]
+    academicComments: Prisma.$AcademicCommentPayload<ExtArgs>[]
+    reportTemplates: Prisma.$ReportTemplatePayload<ExtArgs>[]
+    reportIssuances: Prisma.$ReportIssuancePayload<ExtArgs>[]
+    councilSessions: Prisma.$ClassCouncilSessionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2553,6 +3563,11 @@ export interface Prisma__AcademicSectionClient<T, Null = never, ExtArgs extends 
   resultRuns<T extends Prisma.AcademicSection$resultRunsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AcademicSection$resultRunsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ResultRunPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   resultSnapshots<T extends Prisma.AcademicSection$resultSnapshotsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AcademicSection$resultSnapshotsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ResultSnapshotPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   marks<T extends Prisma.AcademicSection$marksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AcademicSection$marksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MarkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  gradingPolicies<T extends Prisma.AcademicSection$gradingPoliciesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AcademicSection$gradingPoliciesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GradingPolicyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  academicComments<T extends Prisma.AcademicSection$academicCommentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AcademicSection$academicCommentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AcademicCommentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  reportTemplates<T extends Prisma.AcademicSection$reportTemplatesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AcademicSection$reportTemplatesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReportTemplatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  reportIssuances<T extends Prisma.AcademicSection$reportIssuancesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AcademicSection$reportIssuancesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReportIssuancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  councilSessions<T extends Prisma.AcademicSection$councilSessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AcademicSection$councilSessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClassCouncilSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3230,6 +4245,126 @@ export type AcademicSection$marksArgs<ExtArgs extends runtime.Types.Extensions.I
   take?: number
   skip?: number
   distinct?: Prisma.MarkScalarFieldEnum | Prisma.MarkScalarFieldEnum[]
+}
+
+/**
+ * AcademicSection.gradingPolicies
+ */
+export type AcademicSection$gradingPoliciesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the GradingPolicy
+   */
+  select?: Prisma.GradingPolicySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the GradingPolicy
+   */
+  omit?: Prisma.GradingPolicyOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.GradingPolicyInclude<ExtArgs> | null
+  where?: Prisma.GradingPolicyWhereInput
+  orderBy?: Prisma.GradingPolicyOrderByWithRelationInput | Prisma.GradingPolicyOrderByWithRelationInput[]
+  cursor?: Prisma.GradingPolicyWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.GradingPolicyScalarFieldEnum | Prisma.GradingPolicyScalarFieldEnum[]
+}
+
+/**
+ * AcademicSection.academicComments
+ */
+export type AcademicSection$academicCommentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AcademicComment
+   */
+  select?: Prisma.AcademicCommentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AcademicComment
+   */
+  omit?: Prisma.AcademicCommentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AcademicCommentInclude<ExtArgs> | null
+  where?: Prisma.AcademicCommentWhereInput
+  orderBy?: Prisma.AcademicCommentOrderByWithRelationInput | Prisma.AcademicCommentOrderByWithRelationInput[]
+  cursor?: Prisma.AcademicCommentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AcademicCommentScalarFieldEnum | Prisma.AcademicCommentScalarFieldEnum[]
+}
+
+/**
+ * AcademicSection.reportTemplates
+ */
+export type AcademicSection$reportTemplatesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ReportTemplate
+   */
+  select?: Prisma.ReportTemplateSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ReportTemplate
+   */
+  omit?: Prisma.ReportTemplateOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ReportTemplateInclude<ExtArgs> | null
+  where?: Prisma.ReportTemplateWhereInput
+  orderBy?: Prisma.ReportTemplateOrderByWithRelationInput | Prisma.ReportTemplateOrderByWithRelationInput[]
+  cursor?: Prisma.ReportTemplateWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ReportTemplateScalarFieldEnum | Prisma.ReportTemplateScalarFieldEnum[]
+}
+
+/**
+ * AcademicSection.reportIssuances
+ */
+export type AcademicSection$reportIssuancesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ReportIssuance
+   */
+  select?: Prisma.ReportIssuanceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ReportIssuance
+   */
+  omit?: Prisma.ReportIssuanceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ReportIssuanceInclude<ExtArgs> | null
+  where?: Prisma.ReportIssuanceWhereInput
+  orderBy?: Prisma.ReportIssuanceOrderByWithRelationInput | Prisma.ReportIssuanceOrderByWithRelationInput[]
+  cursor?: Prisma.ReportIssuanceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ReportIssuanceScalarFieldEnum | Prisma.ReportIssuanceScalarFieldEnum[]
+}
+
+/**
+ * AcademicSection.councilSessions
+ */
+export type AcademicSection$councilSessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ClassCouncilSession
+   */
+  select?: Prisma.ClassCouncilSessionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ClassCouncilSession
+   */
+  omit?: Prisma.ClassCouncilSessionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ClassCouncilSessionInclude<ExtArgs> | null
+  where?: Prisma.ClassCouncilSessionWhereInput
+  orderBy?: Prisma.ClassCouncilSessionOrderByWithRelationInput | Prisma.ClassCouncilSessionOrderByWithRelationInput[]
+  cursor?: Prisma.ClassCouncilSessionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ClassCouncilSessionScalarFieldEnum | Prisma.ClassCouncilSessionScalarFieldEnum[]
 }
 
 /**

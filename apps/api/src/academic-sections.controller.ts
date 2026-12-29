@@ -20,6 +20,24 @@ const yearSchema = z.object({ name: z.string().trim().min(4).max(32), startsOn: 
 const subjectSchema = z.object({ code: z.string().trim().min(1).max(32), name: z.string().trim().min(1).max(120) });
 const periodSchema = z.object({ academicYearId: z.string().uuid(), name: z.string().trim().min(1).max(80), kind: z.enum(["SEQUENCE", "TERM", "SEMESTER", "ANNUAL", "CUSTOM"]), position: z.number().int().min(0).max(10000).default(0) });
 const offeringSchema = z.object({ classId: z.string().uuid(), subjectId: z.string().uuid(), teacherId: z.string().uuid().optional(), coefficient: z.number().positive().max(9999), maxMark: z.number().positive().max(99999).default(20) });
+const offeringAssignmentSchema = z.object({ teacherId: z.string().uuid().nullable() });
+const classTeacherSchema = z.object({ teacherId: z.string().uuid().nullable() });
+const gradingPolicySchema = z.object({
+  assessmentMode: z.enum(["NUMERIC", "COMPETENCY", "MIXED"]),
+  passingPercent: z.number().min(0).max(100),
+  promotionPassPercent: z.number().min(0).max(100),
+  gradeBands: z.array(z.object({ label: z.string().trim().min(1).max(24), minimumPercent: z.number().min(0).max(100) })).min(2).max(12),
+  competencyLevels: z.array(z.object({ code: z.string().trim().min(1).max(24), label: z.string().trim().min(1).max(80), rank: z.number().int().min(1).max(20), percentValue: z.number().min(0).max(100) })).min(2).max(12),
+  honourRoll: z.object({ enabled: z.boolean(), minimumPercent: z.number().min(0).max(100), minimumRank: z.number().int().min(1).max(500).nullable(), requiresPromotionEligibility: z.boolean() }).default({ enabled: false, minimumPercent: 80, minimumRank: null, requiresPromotionEligibility: false }),
+}).superRefine((value, context) => {
+  const bands = [...value.gradeBands].sort((a, b) => b.minimumPercent - a.minimumPercent);
+  if (bands.at(-1)?.minimumPercent !== 0) context.addIssue({ code: z.ZodIssueCode.custom, path: ["gradeBands"], message: "Grade bands must include a 0 percent floor." });
+  if (new Set(bands.map((band) => band.minimumPercent)).size !== bands.length) context.addIssue({ code: z.ZodIssueCode.custom, path: ["gradeBands"], message: "Grade band thresholds must be unique." });
+  if (new Set(value.competencyLevels.map((level) => level.code.toLowerCase())).size !== value.competencyLevels.length) context.addIssue({ code: z.ZodIssueCode.custom, path: ["competencyLevels"], message: "Competency codes must be unique." });
+  const levels = [...value.competencyLevels].sort((a, b) => a.rank - b.rank);
+  if (new Set(levels.map((level) => level.rank)).size !== levels.length) context.addIssue({ code: z.ZodIssueCode.custom, path: ["competencyLevels"], message: "Competency ranks must be unique." });
+  if (levels.some((level, index) => index > 0 && level.percentValue < levels[index - 1]!.percentValue)) context.addIssue({ code: z.ZodIssueCode.custom, path: ["competencyLevels"], message: "Competency percentage values must rise with their ranks." });
+});
 const assessmentSchema = z.object({ periodId: z.string().uuid(), offeringId: z.string().uuid(), name: z.string().trim().min(1).max(120), maxMark: z.number().positive().max(99999), weight: z.number().positive().max(99999).default(1), position: z.number().int().min(0).max(10000).default(0) });
 const admins = ["SCHOOL_ADMIN", "PRINCIPAL"];
 
@@ -53,15 +71,18 @@ export class AcademicSectionsController {
     return this.prisma.withTenant(actor.tenantId, async (tx) => {
       const section = await tx.academicSection.findFirst({ where: { id: sectionId, tenantId: actor.tenantId, state: "ACTIVE" }, select: { id: true } });
       if (!section) throw new NotFoundException({ code: "SECTION_NOT_FOUND" });
-      const [classes, academicYears, subjects, offerings, periods, assessments] = await Promise.all([
-        tx.schoolClass.findMany({ where: { tenantId: actor.tenantId, sectionId, active: true }, select: { id: true, name: true, level: true } }),
+      const [classes, academicYears, subjects, offerings, periods, assessments, teachers, gradingPolicies, academicComments] = await Promise.all([
+        tx.schoolClass.findMany({ where: { tenantId: actor.tenantId, sectionId, active: true }, select: { id: true, name: true, level: true, classTeacherId: true, classTeacher: { select: { fullName: true } } } }),
         tx.academicYear.findMany({ where: { tenantId: actor.tenantId, sectionId }, select: { id: true, name: true, active: true, startsOn: true, endsOn: true }, orderBy: [{ active: "desc" }, { startsOn: "desc" }] }),
         tx.subject.findMany({ where: { tenantId: actor.tenantId, sectionId, active: true }, select: { id: true, code: true, name: true } }),
-        tx.subjectOffering.findMany({ where: { tenantId: actor.tenantId, sectionId, active: true }, select: { id: true, classId: true, subjectId: true, coefficient: true, maxMark: true, teacher: { select: { fullName: true } }, schoolClass: { select: { name: true } }, subject: { select: { name: true } } } }),
+        tx.subjectOffering.findMany({ where: { tenantId: actor.tenantId, sectionId, active: true }, select: { id: true, classId: true, subjectId: true, teacherId: true, coefficient: true, maxMark: true, teacher: { select: { fullName: true } }, schoolClass: { select: { name: true } }, subject: { select: { name: true } } } }),
         tx.academicPeriod.findMany({ where: { tenantId: actor.tenantId, sectionId }, select: { id: true, name: true, kind: true, academicYearId: true, academicYear: { select: { name: true } } }, orderBy: [{ academicYear: { startsOn: "desc" } }, { position: "asc" }] }),
         tx.assessment.findMany({ where: { tenantId: actor.tenantId, sectionId }, select: { id: true, name: true, periodId: true, offeringId: true, maxMark: true, weight: true } }),
+        tx.tenantMember.findMany({ where: { tenantId: actor.tenantId, role: "TEACHER", status: "ACTIVE" }, select: { id: true, fullName: true }, orderBy: { fullName: "asc" } }),
+        tx.gradingPolicy.findMany({ where: { tenantId: actor.tenantId, sectionId }, orderBy: { version: "desc" }, take: 20 }),
+        tx.academicComment.findMany({ where: { tenantId: actor.tenantId, sectionId, active: true }, orderBy: [{ code: "asc" }, { language: "asc" }] }),
       ]);
-      return { data: { classes, academicYears, subjects, offerings: offerings.map((item) => ({ ...item, coefficient: Number(item.coefficient), maxMark: Number(item.maxMark) })), periods, assessments: assessments.map((item) => ({ ...item, maxMark: Number(item.maxMark), weight: Number(item.weight) })) } };
+      return { data: { classes, academicYears, subjects, teachers, offerings: offerings.map((item) => ({ ...item, coefficient: Number(item.coefficient), maxMark: Number(item.maxMark) })), periods, assessments: assessments.map((item) => ({ ...item, maxMark: Number(item.maxMark), weight: Number(item.weight) })), gradingPolicies, academicComments } };
     });
   }
 
@@ -85,6 +106,48 @@ export class AcademicSectionsController {
       if (error && typeof error === "object" && "code" in error && error.code === "P2002") throw new ConflictException({ code: "SECTION_NAME_ALREADY_USED", message: "A section with this name already exists in the institution." });
       throw error;
     }
+  }
+
+  @Post(":sectionId/grading-policies")
+  @ApiOperation({ summary: "Create an immutable version of a section grading and promotion policy" })
+  async createGradingPolicy(@Req() request: SchoolRequest, @Param("sectionId") sectionId: string, @Body() raw: unknown) {
+    const actor = request.principal!;
+    if (!admins.includes(actor.role)) throw new ForbiddenException({ code: "ROLE_FORBIDDEN" });
+    const parsed = gradingPolicySchema.safeParse(raw);
+    if (!parsed.success) throw new BadRequestException({ code: "INVALID_GRADING_POLICY", issues: parsed.error.issues });
+    if (parsed.data.assessmentMode === "NUMERIC" && parsed.data.gradeBands.length < 2) throw new BadRequestException({ code: "NUMERIC_BANDS_REQUIRED" });
+    if (parsed.data.assessmentMode === "COMPETENCY" && parsed.data.competencyLevels.length < 2) throw new BadRequestException({ code: "COMPETENCY_LEVELS_REQUIRED" });
+    return this.prisma.withTenantSerializable(actor.tenantId, async (tx) => {
+      const section = await tx.academicSection.findFirst({ where: { id: sectionId, tenantId: actor.tenantId, state: "ACTIVE" }, select: { id: true } });
+      if (!section) throw new NotFoundException({ code: "SECTION_NOT_FOUND" });
+      const previous = await tx.gradingPolicy.findFirst({ where: { tenantId: actor.tenantId, sectionId }, orderBy: { version: "desc" }, select: { version: true } });
+      const config = {
+        passingPercent: parsed.data.passingPercent,
+        promotionPassPercent: parsed.data.promotionPassPercent,
+        gradeBands: [...parsed.data.gradeBands].sort((a, b) => b.minimumPercent - a.minimumPercent),
+        competencyLevels: [...parsed.data.competencyLevels].sort((a, b) => a.rank - b.rank),
+        honourRoll: parsed.data.honourRoll,
+      };
+      const policy = await tx.gradingPolicy.create({ data: { tenantId: actor.tenantId, sectionId, version: (previous?.version ?? 0) + 1, assessmentMode: parsed.data.assessmentMode, config, createdBy: actor.memberId } });
+      await tx.auditEvent.create({ data: { tenantId: actor.tenantId, actorId: actor.memberId, action: "GRADING_POLICY_VERSION_CREATED", targetType: "GradingPolicy", targetId: policy.id, requestId: request.headers["x-request-id"] ?? "not-provided", metadata: { sectionId, version: policy.version, assessmentMode: policy.assessmentMode } } });
+      return { data: policy };
+    });
+  }
+
+  @Post(":sectionId/comments")
+  @ApiOperation({ summary: "Create or update a section-scoped bilingual academic comment" })
+  async saveAcademicComment(@Req() request: SchoolRequest, @Param("sectionId") sectionId: string, @Body() raw: unknown) {
+    const actor = request.principal!;
+    if (!admins.includes(actor.role)) throw new ForbiddenException({ code: "ROLE_FORBIDDEN" });
+    const parsed = z.object({ code: z.string().trim().min(2).max(40), language: z.enum(["en", "fr"]), minimumPercent: z.number().min(0).max(100), maximumPercent: z.number().min(0).max(100), text: z.string().trim().min(3).max(1000), active: z.boolean().default(true) }).refine((value) => value.maximumPercent >= value.minimumPercent, { path: ["maximumPercent"], message: "Maximum percentage must be at least the minimum." }).safeParse(raw);
+    if (!parsed.success) throw new BadRequestException({ code: "INVALID_ACADEMIC_COMMENT", issues: parsed.error.issues });
+    return this.prisma.withTenantSerializable(actor.tenantId, async (tx) => {
+      const section = await tx.academicSection.findFirst({ where: { id: sectionId, tenantId: actor.tenantId, state: "ACTIVE" }, select: { id: true } });
+      if (!section) throw new NotFoundException({ code: "SECTION_NOT_FOUND" });
+      const comment = await tx.academicComment.upsert({ where: { tenantId_sectionId_code_language: { tenantId: actor.tenantId, sectionId, code: parsed.data.code, language: parsed.data.language } }, create: { tenantId: actor.tenantId, sectionId, ...parsed.data, createdBy: actor.memberId }, update: { minimumPercent: parsed.data.minimumPercent, maximumPercent: parsed.data.maximumPercent, text: parsed.data.text, active: parsed.data.active } });
+      await tx.auditEvent.create({ data: { tenantId: actor.tenantId, actorId: actor.memberId, action: "ACADEMIC_COMMENT_SAVED", targetType: "AcademicComment", targetId: comment.id, requestId: request.headers["x-request-id"] ?? "not-provided", metadata: { sectionId, code: comment.code, language: comment.language } } });
+      return { data: comment };
+    });
   }
 
   @Post(":sectionId/classes")
@@ -180,6 +243,42 @@ export class AcademicSectionsController {
       return assessment;
     });
     return { data };
+  }
+
+  @Patch(":sectionId/offerings/:offeringId/teacher")
+  @ApiOperation({ summary: "Assign or unassign an active teacher from a subject offering" })
+  async assignOfferingTeacher(@Req() request: SchoolRequest, @Param("sectionId") sectionId: string, @Param("offeringId") offeringId: string, @Body() raw: unknown) {
+    const actor = request.principal!;
+    if (!admins.includes(actor.role)) throw new ForbiddenException({ code: "ROLE_FORBIDDEN" });
+    const parsed = offeringAssignmentSchema.safeParse(raw);
+    if (!parsed.success) throw new BadRequestException({ code: "INVALID_TEACHER_ASSIGNMENT", issues: parsed.error.issues });
+    return this.prisma.withTenantSerializable(actor.tenantId, async (tx) => {
+      const offering = await tx.subjectOffering.findFirst({ where: { id: offeringId, tenantId: actor.tenantId, sectionId, active: true }, select: { id: true } });
+      if (!offering) throw new NotFoundException({ code: "OFFERING_NOT_FOUND" });
+      const teacher = parsed.data.teacherId ? await tx.tenantMember.findFirst({ where: { id: parsed.data.teacherId, tenantId: actor.tenantId, role: "TEACHER", status: "ACTIVE" }, select: { id: true } }) : null;
+      if (parsed.data.teacherId && !teacher) throw new ConflictException({ code: "TEACHER_UNAVAILABLE", message: "Choose an active teacher from this institution." });
+      await tx.subjectOffering.update({ where: { id: offering.id }, data: { teacherId: teacher?.id ?? null } });
+      await tx.auditEvent.create({ data: { tenantId: actor.tenantId, actorId: actor.memberId, action: "SUBJECT_OFFERING_TEACHER_ASSIGNED", targetType: "SubjectOffering", targetId: offering.id, requestId: request.headers["x-request-id"] ?? "not-provided", metadata: { teacherId: teacher?.id ?? null, sectionId } } });
+      return { data: { offeringId: offering.id, teacherId: teacher?.id ?? null } };
+    });
+  }
+
+  @Patch(":sectionId/classes/:classId/class-teacher")
+  @ApiOperation({ summary: "Designate or clear the class teacher for one section class" })
+  async designateClassTeacher(@Req() request: SchoolRequest, @Param("sectionId") sectionId: string, @Param("classId") classId: string, @Body() raw: unknown) {
+    const actor = request.principal!;
+    if (!admins.includes(actor.role)) throw new ForbiddenException({ code: "ROLE_FORBIDDEN" });
+    const parsed = classTeacherSchema.safeParse(raw);
+    if (!parsed.success) throw new BadRequestException({ code: "INVALID_CLASS_TEACHER", issues: parsed.error.issues });
+    return this.prisma.withTenantSerializable(actor.tenantId, async (tx) => {
+      const schoolClass = await tx.schoolClass.findFirst({ where: { id: classId, tenantId: actor.tenantId, sectionId, active: true }, select: { id: true } });
+      if (!schoolClass) throw new NotFoundException({ code: "CLASS_NOT_FOUND" });
+      const teacher = parsed.data.teacherId ? await tx.tenantMember.findFirst({ where: { id: parsed.data.teacherId, tenantId: actor.tenantId, role: "TEACHER", status: "ACTIVE" }, select: { id: true } }) : null;
+      if (parsed.data.teacherId && !teacher) throw new ConflictException({ code: "TEACHER_UNAVAILABLE", message: "Choose an active teacher from this institution." });
+      await tx.schoolClass.update({ where: { id: schoolClass.id }, data: { classTeacherId: teacher?.id ?? null } });
+      await tx.auditEvent.create({ data: { tenantId: actor.tenantId, actorId: actor.memberId, action: "CLASS_TEACHER_DESIGNATED", targetType: "SchoolClass", targetId: schoolClass.id, requestId: request.headers["x-request-id"] ?? "not-provided", metadata: { teacherId: teacher?.id ?? null, sectionId } } });
+      return { data: { classId: schoolClass.id, teacherId: teacher?.id ?? null } };
+    });
   }
 
   @Patch(":sectionId/assign")

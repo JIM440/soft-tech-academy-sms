@@ -56,6 +56,7 @@ export type PlatformIdentityCountAggregateOutputType = {
   role: number
   mfaRequired: number
   mfaSecretEncrypted: number
+  mfaRecoveryCodeHashes: number
   active: number
   createdAt: number
   _all: number
@@ -94,6 +95,7 @@ export type PlatformIdentityCountAggregateInputType = {
   role?: true
   mfaRequired?: true
   mfaSecretEncrypted?: true
+  mfaRecoveryCodeHashes?: true
   active?: true
   createdAt?: true
   _all?: true
@@ -179,6 +181,7 @@ export type PlatformIdentityGroupByOutputType = {
   role: $Enums.PlatformRole
   mfaRequired: boolean
   mfaSecretEncrypted: string | null
+  mfaRecoveryCodeHashes: string[]
   active: boolean
   createdAt: Date
   _count: PlatformIdentityCountAggregateOutputType | null
@@ -212,10 +215,12 @@ export type PlatformIdentityWhereInput = {
   role?: Prisma.EnumPlatformRoleFilter<"PlatformIdentity"> | $Enums.PlatformRole
   mfaRequired?: Prisma.BoolFilter<"PlatformIdentity"> | boolean
   mfaSecretEncrypted?: Prisma.StringNullableFilter<"PlatformIdentity"> | string | null
+  mfaRecoveryCodeHashes?: Prisma.StringNullableListFilter<"PlatformIdentity">
   active?: Prisma.BoolFilter<"PlatformIdentity"> | boolean
   createdAt?: Prisma.DateTimeFilter<"PlatformIdentity"> | Date | string
   sessions?: Prisma.PlatformAuthSessionListRelationFilter
   auditEvents?: Prisma.PlatformAuditEventListRelationFilter
+  recoveryDrills?: Prisma.PlatformRecoveryDrillListRelationFilter
 }
 
 export type PlatformIdentityOrderByWithRelationInput = {
@@ -226,10 +231,12 @@ export type PlatformIdentityOrderByWithRelationInput = {
   role?: Prisma.SortOrder
   mfaRequired?: Prisma.SortOrder
   mfaSecretEncrypted?: Prisma.SortOrderInput | Prisma.SortOrder
+  mfaRecoveryCodeHashes?: Prisma.SortOrder
   active?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   sessions?: Prisma.PlatformAuthSessionOrderByRelationAggregateInput
   auditEvents?: Prisma.PlatformAuditEventOrderByRelationAggregateInput
+  recoveryDrills?: Prisma.PlatformRecoveryDrillOrderByRelationAggregateInput
 }
 
 export type PlatformIdentityWhereUniqueInput = Prisma.AtLeast<{
@@ -243,10 +250,12 @@ export type PlatformIdentityWhereUniqueInput = Prisma.AtLeast<{
   role?: Prisma.EnumPlatformRoleFilter<"PlatformIdentity"> | $Enums.PlatformRole
   mfaRequired?: Prisma.BoolFilter<"PlatformIdentity"> | boolean
   mfaSecretEncrypted?: Prisma.StringNullableFilter<"PlatformIdentity"> | string | null
+  mfaRecoveryCodeHashes?: Prisma.StringNullableListFilter<"PlatformIdentity">
   active?: Prisma.BoolFilter<"PlatformIdentity"> | boolean
   createdAt?: Prisma.DateTimeFilter<"PlatformIdentity"> | Date | string
   sessions?: Prisma.PlatformAuthSessionListRelationFilter
   auditEvents?: Prisma.PlatformAuditEventListRelationFilter
+  recoveryDrills?: Prisma.PlatformRecoveryDrillListRelationFilter
 }, "id" | "email">
 
 export type PlatformIdentityOrderByWithAggregationInput = {
@@ -257,6 +266,7 @@ export type PlatformIdentityOrderByWithAggregationInput = {
   role?: Prisma.SortOrder
   mfaRequired?: Prisma.SortOrder
   mfaSecretEncrypted?: Prisma.SortOrderInput | Prisma.SortOrder
+  mfaRecoveryCodeHashes?: Prisma.SortOrder
   active?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.PlatformIdentityCountOrderByAggregateInput
@@ -275,6 +285,7 @@ export type PlatformIdentityScalarWhereWithAggregatesInput = {
   role?: Prisma.EnumPlatformRoleWithAggregatesFilter<"PlatformIdentity"> | $Enums.PlatformRole
   mfaRequired?: Prisma.BoolWithAggregatesFilter<"PlatformIdentity"> | boolean
   mfaSecretEncrypted?: Prisma.StringNullableWithAggregatesFilter<"PlatformIdentity"> | string | null
+  mfaRecoveryCodeHashes?: Prisma.StringNullableListFilter<"PlatformIdentity">
   active?: Prisma.BoolWithAggregatesFilter<"PlatformIdentity"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"PlatformIdentity"> | Date | string
 }
@@ -287,10 +298,12 @@ export type PlatformIdentityCreateInput = {
   role?: $Enums.PlatformRole
   mfaRequired?: boolean
   mfaSecretEncrypted?: string | null
+  mfaRecoveryCodeHashes?: Prisma.PlatformIdentityCreatemfaRecoveryCodeHashesInput | string[]
   active?: boolean
   createdAt?: Date | string
   sessions?: Prisma.PlatformAuthSessionCreateNestedManyWithoutIdentityInput
   auditEvents?: Prisma.PlatformAuditEventCreateNestedManyWithoutActorInput
+  recoveryDrills?: Prisma.PlatformRecoveryDrillCreateNestedManyWithoutRecordedByInput
 }
 
 export type PlatformIdentityUncheckedCreateInput = {
@@ -301,10 +314,12 @@ export type PlatformIdentityUncheckedCreateInput = {
   role?: $Enums.PlatformRole
   mfaRequired?: boolean
   mfaSecretEncrypted?: string | null
+  mfaRecoveryCodeHashes?: Prisma.PlatformIdentityCreatemfaRecoveryCodeHashesInput | string[]
   active?: boolean
   createdAt?: Date | string
   sessions?: Prisma.PlatformAuthSessionUncheckedCreateNestedManyWithoutIdentityInput
   auditEvents?: Prisma.PlatformAuditEventUncheckedCreateNestedManyWithoutActorInput
+  recoveryDrills?: Prisma.PlatformRecoveryDrillUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type PlatformIdentityUpdateInput = {
@@ -315,10 +330,12 @@ export type PlatformIdentityUpdateInput = {
   role?: Prisma.EnumPlatformRoleFieldUpdateOperationsInput | $Enums.PlatformRole
   mfaRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mfaSecretEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaRecoveryCodeHashes?: Prisma.PlatformIdentityUpdatemfaRecoveryCodeHashesInput | string[]
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.PlatformAuthSessionUpdateManyWithoutIdentityNestedInput
   auditEvents?: Prisma.PlatformAuditEventUpdateManyWithoutActorNestedInput
+  recoveryDrills?: Prisma.PlatformRecoveryDrillUpdateManyWithoutRecordedByNestedInput
 }
 
 export type PlatformIdentityUncheckedUpdateInput = {
@@ -329,10 +346,12 @@ export type PlatformIdentityUncheckedUpdateInput = {
   role?: Prisma.EnumPlatformRoleFieldUpdateOperationsInput | $Enums.PlatformRole
   mfaRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mfaSecretEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaRecoveryCodeHashes?: Prisma.PlatformIdentityUpdatemfaRecoveryCodeHashesInput | string[]
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.PlatformAuthSessionUncheckedUpdateManyWithoutIdentityNestedInput
   auditEvents?: Prisma.PlatformAuditEventUncheckedUpdateManyWithoutActorNestedInput
+  recoveryDrills?: Prisma.PlatformRecoveryDrillUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type PlatformIdentityCreateManyInput = {
@@ -343,6 +362,7 @@ export type PlatformIdentityCreateManyInput = {
   role?: $Enums.PlatformRole
   mfaRequired?: boolean
   mfaSecretEncrypted?: string | null
+  mfaRecoveryCodeHashes?: Prisma.PlatformIdentityCreatemfaRecoveryCodeHashesInput | string[]
   active?: boolean
   createdAt?: Date | string
 }
@@ -355,6 +375,7 @@ export type PlatformIdentityUpdateManyMutationInput = {
   role?: Prisma.EnumPlatformRoleFieldUpdateOperationsInput | $Enums.PlatformRole
   mfaRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mfaSecretEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaRecoveryCodeHashes?: Prisma.PlatformIdentityUpdatemfaRecoveryCodeHashesInput | string[]
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -367,8 +388,17 @@ export type PlatformIdentityUncheckedUpdateManyInput = {
   role?: Prisma.EnumPlatformRoleFieldUpdateOperationsInput | $Enums.PlatformRole
   mfaRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mfaSecretEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaRecoveryCodeHashes?: Prisma.PlatformIdentityUpdatemfaRecoveryCodeHashesInput | string[]
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type StringNullableListFilter<$PrismaModel = never> = {
+  equals?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
+  has?: string | Prisma.StringFieldRefInput<$PrismaModel> | null
+  hasEvery?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
+  hasSome?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
+  isEmpty?: boolean
 }
 
 export type PlatformIdentityCountOrderByAggregateInput = {
@@ -379,6 +409,7 @@ export type PlatformIdentityCountOrderByAggregateInput = {
   role?: Prisma.SortOrder
   mfaRequired?: Prisma.SortOrder
   mfaSecretEncrypted?: Prisma.SortOrder
+  mfaRecoveryCodeHashes?: Prisma.SortOrder
   active?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
@@ -417,8 +448,17 @@ export type PlatformIdentityNullableScalarRelationFilter = {
   isNot?: Prisma.PlatformIdentityWhereInput | null
 }
 
+export type PlatformIdentityCreatemfaRecoveryCodeHashesInput = {
+  set: string[]
+}
+
 export type EnumPlatformRoleFieldUpdateOperationsInput = {
   set?: $Enums.PlatformRole
+}
+
+export type PlatformIdentityUpdatemfaRecoveryCodeHashesInput = {
+  set?: string[]
+  push?: string | string[]
 }
 
 export type PlatformIdentityCreateNestedOneWithoutSessionsInput = {
@@ -451,6 +491,20 @@ export type PlatformIdentityUpdateOneWithoutAuditEventsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.PlatformIdentityUpdateToOneWithWhereWithoutAuditEventsInput, Prisma.PlatformIdentityUpdateWithoutAuditEventsInput>, Prisma.PlatformIdentityUncheckedUpdateWithoutAuditEventsInput>
 }
 
+export type PlatformIdentityCreateNestedOneWithoutRecoveryDrillsInput = {
+  create?: Prisma.XOR<Prisma.PlatformIdentityCreateWithoutRecoveryDrillsInput, Prisma.PlatformIdentityUncheckedCreateWithoutRecoveryDrillsInput>
+  connectOrCreate?: Prisma.PlatformIdentityCreateOrConnectWithoutRecoveryDrillsInput
+  connect?: Prisma.PlatformIdentityWhereUniqueInput
+}
+
+export type PlatformIdentityUpdateOneRequiredWithoutRecoveryDrillsNestedInput = {
+  create?: Prisma.XOR<Prisma.PlatformIdentityCreateWithoutRecoveryDrillsInput, Prisma.PlatformIdentityUncheckedCreateWithoutRecoveryDrillsInput>
+  connectOrCreate?: Prisma.PlatformIdentityCreateOrConnectWithoutRecoveryDrillsInput
+  upsert?: Prisma.PlatformIdentityUpsertWithoutRecoveryDrillsInput
+  connect?: Prisma.PlatformIdentityWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PlatformIdentityUpdateToOneWithWhereWithoutRecoveryDrillsInput, Prisma.PlatformIdentityUpdateWithoutRecoveryDrillsInput>, Prisma.PlatformIdentityUncheckedUpdateWithoutRecoveryDrillsInput>
+}
+
 export type PlatformIdentityCreateWithoutSessionsInput = {
   id?: string
   email: string
@@ -459,9 +513,11 @@ export type PlatformIdentityCreateWithoutSessionsInput = {
   role?: $Enums.PlatformRole
   mfaRequired?: boolean
   mfaSecretEncrypted?: string | null
+  mfaRecoveryCodeHashes?: Prisma.PlatformIdentityCreatemfaRecoveryCodeHashesInput | string[]
   active?: boolean
   createdAt?: Date | string
   auditEvents?: Prisma.PlatformAuditEventCreateNestedManyWithoutActorInput
+  recoveryDrills?: Prisma.PlatformRecoveryDrillCreateNestedManyWithoutRecordedByInput
 }
 
 export type PlatformIdentityUncheckedCreateWithoutSessionsInput = {
@@ -472,9 +528,11 @@ export type PlatformIdentityUncheckedCreateWithoutSessionsInput = {
   role?: $Enums.PlatformRole
   mfaRequired?: boolean
   mfaSecretEncrypted?: string | null
+  mfaRecoveryCodeHashes?: Prisma.PlatformIdentityCreatemfaRecoveryCodeHashesInput | string[]
   active?: boolean
   createdAt?: Date | string
   auditEvents?: Prisma.PlatformAuditEventUncheckedCreateNestedManyWithoutActorInput
+  recoveryDrills?: Prisma.PlatformRecoveryDrillUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type PlatformIdentityCreateOrConnectWithoutSessionsInput = {
@@ -501,9 +559,11 @@ export type PlatformIdentityUpdateWithoutSessionsInput = {
   role?: Prisma.EnumPlatformRoleFieldUpdateOperationsInput | $Enums.PlatformRole
   mfaRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mfaSecretEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaRecoveryCodeHashes?: Prisma.PlatformIdentityUpdatemfaRecoveryCodeHashesInput | string[]
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   auditEvents?: Prisma.PlatformAuditEventUpdateManyWithoutActorNestedInput
+  recoveryDrills?: Prisma.PlatformRecoveryDrillUpdateManyWithoutRecordedByNestedInput
 }
 
 export type PlatformIdentityUncheckedUpdateWithoutSessionsInput = {
@@ -514,9 +574,11 @@ export type PlatformIdentityUncheckedUpdateWithoutSessionsInput = {
   role?: Prisma.EnumPlatformRoleFieldUpdateOperationsInput | $Enums.PlatformRole
   mfaRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mfaSecretEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaRecoveryCodeHashes?: Prisma.PlatformIdentityUpdatemfaRecoveryCodeHashesInput | string[]
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   auditEvents?: Prisma.PlatformAuditEventUncheckedUpdateManyWithoutActorNestedInput
+  recoveryDrills?: Prisma.PlatformRecoveryDrillUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type PlatformIdentityCreateWithoutAuditEventsInput = {
@@ -527,9 +589,11 @@ export type PlatformIdentityCreateWithoutAuditEventsInput = {
   role?: $Enums.PlatformRole
   mfaRequired?: boolean
   mfaSecretEncrypted?: string | null
+  mfaRecoveryCodeHashes?: Prisma.PlatformIdentityCreatemfaRecoveryCodeHashesInput | string[]
   active?: boolean
   createdAt?: Date | string
   sessions?: Prisma.PlatformAuthSessionCreateNestedManyWithoutIdentityInput
+  recoveryDrills?: Prisma.PlatformRecoveryDrillCreateNestedManyWithoutRecordedByInput
 }
 
 export type PlatformIdentityUncheckedCreateWithoutAuditEventsInput = {
@@ -540,9 +604,11 @@ export type PlatformIdentityUncheckedCreateWithoutAuditEventsInput = {
   role?: $Enums.PlatformRole
   mfaRequired?: boolean
   mfaSecretEncrypted?: string | null
+  mfaRecoveryCodeHashes?: Prisma.PlatformIdentityCreatemfaRecoveryCodeHashesInput | string[]
   active?: boolean
   createdAt?: Date | string
   sessions?: Prisma.PlatformAuthSessionUncheckedCreateNestedManyWithoutIdentityInput
+  recoveryDrills?: Prisma.PlatformRecoveryDrillUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type PlatformIdentityCreateOrConnectWithoutAuditEventsInput = {
@@ -569,9 +635,11 @@ export type PlatformIdentityUpdateWithoutAuditEventsInput = {
   role?: Prisma.EnumPlatformRoleFieldUpdateOperationsInput | $Enums.PlatformRole
   mfaRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mfaSecretEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaRecoveryCodeHashes?: Prisma.PlatformIdentityUpdatemfaRecoveryCodeHashesInput | string[]
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.PlatformAuthSessionUpdateManyWithoutIdentityNestedInput
+  recoveryDrills?: Prisma.PlatformRecoveryDrillUpdateManyWithoutRecordedByNestedInput
 }
 
 export type PlatformIdentityUncheckedUpdateWithoutAuditEventsInput = {
@@ -582,9 +650,87 @@ export type PlatformIdentityUncheckedUpdateWithoutAuditEventsInput = {
   role?: Prisma.EnumPlatformRoleFieldUpdateOperationsInput | $Enums.PlatformRole
   mfaRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mfaSecretEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaRecoveryCodeHashes?: Prisma.PlatformIdentityUpdatemfaRecoveryCodeHashesInput | string[]
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.PlatformAuthSessionUncheckedUpdateManyWithoutIdentityNestedInput
+  recoveryDrills?: Prisma.PlatformRecoveryDrillUncheckedUpdateManyWithoutRecordedByNestedInput
+}
+
+export type PlatformIdentityCreateWithoutRecoveryDrillsInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  fullName: string
+  role?: $Enums.PlatformRole
+  mfaRequired?: boolean
+  mfaSecretEncrypted?: string | null
+  mfaRecoveryCodeHashes?: Prisma.PlatformIdentityCreatemfaRecoveryCodeHashesInput | string[]
+  active?: boolean
+  createdAt?: Date | string
+  sessions?: Prisma.PlatformAuthSessionCreateNestedManyWithoutIdentityInput
+  auditEvents?: Prisma.PlatformAuditEventCreateNestedManyWithoutActorInput
+}
+
+export type PlatformIdentityUncheckedCreateWithoutRecoveryDrillsInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  fullName: string
+  role?: $Enums.PlatformRole
+  mfaRequired?: boolean
+  mfaSecretEncrypted?: string | null
+  mfaRecoveryCodeHashes?: Prisma.PlatformIdentityCreatemfaRecoveryCodeHashesInput | string[]
+  active?: boolean
+  createdAt?: Date | string
+  sessions?: Prisma.PlatformAuthSessionUncheckedCreateNestedManyWithoutIdentityInput
+  auditEvents?: Prisma.PlatformAuditEventUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type PlatformIdentityCreateOrConnectWithoutRecoveryDrillsInput = {
+  where: Prisma.PlatformIdentityWhereUniqueInput
+  create: Prisma.XOR<Prisma.PlatformIdentityCreateWithoutRecoveryDrillsInput, Prisma.PlatformIdentityUncheckedCreateWithoutRecoveryDrillsInput>
+}
+
+export type PlatformIdentityUpsertWithoutRecoveryDrillsInput = {
+  update: Prisma.XOR<Prisma.PlatformIdentityUpdateWithoutRecoveryDrillsInput, Prisma.PlatformIdentityUncheckedUpdateWithoutRecoveryDrillsInput>
+  create: Prisma.XOR<Prisma.PlatformIdentityCreateWithoutRecoveryDrillsInput, Prisma.PlatformIdentityUncheckedCreateWithoutRecoveryDrillsInput>
+  where?: Prisma.PlatformIdentityWhereInput
+}
+
+export type PlatformIdentityUpdateToOneWithWhereWithoutRecoveryDrillsInput = {
+  where?: Prisma.PlatformIdentityWhereInput
+  data: Prisma.XOR<Prisma.PlatformIdentityUpdateWithoutRecoveryDrillsInput, Prisma.PlatformIdentityUncheckedUpdateWithoutRecoveryDrillsInput>
+}
+
+export type PlatformIdentityUpdateWithoutRecoveryDrillsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumPlatformRoleFieldUpdateOperationsInput | $Enums.PlatformRole
+  mfaRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaRecoveryCodeHashes?: Prisma.PlatformIdentityUpdatemfaRecoveryCodeHashesInput | string[]
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.PlatformAuthSessionUpdateManyWithoutIdentityNestedInput
+  auditEvents?: Prisma.PlatformAuditEventUpdateManyWithoutActorNestedInput
+}
+
+export type PlatformIdentityUncheckedUpdateWithoutRecoveryDrillsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumPlatformRoleFieldUpdateOperationsInput | $Enums.PlatformRole
+  mfaRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaRecoveryCodeHashes?: Prisma.PlatformIdentityUpdatemfaRecoveryCodeHashesInput | string[]
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.PlatformAuthSessionUncheckedUpdateManyWithoutIdentityNestedInput
+  auditEvents?: Prisma.PlatformAuditEventUncheckedUpdateManyWithoutActorNestedInput
 }
 
 
@@ -595,11 +741,13 @@ export type PlatformIdentityUncheckedUpdateWithoutAuditEventsInput = {
 export type PlatformIdentityCountOutputType = {
   sessions: number
   auditEvents: number
+  recoveryDrills: number
 }
 
 export type PlatformIdentityCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   sessions?: boolean | PlatformIdentityCountOutputTypeCountSessionsArgs
   auditEvents?: boolean | PlatformIdentityCountOutputTypeCountAuditEventsArgs
+  recoveryDrills?: boolean | PlatformIdentityCountOutputTypeCountRecoveryDrillsArgs
 }
 
 /**
@@ -626,6 +774,13 @@ export type PlatformIdentityCountOutputTypeCountAuditEventsArgs<ExtArgs extends 
   where?: Prisma.PlatformAuditEventWhereInput
 }
 
+/**
+ * PlatformIdentityCountOutputType without action
+ */
+export type PlatformIdentityCountOutputTypeCountRecoveryDrillsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PlatformRecoveryDrillWhereInput
+}
+
 
 export type PlatformIdentitySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -635,10 +790,12 @@ export type PlatformIdentitySelect<ExtArgs extends runtime.Types.Extensions.Inte
   role?: boolean
   mfaRequired?: boolean
   mfaSecretEncrypted?: boolean
+  mfaRecoveryCodeHashes?: boolean
   active?: boolean
   createdAt?: boolean
   sessions?: boolean | Prisma.PlatformIdentity$sessionsArgs<ExtArgs>
   auditEvents?: boolean | Prisma.PlatformIdentity$auditEventsArgs<ExtArgs>
+  recoveryDrills?: boolean | Prisma.PlatformIdentity$recoveryDrillsArgs<ExtArgs>
   _count?: boolean | Prisma.PlatformIdentityCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["platformIdentity"]>
 
@@ -650,6 +807,7 @@ export type PlatformIdentitySelectCreateManyAndReturn<ExtArgs extends runtime.Ty
   role?: boolean
   mfaRequired?: boolean
   mfaSecretEncrypted?: boolean
+  mfaRecoveryCodeHashes?: boolean
   active?: boolean
   createdAt?: boolean
 }, ExtArgs["result"]["platformIdentity"]>
@@ -662,6 +820,7 @@ export type PlatformIdentitySelectUpdateManyAndReturn<ExtArgs extends runtime.Ty
   role?: boolean
   mfaRequired?: boolean
   mfaSecretEncrypted?: boolean
+  mfaRecoveryCodeHashes?: boolean
   active?: boolean
   createdAt?: boolean
 }, ExtArgs["result"]["platformIdentity"]>
@@ -674,14 +833,16 @@ export type PlatformIdentitySelectScalar = {
   role?: boolean
   mfaRequired?: boolean
   mfaSecretEncrypted?: boolean
+  mfaRecoveryCodeHashes?: boolean
   active?: boolean
   createdAt?: boolean
 }
 
-export type PlatformIdentityOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "passwordHash" | "fullName" | "role" | "mfaRequired" | "mfaSecretEncrypted" | "active" | "createdAt", ExtArgs["result"]["platformIdentity"]>
+export type PlatformIdentityOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "passwordHash" | "fullName" | "role" | "mfaRequired" | "mfaSecretEncrypted" | "mfaRecoveryCodeHashes" | "active" | "createdAt", ExtArgs["result"]["platformIdentity"]>
 export type PlatformIdentityInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   sessions?: boolean | Prisma.PlatformIdentity$sessionsArgs<ExtArgs>
   auditEvents?: boolean | Prisma.PlatformIdentity$auditEventsArgs<ExtArgs>
+  recoveryDrills?: boolean | Prisma.PlatformIdentity$recoveryDrillsArgs<ExtArgs>
   _count?: boolean | Prisma.PlatformIdentityCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type PlatformIdentityIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -692,6 +853,7 @@ export type $PlatformIdentityPayload<ExtArgs extends runtime.Types.Extensions.In
   objects: {
     sessions: Prisma.$PlatformAuthSessionPayload<ExtArgs>[]
     auditEvents: Prisma.$PlatformAuditEventPayload<ExtArgs>[]
+    recoveryDrills: Prisma.$PlatformRecoveryDrillPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -701,6 +863,7 @@ export type $PlatformIdentityPayload<ExtArgs extends runtime.Types.Extensions.In
     role: $Enums.PlatformRole
     mfaRequired: boolean
     mfaSecretEncrypted: string | null
+    mfaRecoveryCodeHashes: string[]
     active: boolean
     createdAt: Date
   }, ExtArgs["result"]["platformIdentity"]>
@@ -1099,6 +1262,7 @@ export interface Prisma__PlatformIdentityClient<T, Null = never, ExtArgs extends
   readonly [Symbol.toStringTag]: "PrismaPromise"
   sessions<T extends Prisma.PlatformIdentity$sessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PlatformIdentity$sessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlatformAuthSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   auditEvents<T extends Prisma.PlatformIdentity$auditEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PlatformIdentity$auditEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlatformAuditEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  recoveryDrills<T extends Prisma.PlatformIdentity$recoveryDrillsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PlatformIdentity$recoveryDrillsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlatformRecoveryDrillPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1135,6 +1299,7 @@ export interface PlatformIdentityFieldRefs {
   readonly role: Prisma.FieldRef<"PlatformIdentity", 'PlatformRole'>
   readonly mfaRequired: Prisma.FieldRef<"PlatformIdentity", 'Boolean'>
   readonly mfaSecretEncrypted: Prisma.FieldRef<"PlatformIdentity", 'String'>
+  readonly mfaRecoveryCodeHashes: Prisma.FieldRef<"PlatformIdentity", 'String[]'>
   readonly active: Prisma.FieldRef<"PlatformIdentity", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"PlatformIdentity", 'DateTime'>
 }
@@ -1575,6 +1740,30 @@ export type PlatformIdentity$auditEventsArgs<ExtArgs extends runtime.Types.Exten
   take?: number
   skip?: number
   distinct?: Prisma.PlatformAuditEventScalarFieldEnum | Prisma.PlatformAuditEventScalarFieldEnum[]
+}
+
+/**
+ * PlatformIdentity.recoveryDrills
+ */
+export type PlatformIdentity$recoveryDrillsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PlatformRecoveryDrill
+   */
+  select?: Prisma.PlatformRecoveryDrillSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PlatformRecoveryDrill
+   */
+  omit?: Prisma.PlatformRecoveryDrillOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PlatformRecoveryDrillInclude<ExtArgs> | null
+  where?: Prisma.PlatformRecoveryDrillWhereInput
+  orderBy?: Prisma.PlatformRecoveryDrillOrderByWithRelationInput | Prisma.PlatformRecoveryDrillOrderByWithRelationInput[]
+  cursor?: Prisma.PlatformRecoveryDrillWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PlatformRecoveryDrillScalarFieldEnum | Prisma.PlatformRecoveryDrillScalarFieldEnum[]
 }
 
 /**

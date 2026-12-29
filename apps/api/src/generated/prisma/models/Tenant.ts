@@ -279,9 +279,16 @@ export type TenantWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Tenant"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Tenant"> | Date | string
   members?: Prisma.TenantMemberListRelationFilter
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpListRelationFilter
   sessions?: Prisma.AuthSessionListRelationFilter
   academicYears?: Prisma.AcademicYearListRelationFilter
   academicSections?: Prisma.AcademicSectionListRelationFilter
+  gradingPolicies?: Prisma.GradingPolicyListRelationFilter
+  academicComments?: Prisma.AcademicCommentListRelationFilter
+  reportTemplates?: Prisma.ReportTemplateListRelationFilter
+  reportIssuances?: Prisma.ReportIssuanceListRelationFilter
+  syncOperations?: Prisma.SyncOperationListRelationFilter
+  classCouncilSessions?: Prisma.ClassCouncilSessionListRelationFilter
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewListRelationFilter
   classes?: Prisma.SchoolClassListRelationFilter
   students?: Prisma.StudentListRelationFilter
@@ -298,6 +305,9 @@ export type TenantWhereInput = {
   feeAccounts?: Prisma.FeeAccountListRelationFilter
   feePayments?: Prisma.FeePaymentListRelationFilter
   schoolRequests?: Prisma.SchoolRequestListRelationFilter
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentListRelationFilter
+  platformOnboardingTrack?: Prisma.XOR<Prisma.PlatformOnboardingTrackNullableScalarRelationFilter, Prisma.PlatformOnboardingTrackWhereInput> | null
+  platformCustomServices?: Prisma.PlatformCustomServiceListRelationFilter
 }
 
 export type TenantOrderByWithRelationInput = {
@@ -319,9 +329,16 @@ export type TenantOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   members?: Prisma.TenantMemberOrderByRelationAggregateInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpOrderByRelationAggregateInput
   sessions?: Prisma.AuthSessionOrderByRelationAggregateInput
   academicYears?: Prisma.AcademicYearOrderByRelationAggregateInput
   academicSections?: Prisma.AcademicSectionOrderByRelationAggregateInput
+  gradingPolicies?: Prisma.GradingPolicyOrderByRelationAggregateInput
+  academicComments?: Prisma.AcademicCommentOrderByRelationAggregateInput
+  reportTemplates?: Prisma.ReportTemplateOrderByRelationAggregateInput
+  reportIssuances?: Prisma.ReportIssuanceOrderByRelationAggregateInput
+  syncOperations?: Prisma.SyncOperationOrderByRelationAggregateInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionOrderByRelationAggregateInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewOrderByRelationAggregateInput
   classes?: Prisma.SchoolClassOrderByRelationAggregateInput
   students?: Prisma.StudentOrderByRelationAggregateInput
@@ -338,6 +355,9 @@ export type TenantOrderByWithRelationInput = {
   feeAccounts?: Prisma.FeeAccountOrderByRelationAggregateInput
   feePayments?: Prisma.FeePaymentOrderByRelationAggregateInput
   schoolRequests?: Prisma.SchoolRequestOrderByRelationAggregateInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentOrderByRelationAggregateInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackOrderByWithRelationInput
+  platformCustomServices?: Prisma.PlatformCustomServiceOrderByRelationAggregateInput
 }
 
 export type TenantWhereUniqueInput = Prisma.AtLeast<{
@@ -362,9 +382,16 @@ export type TenantWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"Tenant"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Tenant"> | Date | string
   members?: Prisma.TenantMemberListRelationFilter
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpListRelationFilter
   sessions?: Prisma.AuthSessionListRelationFilter
   academicYears?: Prisma.AcademicYearListRelationFilter
   academicSections?: Prisma.AcademicSectionListRelationFilter
+  gradingPolicies?: Prisma.GradingPolicyListRelationFilter
+  academicComments?: Prisma.AcademicCommentListRelationFilter
+  reportTemplates?: Prisma.ReportTemplateListRelationFilter
+  reportIssuances?: Prisma.ReportIssuanceListRelationFilter
+  syncOperations?: Prisma.SyncOperationListRelationFilter
+  classCouncilSessions?: Prisma.ClassCouncilSessionListRelationFilter
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewListRelationFilter
   classes?: Prisma.SchoolClassListRelationFilter
   students?: Prisma.StudentListRelationFilter
@@ -381,6 +408,9 @@ export type TenantWhereUniqueInput = Prisma.AtLeast<{
   feeAccounts?: Prisma.FeeAccountListRelationFilter
   feePayments?: Prisma.FeePaymentListRelationFilter
   schoolRequests?: Prisma.SchoolRequestListRelationFilter
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentListRelationFilter
+  platformOnboardingTrack?: Prisma.XOR<Prisma.PlatformOnboardingTrackNullableScalarRelationFilter, Prisma.PlatformOnboardingTrackWhereInput> | null
+  platformCustomServices?: Prisma.PlatformCustomServiceListRelationFilter
 }, "id" | "code" | "slug">
 
 export type TenantOrderByWithAggregationInput = {
@@ -448,9 +478,16 @@ export type TenantCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.TenantMemberCreateNestedManyWithoutTenantInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpCreateNestedManyWithoutTenantInput
   sessions?: Prisma.AuthSessionCreateNestedManyWithoutTenantInput
   academicYears?: Prisma.AcademicYearCreateNestedManyWithoutTenantInput
   academicSections?: Prisma.AcademicSectionCreateNestedManyWithoutTenantInput
+  gradingPolicies?: Prisma.GradingPolicyCreateNestedManyWithoutTenantInput
+  academicComments?: Prisma.AcademicCommentCreateNestedManyWithoutTenantInput
+  reportTemplates?: Prisma.ReportTemplateCreateNestedManyWithoutTenantInput
+  reportIssuances?: Prisma.ReportIssuanceCreateNestedManyWithoutTenantInput
+  syncOperations?: Prisma.SyncOperationCreateNestedManyWithoutTenantInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionCreateNestedManyWithoutTenantInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewCreateNestedManyWithoutTenantInput
   classes?: Prisma.SchoolClassCreateNestedManyWithoutTenantInput
   students?: Prisma.StudentCreateNestedManyWithoutTenantInput
@@ -467,6 +504,9 @@ export type TenantCreateInput = {
   feeAccounts?: Prisma.FeeAccountCreateNestedManyWithoutTenantInput
   feePayments?: Prisma.FeePaymentCreateNestedManyWithoutTenantInput
   schoolRequests?: Prisma.SchoolRequestCreateNestedManyWithoutTenantInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentCreateNestedManyWithoutTenantInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackCreateNestedOneWithoutTenantInput
+  platformCustomServices?: Prisma.PlatformCustomServiceCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateInput = {
@@ -488,9 +528,16 @@ export type TenantUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.TenantMemberUncheckedCreateNestedManyWithoutTenantInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedCreateNestedManyWithoutTenantInput
   sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutTenantInput
   academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutTenantInput
   academicSections?: Prisma.AcademicSectionUncheckedCreateNestedManyWithoutTenantInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedCreateNestedManyWithoutTenantInput
+  academicComments?: Prisma.AcademicCommentUncheckedCreateNestedManyWithoutTenantInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedCreateNestedManyWithoutTenantInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedCreateNestedManyWithoutTenantInput
+  syncOperations?: Prisma.SyncOperationUncheckedCreateNestedManyWithoutTenantInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUncheckedCreateNestedManyWithoutTenantInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUncheckedCreateNestedManyWithoutTenantInput
   classes?: Prisma.SchoolClassUncheckedCreateNestedManyWithoutTenantInput
   students?: Prisma.StudentUncheckedCreateNestedManyWithoutTenantInput
@@ -507,6 +554,9 @@ export type TenantUncheckedCreateInput = {
   feeAccounts?: Prisma.FeeAccountUncheckedCreateNestedManyWithoutTenantInput
   feePayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutTenantInput
   schoolRequests?: Prisma.SchoolRequestUncheckedCreateNestedManyWithoutTenantInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedCreateNestedManyWithoutTenantInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUncheckedCreateNestedOneWithoutTenantInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUpdateInput = {
@@ -528,9 +578,16 @@ export type TenantUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.TenantMemberUpdateManyWithoutTenantNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUpdateManyWithoutTenantNestedInput
   sessions?: Prisma.AuthSessionUpdateManyWithoutTenantNestedInput
   academicYears?: Prisma.AcademicYearUpdateManyWithoutTenantNestedInput
   academicSections?: Prisma.AcademicSectionUpdateManyWithoutTenantNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUpdateManyWithoutTenantNestedInput
+  academicComments?: Prisma.AcademicCommentUpdateManyWithoutTenantNestedInput
+  reportTemplates?: Prisma.ReportTemplateUpdateManyWithoutTenantNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUpdateManyWithoutTenantNestedInput
+  syncOperations?: Prisma.SyncOperationUpdateManyWithoutTenantNestedInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUpdateManyWithoutTenantNestedInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUpdateManyWithoutTenantNestedInput
   classes?: Prisma.SchoolClassUpdateManyWithoutTenantNestedInput
   students?: Prisma.StudentUpdateManyWithoutTenantNestedInput
@@ -547,6 +604,9 @@ export type TenantUpdateInput = {
   feeAccounts?: Prisma.FeeAccountUpdateManyWithoutTenantNestedInput
   feePayments?: Prisma.FeePaymentUpdateManyWithoutTenantNestedInput
   schoolRequests?: Prisma.SchoolRequestUpdateManyWithoutTenantNestedInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUpdateManyWithoutTenantNestedInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUpdateOneWithoutTenantNestedInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateInput = {
@@ -568,9 +628,16 @@ export type TenantUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.TenantMemberUncheckedUpdateManyWithoutTenantNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedUpdateManyWithoutTenantNestedInput
   sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutTenantNestedInput
   academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutTenantNestedInput
   academicSections?: Prisma.AcademicSectionUncheckedUpdateManyWithoutTenantNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedUpdateManyWithoutTenantNestedInput
+  academicComments?: Prisma.AcademicCommentUncheckedUpdateManyWithoutTenantNestedInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedUpdateManyWithoutTenantNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedUpdateManyWithoutTenantNestedInput
+  syncOperations?: Prisma.SyncOperationUncheckedUpdateManyWithoutTenantNestedInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUncheckedUpdateManyWithoutTenantNestedInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUncheckedUpdateManyWithoutTenantNestedInput
   classes?: Prisma.SchoolClassUncheckedUpdateManyWithoutTenantNestedInput
   students?: Prisma.StudentUncheckedUpdateManyWithoutTenantNestedInput
@@ -587,6 +654,9 @@ export type TenantUncheckedUpdateInput = {
   feeAccounts?: Prisma.FeeAccountUncheckedUpdateManyWithoutTenantNestedInput
   feePayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutTenantNestedInput
   schoolRequests?: Prisma.SchoolRequestUncheckedUpdateManyWithoutTenantNestedInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUncheckedUpdateOneWithoutTenantNestedInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateManyInput = {
@@ -752,6 +822,20 @@ export type TenantUpdateOneRequiredWithoutMembersNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutMembersInput, Prisma.TenantUpdateWithoutMembersInput>, Prisma.TenantUncheckedUpdateWithoutMembersInput>
 }
 
+export type TenantCreateNestedOneWithoutPasswordResetOtpsInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutPasswordResetOtpsInput, Prisma.TenantUncheckedCreateWithoutPasswordResetOtpsInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutPasswordResetOtpsInput
+  connect?: Prisma.TenantWhereUniqueInput
+}
+
+export type TenantUpdateOneRequiredWithoutPasswordResetOtpsNestedInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutPasswordResetOtpsInput, Prisma.TenantUncheckedCreateWithoutPasswordResetOtpsInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutPasswordResetOtpsInput
+  upsert?: Prisma.TenantUpsertWithoutPasswordResetOtpsInput
+  connect?: Prisma.TenantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutPasswordResetOtpsInput, Prisma.TenantUpdateWithoutPasswordResetOtpsInput>, Prisma.TenantUncheckedUpdateWithoutPasswordResetOtpsInput>
+}
+
 export type TenantCreateNestedOneWithoutAcademicSectionsInput = {
   create?: Prisma.XOR<Prisma.TenantCreateWithoutAcademicSectionsInput, Prisma.TenantUncheckedCreateWithoutAcademicSectionsInput>
   connectOrCreate?: Prisma.TenantCreateOrConnectWithoutAcademicSectionsInput
@@ -766,6 +850,76 @@ export type TenantUpdateOneRequiredWithoutAcademicSectionsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutAcademicSectionsInput, Prisma.TenantUpdateWithoutAcademicSectionsInput>, Prisma.TenantUncheckedUpdateWithoutAcademicSectionsInput>
 }
 
+export type TenantCreateNestedOneWithoutGradingPoliciesInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutGradingPoliciesInput, Prisma.TenantUncheckedCreateWithoutGradingPoliciesInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutGradingPoliciesInput
+  connect?: Prisma.TenantWhereUniqueInput
+}
+
+export type TenantUpdateOneRequiredWithoutGradingPoliciesNestedInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutGradingPoliciesInput, Prisma.TenantUncheckedCreateWithoutGradingPoliciesInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutGradingPoliciesInput
+  upsert?: Prisma.TenantUpsertWithoutGradingPoliciesInput
+  connect?: Prisma.TenantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutGradingPoliciesInput, Prisma.TenantUpdateWithoutGradingPoliciesInput>, Prisma.TenantUncheckedUpdateWithoutGradingPoliciesInput>
+}
+
+export type TenantCreateNestedOneWithoutAcademicCommentsInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutAcademicCommentsInput, Prisma.TenantUncheckedCreateWithoutAcademicCommentsInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutAcademicCommentsInput
+  connect?: Prisma.TenantWhereUniqueInput
+}
+
+export type TenantUpdateOneRequiredWithoutAcademicCommentsNestedInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutAcademicCommentsInput, Prisma.TenantUncheckedCreateWithoutAcademicCommentsInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutAcademicCommentsInput
+  upsert?: Prisma.TenantUpsertWithoutAcademicCommentsInput
+  connect?: Prisma.TenantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutAcademicCommentsInput, Prisma.TenantUpdateWithoutAcademicCommentsInput>, Prisma.TenantUncheckedUpdateWithoutAcademicCommentsInput>
+}
+
+export type TenantCreateNestedOneWithoutReportTemplatesInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutReportTemplatesInput, Prisma.TenantUncheckedCreateWithoutReportTemplatesInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutReportTemplatesInput
+  connect?: Prisma.TenantWhereUniqueInput
+}
+
+export type TenantUpdateOneRequiredWithoutReportTemplatesNestedInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutReportTemplatesInput, Prisma.TenantUncheckedCreateWithoutReportTemplatesInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutReportTemplatesInput
+  upsert?: Prisma.TenantUpsertWithoutReportTemplatesInput
+  connect?: Prisma.TenantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutReportTemplatesInput, Prisma.TenantUpdateWithoutReportTemplatesInput>, Prisma.TenantUncheckedUpdateWithoutReportTemplatesInput>
+}
+
+export type TenantCreateNestedOneWithoutReportIssuancesInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutReportIssuancesInput, Prisma.TenantUncheckedCreateWithoutReportIssuancesInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutReportIssuancesInput
+  connect?: Prisma.TenantWhereUniqueInput
+}
+
+export type TenantUpdateOneRequiredWithoutReportIssuancesNestedInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutReportIssuancesInput, Prisma.TenantUncheckedCreateWithoutReportIssuancesInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutReportIssuancesInput
+  upsert?: Prisma.TenantUpsertWithoutReportIssuancesInput
+  connect?: Prisma.TenantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutReportIssuancesInput, Prisma.TenantUpdateWithoutReportIssuancesInput>, Prisma.TenantUncheckedUpdateWithoutReportIssuancesInput>
+}
+
+export type TenantCreateNestedOneWithoutSyncOperationsInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutSyncOperationsInput, Prisma.TenantUncheckedCreateWithoutSyncOperationsInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutSyncOperationsInput
+  connect?: Prisma.TenantWhereUniqueInput
+}
+
+export type TenantUpdateOneRequiredWithoutSyncOperationsNestedInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutSyncOperationsInput, Prisma.TenantUncheckedCreateWithoutSyncOperationsInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutSyncOperationsInput
+  upsert?: Prisma.TenantUpsertWithoutSyncOperationsInput
+  connect?: Prisma.TenantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutSyncOperationsInput, Prisma.TenantUpdateWithoutSyncOperationsInput>, Prisma.TenantUncheckedUpdateWithoutSyncOperationsInput>
+}
+
 export type TenantCreateNestedOneWithoutSectionBackfillReviewsInput = {
   create?: Prisma.XOR<Prisma.TenantCreateWithoutSectionBackfillReviewsInput, Prisma.TenantUncheckedCreateWithoutSectionBackfillReviewsInput>
   connectOrCreate?: Prisma.TenantCreateOrConnectWithoutSectionBackfillReviewsInput
@@ -778,6 +932,48 @@ export type TenantUpdateOneRequiredWithoutSectionBackfillReviewsNestedInput = {
   upsert?: Prisma.TenantUpsertWithoutSectionBackfillReviewsInput
   connect?: Prisma.TenantWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutSectionBackfillReviewsInput, Prisma.TenantUpdateWithoutSectionBackfillReviewsInput>, Prisma.TenantUncheckedUpdateWithoutSectionBackfillReviewsInput>
+}
+
+export type TenantCreateNestedOneWithoutPlatformAgreementDocumentsInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutPlatformAgreementDocumentsInput, Prisma.TenantUncheckedCreateWithoutPlatformAgreementDocumentsInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutPlatformAgreementDocumentsInput
+  connect?: Prisma.TenantWhereUniqueInput
+}
+
+export type TenantUpdateOneRequiredWithoutPlatformAgreementDocumentsNestedInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutPlatformAgreementDocumentsInput, Prisma.TenantUncheckedCreateWithoutPlatformAgreementDocumentsInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutPlatformAgreementDocumentsInput
+  upsert?: Prisma.TenantUpsertWithoutPlatformAgreementDocumentsInput
+  connect?: Prisma.TenantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutPlatformAgreementDocumentsInput, Prisma.TenantUpdateWithoutPlatformAgreementDocumentsInput>, Prisma.TenantUncheckedUpdateWithoutPlatformAgreementDocumentsInput>
+}
+
+export type TenantCreateNestedOneWithoutPlatformOnboardingTrackInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutPlatformOnboardingTrackInput, Prisma.TenantUncheckedCreateWithoutPlatformOnboardingTrackInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutPlatformOnboardingTrackInput
+  connect?: Prisma.TenantWhereUniqueInput
+}
+
+export type TenantUpdateOneRequiredWithoutPlatformOnboardingTrackNestedInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutPlatformOnboardingTrackInput, Prisma.TenantUncheckedCreateWithoutPlatformOnboardingTrackInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutPlatformOnboardingTrackInput
+  upsert?: Prisma.TenantUpsertWithoutPlatformOnboardingTrackInput
+  connect?: Prisma.TenantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutPlatformOnboardingTrackInput, Prisma.TenantUpdateWithoutPlatformOnboardingTrackInput>, Prisma.TenantUncheckedUpdateWithoutPlatformOnboardingTrackInput>
+}
+
+export type TenantCreateNestedOneWithoutPlatformCustomServicesInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutPlatformCustomServicesInput, Prisma.TenantUncheckedCreateWithoutPlatformCustomServicesInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutPlatformCustomServicesInput
+  connect?: Prisma.TenantWhereUniqueInput
+}
+
+export type TenantUpdateOneRequiredWithoutPlatformCustomServicesNestedInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutPlatformCustomServicesInput, Prisma.TenantUncheckedCreateWithoutPlatformCustomServicesInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutPlatformCustomServicesInput
+  upsert?: Prisma.TenantUpsertWithoutPlatformCustomServicesInput
+  connect?: Prisma.TenantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutPlatformCustomServicesInput, Prisma.TenantUpdateWithoutPlatformCustomServicesInput>, Prisma.TenantUncheckedUpdateWithoutPlatformCustomServicesInput>
 }
 
 export type TenantCreateNestedOneWithoutSessionsInput = {
@@ -934,6 +1130,20 @@ export type TenantUpdateOneRequiredWithoutResultSnapshotsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutResultSnapshotsInput, Prisma.TenantUpdateWithoutResultSnapshotsInput>, Prisma.TenantUncheckedUpdateWithoutResultSnapshotsInput>
 }
 
+export type TenantCreateNestedOneWithoutClassCouncilSessionsInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutClassCouncilSessionsInput, Prisma.TenantUncheckedCreateWithoutClassCouncilSessionsInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutClassCouncilSessionsInput
+  connect?: Prisma.TenantWhereUniqueInput
+}
+
+export type TenantUpdateOneRequiredWithoutClassCouncilSessionsNestedInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutClassCouncilSessionsInput, Prisma.TenantUncheckedCreateWithoutClassCouncilSessionsInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutClassCouncilSessionsInput
+  upsert?: Prisma.TenantUpsertWithoutClassCouncilSessionsInput
+  connect?: Prisma.TenantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutClassCouncilSessionsInput, Prisma.TenantUpdateWithoutClassCouncilSessionsInput>, Prisma.TenantUncheckedUpdateWithoutClassCouncilSessionsInput>
+}
+
 export type TenantCreateNestedOneWithoutMarksInput = {
   create?: Prisma.XOR<Prisma.TenantCreateWithoutMarksInput, Prisma.TenantUncheckedCreateWithoutMarksInput>
   connectOrCreate?: Prisma.TenantCreateOrConnectWithoutMarksInput
@@ -1036,9 +1246,16 @@ export type TenantCreateWithoutMembersInput = {
   academicSetupReviewRequired?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpCreateNestedManyWithoutTenantInput
   sessions?: Prisma.AuthSessionCreateNestedManyWithoutTenantInput
   academicYears?: Prisma.AcademicYearCreateNestedManyWithoutTenantInput
   academicSections?: Prisma.AcademicSectionCreateNestedManyWithoutTenantInput
+  gradingPolicies?: Prisma.GradingPolicyCreateNestedManyWithoutTenantInput
+  academicComments?: Prisma.AcademicCommentCreateNestedManyWithoutTenantInput
+  reportTemplates?: Prisma.ReportTemplateCreateNestedManyWithoutTenantInput
+  reportIssuances?: Prisma.ReportIssuanceCreateNestedManyWithoutTenantInput
+  syncOperations?: Prisma.SyncOperationCreateNestedManyWithoutTenantInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionCreateNestedManyWithoutTenantInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewCreateNestedManyWithoutTenantInput
   classes?: Prisma.SchoolClassCreateNestedManyWithoutTenantInput
   students?: Prisma.StudentCreateNestedManyWithoutTenantInput
@@ -1055,6 +1272,9 @@ export type TenantCreateWithoutMembersInput = {
   feeAccounts?: Prisma.FeeAccountCreateNestedManyWithoutTenantInput
   feePayments?: Prisma.FeePaymentCreateNestedManyWithoutTenantInput
   schoolRequests?: Prisma.SchoolRequestCreateNestedManyWithoutTenantInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentCreateNestedManyWithoutTenantInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackCreateNestedOneWithoutTenantInput
+  platformCustomServices?: Prisma.PlatformCustomServiceCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutMembersInput = {
@@ -1075,9 +1295,16 @@ export type TenantUncheckedCreateWithoutMembersInput = {
   academicSetupReviewRequired?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedCreateNestedManyWithoutTenantInput
   sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutTenantInput
   academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutTenantInput
   academicSections?: Prisma.AcademicSectionUncheckedCreateNestedManyWithoutTenantInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedCreateNestedManyWithoutTenantInput
+  academicComments?: Prisma.AcademicCommentUncheckedCreateNestedManyWithoutTenantInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedCreateNestedManyWithoutTenantInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedCreateNestedManyWithoutTenantInput
+  syncOperations?: Prisma.SyncOperationUncheckedCreateNestedManyWithoutTenantInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUncheckedCreateNestedManyWithoutTenantInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUncheckedCreateNestedManyWithoutTenantInput
   classes?: Prisma.SchoolClassUncheckedCreateNestedManyWithoutTenantInput
   students?: Prisma.StudentUncheckedCreateNestedManyWithoutTenantInput
@@ -1094,6 +1321,9 @@ export type TenantUncheckedCreateWithoutMembersInput = {
   feeAccounts?: Prisma.FeeAccountUncheckedCreateNestedManyWithoutTenantInput
   feePayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutTenantInput
   schoolRequests?: Prisma.SchoolRequestUncheckedCreateNestedManyWithoutTenantInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedCreateNestedManyWithoutTenantInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUncheckedCreateNestedOneWithoutTenantInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutMembersInput = {
@@ -1130,9 +1360,16 @@ export type TenantUpdateWithoutMembersInput = {
   academicSetupReviewRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUpdateManyWithoutTenantNestedInput
   sessions?: Prisma.AuthSessionUpdateManyWithoutTenantNestedInput
   academicYears?: Prisma.AcademicYearUpdateManyWithoutTenantNestedInput
   academicSections?: Prisma.AcademicSectionUpdateManyWithoutTenantNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUpdateManyWithoutTenantNestedInput
+  academicComments?: Prisma.AcademicCommentUpdateManyWithoutTenantNestedInput
+  reportTemplates?: Prisma.ReportTemplateUpdateManyWithoutTenantNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUpdateManyWithoutTenantNestedInput
+  syncOperations?: Prisma.SyncOperationUpdateManyWithoutTenantNestedInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUpdateManyWithoutTenantNestedInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUpdateManyWithoutTenantNestedInput
   classes?: Prisma.SchoolClassUpdateManyWithoutTenantNestedInput
   students?: Prisma.StudentUpdateManyWithoutTenantNestedInput
@@ -1149,6 +1386,9 @@ export type TenantUpdateWithoutMembersInput = {
   feeAccounts?: Prisma.FeeAccountUpdateManyWithoutTenantNestedInput
   feePayments?: Prisma.FeePaymentUpdateManyWithoutTenantNestedInput
   schoolRequests?: Prisma.SchoolRequestUpdateManyWithoutTenantNestedInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUpdateManyWithoutTenantNestedInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUpdateOneWithoutTenantNestedInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutMembersInput = {
@@ -1169,9 +1409,16 @@ export type TenantUncheckedUpdateWithoutMembersInput = {
   academicSetupReviewRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedUpdateManyWithoutTenantNestedInput
   sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutTenantNestedInput
   academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutTenantNestedInput
   academicSections?: Prisma.AcademicSectionUncheckedUpdateManyWithoutTenantNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedUpdateManyWithoutTenantNestedInput
+  academicComments?: Prisma.AcademicCommentUncheckedUpdateManyWithoutTenantNestedInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedUpdateManyWithoutTenantNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedUpdateManyWithoutTenantNestedInput
+  syncOperations?: Prisma.SyncOperationUncheckedUpdateManyWithoutTenantNestedInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUncheckedUpdateManyWithoutTenantNestedInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUncheckedUpdateManyWithoutTenantNestedInput
   classes?: Prisma.SchoolClassUncheckedUpdateManyWithoutTenantNestedInput
   students?: Prisma.StudentUncheckedUpdateManyWithoutTenantNestedInput
@@ -1188,6 +1435,221 @@ export type TenantUncheckedUpdateWithoutMembersInput = {
   feeAccounts?: Prisma.FeeAccountUncheckedUpdateManyWithoutTenantNestedInput
   feePayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutTenantNestedInput
   schoolRequests?: Prisma.SchoolRequestUncheckedUpdateManyWithoutTenantNestedInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUncheckedUpdateOneWithoutTenantNestedInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUncheckedUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantCreateWithoutPasswordResetOtpsInput = {
+  id?: string
+  code: string
+  slug: string
+  name: string
+  town: string
+  region: string
+  division: string
+  status?: $Enums.TenantStatus
+  listedPublicly?: boolean
+  verifiedAt?: Date | string | null
+  verifiedById?: string | null
+  verificationNote?: string | null
+  logoAssetId?: string | null
+  coverAssetId?: string | null
+  academicSetupReviewRequired?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  members?: Prisma.TenantMemberCreateNestedManyWithoutTenantInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutTenantInput
+  academicYears?: Prisma.AcademicYearCreateNestedManyWithoutTenantInput
+  academicSections?: Prisma.AcademicSectionCreateNestedManyWithoutTenantInput
+  gradingPolicies?: Prisma.GradingPolicyCreateNestedManyWithoutTenantInput
+  academicComments?: Prisma.AcademicCommentCreateNestedManyWithoutTenantInput
+  reportTemplates?: Prisma.ReportTemplateCreateNestedManyWithoutTenantInput
+  reportIssuances?: Prisma.ReportIssuanceCreateNestedManyWithoutTenantInput
+  syncOperations?: Prisma.SyncOperationCreateNestedManyWithoutTenantInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionCreateNestedManyWithoutTenantInput
+  sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewCreateNestedManyWithoutTenantInput
+  classes?: Prisma.SchoolClassCreateNestedManyWithoutTenantInput
+  students?: Prisma.StudentCreateNestedManyWithoutTenantInput
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutTenantInput
+  subjects?: Prisma.SubjectCreateNestedManyWithoutTenantInput
+  offerings?: Prisma.SubjectOfferingCreateNestedManyWithoutTenantInput
+  periods?: Prisma.AcademicPeriodCreateNestedManyWithoutTenantInput
+  assessments?: Prisma.AssessmentCreateNestedManyWithoutTenantInput
+  resultRuns?: Prisma.ResultRunCreateNestedManyWithoutTenantInput
+  resultSnapshots?: Prisma.ResultSnapshotCreateNestedManyWithoutTenantInput
+  marks?: Prisma.MarkCreateNestedManyWithoutTenantInput
+  media?: Prisma.MediaAssetCreateNestedManyWithoutTenantInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutTenantInput
+  feeAccounts?: Prisma.FeeAccountCreateNestedManyWithoutTenantInput
+  feePayments?: Prisma.FeePaymentCreateNestedManyWithoutTenantInput
+  schoolRequests?: Prisma.SchoolRequestCreateNestedManyWithoutTenantInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentCreateNestedManyWithoutTenantInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackCreateNestedOneWithoutTenantInput
+  platformCustomServices?: Prisma.PlatformCustomServiceCreateNestedManyWithoutTenantInput
+}
+
+export type TenantUncheckedCreateWithoutPasswordResetOtpsInput = {
+  id?: string
+  code: string
+  slug: string
+  name: string
+  town: string
+  region: string
+  division: string
+  status?: $Enums.TenantStatus
+  listedPublicly?: boolean
+  verifiedAt?: Date | string | null
+  verifiedById?: string | null
+  verificationNote?: string | null
+  logoAssetId?: string | null
+  coverAssetId?: string | null
+  academicSetupReviewRequired?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  members?: Prisma.TenantMemberUncheckedCreateNestedManyWithoutTenantInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutTenantInput
+  academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutTenantInput
+  academicSections?: Prisma.AcademicSectionUncheckedCreateNestedManyWithoutTenantInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedCreateNestedManyWithoutTenantInput
+  academicComments?: Prisma.AcademicCommentUncheckedCreateNestedManyWithoutTenantInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedCreateNestedManyWithoutTenantInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedCreateNestedManyWithoutTenantInput
+  syncOperations?: Prisma.SyncOperationUncheckedCreateNestedManyWithoutTenantInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUncheckedCreateNestedManyWithoutTenantInput
+  sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUncheckedCreateNestedManyWithoutTenantInput
+  classes?: Prisma.SchoolClassUncheckedCreateNestedManyWithoutTenantInput
+  students?: Prisma.StudentUncheckedCreateNestedManyWithoutTenantInput
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutTenantInput
+  subjects?: Prisma.SubjectUncheckedCreateNestedManyWithoutTenantInput
+  offerings?: Prisma.SubjectOfferingUncheckedCreateNestedManyWithoutTenantInput
+  periods?: Prisma.AcademicPeriodUncheckedCreateNestedManyWithoutTenantInput
+  assessments?: Prisma.AssessmentUncheckedCreateNestedManyWithoutTenantInput
+  resultRuns?: Prisma.ResultRunUncheckedCreateNestedManyWithoutTenantInput
+  resultSnapshots?: Prisma.ResultSnapshotUncheckedCreateNestedManyWithoutTenantInput
+  marks?: Prisma.MarkUncheckedCreateNestedManyWithoutTenantInput
+  media?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutTenantInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutTenantInput
+  feeAccounts?: Prisma.FeeAccountUncheckedCreateNestedManyWithoutTenantInput
+  feePayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutTenantInput
+  schoolRequests?: Prisma.SchoolRequestUncheckedCreateNestedManyWithoutTenantInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedCreateNestedManyWithoutTenantInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUncheckedCreateNestedOneWithoutTenantInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUncheckedCreateNestedManyWithoutTenantInput
+}
+
+export type TenantCreateOrConnectWithoutPasswordResetOtpsInput = {
+  where: Prisma.TenantWhereUniqueInput
+  create: Prisma.XOR<Prisma.TenantCreateWithoutPasswordResetOtpsInput, Prisma.TenantUncheckedCreateWithoutPasswordResetOtpsInput>
+}
+
+export type TenantUpsertWithoutPasswordResetOtpsInput = {
+  update: Prisma.XOR<Prisma.TenantUpdateWithoutPasswordResetOtpsInput, Prisma.TenantUncheckedUpdateWithoutPasswordResetOtpsInput>
+  create: Prisma.XOR<Prisma.TenantCreateWithoutPasswordResetOtpsInput, Prisma.TenantUncheckedCreateWithoutPasswordResetOtpsInput>
+  where?: Prisma.TenantWhereInput
+}
+
+export type TenantUpdateToOneWithWhereWithoutPasswordResetOtpsInput = {
+  where?: Prisma.TenantWhereInput
+  data: Prisma.XOR<Prisma.TenantUpdateWithoutPasswordResetOtpsInput, Prisma.TenantUncheckedUpdateWithoutPasswordResetOtpsInput>
+}
+
+export type TenantUpdateWithoutPasswordResetOtpsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  town?: Prisma.StringFieldUpdateOperationsInput | string
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  listedPublicly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  academicSetupReviewRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  members?: Prisma.TenantMemberUpdateManyWithoutTenantNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutTenantNestedInput
+  academicYears?: Prisma.AcademicYearUpdateManyWithoutTenantNestedInput
+  academicSections?: Prisma.AcademicSectionUpdateManyWithoutTenantNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUpdateManyWithoutTenantNestedInput
+  academicComments?: Prisma.AcademicCommentUpdateManyWithoutTenantNestedInput
+  reportTemplates?: Prisma.ReportTemplateUpdateManyWithoutTenantNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUpdateManyWithoutTenantNestedInput
+  syncOperations?: Prisma.SyncOperationUpdateManyWithoutTenantNestedInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUpdateManyWithoutTenantNestedInput
+  sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUpdateManyWithoutTenantNestedInput
+  classes?: Prisma.SchoolClassUpdateManyWithoutTenantNestedInput
+  students?: Prisma.StudentUpdateManyWithoutTenantNestedInput
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutTenantNestedInput
+  subjects?: Prisma.SubjectUpdateManyWithoutTenantNestedInput
+  offerings?: Prisma.SubjectOfferingUpdateManyWithoutTenantNestedInput
+  periods?: Prisma.AcademicPeriodUpdateManyWithoutTenantNestedInput
+  assessments?: Prisma.AssessmentUpdateManyWithoutTenantNestedInput
+  resultRuns?: Prisma.ResultRunUpdateManyWithoutTenantNestedInput
+  resultSnapshots?: Prisma.ResultSnapshotUpdateManyWithoutTenantNestedInput
+  marks?: Prisma.MarkUpdateManyWithoutTenantNestedInput
+  media?: Prisma.MediaAssetUpdateManyWithoutTenantNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutTenantNestedInput
+  feeAccounts?: Prisma.FeeAccountUpdateManyWithoutTenantNestedInput
+  feePayments?: Prisma.FeePaymentUpdateManyWithoutTenantNestedInput
+  schoolRequests?: Prisma.SchoolRequestUpdateManyWithoutTenantNestedInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUpdateManyWithoutTenantNestedInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUpdateOneWithoutTenantNestedInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantUncheckedUpdateWithoutPasswordResetOtpsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  town?: Prisma.StringFieldUpdateOperationsInput | string
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  listedPublicly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  academicSetupReviewRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  members?: Prisma.TenantMemberUncheckedUpdateManyWithoutTenantNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutTenantNestedInput
+  academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutTenantNestedInput
+  academicSections?: Prisma.AcademicSectionUncheckedUpdateManyWithoutTenantNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedUpdateManyWithoutTenantNestedInput
+  academicComments?: Prisma.AcademicCommentUncheckedUpdateManyWithoutTenantNestedInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedUpdateManyWithoutTenantNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedUpdateManyWithoutTenantNestedInput
+  syncOperations?: Prisma.SyncOperationUncheckedUpdateManyWithoutTenantNestedInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUncheckedUpdateManyWithoutTenantNestedInput
+  sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUncheckedUpdateManyWithoutTenantNestedInput
+  classes?: Prisma.SchoolClassUncheckedUpdateManyWithoutTenantNestedInput
+  students?: Prisma.StudentUncheckedUpdateManyWithoutTenantNestedInput
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutTenantNestedInput
+  subjects?: Prisma.SubjectUncheckedUpdateManyWithoutTenantNestedInput
+  offerings?: Prisma.SubjectOfferingUncheckedUpdateManyWithoutTenantNestedInput
+  periods?: Prisma.AcademicPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  assessments?: Prisma.AssessmentUncheckedUpdateManyWithoutTenantNestedInput
+  resultRuns?: Prisma.ResultRunUncheckedUpdateManyWithoutTenantNestedInput
+  resultSnapshots?: Prisma.ResultSnapshotUncheckedUpdateManyWithoutTenantNestedInput
+  marks?: Prisma.MarkUncheckedUpdateManyWithoutTenantNestedInput
+  media?: Prisma.MediaAssetUncheckedUpdateManyWithoutTenantNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutTenantNestedInput
+  feeAccounts?: Prisma.FeeAccountUncheckedUpdateManyWithoutTenantNestedInput
+  feePayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutTenantNestedInput
+  schoolRequests?: Prisma.SchoolRequestUncheckedUpdateManyWithoutTenantNestedInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUncheckedUpdateOneWithoutTenantNestedInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutAcademicSectionsInput = {
@@ -1209,8 +1671,15 @@ export type TenantCreateWithoutAcademicSectionsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.TenantMemberCreateNestedManyWithoutTenantInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpCreateNestedManyWithoutTenantInput
   sessions?: Prisma.AuthSessionCreateNestedManyWithoutTenantInput
   academicYears?: Prisma.AcademicYearCreateNestedManyWithoutTenantInput
+  gradingPolicies?: Prisma.GradingPolicyCreateNestedManyWithoutTenantInput
+  academicComments?: Prisma.AcademicCommentCreateNestedManyWithoutTenantInput
+  reportTemplates?: Prisma.ReportTemplateCreateNestedManyWithoutTenantInput
+  reportIssuances?: Prisma.ReportIssuanceCreateNestedManyWithoutTenantInput
+  syncOperations?: Prisma.SyncOperationCreateNestedManyWithoutTenantInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionCreateNestedManyWithoutTenantInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewCreateNestedManyWithoutTenantInput
   classes?: Prisma.SchoolClassCreateNestedManyWithoutTenantInput
   students?: Prisma.StudentCreateNestedManyWithoutTenantInput
@@ -1227,6 +1696,9 @@ export type TenantCreateWithoutAcademicSectionsInput = {
   feeAccounts?: Prisma.FeeAccountCreateNestedManyWithoutTenantInput
   feePayments?: Prisma.FeePaymentCreateNestedManyWithoutTenantInput
   schoolRequests?: Prisma.SchoolRequestCreateNestedManyWithoutTenantInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentCreateNestedManyWithoutTenantInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackCreateNestedOneWithoutTenantInput
+  platformCustomServices?: Prisma.PlatformCustomServiceCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutAcademicSectionsInput = {
@@ -1248,8 +1720,15 @@ export type TenantUncheckedCreateWithoutAcademicSectionsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.TenantMemberUncheckedCreateNestedManyWithoutTenantInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedCreateNestedManyWithoutTenantInput
   sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutTenantInput
   academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutTenantInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedCreateNestedManyWithoutTenantInput
+  academicComments?: Prisma.AcademicCommentUncheckedCreateNestedManyWithoutTenantInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedCreateNestedManyWithoutTenantInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedCreateNestedManyWithoutTenantInput
+  syncOperations?: Prisma.SyncOperationUncheckedCreateNestedManyWithoutTenantInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUncheckedCreateNestedManyWithoutTenantInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUncheckedCreateNestedManyWithoutTenantInput
   classes?: Prisma.SchoolClassUncheckedCreateNestedManyWithoutTenantInput
   students?: Prisma.StudentUncheckedCreateNestedManyWithoutTenantInput
@@ -1266,6 +1745,9 @@ export type TenantUncheckedCreateWithoutAcademicSectionsInput = {
   feeAccounts?: Prisma.FeeAccountUncheckedCreateNestedManyWithoutTenantInput
   feePayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutTenantInput
   schoolRequests?: Prisma.SchoolRequestUncheckedCreateNestedManyWithoutTenantInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedCreateNestedManyWithoutTenantInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUncheckedCreateNestedOneWithoutTenantInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutAcademicSectionsInput = {
@@ -1303,8 +1785,15 @@ export type TenantUpdateWithoutAcademicSectionsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.TenantMemberUpdateManyWithoutTenantNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUpdateManyWithoutTenantNestedInput
   sessions?: Prisma.AuthSessionUpdateManyWithoutTenantNestedInput
   academicYears?: Prisma.AcademicYearUpdateManyWithoutTenantNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUpdateManyWithoutTenantNestedInput
+  academicComments?: Prisma.AcademicCommentUpdateManyWithoutTenantNestedInput
+  reportTemplates?: Prisma.ReportTemplateUpdateManyWithoutTenantNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUpdateManyWithoutTenantNestedInput
+  syncOperations?: Prisma.SyncOperationUpdateManyWithoutTenantNestedInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUpdateManyWithoutTenantNestedInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUpdateManyWithoutTenantNestedInput
   classes?: Prisma.SchoolClassUpdateManyWithoutTenantNestedInput
   students?: Prisma.StudentUpdateManyWithoutTenantNestedInput
@@ -1321,6 +1810,9 @@ export type TenantUpdateWithoutAcademicSectionsInput = {
   feeAccounts?: Prisma.FeeAccountUpdateManyWithoutTenantNestedInput
   feePayments?: Prisma.FeePaymentUpdateManyWithoutTenantNestedInput
   schoolRequests?: Prisma.SchoolRequestUpdateManyWithoutTenantNestedInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUpdateManyWithoutTenantNestedInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUpdateOneWithoutTenantNestedInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutAcademicSectionsInput = {
@@ -1342,8 +1834,15 @@ export type TenantUncheckedUpdateWithoutAcademicSectionsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.TenantMemberUncheckedUpdateManyWithoutTenantNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedUpdateManyWithoutTenantNestedInput
   sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutTenantNestedInput
   academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutTenantNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedUpdateManyWithoutTenantNestedInput
+  academicComments?: Prisma.AcademicCommentUncheckedUpdateManyWithoutTenantNestedInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedUpdateManyWithoutTenantNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedUpdateManyWithoutTenantNestedInput
+  syncOperations?: Prisma.SyncOperationUncheckedUpdateManyWithoutTenantNestedInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUncheckedUpdateManyWithoutTenantNestedInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUncheckedUpdateManyWithoutTenantNestedInput
   classes?: Prisma.SchoolClassUncheckedUpdateManyWithoutTenantNestedInput
   students?: Prisma.StudentUncheckedUpdateManyWithoutTenantNestedInput
@@ -1360,6 +1859,1069 @@ export type TenantUncheckedUpdateWithoutAcademicSectionsInput = {
   feeAccounts?: Prisma.FeeAccountUncheckedUpdateManyWithoutTenantNestedInput
   feePayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutTenantNestedInput
   schoolRequests?: Prisma.SchoolRequestUncheckedUpdateManyWithoutTenantNestedInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUncheckedUpdateOneWithoutTenantNestedInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUncheckedUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantCreateWithoutGradingPoliciesInput = {
+  id?: string
+  code: string
+  slug: string
+  name: string
+  town: string
+  region: string
+  division: string
+  status?: $Enums.TenantStatus
+  listedPublicly?: boolean
+  verifiedAt?: Date | string | null
+  verifiedById?: string | null
+  verificationNote?: string | null
+  logoAssetId?: string | null
+  coverAssetId?: string | null
+  academicSetupReviewRequired?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  members?: Prisma.TenantMemberCreateNestedManyWithoutTenantInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpCreateNestedManyWithoutTenantInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutTenantInput
+  academicYears?: Prisma.AcademicYearCreateNestedManyWithoutTenantInput
+  academicSections?: Prisma.AcademicSectionCreateNestedManyWithoutTenantInput
+  academicComments?: Prisma.AcademicCommentCreateNestedManyWithoutTenantInput
+  reportTemplates?: Prisma.ReportTemplateCreateNestedManyWithoutTenantInput
+  reportIssuances?: Prisma.ReportIssuanceCreateNestedManyWithoutTenantInput
+  syncOperations?: Prisma.SyncOperationCreateNestedManyWithoutTenantInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionCreateNestedManyWithoutTenantInput
+  sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewCreateNestedManyWithoutTenantInput
+  classes?: Prisma.SchoolClassCreateNestedManyWithoutTenantInput
+  students?: Prisma.StudentCreateNestedManyWithoutTenantInput
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutTenantInput
+  subjects?: Prisma.SubjectCreateNestedManyWithoutTenantInput
+  offerings?: Prisma.SubjectOfferingCreateNestedManyWithoutTenantInput
+  periods?: Prisma.AcademicPeriodCreateNestedManyWithoutTenantInput
+  assessments?: Prisma.AssessmentCreateNestedManyWithoutTenantInput
+  resultRuns?: Prisma.ResultRunCreateNestedManyWithoutTenantInput
+  resultSnapshots?: Prisma.ResultSnapshotCreateNestedManyWithoutTenantInput
+  marks?: Prisma.MarkCreateNestedManyWithoutTenantInput
+  media?: Prisma.MediaAssetCreateNestedManyWithoutTenantInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutTenantInput
+  feeAccounts?: Prisma.FeeAccountCreateNestedManyWithoutTenantInput
+  feePayments?: Prisma.FeePaymentCreateNestedManyWithoutTenantInput
+  schoolRequests?: Prisma.SchoolRequestCreateNestedManyWithoutTenantInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentCreateNestedManyWithoutTenantInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackCreateNestedOneWithoutTenantInput
+  platformCustomServices?: Prisma.PlatformCustomServiceCreateNestedManyWithoutTenantInput
+}
+
+export type TenantUncheckedCreateWithoutGradingPoliciesInput = {
+  id?: string
+  code: string
+  slug: string
+  name: string
+  town: string
+  region: string
+  division: string
+  status?: $Enums.TenantStatus
+  listedPublicly?: boolean
+  verifiedAt?: Date | string | null
+  verifiedById?: string | null
+  verificationNote?: string | null
+  logoAssetId?: string | null
+  coverAssetId?: string | null
+  academicSetupReviewRequired?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  members?: Prisma.TenantMemberUncheckedCreateNestedManyWithoutTenantInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedCreateNestedManyWithoutTenantInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutTenantInput
+  academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutTenantInput
+  academicSections?: Prisma.AcademicSectionUncheckedCreateNestedManyWithoutTenantInput
+  academicComments?: Prisma.AcademicCommentUncheckedCreateNestedManyWithoutTenantInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedCreateNestedManyWithoutTenantInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedCreateNestedManyWithoutTenantInput
+  syncOperations?: Prisma.SyncOperationUncheckedCreateNestedManyWithoutTenantInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUncheckedCreateNestedManyWithoutTenantInput
+  sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUncheckedCreateNestedManyWithoutTenantInput
+  classes?: Prisma.SchoolClassUncheckedCreateNestedManyWithoutTenantInput
+  students?: Prisma.StudentUncheckedCreateNestedManyWithoutTenantInput
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutTenantInput
+  subjects?: Prisma.SubjectUncheckedCreateNestedManyWithoutTenantInput
+  offerings?: Prisma.SubjectOfferingUncheckedCreateNestedManyWithoutTenantInput
+  periods?: Prisma.AcademicPeriodUncheckedCreateNestedManyWithoutTenantInput
+  assessments?: Prisma.AssessmentUncheckedCreateNestedManyWithoutTenantInput
+  resultRuns?: Prisma.ResultRunUncheckedCreateNestedManyWithoutTenantInput
+  resultSnapshots?: Prisma.ResultSnapshotUncheckedCreateNestedManyWithoutTenantInput
+  marks?: Prisma.MarkUncheckedCreateNestedManyWithoutTenantInput
+  media?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutTenantInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutTenantInput
+  feeAccounts?: Prisma.FeeAccountUncheckedCreateNestedManyWithoutTenantInput
+  feePayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutTenantInput
+  schoolRequests?: Prisma.SchoolRequestUncheckedCreateNestedManyWithoutTenantInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedCreateNestedManyWithoutTenantInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUncheckedCreateNestedOneWithoutTenantInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUncheckedCreateNestedManyWithoutTenantInput
+}
+
+export type TenantCreateOrConnectWithoutGradingPoliciesInput = {
+  where: Prisma.TenantWhereUniqueInput
+  create: Prisma.XOR<Prisma.TenantCreateWithoutGradingPoliciesInput, Prisma.TenantUncheckedCreateWithoutGradingPoliciesInput>
+}
+
+export type TenantUpsertWithoutGradingPoliciesInput = {
+  update: Prisma.XOR<Prisma.TenantUpdateWithoutGradingPoliciesInput, Prisma.TenantUncheckedUpdateWithoutGradingPoliciesInput>
+  create: Prisma.XOR<Prisma.TenantCreateWithoutGradingPoliciesInput, Prisma.TenantUncheckedCreateWithoutGradingPoliciesInput>
+  where?: Prisma.TenantWhereInput
+}
+
+export type TenantUpdateToOneWithWhereWithoutGradingPoliciesInput = {
+  where?: Prisma.TenantWhereInput
+  data: Prisma.XOR<Prisma.TenantUpdateWithoutGradingPoliciesInput, Prisma.TenantUncheckedUpdateWithoutGradingPoliciesInput>
+}
+
+export type TenantUpdateWithoutGradingPoliciesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  town?: Prisma.StringFieldUpdateOperationsInput | string
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  listedPublicly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  academicSetupReviewRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  members?: Prisma.TenantMemberUpdateManyWithoutTenantNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUpdateManyWithoutTenantNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutTenantNestedInput
+  academicYears?: Prisma.AcademicYearUpdateManyWithoutTenantNestedInput
+  academicSections?: Prisma.AcademicSectionUpdateManyWithoutTenantNestedInput
+  academicComments?: Prisma.AcademicCommentUpdateManyWithoutTenantNestedInput
+  reportTemplates?: Prisma.ReportTemplateUpdateManyWithoutTenantNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUpdateManyWithoutTenantNestedInput
+  syncOperations?: Prisma.SyncOperationUpdateManyWithoutTenantNestedInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUpdateManyWithoutTenantNestedInput
+  sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUpdateManyWithoutTenantNestedInput
+  classes?: Prisma.SchoolClassUpdateManyWithoutTenantNestedInput
+  students?: Prisma.StudentUpdateManyWithoutTenantNestedInput
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutTenantNestedInput
+  subjects?: Prisma.SubjectUpdateManyWithoutTenantNestedInput
+  offerings?: Prisma.SubjectOfferingUpdateManyWithoutTenantNestedInput
+  periods?: Prisma.AcademicPeriodUpdateManyWithoutTenantNestedInput
+  assessments?: Prisma.AssessmentUpdateManyWithoutTenantNestedInput
+  resultRuns?: Prisma.ResultRunUpdateManyWithoutTenantNestedInput
+  resultSnapshots?: Prisma.ResultSnapshotUpdateManyWithoutTenantNestedInput
+  marks?: Prisma.MarkUpdateManyWithoutTenantNestedInput
+  media?: Prisma.MediaAssetUpdateManyWithoutTenantNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutTenantNestedInput
+  feeAccounts?: Prisma.FeeAccountUpdateManyWithoutTenantNestedInput
+  feePayments?: Prisma.FeePaymentUpdateManyWithoutTenantNestedInput
+  schoolRequests?: Prisma.SchoolRequestUpdateManyWithoutTenantNestedInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUpdateManyWithoutTenantNestedInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUpdateOneWithoutTenantNestedInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantUncheckedUpdateWithoutGradingPoliciesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  town?: Prisma.StringFieldUpdateOperationsInput | string
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  listedPublicly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  academicSetupReviewRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  members?: Prisma.TenantMemberUncheckedUpdateManyWithoutTenantNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedUpdateManyWithoutTenantNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutTenantNestedInput
+  academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutTenantNestedInput
+  academicSections?: Prisma.AcademicSectionUncheckedUpdateManyWithoutTenantNestedInput
+  academicComments?: Prisma.AcademicCommentUncheckedUpdateManyWithoutTenantNestedInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedUpdateManyWithoutTenantNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedUpdateManyWithoutTenantNestedInput
+  syncOperations?: Prisma.SyncOperationUncheckedUpdateManyWithoutTenantNestedInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUncheckedUpdateManyWithoutTenantNestedInput
+  sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUncheckedUpdateManyWithoutTenantNestedInput
+  classes?: Prisma.SchoolClassUncheckedUpdateManyWithoutTenantNestedInput
+  students?: Prisma.StudentUncheckedUpdateManyWithoutTenantNestedInput
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutTenantNestedInput
+  subjects?: Prisma.SubjectUncheckedUpdateManyWithoutTenantNestedInput
+  offerings?: Prisma.SubjectOfferingUncheckedUpdateManyWithoutTenantNestedInput
+  periods?: Prisma.AcademicPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  assessments?: Prisma.AssessmentUncheckedUpdateManyWithoutTenantNestedInput
+  resultRuns?: Prisma.ResultRunUncheckedUpdateManyWithoutTenantNestedInput
+  resultSnapshots?: Prisma.ResultSnapshotUncheckedUpdateManyWithoutTenantNestedInput
+  marks?: Prisma.MarkUncheckedUpdateManyWithoutTenantNestedInput
+  media?: Prisma.MediaAssetUncheckedUpdateManyWithoutTenantNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutTenantNestedInput
+  feeAccounts?: Prisma.FeeAccountUncheckedUpdateManyWithoutTenantNestedInput
+  feePayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutTenantNestedInput
+  schoolRequests?: Prisma.SchoolRequestUncheckedUpdateManyWithoutTenantNestedInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUncheckedUpdateOneWithoutTenantNestedInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUncheckedUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantCreateWithoutAcademicCommentsInput = {
+  id?: string
+  code: string
+  slug: string
+  name: string
+  town: string
+  region: string
+  division: string
+  status?: $Enums.TenantStatus
+  listedPublicly?: boolean
+  verifiedAt?: Date | string | null
+  verifiedById?: string | null
+  verificationNote?: string | null
+  logoAssetId?: string | null
+  coverAssetId?: string | null
+  academicSetupReviewRequired?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  members?: Prisma.TenantMemberCreateNestedManyWithoutTenantInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpCreateNestedManyWithoutTenantInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutTenantInput
+  academicYears?: Prisma.AcademicYearCreateNestedManyWithoutTenantInput
+  academicSections?: Prisma.AcademicSectionCreateNestedManyWithoutTenantInput
+  gradingPolicies?: Prisma.GradingPolicyCreateNestedManyWithoutTenantInput
+  reportTemplates?: Prisma.ReportTemplateCreateNestedManyWithoutTenantInput
+  reportIssuances?: Prisma.ReportIssuanceCreateNestedManyWithoutTenantInput
+  syncOperations?: Prisma.SyncOperationCreateNestedManyWithoutTenantInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionCreateNestedManyWithoutTenantInput
+  sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewCreateNestedManyWithoutTenantInput
+  classes?: Prisma.SchoolClassCreateNestedManyWithoutTenantInput
+  students?: Prisma.StudentCreateNestedManyWithoutTenantInput
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutTenantInput
+  subjects?: Prisma.SubjectCreateNestedManyWithoutTenantInput
+  offerings?: Prisma.SubjectOfferingCreateNestedManyWithoutTenantInput
+  periods?: Prisma.AcademicPeriodCreateNestedManyWithoutTenantInput
+  assessments?: Prisma.AssessmentCreateNestedManyWithoutTenantInput
+  resultRuns?: Prisma.ResultRunCreateNestedManyWithoutTenantInput
+  resultSnapshots?: Prisma.ResultSnapshotCreateNestedManyWithoutTenantInput
+  marks?: Prisma.MarkCreateNestedManyWithoutTenantInput
+  media?: Prisma.MediaAssetCreateNestedManyWithoutTenantInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutTenantInput
+  feeAccounts?: Prisma.FeeAccountCreateNestedManyWithoutTenantInput
+  feePayments?: Prisma.FeePaymentCreateNestedManyWithoutTenantInput
+  schoolRequests?: Prisma.SchoolRequestCreateNestedManyWithoutTenantInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentCreateNestedManyWithoutTenantInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackCreateNestedOneWithoutTenantInput
+  platformCustomServices?: Prisma.PlatformCustomServiceCreateNestedManyWithoutTenantInput
+}
+
+export type TenantUncheckedCreateWithoutAcademicCommentsInput = {
+  id?: string
+  code: string
+  slug: string
+  name: string
+  town: string
+  region: string
+  division: string
+  status?: $Enums.TenantStatus
+  listedPublicly?: boolean
+  verifiedAt?: Date | string | null
+  verifiedById?: string | null
+  verificationNote?: string | null
+  logoAssetId?: string | null
+  coverAssetId?: string | null
+  academicSetupReviewRequired?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  members?: Prisma.TenantMemberUncheckedCreateNestedManyWithoutTenantInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedCreateNestedManyWithoutTenantInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutTenantInput
+  academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutTenantInput
+  academicSections?: Prisma.AcademicSectionUncheckedCreateNestedManyWithoutTenantInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedCreateNestedManyWithoutTenantInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedCreateNestedManyWithoutTenantInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedCreateNestedManyWithoutTenantInput
+  syncOperations?: Prisma.SyncOperationUncheckedCreateNestedManyWithoutTenantInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUncheckedCreateNestedManyWithoutTenantInput
+  sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUncheckedCreateNestedManyWithoutTenantInput
+  classes?: Prisma.SchoolClassUncheckedCreateNestedManyWithoutTenantInput
+  students?: Prisma.StudentUncheckedCreateNestedManyWithoutTenantInput
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutTenantInput
+  subjects?: Prisma.SubjectUncheckedCreateNestedManyWithoutTenantInput
+  offerings?: Prisma.SubjectOfferingUncheckedCreateNestedManyWithoutTenantInput
+  periods?: Prisma.AcademicPeriodUncheckedCreateNestedManyWithoutTenantInput
+  assessments?: Prisma.AssessmentUncheckedCreateNestedManyWithoutTenantInput
+  resultRuns?: Prisma.ResultRunUncheckedCreateNestedManyWithoutTenantInput
+  resultSnapshots?: Prisma.ResultSnapshotUncheckedCreateNestedManyWithoutTenantInput
+  marks?: Prisma.MarkUncheckedCreateNestedManyWithoutTenantInput
+  media?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutTenantInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutTenantInput
+  feeAccounts?: Prisma.FeeAccountUncheckedCreateNestedManyWithoutTenantInput
+  feePayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutTenantInput
+  schoolRequests?: Prisma.SchoolRequestUncheckedCreateNestedManyWithoutTenantInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedCreateNestedManyWithoutTenantInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUncheckedCreateNestedOneWithoutTenantInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUncheckedCreateNestedManyWithoutTenantInput
+}
+
+export type TenantCreateOrConnectWithoutAcademicCommentsInput = {
+  where: Prisma.TenantWhereUniqueInput
+  create: Prisma.XOR<Prisma.TenantCreateWithoutAcademicCommentsInput, Prisma.TenantUncheckedCreateWithoutAcademicCommentsInput>
+}
+
+export type TenantUpsertWithoutAcademicCommentsInput = {
+  update: Prisma.XOR<Prisma.TenantUpdateWithoutAcademicCommentsInput, Prisma.TenantUncheckedUpdateWithoutAcademicCommentsInput>
+  create: Prisma.XOR<Prisma.TenantCreateWithoutAcademicCommentsInput, Prisma.TenantUncheckedCreateWithoutAcademicCommentsInput>
+  where?: Prisma.TenantWhereInput
+}
+
+export type TenantUpdateToOneWithWhereWithoutAcademicCommentsInput = {
+  where?: Prisma.TenantWhereInput
+  data: Prisma.XOR<Prisma.TenantUpdateWithoutAcademicCommentsInput, Prisma.TenantUncheckedUpdateWithoutAcademicCommentsInput>
+}
+
+export type TenantUpdateWithoutAcademicCommentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  town?: Prisma.StringFieldUpdateOperationsInput | string
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  listedPublicly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  academicSetupReviewRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  members?: Prisma.TenantMemberUpdateManyWithoutTenantNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUpdateManyWithoutTenantNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutTenantNestedInput
+  academicYears?: Prisma.AcademicYearUpdateManyWithoutTenantNestedInput
+  academicSections?: Prisma.AcademicSectionUpdateManyWithoutTenantNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUpdateManyWithoutTenantNestedInput
+  reportTemplates?: Prisma.ReportTemplateUpdateManyWithoutTenantNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUpdateManyWithoutTenantNestedInput
+  syncOperations?: Prisma.SyncOperationUpdateManyWithoutTenantNestedInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUpdateManyWithoutTenantNestedInput
+  sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUpdateManyWithoutTenantNestedInput
+  classes?: Prisma.SchoolClassUpdateManyWithoutTenantNestedInput
+  students?: Prisma.StudentUpdateManyWithoutTenantNestedInput
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutTenantNestedInput
+  subjects?: Prisma.SubjectUpdateManyWithoutTenantNestedInput
+  offerings?: Prisma.SubjectOfferingUpdateManyWithoutTenantNestedInput
+  periods?: Prisma.AcademicPeriodUpdateManyWithoutTenantNestedInput
+  assessments?: Prisma.AssessmentUpdateManyWithoutTenantNestedInput
+  resultRuns?: Prisma.ResultRunUpdateManyWithoutTenantNestedInput
+  resultSnapshots?: Prisma.ResultSnapshotUpdateManyWithoutTenantNestedInput
+  marks?: Prisma.MarkUpdateManyWithoutTenantNestedInput
+  media?: Prisma.MediaAssetUpdateManyWithoutTenantNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutTenantNestedInput
+  feeAccounts?: Prisma.FeeAccountUpdateManyWithoutTenantNestedInput
+  feePayments?: Prisma.FeePaymentUpdateManyWithoutTenantNestedInput
+  schoolRequests?: Prisma.SchoolRequestUpdateManyWithoutTenantNestedInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUpdateManyWithoutTenantNestedInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUpdateOneWithoutTenantNestedInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantUncheckedUpdateWithoutAcademicCommentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  town?: Prisma.StringFieldUpdateOperationsInput | string
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  listedPublicly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  academicSetupReviewRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  members?: Prisma.TenantMemberUncheckedUpdateManyWithoutTenantNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedUpdateManyWithoutTenantNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutTenantNestedInput
+  academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutTenantNestedInput
+  academicSections?: Prisma.AcademicSectionUncheckedUpdateManyWithoutTenantNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedUpdateManyWithoutTenantNestedInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedUpdateManyWithoutTenantNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedUpdateManyWithoutTenantNestedInput
+  syncOperations?: Prisma.SyncOperationUncheckedUpdateManyWithoutTenantNestedInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUncheckedUpdateManyWithoutTenantNestedInput
+  sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUncheckedUpdateManyWithoutTenantNestedInput
+  classes?: Prisma.SchoolClassUncheckedUpdateManyWithoutTenantNestedInput
+  students?: Prisma.StudentUncheckedUpdateManyWithoutTenantNestedInput
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutTenantNestedInput
+  subjects?: Prisma.SubjectUncheckedUpdateManyWithoutTenantNestedInput
+  offerings?: Prisma.SubjectOfferingUncheckedUpdateManyWithoutTenantNestedInput
+  periods?: Prisma.AcademicPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  assessments?: Prisma.AssessmentUncheckedUpdateManyWithoutTenantNestedInput
+  resultRuns?: Prisma.ResultRunUncheckedUpdateManyWithoutTenantNestedInput
+  resultSnapshots?: Prisma.ResultSnapshotUncheckedUpdateManyWithoutTenantNestedInput
+  marks?: Prisma.MarkUncheckedUpdateManyWithoutTenantNestedInput
+  media?: Prisma.MediaAssetUncheckedUpdateManyWithoutTenantNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutTenantNestedInput
+  feeAccounts?: Prisma.FeeAccountUncheckedUpdateManyWithoutTenantNestedInput
+  feePayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutTenantNestedInput
+  schoolRequests?: Prisma.SchoolRequestUncheckedUpdateManyWithoutTenantNestedInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUncheckedUpdateOneWithoutTenantNestedInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUncheckedUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantCreateWithoutReportTemplatesInput = {
+  id?: string
+  code: string
+  slug: string
+  name: string
+  town: string
+  region: string
+  division: string
+  status?: $Enums.TenantStatus
+  listedPublicly?: boolean
+  verifiedAt?: Date | string | null
+  verifiedById?: string | null
+  verificationNote?: string | null
+  logoAssetId?: string | null
+  coverAssetId?: string | null
+  academicSetupReviewRequired?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  members?: Prisma.TenantMemberCreateNestedManyWithoutTenantInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpCreateNestedManyWithoutTenantInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutTenantInput
+  academicYears?: Prisma.AcademicYearCreateNestedManyWithoutTenantInput
+  academicSections?: Prisma.AcademicSectionCreateNestedManyWithoutTenantInput
+  gradingPolicies?: Prisma.GradingPolicyCreateNestedManyWithoutTenantInput
+  academicComments?: Prisma.AcademicCommentCreateNestedManyWithoutTenantInput
+  reportIssuances?: Prisma.ReportIssuanceCreateNestedManyWithoutTenantInput
+  syncOperations?: Prisma.SyncOperationCreateNestedManyWithoutTenantInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionCreateNestedManyWithoutTenantInput
+  sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewCreateNestedManyWithoutTenantInput
+  classes?: Prisma.SchoolClassCreateNestedManyWithoutTenantInput
+  students?: Prisma.StudentCreateNestedManyWithoutTenantInput
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutTenantInput
+  subjects?: Prisma.SubjectCreateNestedManyWithoutTenantInput
+  offerings?: Prisma.SubjectOfferingCreateNestedManyWithoutTenantInput
+  periods?: Prisma.AcademicPeriodCreateNestedManyWithoutTenantInput
+  assessments?: Prisma.AssessmentCreateNestedManyWithoutTenantInput
+  resultRuns?: Prisma.ResultRunCreateNestedManyWithoutTenantInput
+  resultSnapshots?: Prisma.ResultSnapshotCreateNestedManyWithoutTenantInput
+  marks?: Prisma.MarkCreateNestedManyWithoutTenantInput
+  media?: Prisma.MediaAssetCreateNestedManyWithoutTenantInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutTenantInput
+  feeAccounts?: Prisma.FeeAccountCreateNestedManyWithoutTenantInput
+  feePayments?: Prisma.FeePaymentCreateNestedManyWithoutTenantInput
+  schoolRequests?: Prisma.SchoolRequestCreateNestedManyWithoutTenantInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentCreateNestedManyWithoutTenantInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackCreateNestedOneWithoutTenantInput
+  platformCustomServices?: Prisma.PlatformCustomServiceCreateNestedManyWithoutTenantInput
+}
+
+export type TenantUncheckedCreateWithoutReportTemplatesInput = {
+  id?: string
+  code: string
+  slug: string
+  name: string
+  town: string
+  region: string
+  division: string
+  status?: $Enums.TenantStatus
+  listedPublicly?: boolean
+  verifiedAt?: Date | string | null
+  verifiedById?: string | null
+  verificationNote?: string | null
+  logoAssetId?: string | null
+  coverAssetId?: string | null
+  academicSetupReviewRequired?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  members?: Prisma.TenantMemberUncheckedCreateNestedManyWithoutTenantInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedCreateNestedManyWithoutTenantInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutTenantInput
+  academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutTenantInput
+  academicSections?: Prisma.AcademicSectionUncheckedCreateNestedManyWithoutTenantInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedCreateNestedManyWithoutTenantInput
+  academicComments?: Prisma.AcademicCommentUncheckedCreateNestedManyWithoutTenantInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedCreateNestedManyWithoutTenantInput
+  syncOperations?: Prisma.SyncOperationUncheckedCreateNestedManyWithoutTenantInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUncheckedCreateNestedManyWithoutTenantInput
+  sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUncheckedCreateNestedManyWithoutTenantInput
+  classes?: Prisma.SchoolClassUncheckedCreateNestedManyWithoutTenantInput
+  students?: Prisma.StudentUncheckedCreateNestedManyWithoutTenantInput
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutTenantInput
+  subjects?: Prisma.SubjectUncheckedCreateNestedManyWithoutTenantInput
+  offerings?: Prisma.SubjectOfferingUncheckedCreateNestedManyWithoutTenantInput
+  periods?: Prisma.AcademicPeriodUncheckedCreateNestedManyWithoutTenantInput
+  assessments?: Prisma.AssessmentUncheckedCreateNestedManyWithoutTenantInput
+  resultRuns?: Prisma.ResultRunUncheckedCreateNestedManyWithoutTenantInput
+  resultSnapshots?: Prisma.ResultSnapshotUncheckedCreateNestedManyWithoutTenantInput
+  marks?: Prisma.MarkUncheckedCreateNestedManyWithoutTenantInput
+  media?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutTenantInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutTenantInput
+  feeAccounts?: Prisma.FeeAccountUncheckedCreateNestedManyWithoutTenantInput
+  feePayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutTenantInput
+  schoolRequests?: Prisma.SchoolRequestUncheckedCreateNestedManyWithoutTenantInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedCreateNestedManyWithoutTenantInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUncheckedCreateNestedOneWithoutTenantInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUncheckedCreateNestedManyWithoutTenantInput
+}
+
+export type TenantCreateOrConnectWithoutReportTemplatesInput = {
+  where: Prisma.TenantWhereUniqueInput
+  create: Prisma.XOR<Prisma.TenantCreateWithoutReportTemplatesInput, Prisma.TenantUncheckedCreateWithoutReportTemplatesInput>
+}
+
+export type TenantUpsertWithoutReportTemplatesInput = {
+  update: Prisma.XOR<Prisma.TenantUpdateWithoutReportTemplatesInput, Prisma.TenantUncheckedUpdateWithoutReportTemplatesInput>
+  create: Prisma.XOR<Prisma.TenantCreateWithoutReportTemplatesInput, Prisma.TenantUncheckedCreateWithoutReportTemplatesInput>
+  where?: Prisma.TenantWhereInput
+}
+
+export type TenantUpdateToOneWithWhereWithoutReportTemplatesInput = {
+  where?: Prisma.TenantWhereInput
+  data: Prisma.XOR<Prisma.TenantUpdateWithoutReportTemplatesInput, Prisma.TenantUncheckedUpdateWithoutReportTemplatesInput>
+}
+
+export type TenantUpdateWithoutReportTemplatesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  town?: Prisma.StringFieldUpdateOperationsInput | string
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  listedPublicly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  academicSetupReviewRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  members?: Prisma.TenantMemberUpdateManyWithoutTenantNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUpdateManyWithoutTenantNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutTenantNestedInput
+  academicYears?: Prisma.AcademicYearUpdateManyWithoutTenantNestedInput
+  academicSections?: Prisma.AcademicSectionUpdateManyWithoutTenantNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUpdateManyWithoutTenantNestedInput
+  academicComments?: Prisma.AcademicCommentUpdateManyWithoutTenantNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUpdateManyWithoutTenantNestedInput
+  syncOperations?: Prisma.SyncOperationUpdateManyWithoutTenantNestedInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUpdateManyWithoutTenantNestedInput
+  sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUpdateManyWithoutTenantNestedInput
+  classes?: Prisma.SchoolClassUpdateManyWithoutTenantNestedInput
+  students?: Prisma.StudentUpdateManyWithoutTenantNestedInput
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutTenantNestedInput
+  subjects?: Prisma.SubjectUpdateManyWithoutTenantNestedInput
+  offerings?: Prisma.SubjectOfferingUpdateManyWithoutTenantNestedInput
+  periods?: Prisma.AcademicPeriodUpdateManyWithoutTenantNestedInput
+  assessments?: Prisma.AssessmentUpdateManyWithoutTenantNestedInput
+  resultRuns?: Prisma.ResultRunUpdateManyWithoutTenantNestedInput
+  resultSnapshots?: Prisma.ResultSnapshotUpdateManyWithoutTenantNestedInput
+  marks?: Prisma.MarkUpdateManyWithoutTenantNestedInput
+  media?: Prisma.MediaAssetUpdateManyWithoutTenantNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutTenantNestedInput
+  feeAccounts?: Prisma.FeeAccountUpdateManyWithoutTenantNestedInput
+  feePayments?: Prisma.FeePaymentUpdateManyWithoutTenantNestedInput
+  schoolRequests?: Prisma.SchoolRequestUpdateManyWithoutTenantNestedInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUpdateManyWithoutTenantNestedInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUpdateOneWithoutTenantNestedInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantUncheckedUpdateWithoutReportTemplatesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  town?: Prisma.StringFieldUpdateOperationsInput | string
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  listedPublicly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  academicSetupReviewRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  members?: Prisma.TenantMemberUncheckedUpdateManyWithoutTenantNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedUpdateManyWithoutTenantNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutTenantNestedInput
+  academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutTenantNestedInput
+  academicSections?: Prisma.AcademicSectionUncheckedUpdateManyWithoutTenantNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedUpdateManyWithoutTenantNestedInput
+  academicComments?: Prisma.AcademicCommentUncheckedUpdateManyWithoutTenantNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedUpdateManyWithoutTenantNestedInput
+  syncOperations?: Prisma.SyncOperationUncheckedUpdateManyWithoutTenantNestedInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUncheckedUpdateManyWithoutTenantNestedInput
+  sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUncheckedUpdateManyWithoutTenantNestedInput
+  classes?: Prisma.SchoolClassUncheckedUpdateManyWithoutTenantNestedInput
+  students?: Prisma.StudentUncheckedUpdateManyWithoutTenantNestedInput
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutTenantNestedInput
+  subjects?: Prisma.SubjectUncheckedUpdateManyWithoutTenantNestedInput
+  offerings?: Prisma.SubjectOfferingUncheckedUpdateManyWithoutTenantNestedInput
+  periods?: Prisma.AcademicPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  assessments?: Prisma.AssessmentUncheckedUpdateManyWithoutTenantNestedInput
+  resultRuns?: Prisma.ResultRunUncheckedUpdateManyWithoutTenantNestedInput
+  resultSnapshots?: Prisma.ResultSnapshotUncheckedUpdateManyWithoutTenantNestedInput
+  marks?: Prisma.MarkUncheckedUpdateManyWithoutTenantNestedInput
+  media?: Prisma.MediaAssetUncheckedUpdateManyWithoutTenantNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutTenantNestedInput
+  feeAccounts?: Prisma.FeeAccountUncheckedUpdateManyWithoutTenantNestedInput
+  feePayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutTenantNestedInput
+  schoolRequests?: Prisma.SchoolRequestUncheckedUpdateManyWithoutTenantNestedInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUncheckedUpdateOneWithoutTenantNestedInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUncheckedUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantCreateWithoutReportIssuancesInput = {
+  id?: string
+  code: string
+  slug: string
+  name: string
+  town: string
+  region: string
+  division: string
+  status?: $Enums.TenantStatus
+  listedPublicly?: boolean
+  verifiedAt?: Date | string | null
+  verifiedById?: string | null
+  verificationNote?: string | null
+  logoAssetId?: string | null
+  coverAssetId?: string | null
+  academicSetupReviewRequired?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  members?: Prisma.TenantMemberCreateNestedManyWithoutTenantInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpCreateNestedManyWithoutTenantInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutTenantInput
+  academicYears?: Prisma.AcademicYearCreateNestedManyWithoutTenantInput
+  academicSections?: Prisma.AcademicSectionCreateNestedManyWithoutTenantInput
+  gradingPolicies?: Prisma.GradingPolicyCreateNestedManyWithoutTenantInput
+  academicComments?: Prisma.AcademicCommentCreateNestedManyWithoutTenantInput
+  reportTemplates?: Prisma.ReportTemplateCreateNestedManyWithoutTenantInput
+  syncOperations?: Prisma.SyncOperationCreateNestedManyWithoutTenantInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionCreateNestedManyWithoutTenantInput
+  sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewCreateNestedManyWithoutTenantInput
+  classes?: Prisma.SchoolClassCreateNestedManyWithoutTenantInput
+  students?: Prisma.StudentCreateNestedManyWithoutTenantInput
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutTenantInput
+  subjects?: Prisma.SubjectCreateNestedManyWithoutTenantInput
+  offerings?: Prisma.SubjectOfferingCreateNestedManyWithoutTenantInput
+  periods?: Prisma.AcademicPeriodCreateNestedManyWithoutTenantInput
+  assessments?: Prisma.AssessmentCreateNestedManyWithoutTenantInput
+  resultRuns?: Prisma.ResultRunCreateNestedManyWithoutTenantInput
+  resultSnapshots?: Prisma.ResultSnapshotCreateNestedManyWithoutTenantInput
+  marks?: Prisma.MarkCreateNestedManyWithoutTenantInput
+  media?: Prisma.MediaAssetCreateNestedManyWithoutTenantInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutTenantInput
+  feeAccounts?: Prisma.FeeAccountCreateNestedManyWithoutTenantInput
+  feePayments?: Prisma.FeePaymentCreateNestedManyWithoutTenantInput
+  schoolRequests?: Prisma.SchoolRequestCreateNestedManyWithoutTenantInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentCreateNestedManyWithoutTenantInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackCreateNestedOneWithoutTenantInput
+  platformCustomServices?: Prisma.PlatformCustomServiceCreateNestedManyWithoutTenantInput
+}
+
+export type TenantUncheckedCreateWithoutReportIssuancesInput = {
+  id?: string
+  code: string
+  slug: string
+  name: string
+  town: string
+  region: string
+  division: string
+  status?: $Enums.TenantStatus
+  listedPublicly?: boolean
+  verifiedAt?: Date | string | null
+  verifiedById?: string | null
+  verificationNote?: string | null
+  logoAssetId?: string | null
+  coverAssetId?: string | null
+  academicSetupReviewRequired?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  members?: Prisma.TenantMemberUncheckedCreateNestedManyWithoutTenantInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedCreateNestedManyWithoutTenantInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutTenantInput
+  academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutTenantInput
+  academicSections?: Prisma.AcademicSectionUncheckedCreateNestedManyWithoutTenantInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedCreateNestedManyWithoutTenantInput
+  academicComments?: Prisma.AcademicCommentUncheckedCreateNestedManyWithoutTenantInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedCreateNestedManyWithoutTenantInput
+  syncOperations?: Prisma.SyncOperationUncheckedCreateNestedManyWithoutTenantInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUncheckedCreateNestedManyWithoutTenantInput
+  sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUncheckedCreateNestedManyWithoutTenantInput
+  classes?: Prisma.SchoolClassUncheckedCreateNestedManyWithoutTenantInput
+  students?: Prisma.StudentUncheckedCreateNestedManyWithoutTenantInput
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutTenantInput
+  subjects?: Prisma.SubjectUncheckedCreateNestedManyWithoutTenantInput
+  offerings?: Prisma.SubjectOfferingUncheckedCreateNestedManyWithoutTenantInput
+  periods?: Prisma.AcademicPeriodUncheckedCreateNestedManyWithoutTenantInput
+  assessments?: Prisma.AssessmentUncheckedCreateNestedManyWithoutTenantInput
+  resultRuns?: Prisma.ResultRunUncheckedCreateNestedManyWithoutTenantInput
+  resultSnapshots?: Prisma.ResultSnapshotUncheckedCreateNestedManyWithoutTenantInput
+  marks?: Prisma.MarkUncheckedCreateNestedManyWithoutTenantInput
+  media?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutTenantInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutTenantInput
+  feeAccounts?: Prisma.FeeAccountUncheckedCreateNestedManyWithoutTenantInput
+  feePayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutTenantInput
+  schoolRequests?: Prisma.SchoolRequestUncheckedCreateNestedManyWithoutTenantInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedCreateNestedManyWithoutTenantInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUncheckedCreateNestedOneWithoutTenantInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUncheckedCreateNestedManyWithoutTenantInput
+}
+
+export type TenantCreateOrConnectWithoutReportIssuancesInput = {
+  where: Prisma.TenantWhereUniqueInput
+  create: Prisma.XOR<Prisma.TenantCreateWithoutReportIssuancesInput, Prisma.TenantUncheckedCreateWithoutReportIssuancesInput>
+}
+
+export type TenantUpsertWithoutReportIssuancesInput = {
+  update: Prisma.XOR<Prisma.TenantUpdateWithoutReportIssuancesInput, Prisma.TenantUncheckedUpdateWithoutReportIssuancesInput>
+  create: Prisma.XOR<Prisma.TenantCreateWithoutReportIssuancesInput, Prisma.TenantUncheckedCreateWithoutReportIssuancesInput>
+  where?: Prisma.TenantWhereInput
+}
+
+export type TenantUpdateToOneWithWhereWithoutReportIssuancesInput = {
+  where?: Prisma.TenantWhereInput
+  data: Prisma.XOR<Prisma.TenantUpdateWithoutReportIssuancesInput, Prisma.TenantUncheckedUpdateWithoutReportIssuancesInput>
+}
+
+export type TenantUpdateWithoutReportIssuancesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  town?: Prisma.StringFieldUpdateOperationsInput | string
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  listedPublicly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  academicSetupReviewRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  members?: Prisma.TenantMemberUpdateManyWithoutTenantNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUpdateManyWithoutTenantNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutTenantNestedInput
+  academicYears?: Prisma.AcademicYearUpdateManyWithoutTenantNestedInput
+  academicSections?: Prisma.AcademicSectionUpdateManyWithoutTenantNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUpdateManyWithoutTenantNestedInput
+  academicComments?: Prisma.AcademicCommentUpdateManyWithoutTenantNestedInput
+  reportTemplates?: Prisma.ReportTemplateUpdateManyWithoutTenantNestedInput
+  syncOperations?: Prisma.SyncOperationUpdateManyWithoutTenantNestedInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUpdateManyWithoutTenantNestedInput
+  sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUpdateManyWithoutTenantNestedInput
+  classes?: Prisma.SchoolClassUpdateManyWithoutTenantNestedInput
+  students?: Prisma.StudentUpdateManyWithoutTenantNestedInput
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutTenantNestedInput
+  subjects?: Prisma.SubjectUpdateManyWithoutTenantNestedInput
+  offerings?: Prisma.SubjectOfferingUpdateManyWithoutTenantNestedInput
+  periods?: Prisma.AcademicPeriodUpdateManyWithoutTenantNestedInput
+  assessments?: Prisma.AssessmentUpdateManyWithoutTenantNestedInput
+  resultRuns?: Prisma.ResultRunUpdateManyWithoutTenantNestedInput
+  resultSnapshots?: Prisma.ResultSnapshotUpdateManyWithoutTenantNestedInput
+  marks?: Prisma.MarkUpdateManyWithoutTenantNestedInput
+  media?: Prisma.MediaAssetUpdateManyWithoutTenantNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutTenantNestedInput
+  feeAccounts?: Prisma.FeeAccountUpdateManyWithoutTenantNestedInput
+  feePayments?: Prisma.FeePaymentUpdateManyWithoutTenantNestedInput
+  schoolRequests?: Prisma.SchoolRequestUpdateManyWithoutTenantNestedInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUpdateManyWithoutTenantNestedInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUpdateOneWithoutTenantNestedInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantUncheckedUpdateWithoutReportIssuancesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  town?: Prisma.StringFieldUpdateOperationsInput | string
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  listedPublicly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  academicSetupReviewRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  members?: Prisma.TenantMemberUncheckedUpdateManyWithoutTenantNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedUpdateManyWithoutTenantNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutTenantNestedInput
+  academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutTenantNestedInput
+  academicSections?: Prisma.AcademicSectionUncheckedUpdateManyWithoutTenantNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedUpdateManyWithoutTenantNestedInput
+  academicComments?: Prisma.AcademicCommentUncheckedUpdateManyWithoutTenantNestedInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedUpdateManyWithoutTenantNestedInput
+  syncOperations?: Prisma.SyncOperationUncheckedUpdateManyWithoutTenantNestedInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUncheckedUpdateManyWithoutTenantNestedInput
+  sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUncheckedUpdateManyWithoutTenantNestedInput
+  classes?: Prisma.SchoolClassUncheckedUpdateManyWithoutTenantNestedInput
+  students?: Prisma.StudentUncheckedUpdateManyWithoutTenantNestedInput
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutTenantNestedInput
+  subjects?: Prisma.SubjectUncheckedUpdateManyWithoutTenantNestedInput
+  offerings?: Prisma.SubjectOfferingUncheckedUpdateManyWithoutTenantNestedInput
+  periods?: Prisma.AcademicPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  assessments?: Prisma.AssessmentUncheckedUpdateManyWithoutTenantNestedInput
+  resultRuns?: Prisma.ResultRunUncheckedUpdateManyWithoutTenantNestedInput
+  resultSnapshots?: Prisma.ResultSnapshotUncheckedUpdateManyWithoutTenantNestedInput
+  marks?: Prisma.MarkUncheckedUpdateManyWithoutTenantNestedInput
+  media?: Prisma.MediaAssetUncheckedUpdateManyWithoutTenantNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutTenantNestedInput
+  feeAccounts?: Prisma.FeeAccountUncheckedUpdateManyWithoutTenantNestedInput
+  feePayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutTenantNestedInput
+  schoolRequests?: Prisma.SchoolRequestUncheckedUpdateManyWithoutTenantNestedInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUncheckedUpdateOneWithoutTenantNestedInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUncheckedUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantCreateWithoutSyncOperationsInput = {
+  id?: string
+  code: string
+  slug: string
+  name: string
+  town: string
+  region: string
+  division: string
+  status?: $Enums.TenantStatus
+  listedPublicly?: boolean
+  verifiedAt?: Date | string | null
+  verifiedById?: string | null
+  verificationNote?: string | null
+  logoAssetId?: string | null
+  coverAssetId?: string | null
+  academicSetupReviewRequired?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  members?: Prisma.TenantMemberCreateNestedManyWithoutTenantInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpCreateNestedManyWithoutTenantInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutTenantInput
+  academicYears?: Prisma.AcademicYearCreateNestedManyWithoutTenantInput
+  academicSections?: Prisma.AcademicSectionCreateNestedManyWithoutTenantInput
+  gradingPolicies?: Prisma.GradingPolicyCreateNestedManyWithoutTenantInput
+  academicComments?: Prisma.AcademicCommentCreateNestedManyWithoutTenantInput
+  reportTemplates?: Prisma.ReportTemplateCreateNestedManyWithoutTenantInput
+  reportIssuances?: Prisma.ReportIssuanceCreateNestedManyWithoutTenantInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionCreateNestedManyWithoutTenantInput
+  sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewCreateNestedManyWithoutTenantInput
+  classes?: Prisma.SchoolClassCreateNestedManyWithoutTenantInput
+  students?: Prisma.StudentCreateNestedManyWithoutTenantInput
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutTenantInput
+  subjects?: Prisma.SubjectCreateNestedManyWithoutTenantInput
+  offerings?: Prisma.SubjectOfferingCreateNestedManyWithoutTenantInput
+  periods?: Prisma.AcademicPeriodCreateNestedManyWithoutTenantInput
+  assessments?: Prisma.AssessmentCreateNestedManyWithoutTenantInput
+  resultRuns?: Prisma.ResultRunCreateNestedManyWithoutTenantInput
+  resultSnapshots?: Prisma.ResultSnapshotCreateNestedManyWithoutTenantInput
+  marks?: Prisma.MarkCreateNestedManyWithoutTenantInput
+  media?: Prisma.MediaAssetCreateNestedManyWithoutTenantInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutTenantInput
+  feeAccounts?: Prisma.FeeAccountCreateNestedManyWithoutTenantInput
+  feePayments?: Prisma.FeePaymentCreateNestedManyWithoutTenantInput
+  schoolRequests?: Prisma.SchoolRequestCreateNestedManyWithoutTenantInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentCreateNestedManyWithoutTenantInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackCreateNestedOneWithoutTenantInput
+  platformCustomServices?: Prisma.PlatformCustomServiceCreateNestedManyWithoutTenantInput
+}
+
+export type TenantUncheckedCreateWithoutSyncOperationsInput = {
+  id?: string
+  code: string
+  slug: string
+  name: string
+  town: string
+  region: string
+  division: string
+  status?: $Enums.TenantStatus
+  listedPublicly?: boolean
+  verifiedAt?: Date | string | null
+  verifiedById?: string | null
+  verificationNote?: string | null
+  logoAssetId?: string | null
+  coverAssetId?: string | null
+  academicSetupReviewRequired?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  members?: Prisma.TenantMemberUncheckedCreateNestedManyWithoutTenantInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedCreateNestedManyWithoutTenantInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutTenantInput
+  academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutTenantInput
+  academicSections?: Prisma.AcademicSectionUncheckedCreateNestedManyWithoutTenantInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedCreateNestedManyWithoutTenantInput
+  academicComments?: Prisma.AcademicCommentUncheckedCreateNestedManyWithoutTenantInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedCreateNestedManyWithoutTenantInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedCreateNestedManyWithoutTenantInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUncheckedCreateNestedManyWithoutTenantInput
+  sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUncheckedCreateNestedManyWithoutTenantInput
+  classes?: Prisma.SchoolClassUncheckedCreateNestedManyWithoutTenantInput
+  students?: Prisma.StudentUncheckedCreateNestedManyWithoutTenantInput
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutTenantInput
+  subjects?: Prisma.SubjectUncheckedCreateNestedManyWithoutTenantInput
+  offerings?: Prisma.SubjectOfferingUncheckedCreateNestedManyWithoutTenantInput
+  periods?: Prisma.AcademicPeriodUncheckedCreateNestedManyWithoutTenantInput
+  assessments?: Prisma.AssessmentUncheckedCreateNestedManyWithoutTenantInput
+  resultRuns?: Prisma.ResultRunUncheckedCreateNestedManyWithoutTenantInput
+  resultSnapshots?: Prisma.ResultSnapshotUncheckedCreateNestedManyWithoutTenantInput
+  marks?: Prisma.MarkUncheckedCreateNestedManyWithoutTenantInput
+  media?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutTenantInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutTenantInput
+  feeAccounts?: Prisma.FeeAccountUncheckedCreateNestedManyWithoutTenantInput
+  feePayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutTenantInput
+  schoolRequests?: Prisma.SchoolRequestUncheckedCreateNestedManyWithoutTenantInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedCreateNestedManyWithoutTenantInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUncheckedCreateNestedOneWithoutTenantInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUncheckedCreateNestedManyWithoutTenantInput
+}
+
+export type TenantCreateOrConnectWithoutSyncOperationsInput = {
+  where: Prisma.TenantWhereUniqueInput
+  create: Prisma.XOR<Prisma.TenantCreateWithoutSyncOperationsInput, Prisma.TenantUncheckedCreateWithoutSyncOperationsInput>
+}
+
+export type TenantUpsertWithoutSyncOperationsInput = {
+  update: Prisma.XOR<Prisma.TenantUpdateWithoutSyncOperationsInput, Prisma.TenantUncheckedUpdateWithoutSyncOperationsInput>
+  create: Prisma.XOR<Prisma.TenantCreateWithoutSyncOperationsInput, Prisma.TenantUncheckedCreateWithoutSyncOperationsInput>
+  where?: Prisma.TenantWhereInput
+}
+
+export type TenantUpdateToOneWithWhereWithoutSyncOperationsInput = {
+  where?: Prisma.TenantWhereInput
+  data: Prisma.XOR<Prisma.TenantUpdateWithoutSyncOperationsInput, Prisma.TenantUncheckedUpdateWithoutSyncOperationsInput>
+}
+
+export type TenantUpdateWithoutSyncOperationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  town?: Prisma.StringFieldUpdateOperationsInput | string
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  listedPublicly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  academicSetupReviewRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  members?: Prisma.TenantMemberUpdateManyWithoutTenantNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUpdateManyWithoutTenantNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutTenantNestedInput
+  academicYears?: Prisma.AcademicYearUpdateManyWithoutTenantNestedInput
+  academicSections?: Prisma.AcademicSectionUpdateManyWithoutTenantNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUpdateManyWithoutTenantNestedInput
+  academicComments?: Prisma.AcademicCommentUpdateManyWithoutTenantNestedInput
+  reportTemplates?: Prisma.ReportTemplateUpdateManyWithoutTenantNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUpdateManyWithoutTenantNestedInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUpdateManyWithoutTenantNestedInput
+  sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUpdateManyWithoutTenantNestedInput
+  classes?: Prisma.SchoolClassUpdateManyWithoutTenantNestedInput
+  students?: Prisma.StudentUpdateManyWithoutTenantNestedInput
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutTenantNestedInput
+  subjects?: Prisma.SubjectUpdateManyWithoutTenantNestedInput
+  offerings?: Prisma.SubjectOfferingUpdateManyWithoutTenantNestedInput
+  periods?: Prisma.AcademicPeriodUpdateManyWithoutTenantNestedInput
+  assessments?: Prisma.AssessmentUpdateManyWithoutTenantNestedInput
+  resultRuns?: Prisma.ResultRunUpdateManyWithoutTenantNestedInput
+  resultSnapshots?: Prisma.ResultSnapshotUpdateManyWithoutTenantNestedInput
+  marks?: Prisma.MarkUpdateManyWithoutTenantNestedInput
+  media?: Prisma.MediaAssetUpdateManyWithoutTenantNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutTenantNestedInput
+  feeAccounts?: Prisma.FeeAccountUpdateManyWithoutTenantNestedInput
+  feePayments?: Prisma.FeePaymentUpdateManyWithoutTenantNestedInput
+  schoolRequests?: Prisma.SchoolRequestUpdateManyWithoutTenantNestedInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUpdateManyWithoutTenantNestedInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUpdateOneWithoutTenantNestedInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantUncheckedUpdateWithoutSyncOperationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  town?: Prisma.StringFieldUpdateOperationsInput | string
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  listedPublicly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  academicSetupReviewRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  members?: Prisma.TenantMemberUncheckedUpdateManyWithoutTenantNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedUpdateManyWithoutTenantNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutTenantNestedInput
+  academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutTenantNestedInput
+  academicSections?: Prisma.AcademicSectionUncheckedUpdateManyWithoutTenantNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedUpdateManyWithoutTenantNestedInput
+  academicComments?: Prisma.AcademicCommentUncheckedUpdateManyWithoutTenantNestedInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedUpdateManyWithoutTenantNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedUpdateManyWithoutTenantNestedInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUncheckedUpdateManyWithoutTenantNestedInput
+  sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUncheckedUpdateManyWithoutTenantNestedInput
+  classes?: Prisma.SchoolClassUncheckedUpdateManyWithoutTenantNestedInput
+  students?: Prisma.StudentUncheckedUpdateManyWithoutTenantNestedInput
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutTenantNestedInput
+  subjects?: Prisma.SubjectUncheckedUpdateManyWithoutTenantNestedInput
+  offerings?: Prisma.SubjectOfferingUncheckedUpdateManyWithoutTenantNestedInput
+  periods?: Prisma.AcademicPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  assessments?: Prisma.AssessmentUncheckedUpdateManyWithoutTenantNestedInput
+  resultRuns?: Prisma.ResultRunUncheckedUpdateManyWithoutTenantNestedInput
+  resultSnapshots?: Prisma.ResultSnapshotUncheckedUpdateManyWithoutTenantNestedInput
+  marks?: Prisma.MarkUncheckedUpdateManyWithoutTenantNestedInput
+  media?: Prisma.MediaAssetUncheckedUpdateManyWithoutTenantNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutTenantNestedInput
+  feeAccounts?: Prisma.FeeAccountUncheckedUpdateManyWithoutTenantNestedInput
+  feePayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutTenantNestedInput
+  schoolRequests?: Prisma.SchoolRequestUncheckedUpdateManyWithoutTenantNestedInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUncheckedUpdateOneWithoutTenantNestedInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutSectionBackfillReviewsInput = {
@@ -1381,9 +2943,16 @@ export type TenantCreateWithoutSectionBackfillReviewsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.TenantMemberCreateNestedManyWithoutTenantInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpCreateNestedManyWithoutTenantInput
   sessions?: Prisma.AuthSessionCreateNestedManyWithoutTenantInput
   academicYears?: Prisma.AcademicYearCreateNestedManyWithoutTenantInput
   academicSections?: Prisma.AcademicSectionCreateNestedManyWithoutTenantInput
+  gradingPolicies?: Prisma.GradingPolicyCreateNestedManyWithoutTenantInput
+  academicComments?: Prisma.AcademicCommentCreateNestedManyWithoutTenantInput
+  reportTemplates?: Prisma.ReportTemplateCreateNestedManyWithoutTenantInput
+  reportIssuances?: Prisma.ReportIssuanceCreateNestedManyWithoutTenantInput
+  syncOperations?: Prisma.SyncOperationCreateNestedManyWithoutTenantInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionCreateNestedManyWithoutTenantInput
   classes?: Prisma.SchoolClassCreateNestedManyWithoutTenantInput
   students?: Prisma.StudentCreateNestedManyWithoutTenantInput
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutTenantInput
@@ -1399,6 +2968,9 @@ export type TenantCreateWithoutSectionBackfillReviewsInput = {
   feeAccounts?: Prisma.FeeAccountCreateNestedManyWithoutTenantInput
   feePayments?: Prisma.FeePaymentCreateNestedManyWithoutTenantInput
   schoolRequests?: Prisma.SchoolRequestCreateNestedManyWithoutTenantInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentCreateNestedManyWithoutTenantInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackCreateNestedOneWithoutTenantInput
+  platformCustomServices?: Prisma.PlatformCustomServiceCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutSectionBackfillReviewsInput = {
@@ -1420,9 +2992,16 @@ export type TenantUncheckedCreateWithoutSectionBackfillReviewsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.TenantMemberUncheckedCreateNestedManyWithoutTenantInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedCreateNestedManyWithoutTenantInput
   sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutTenantInput
   academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutTenantInput
   academicSections?: Prisma.AcademicSectionUncheckedCreateNestedManyWithoutTenantInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedCreateNestedManyWithoutTenantInput
+  academicComments?: Prisma.AcademicCommentUncheckedCreateNestedManyWithoutTenantInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedCreateNestedManyWithoutTenantInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedCreateNestedManyWithoutTenantInput
+  syncOperations?: Prisma.SyncOperationUncheckedCreateNestedManyWithoutTenantInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUncheckedCreateNestedManyWithoutTenantInput
   classes?: Prisma.SchoolClassUncheckedCreateNestedManyWithoutTenantInput
   students?: Prisma.StudentUncheckedCreateNestedManyWithoutTenantInput
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutTenantInput
@@ -1438,6 +3017,9 @@ export type TenantUncheckedCreateWithoutSectionBackfillReviewsInput = {
   feeAccounts?: Prisma.FeeAccountUncheckedCreateNestedManyWithoutTenantInput
   feePayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutTenantInput
   schoolRequests?: Prisma.SchoolRequestUncheckedCreateNestedManyWithoutTenantInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedCreateNestedManyWithoutTenantInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUncheckedCreateNestedOneWithoutTenantInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutSectionBackfillReviewsInput = {
@@ -1475,9 +3057,16 @@ export type TenantUpdateWithoutSectionBackfillReviewsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.TenantMemberUpdateManyWithoutTenantNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUpdateManyWithoutTenantNestedInput
   sessions?: Prisma.AuthSessionUpdateManyWithoutTenantNestedInput
   academicYears?: Prisma.AcademicYearUpdateManyWithoutTenantNestedInput
   academicSections?: Prisma.AcademicSectionUpdateManyWithoutTenantNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUpdateManyWithoutTenantNestedInput
+  academicComments?: Prisma.AcademicCommentUpdateManyWithoutTenantNestedInput
+  reportTemplates?: Prisma.ReportTemplateUpdateManyWithoutTenantNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUpdateManyWithoutTenantNestedInput
+  syncOperations?: Prisma.SyncOperationUpdateManyWithoutTenantNestedInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUpdateManyWithoutTenantNestedInput
   classes?: Prisma.SchoolClassUpdateManyWithoutTenantNestedInput
   students?: Prisma.StudentUpdateManyWithoutTenantNestedInput
   enrollments?: Prisma.EnrollmentUpdateManyWithoutTenantNestedInput
@@ -1493,6 +3082,9 @@ export type TenantUpdateWithoutSectionBackfillReviewsInput = {
   feeAccounts?: Prisma.FeeAccountUpdateManyWithoutTenantNestedInput
   feePayments?: Prisma.FeePaymentUpdateManyWithoutTenantNestedInput
   schoolRequests?: Prisma.SchoolRequestUpdateManyWithoutTenantNestedInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUpdateManyWithoutTenantNestedInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUpdateOneWithoutTenantNestedInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutSectionBackfillReviewsInput = {
@@ -1514,9 +3106,16 @@ export type TenantUncheckedUpdateWithoutSectionBackfillReviewsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.TenantMemberUncheckedUpdateManyWithoutTenantNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedUpdateManyWithoutTenantNestedInput
   sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutTenantNestedInput
   academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutTenantNestedInput
   academicSections?: Prisma.AcademicSectionUncheckedUpdateManyWithoutTenantNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedUpdateManyWithoutTenantNestedInput
+  academicComments?: Prisma.AcademicCommentUncheckedUpdateManyWithoutTenantNestedInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedUpdateManyWithoutTenantNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedUpdateManyWithoutTenantNestedInput
+  syncOperations?: Prisma.SyncOperationUncheckedUpdateManyWithoutTenantNestedInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUncheckedUpdateManyWithoutTenantNestedInput
   classes?: Prisma.SchoolClassUncheckedUpdateManyWithoutTenantNestedInput
   students?: Prisma.StudentUncheckedUpdateManyWithoutTenantNestedInput
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutTenantNestedInput
@@ -1532,6 +3131,645 @@ export type TenantUncheckedUpdateWithoutSectionBackfillReviewsInput = {
   feeAccounts?: Prisma.FeeAccountUncheckedUpdateManyWithoutTenantNestedInput
   feePayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutTenantNestedInput
   schoolRequests?: Prisma.SchoolRequestUncheckedUpdateManyWithoutTenantNestedInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUncheckedUpdateOneWithoutTenantNestedInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUncheckedUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantCreateWithoutPlatformAgreementDocumentsInput = {
+  id?: string
+  code: string
+  slug: string
+  name: string
+  town: string
+  region: string
+  division: string
+  status?: $Enums.TenantStatus
+  listedPublicly?: boolean
+  verifiedAt?: Date | string | null
+  verifiedById?: string | null
+  verificationNote?: string | null
+  logoAssetId?: string | null
+  coverAssetId?: string | null
+  academicSetupReviewRequired?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  members?: Prisma.TenantMemberCreateNestedManyWithoutTenantInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpCreateNestedManyWithoutTenantInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutTenantInput
+  academicYears?: Prisma.AcademicYearCreateNestedManyWithoutTenantInput
+  academicSections?: Prisma.AcademicSectionCreateNestedManyWithoutTenantInput
+  gradingPolicies?: Prisma.GradingPolicyCreateNestedManyWithoutTenantInput
+  academicComments?: Prisma.AcademicCommentCreateNestedManyWithoutTenantInput
+  reportTemplates?: Prisma.ReportTemplateCreateNestedManyWithoutTenantInput
+  reportIssuances?: Prisma.ReportIssuanceCreateNestedManyWithoutTenantInput
+  syncOperations?: Prisma.SyncOperationCreateNestedManyWithoutTenantInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionCreateNestedManyWithoutTenantInput
+  sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewCreateNestedManyWithoutTenantInput
+  classes?: Prisma.SchoolClassCreateNestedManyWithoutTenantInput
+  students?: Prisma.StudentCreateNestedManyWithoutTenantInput
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutTenantInput
+  subjects?: Prisma.SubjectCreateNestedManyWithoutTenantInput
+  offerings?: Prisma.SubjectOfferingCreateNestedManyWithoutTenantInput
+  periods?: Prisma.AcademicPeriodCreateNestedManyWithoutTenantInput
+  assessments?: Prisma.AssessmentCreateNestedManyWithoutTenantInput
+  resultRuns?: Prisma.ResultRunCreateNestedManyWithoutTenantInput
+  resultSnapshots?: Prisma.ResultSnapshotCreateNestedManyWithoutTenantInput
+  marks?: Prisma.MarkCreateNestedManyWithoutTenantInput
+  media?: Prisma.MediaAssetCreateNestedManyWithoutTenantInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutTenantInput
+  feeAccounts?: Prisma.FeeAccountCreateNestedManyWithoutTenantInput
+  feePayments?: Prisma.FeePaymentCreateNestedManyWithoutTenantInput
+  schoolRequests?: Prisma.SchoolRequestCreateNestedManyWithoutTenantInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackCreateNestedOneWithoutTenantInput
+  platformCustomServices?: Prisma.PlatformCustomServiceCreateNestedManyWithoutTenantInput
+}
+
+export type TenantUncheckedCreateWithoutPlatformAgreementDocumentsInput = {
+  id?: string
+  code: string
+  slug: string
+  name: string
+  town: string
+  region: string
+  division: string
+  status?: $Enums.TenantStatus
+  listedPublicly?: boolean
+  verifiedAt?: Date | string | null
+  verifiedById?: string | null
+  verificationNote?: string | null
+  logoAssetId?: string | null
+  coverAssetId?: string | null
+  academicSetupReviewRequired?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  members?: Prisma.TenantMemberUncheckedCreateNestedManyWithoutTenantInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedCreateNestedManyWithoutTenantInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutTenantInput
+  academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutTenantInput
+  academicSections?: Prisma.AcademicSectionUncheckedCreateNestedManyWithoutTenantInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedCreateNestedManyWithoutTenantInput
+  academicComments?: Prisma.AcademicCommentUncheckedCreateNestedManyWithoutTenantInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedCreateNestedManyWithoutTenantInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedCreateNestedManyWithoutTenantInput
+  syncOperations?: Prisma.SyncOperationUncheckedCreateNestedManyWithoutTenantInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUncheckedCreateNestedManyWithoutTenantInput
+  sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUncheckedCreateNestedManyWithoutTenantInput
+  classes?: Prisma.SchoolClassUncheckedCreateNestedManyWithoutTenantInput
+  students?: Prisma.StudentUncheckedCreateNestedManyWithoutTenantInput
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutTenantInput
+  subjects?: Prisma.SubjectUncheckedCreateNestedManyWithoutTenantInput
+  offerings?: Prisma.SubjectOfferingUncheckedCreateNestedManyWithoutTenantInput
+  periods?: Prisma.AcademicPeriodUncheckedCreateNestedManyWithoutTenantInput
+  assessments?: Prisma.AssessmentUncheckedCreateNestedManyWithoutTenantInput
+  resultRuns?: Prisma.ResultRunUncheckedCreateNestedManyWithoutTenantInput
+  resultSnapshots?: Prisma.ResultSnapshotUncheckedCreateNestedManyWithoutTenantInput
+  marks?: Prisma.MarkUncheckedCreateNestedManyWithoutTenantInput
+  media?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutTenantInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutTenantInput
+  feeAccounts?: Prisma.FeeAccountUncheckedCreateNestedManyWithoutTenantInput
+  feePayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutTenantInput
+  schoolRequests?: Prisma.SchoolRequestUncheckedCreateNestedManyWithoutTenantInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUncheckedCreateNestedOneWithoutTenantInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUncheckedCreateNestedManyWithoutTenantInput
+}
+
+export type TenantCreateOrConnectWithoutPlatformAgreementDocumentsInput = {
+  where: Prisma.TenantWhereUniqueInput
+  create: Prisma.XOR<Prisma.TenantCreateWithoutPlatformAgreementDocumentsInput, Prisma.TenantUncheckedCreateWithoutPlatformAgreementDocumentsInput>
+}
+
+export type TenantUpsertWithoutPlatformAgreementDocumentsInput = {
+  update: Prisma.XOR<Prisma.TenantUpdateWithoutPlatformAgreementDocumentsInput, Prisma.TenantUncheckedUpdateWithoutPlatformAgreementDocumentsInput>
+  create: Prisma.XOR<Prisma.TenantCreateWithoutPlatformAgreementDocumentsInput, Prisma.TenantUncheckedCreateWithoutPlatformAgreementDocumentsInput>
+  where?: Prisma.TenantWhereInput
+}
+
+export type TenantUpdateToOneWithWhereWithoutPlatformAgreementDocumentsInput = {
+  where?: Prisma.TenantWhereInput
+  data: Prisma.XOR<Prisma.TenantUpdateWithoutPlatformAgreementDocumentsInput, Prisma.TenantUncheckedUpdateWithoutPlatformAgreementDocumentsInput>
+}
+
+export type TenantUpdateWithoutPlatformAgreementDocumentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  town?: Prisma.StringFieldUpdateOperationsInput | string
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  listedPublicly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  academicSetupReviewRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  members?: Prisma.TenantMemberUpdateManyWithoutTenantNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUpdateManyWithoutTenantNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutTenantNestedInput
+  academicYears?: Prisma.AcademicYearUpdateManyWithoutTenantNestedInput
+  academicSections?: Prisma.AcademicSectionUpdateManyWithoutTenantNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUpdateManyWithoutTenantNestedInput
+  academicComments?: Prisma.AcademicCommentUpdateManyWithoutTenantNestedInput
+  reportTemplates?: Prisma.ReportTemplateUpdateManyWithoutTenantNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUpdateManyWithoutTenantNestedInput
+  syncOperations?: Prisma.SyncOperationUpdateManyWithoutTenantNestedInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUpdateManyWithoutTenantNestedInput
+  sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUpdateManyWithoutTenantNestedInput
+  classes?: Prisma.SchoolClassUpdateManyWithoutTenantNestedInput
+  students?: Prisma.StudentUpdateManyWithoutTenantNestedInput
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutTenantNestedInput
+  subjects?: Prisma.SubjectUpdateManyWithoutTenantNestedInput
+  offerings?: Prisma.SubjectOfferingUpdateManyWithoutTenantNestedInput
+  periods?: Prisma.AcademicPeriodUpdateManyWithoutTenantNestedInput
+  assessments?: Prisma.AssessmentUpdateManyWithoutTenantNestedInput
+  resultRuns?: Prisma.ResultRunUpdateManyWithoutTenantNestedInput
+  resultSnapshots?: Prisma.ResultSnapshotUpdateManyWithoutTenantNestedInput
+  marks?: Prisma.MarkUpdateManyWithoutTenantNestedInput
+  media?: Prisma.MediaAssetUpdateManyWithoutTenantNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutTenantNestedInput
+  feeAccounts?: Prisma.FeeAccountUpdateManyWithoutTenantNestedInput
+  feePayments?: Prisma.FeePaymentUpdateManyWithoutTenantNestedInput
+  schoolRequests?: Prisma.SchoolRequestUpdateManyWithoutTenantNestedInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUpdateOneWithoutTenantNestedInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantUncheckedUpdateWithoutPlatformAgreementDocumentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  town?: Prisma.StringFieldUpdateOperationsInput | string
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  listedPublicly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  academicSetupReviewRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  members?: Prisma.TenantMemberUncheckedUpdateManyWithoutTenantNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedUpdateManyWithoutTenantNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutTenantNestedInput
+  academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutTenantNestedInput
+  academicSections?: Prisma.AcademicSectionUncheckedUpdateManyWithoutTenantNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedUpdateManyWithoutTenantNestedInput
+  academicComments?: Prisma.AcademicCommentUncheckedUpdateManyWithoutTenantNestedInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedUpdateManyWithoutTenantNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedUpdateManyWithoutTenantNestedInput
+  syncOperations?: Prisma.SyncOperationUncheckedUpdateManyWithoutTenantNestedInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUncheckedUpdateManyWithoutTenantNestedInput
+  sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUncheckedUpdateManyWithoutTenantNestedInput
+  classes?: Prisma.SchoolClassUncheckedUpdateManyWithoutTenantNestedInput
+  students?: Prisma.StudentUncheckedUpdateManyWithoutTenantNestedInput
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutTenantNestedInput
+  subjects?: Prisma.SubjectUncheckedUpdateManyWithoutTenantNestedInput
+  offerings?: Prisma.SubjectOfferingUncheckedUpdateManyWithoutTenantNestedInput
+  periods?: Prisma.AcademicPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  assessments?: Prisma.AssessmentUncheckedUpdateManyWithoutTenantNestedInput
+  resultRuns?: Prisma.ResultRunUncheckedUpdateManyWithoutTenantNestedInput
+  resultSnapshots?: Prisma.ResultSnapshotUncheckedUpdateManyWithoutTenantNestedInput
+  marks?: Prisma.MarkUncheckedUpdateManyWithoutTenantNestedInput
+  media?: Prisma.MediaAssetUncheckedUpdateManyWithoutTenantNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutTenantNestedInput
+  feeAccounts?: Prisma.FeeAccountUncheckedUpdateManyWithoutTenantNestedInput
+  feePayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutTenantNestedInput
+  schoolRequests?: Prisma.SchoolRequestUncheckedUpdateManyWithoutTenantNestedInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUncheckedUpdateOneWithoutTenantNestedInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUncheckedUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantCreateWithoutPlatformOnboardingTrackInput = {
+  id?: string
+  code: string
+  slug: string
+  name: string
+  town: string
+  region: string
+  division: string
+  status?: $Enums.TenantStatus
+  listedPublicly?: boolean
+  verifiedAt?: Date | string | null
+  verifiedById?: string | null
+  verificationNote?: string | null
+  logoAssetId?: string | null
+  coverAssetId?: string | null
+  academicSetupReviewRequired?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  members?: Prisma.TenantMemberCreateNestedManyWithoutTenantInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpCreateNestedManyWithoutTenantInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutTenantInput
+  academicYears?: Prisma.AcademicYearCreateNestedManyWithoutTenantInput
+  academicSections?: Prisma.AcademicSectionCreateNestedManyWithoutTenantInput
+  gradingPolicies?: Prisma.GradingPolicyCreateNestedManyWithoutTenantInput
+  academicComments?: Prisma.AcademicCommentCreateNestedManyWithoutTenantInput
+  reportTemplates?: Prisma.ReportTemplateCreateNestedManyWithoutTenantInput
+  reportIssuances?: Prisma.ReportIssuanceCreateNestedManyWithoutTenantInput
+  syncOperations?: Prisma.SyncOperationCreateNestedManyWithoutTenantInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionCreateNestedManyWithoutTenantInput
+  sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewCreateNestedManyWithoutTenantInput
+  classes?: Prisma.SchoolClassCreateNestedManyWithoutTenantInput
+  students?: Prisma.StudentCreateNestedManyWithoutTenantInput
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutTenantInput
+  subjects?: Prisma.SubjectCreateNestedManyWithoutTenantInput
+  offerings?: Prisma.SubjectOfferingCreateNestedManyWithoutTenantInput
+  periods?: Prisma.AcademicPeriodCreateNestedManyWithoutTenantInput
+  assessments?: Prisma.AssessmentCreateNestedManyWithoutTenantInput
+  resultRuns?: Prisma.ResultRunCreateNestedManyWithoutTenantInput
+  resultSnapshots?: Prisma.ResultSnapshotCreateNestedManyWithoutTenantInput
+  marks?: Prisma.MarkCreateNestedManyWithoutTenantInput
+  media?: Prisma.MediaAssetCreateNestedManyWithoutTenantInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutTenantInput
+  feeAccounts?: Prisma.FeeAccountCreateNestedManyWithoutTenantInput
+  feePayments?: Prisma.FeePaymentCreateNestedManyWithoutTenantInput
+  schoolRequests?: Prisma.SchoolRequestCreateNestedManyWithoutTenantInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentCreateNestedManyWithoutTenantInput
+  platformCustomServices?: Prisma.PlatformCustomServiceCreateNestedManyWithoutTenantInput
+}
+
+export type TenantUncheckedCreateWithoutPlatformOnboardingTrackInput = {
+  id?: string
+  code: string
+  slug: string
+  name: string
+  town: string
+  region: string
+  division: string
+  status?: $Enums.TenantStatus
+  listedPublicly?: boolean
+  verifiedAt?: Date | string | null
+  verifiedById?: string | null
+  verificationNote?: string | null
+  logoAssetId?: string | null
+  coverAssetId?: string | null
+  academicSetupReviewRequired?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  members?: Prisma.TenantMemberUncheckedCreateNestedManyWithoutTenantInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedCreateNestedManyWithoutTenantInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutTenantInput
+  academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutTenantInput
+  academicSections?: Prisma.AcademicSectionUncheckedCreateNestedManyWithoutTenantInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedCreateNestedManyWithoutTenantInput
+  academicComments?: Prisma.AcademicCommentUncheckedCreateNestedManyWithoutTenantInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedCreateNestedManyWithoutTenantInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedCreateNestedManyWithoutTenantInput
+  syncOperations?: Prisma.SyncOperationUncheckedCreateNestedManyWithoutTenantInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUncheckedCreateNestedManyWithoutTenantInput
+  sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUncheckedCreateNestedManyWithoutTenantInput
+  classes?: Prisma.SchoolClassUncheckedCreateNestedManyWithoutTenantInput
+  students?: Prisma.StudentUncheckedCreateNestedManyWithoutTenantInput
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutTenantInput
+  subjects?: Prisma.SubjectUncheckedCreateNestedManyWithoutTenantInput
+  offerings?: Prisma.SubjectOfferingUncheckedCreateNestedManyWithoutTenantInput
+  periods?: Prisma.AcademicPeriodUncheckedCreateNestedManyWithoutTenantInput
+  assessments?: Prisma.AssessmentUncheckedCreateNestedManyWithoutTenantInput
+  resultRuns?: Prisma.ResultRunUncheckedCreateNestedManyWithoutTenantInput
+  resultSnapshots?: Prisma.ResultSnapshotUncheckedCreateNestedManyWithoutTenantInput
+  marks?: Prisma.MarkUncheckedCreateNestedManyWithoutTenantInput
+  media?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutTenantInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutTenantInput
+  feeAccounts?: Prisma.FeeAccountUncheckedCreateNestedManyWithoutTenantInput
+  feePayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutTenantInput
+  schoolRequests?: Prisma.SchoolRequestUncheckedCreateNestedManyWithoutTenantInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedCreateNestedManyWithoutTenantInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUncheckedCreateNestedManyWithoutTenantInput
+}
+
+export type TenantCreateOrConnectWithoutPlatformOnboardingTrackInput = {
+  where: Prisma.TenantWhereUniqueInput
+  create: Prisma.XOR<Prisma.TenantCreateWithoutPlatformOnboardingTrackInput, Prisma.TenantUncheckedCreateWithoutPlatformOnboardingTrackInput>
+}
+
+export type TenantUpsertWithoutPlatformOnboardingTrackInput = {
+  update: Prisma.XOR<Prisma.TenantUpdateWithoutPlatformOnboardingTrackInput, Prisma.TenantUncheckedUpdateWithoutPlatformOnboardingTrackInput>
+  create: Prisma.XOR<Prisma.TenantCreateWithoutPlatformOnboardingTrackInput, Prisma.TenantUncheckedCreateWithoutPlatformOnboardingTrackInput>
+  where?: Prisma.TenantWhereInput
+}
+
+export type TenantUpdateToOneWithWhereWithoutPlatformOnboardingTrackInput = {
+  where?: Prisma.TenantWhereInput
+  data: Prisma.XOR<Prisma.TenantUpdateWithoutPlatformOnboardingTrackInput, Prisma.TenantUncheckedUpdateWithoutPlatformOnboardingTrackInput>
+}
+
+export type TenantUpdateWithoutPlatformOnboardingTrackInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  town?: Prisma.StringFieldUpdateOperationsInput | string
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  listedPublicly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  academicSetupReviewRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  members?: Prisma.TenantMemberUpdateManyWithoutTenantNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUpdateManyWithoutTenantNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutTenantNestedInput
+  academicYears?: Prisma.AcademicYearUpdateManyWithoutTenantNestedInput
+  academicSections?: Prisma.AcademicSectionUpdateManyWithoutTenantNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUpdateManyWithoutTenantNestedInput
+  academicComments?: Prisma.AcademicCommentUpdateManyWithoutTenantNestedInput
+  reportTemplates?: Prisma.ReportTemplateUpdateManyWithoutTenantNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUpdateManyWithoutTenantNestedInput
+  syncOperations?: Prisma.SyncOperationUpdateManyWithoutTenantNestedInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUpdateManyWithoutTenantNestedInput
+  sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUpdateManyWithoutTenantNestedInput
+  classes?: Prisma.SchoolClassUpdateManyWithoutTenantNestedInput
+  students?: Prisma.StudentUpdateManyWithoutTenantNestedInput
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutTenantNestedInput
+  subjects?: Prisma.SubjectUpdateManyWithoutTenantNestedInput
+  offerings?: Prisma.SubjectOfferingUpdateManyWithoutTenantNestedInput
+  periods?: Prisma.AcademicPeriodUpdateManyWithoutTenantNestedInput
+  assessments?: Prisma.AssessmentUpdateManyWithoutTenantNestedInput
+  resultRuns?: Prisma.ResultRunUpdateManyWithoutTenantNestedInput
+  resultSnapshots?: Prisma.ResultSnapshotUpdateManyWithoutTenantNestedInput
+  marks?: Prisma.MarkUpdateManyWithoutTenantNestedInput
+  media?: Prisma.MediaAssetUpdateManyWithoutTenantNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutTenantNestedInput
+  feeAccounts?: Prisma.FeeAccountUpdateManyWithoutTenantNestedInput
+  feePayments?: Prisma.FeePaymentUpdateManyWithoutTenantNestedInput
+  schoolRequests?: Prisma.SchoolRequestUpdateManyWithoutTenantNestedInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUpdateManyWithoutTenantNestedInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantUncheckedUpdateWithoutPlatformOnboardingTrackInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  town?: Prisma.StringFieldUpdateOperationsInput | string
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  listedPublicly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  academicSetupReviewRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  members?: Prisma.TenantMemberUncheckedUpdateManyWithoutTenantNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedUpdateManyWithoutTenantNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutTenantNestedInput
+  academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutTenantNestedInput
+  academicSections?: Prisma.AcademicSectionUncheckedUpdateManyWithoutTenantNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedUpdateManyWithoutTenantNestedInput
+  academicComments?: Prisma.AcademicCommentUncheckedUpdateManyWithoutTenantNestedInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedUpdateManyWithoutTenantNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedUpdateManyWithoutTenantNestedInput
+  syncOperations?: Prisma.SyncOperationUncheckedUpdateManyWithoutTenantNestedInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUncheckedUpdateManyWithoutTenantNestedInput
+  sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUncheckedUpdateManyWithoutTenantNestedInput
+  classes?: Prisma.SchoolClassUncheckedUpdateManyWithoutTenantNestedInput
+  students?: Prisma.StudentUncheckedUpdateManyWithoutTenantNestedInput
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutTenantNestedInput
+  subjects?: Prisma.SubjectUncheckedUpdateManyWithoutTenantNestedInput
+  offerings?: Prisma.SubjectOfferingUncheckedUpdateManyWithoutTenantNestedInput
+  periods?: Prisma.AcademicPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  assessments?: Prisma.AssessmentUncheckedUpdateManyWithoutTenantNestedInput
+  resultRuns?: Prisma.ResultRunUncheckedUpdateManyWithoutTenantNestedInput
+  resultSnapshots?: Prisma.ResultSnapshotUncheckedUpdateManyWithoutTenantNestedInput
+  marks?: Prisma.MarkUncheckedUpdateManyWithoutTenantNestedInput
+  media?: Prisma.MediaAssetUncheckedUpdateManyWithoutTenantNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutTenantNestedInput
+  feeAccounts?: Prisma.FeeAccountUncheckedUpdateManyWithoutTenantNestedInput
+  feePayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutTenantNestedInput
+  schoolRequests?: Prisma.SchoolRequestUncheckedUpdateManyWithoutTenantNestedInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUncheckedUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantCreateWithoutPlatformCustomServicesInput = {
+  id?: string
+  code: string
+  slug: string
+  name: string
+  town: string
+  region: string
+  division: string
+  status?: $Enums.TenantStatus
+  listedPublicly?: boolean
+  verifiedAt?: Date | string | null
+  verifiedById?: string | null
+  verificationNote?: string | null
+  logoAssetId?: string | null
+  coverAssetId?: string | null
+  academicSetupReviewRequired?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  members?: Prisma.TenantMemberCreateNestedManyWithoutTenantInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpCreateNestedManyWithoutTenantInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutTenantInput
+  academicYears?: Prisma.AcademicYearCreateNestedManyWithoutTenantInput
+  academicSections?: Prisma.AcademicSectionCreateNestedManyWithoutTenantInput
+  gradingPolicies?: Prisma.GradingPolicyCreateNestedManyWithoutTenantInput
+  academicComments?: Prisma.AcademicCommentCreateNestedManyWithoutTenantInput
+  reportTemplates?: Prisma.ReportTemplateCreateNestedManyWithoutTenantInput
+  reportIssuances?: Prisma.ReportIssuanceCreateNestedManyWithoutTenantInput
+  syncOperations?: Prisma.SyncOperationCreateNestedManyWithoutTenantInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionCreateNestedManyWithoutTenantInput
+  sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewCreateNestedManyWithoutTenantInput
+  classes?: Prisma.SchoolClassCreateNestedManyWithoutTenantInput
+  students?: Prisma.StudentCreateNestedManyWithoutTenantInput
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutTenantInput
+  subjects?: Prisma.SubjectCreateNestedManyWithoutTenantInput
+  offerings?: Prisma.SubjectOfferingCreateNestedManyWithoutTenantInput
+  periods?: Prisma.AcademicPeriodCreateNestedManyWithoutTenantInput
+  assessments?: Prisma.AssessmentCreateNestedManyWithoutTenantInput
+  resultRuns?: Prisma.ResultRunCreateNestedManyWithoutTenantInput
+  resultSnapshots?: Prisma.ResultSnapshotCreateNestedManyWithoutTenantInput
+  marks?: Prisma.MarkCreateNestedManyWithoutTenantInput
+  media?: Prisma.MediaAssetCreateNestedManyWithoutTenantInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutTenantInput
+  feeAccounts?: Prisma.FeeAccountCreateNestedManyWithoutTenantInput
+  feePayments?: Prisma.FeePaymentCreateNestedManyWithoutTenantInput
+  schoolRequests?: Prisma.SchoolRequestCreateNestedManyWithoutTenantInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentCreateNestedManyWithoutTenantInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackCreateNestedOneWithoutTenantInput
+}
+
+export type TenantUncheckedCreateWithoutPlatformCustomServicesInput = {
+  id?: string
+  code: string
+  slug: string
+  name: string
+  town: string
+  region: string
+  division: string
+  status?: $Enums.TenantStatus
+  listedPublicly?: boolean
+  verifiedAt?: Date | string | null
+  verifiedById?: string | null
+  verificationNote?: string | null
+  logoAssetId?: string | null
+  coverAssetId?: string | null
+  academicSetupReviewRequired?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  members?: Prisma.TenantMemberUncheckedCreateNestedManyWithoutTenantInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedCreateNestedManyWithoutTenantInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutTenantInput
+  academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutTenantInput
+  academicSections?: Prisma.AcademicSectionUncheckedCreateNestedManyWithoutTenantInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedCreateNestedManyWithoutTenantInput
+  academicComments?: Prisma.AcademicCommentUncheckedCreateNestedManyWithoutTenantInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedCreateNestedManyWithoutTenantInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedCreateNestedManyWithoutTenantInput
+  syncOperations?: Prisma.SyncOperationUncheckedCreateNestedManyWithoutTenantInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUncheckedCreateNestedManyWithoutTenantInput
+  sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUncheckedCreateNestedManyWithoutTenantInput
+  classes?: Prisma.SchoolClassUncheckedCreateNestedManyWithoutTenantInput
+  students?: Prisma.StudentUncheckedCreateNestedManyWithoutTenantInput
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutTenantInput
+  subjects?: Prisma.SubjectUncheckedCreateNestedManyWithoutTenantInput
+  offerings?: Prisma.SubjectOfferingUncheckedCreateNestedManyWithoutTenantInput
+  periods?: Prisma.AcademicPeriodUncheckedCreateNestedManyWithoutTenantInput
+  assessments?: Prisma.AssessmentUncheckedCreateNestedManyWithoutTenantInput
+  resultRuns?: Prisma.ResultRunUncheckedCreateNestedManyWithoutTenantInput
+  resultSnapshots?: Prisma.ResultSnapshotUncheckedCreateNestedManyWithoutTenantInput
+  marks?: Prisma.MarkUncheckedCreateNestedManyWithoutTenantInput
+  media?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutTenantInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutTenantInput
+  feeAccounts?: Prisma.FeeAccountUncheckedCreateNestedManyWithoutTenantInput
+  feePayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutTenantInput
+  schoolRequests?: Prisma.SchoolRequestUncheckedCreateNestedManyWithoutTenantInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedCreateNestedManyWithoutTenantInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUncheckedCreateNestedOneWithoutTenantInput
+}
+
+export type TenantCreateOrConnectWithoutPlatformCustomServicesInput = {
+  where: Prisma.TenantWhereUniqueInput
+  create: Prisma.XOR<Prisma.TenantCreateWithoutPlatformCustomServicesInput, Prisma.TenantUncheckedCreateWithoutPlatformCustomServicesInput>
+}
+
+export type TenantUpsertWithoutPlatformCustomServicesInput = {
+  update: Prisma.XOR<Prisma.TenantUpdateWithoutPlatformCustomServicesInput, Prisma.TenantUncheckedUpdateWithoutPlatformCustomServicesInput>
+  create: Prisma.XOR<Prisma.TenantCreateWithoutPlatformCustomServicesInput, Prisma.TenantUncheckedCreateWithoutPlatformCustomServicesInput>
+  where?: Prisma.TenantWhereInput
+}
+
+export type TenantUpdateToOneWithWhereWithoutPlatformCustomServicesInput = {
+  where?: Prisma.TenantWhereInput
+  data: Prisma.XOR<Prisma.TenantUpdateWithoutPlatformCustomServicesInput, Prisma.TenantUncheckedUpdateWithoutPlatformCustomServicesInput>
+}
+
+export type TenantUpdateWithoutPlatformCustomServicesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  town?: Prisma.StringFieldUpdateOperationsInput | string
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  listedPublicly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  academicSetupReviewRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  members?: Prisma.TenantMemberUpdateManyWithoutTenantNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUpdateManyWithoutTenantNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutTenantNestedInput
+  academicYears?: Prisma.AcademicYearUpdateManyWithoutTenantNestedInput
+  academicSections?: Prisma.AcademicSectionUpdateManyWithoutTenantNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUpdateManyWithoutTenantNestedInput
+  academicComments?: Prisma.AcademicCommentUpdateManyWithoutTenantNestedInput
+  reportTemplates?: Prisma.ReportTemplateUpdateManyWithoutTenantNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUpdateManyWithoutTenantNestedInput
+  syncOperations?: Prisma.SyncOperationUpdateManyWithoutTenantNestedInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUpdateManyWithoutTenantNestedInput
+  sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUpdateManyWithoutTenantNestedInput
+  classes?: Prisma.SchoolClassUpdateManyWithoutTenantNestedInput
+  students?: Prisma.StudentUpdateManyWithoutTenantNestedInput
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutTenantNestedInput
+  subjects?: Prisma.SubjectUpdateManyWithoutTenantNestedInput
+  offerings?: Prisma.SubjectOfferingUpdateManyWithoutTenantNestedInput
+  periods?: Prisma.AcademicPeriodUpdateManyWithoutTenantNestedInput
+  assessments?: Prisma.AssessmentUpdateManyWithoutTenantNestedInput
+  resultRuns?: Prisma.ResultRunUpdateManyWithoutTenantNestedInput
+  resultSnapshots?: Prisma.ResultSnapshotUpdateManyWithoutTenantNestedInput
+  marks?: Prisma.MarkUpdateManyWithoutTenantNestedInput
+  media?: Prisma.MediaAssetUpdateManyWithoutTenantNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutTenantNestedInput
+  feeAccounts?: Prisma.FeeAccountUpdateManyWithoutTenantNestedInput
+  feePayments?: Prisma.FeePaymentUpdateManyWithoutTenantNestedInput
+  schoolRequests?: Prisma.SchoolRequestUpdateManyWithoutTenantNestedInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUpdateManyWithoutTenantNestedInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUpdateOneWithoutTenantNestedInput
+}
+
+export type TenantUncheckedUpdateWithoutPlatformCustomServicesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  town?: Prisma.StringFieldUpdateOperationsInput | string
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  listedPublicly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  academicSetupReviewRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  members?: Prisma.TenantMemberUncheckedUpdateManyWithoutTenantNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedUpdateManyWithoutTenantNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutTenantNestedInput
+  academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutTenantNestedInput
+  academicSections?: Prisma.AcademicSectionUncheckedUpdateManyWithoutTenantNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedUpdateManyWithoutTenantNestedInput
+  academicComments?: Prisma.AcademicCommentUncheckedUpdateManyWithoutTenantNestedInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedUpdateManyWithoutTenantNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedUpdateManyWithoutTenantNestedInput
+  syncOperations?: Prisma.SyncOperationUncheckedUpdateManyWithoutTenantNestedInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUncheckedUpdateManyWithoutTenantNestedInput
+  sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUncheckedUpdateManyWithoutTenantNestedInput
+  classes?: Prisma.SchoolClassUncheckedUpdateManyWithoutTenantNestedInput
+  students?: Prisma.StudentUncheckedUpdateManyWithoutTenantNestedInput
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutTenantNestedInput
+  subjects?: Prisma.SubjectUncheckedUpdateManyWithoutTenantNestedInput
+  offerings?: Prisma.SubjectOfferingUncheckedUpdateManyWithoutTenantNestedInput
+  periods?: Prisma.AcademicPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  assessments?: Prisma.AssessmentUncheckedUpdateManyWithoutTenantNestedInput
+  resultRuns?: Prisma.ResultRunUncheckedUpdateManyWithoutTenantNestedInput
+  resultSnapshots?: Prisma.ResultSnapshotUncheckedUpdateManyWithoutTenantNestedInput
+  marks?: Prisma.MarkUncheckedUpdateManyWithoutTenantNestedInput
+  media?: Prisma.MediaAssetUncheckedUpdateManyWithoutTenantNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutTenantNestedInput
+  feeAccounts?: Prisma.FeeAccountUncheckedUpdateManyWithoutTenantNestedInput
+  feePayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutTenantNestedInput
+  schoolRequests?: Prisma.SchoolRequestUncheckedUpdateManyWithoutTenantNestedInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUncheckedUpdateOneWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutSessionsInput = {
@@ -1553,8 +3791,15 @@ export type TenantCreateWithoutSessionsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.TenantMemberCreateNestedManyWithoutTenantInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpCreateNestedManyWithoutTenantInput
   academicYears?: Prisma.AcademicYearCreateNestedManyWithoutTenantInput
   academicSections?: Prisma.AcademicSectionCreateNestedManyWithoutTenantInput
+  gradingPolicies?: Prisma.GradingPolicyCreateNestedManyWithoutTenantInput
+  academicComments?: Prisma.AcademicCommentCreateNestedManyWithoutTenantInput
+  reportTemplates?: Prisma.ReportTemplateCreateNestedManyWithoutTenantInput
+  reportIssuances?: Prisma.ReportIssuanceCreateNestedManyWithoutTenantInput
+  syncOperations?: Prisma.SyncOperationCreateNestedManyWithoutTenantInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionCreateNestedManyWithoutTenantInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewCreateNestedManyWithoutTenantInput
   classes?: Prisma.SchoolClassCreateNestedManyWithoutTenantInput
   students?: Prisma.StudentCreateNestedManyWithoutTenantInput
@@ -1571,6 +3816,9 @@ export type TenantCreateWithoutSessionsInput = {
   feeAccounts?: Prisma.FeeAccountCreateNestedManyWithoutTenantInput
   feePayments?: Prisma.FeePaymentCreateNestedManyWithoutTenantInput
   schoolRequests?: Prisma.SchoolRequestCreateNestedManyWithoutTenantInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentCreateNestedManyWithoutTenantInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackCreateNestedOneWithoutTenantInput
+  platformCustomServices?: Prisma.PlatformCustomServiceCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutSessionsInput = {
@@ -1592,8 +3840,15 @@ export type TenantUncheckedCreateWithoutSessionsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.TenantMemberUncheckedCreateNestedManyWithoutTenantInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedCreateNestedManyWithoutTenantInput
   academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutTenantInput
   academicSections?: Prisma.AcademicSectionUncheckedCreateNestedManyWithoutTenantInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedCreateNestedManyWithoutTenantInput
+  academicComments?: Prisma.AcademicCommentUncheckedCreateNestedManyWithoutTenantInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedCreateNestedManyWithoutTenantInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedCreateNestedManyWithoutTenantInput
+  syncOperations?: Prisma.SyncOperationUncheckedCreateNestedManyWithoutTenantInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUncheckedCreateNestedManyWithoutTenantInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUncheckedCreateNestedManyWithoutTenantInput
   classes?: Prisma.SchoolClassUncheckedCreateNestedManyWithoutTenantInput
   students?: Prisma.StudentUncheckedCreateNestedManyWithoutTenantInput
@@ -1610,6 +3865,9 @@ export type TenantUncheckedCreateWithoutSessionsInput = {
   feeAccounts?: Prisma.FeeAccountUncheckedCreateNestedManyWithoutTenantInput
   feePayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutTenantInput
   schoolRequests?: Prisma.SchoolRequestUncheckedCreateNestedManyWithoutTenantInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedCreateNestedManyWithoutTenantInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUncheckedCreateNestedOneWithoutTenantInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutSessionsInput = {
@@ -1647,8 +3905,15 @@ export type TenantUpdateWithoutSessionsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.TenantMemberUpdateManyWithoutTenantNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUpdateManyWithoutTenantNestedInput
   academicYears?: Prisma.AcademicYearUpdateManyWithoutTenantNestedInput
   academicSections?: Prisma.AcademicSectionUpdateManyWithoutTenantNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUpdateManyWithoutTenantNestedInput
+  academicComments?: Prisma.AcademicCommentUpdateManyWithoutTenantNestedInput
+  reportTemplates?: Prisma.ReportTemplateUpdateManyWithoutTenantNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUpdateManyWithoutTenantNestedInput
+  syncOperations?: Prisma.SyncOperationUpdateManyWithoutTenantNestedInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUpdateManyWithoutTenantNestedInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUpdateManyWithoutTenantNestedInput
   classes?: Prisma.SchoolClassUpdateManyWithoutTenantNestedInput
   students?: Prisma.StudentUpdateManyWithoutTenantNestedInput
@@ -1665,6 +3930,9 @@ export type TenantUpdateWithoutSessionsInput = {
   feeAccounts?: Prisma.FeeAccountUpdateManyWithoutTenantNestedInput
   feePayments?: Prisma.FeePaymentUpdateManyWithoutTenantNestedInput
   schoolRequests?: Prisma.SchoolRequestUpdateManyWithoutTenantNestedInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUpdateManyWithoutTenantNestedInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUpdateOneWithoutTenantNestedInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutSessionsInput = {
@@ -1686,8 +3954,15 @@ export type TenantUncheckedUpdateWithoutSessionsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.TenantMemberUncheckedUpdateManyWithoutTenantNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedUpdateManyWithoutTenantNestedInput
   academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutTenantNestedInput
   academicSections?: Prisma.AcademicSectionUncheckedUpdateManyWithoutTenantNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedUpdateManyWithoutTenantNestedInput
+  academicComments?: Prisma.AcademicCommentUncheckedUpdateManyWithoutTenantNestedInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedUpdateManyWithoutTenantNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedUpdateManyWithoutTenantNestedInput
+  syncOperations?: Prisma.SyncOperationUncheckedUpdateManyWithoutTenantNestedInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUncheckedUpdateManyWithoutTenantNestedInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUncheckedUpdateManyWithoutTenantNestedInput
   classes?: Prisma.SchoolClassUncheckedUpdateManyWithoutTenantNestedInput
   students?: Prisma.StudentUncheckedUpdateManyWithoutTenantNestedInput
@@ -1704,6 +3979,9 @@ export type TenantUncheckedUpdateWithoutSessionsInput = {
   feeAccounts?: Prisma.FeeAccountUncheckedUpdateManyWithoutTenantNestedInput
   feePayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutTenantNestedInput
   schoolRequests?: Prisma.SchoolRequestUncheckedUpdateManyWithoutTenantNestedInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUncheckedUpdateOneWithoutTenantNestedInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutAcademicYearsInput = {
@@ -1725,8 +4003,15 @@ export type TenantCreateWithoutAcademicYearsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.TenantMemberCreateNestedManyWithoutTenantInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpCreateNestedManyWithoutTenantInput
   sessions?: Prisma.AuthSessionCreateNestedManyWithoutTenantInput
   academicSections?: Prisma.AcademicSectionCreateNestedManyWithoutTenantInput
+  gradingPolicies?: Prisma.GradingPolicyCreateNestedManyWithoutTenantInput
+  academicComments?: Prisma.AcademicCommentCreateNestedManyWithoutTenantInput
+  reportTemplates?: Prisma.ReportTemplateCreateNestedManyWithoutTenantInput
+  reportIssuances?: Prisma.ReportIssuanceCreateNestedManyWithoutTenantInput
+  syncOperations?: Prisma.SyncOperationCreateNestedManyWithoutTenantInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionCreateNestedManyWithoutTenantInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewCreateNestedManyWithoutTenantInput
   classes?: Prisma.SchoolClassCreateNestedManyWithoutTenantInput
   students?: Prisma.StudentCreateNestedManyWithoutTenantInput
@@ -1743,6 +4028,9 @@ export type TenantCreateWithoutAcademicYearsInput = {
   feeAccounts?: Prisma.FeeAccountCreateNestedManyWithoutTenantInput
   feePayments?: Prisma.FeePaymentCreateNestedManyWithoutTenantInput
   schoolRequests?: Prisma.SchoolRequestCreateNestedManyWithoutTenantInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentCreateNestedManyWithoutTenantInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackCreateNestedOneWithoutTenantInput
+  platformCustomServices?: Prisma.PlatformCustomServiceCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutAcademicYearsInput = {
@@ -1764,8 +4052,15 @@ export type TenantUncheckedCreateWithoutAcademicYearsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.TenantMemberUncheckedCreateNestedManyWithoutTenantInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedCreateNestedManyWithoutTenantInput
   sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutTenantInput
   academicSections?: Prisma.AcademicSectionUncheckedCreateNestedManyWithoutTenantInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedCreateNestedManyWithoutTenantInput
+  academicComments?: Prisma.AcademicCommentUncheckedCreateNestedManyWithoutTenantInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedCreateNestedManyWithoutTenantInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedCreateNestedManyWithoutTenantInput
+  syncOperations?: Prisma.SyncOperationUncheckedCreateNestedManyWithoutTenantInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUncheckedCreateNestedManyWithoutTenantInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUncheckedCreateNestedManyWithoutTenantInput
   classes?: Prisma.SchoolClassUncheckedCreateNestedManyWithoutTenantInput
   students?: Prisma.StudentUncheckedCreateNestedManyWithoutTenantInput
@@ -1782,6 +4077,9 @@ export type TenantUncheckedCreateWithoutAcademicYearsInput = {
   feeAccounts?: Prisma.FeeAccountUncheckedCreateNestedManyWithoutTenantInput
   feePayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutTenantInput
   schoolRequests?: Prisma.SchoolRequestUncheckedCreateNestedManyWithoutTenantInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedCreateNestedManyWithoutTenantInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUncheckedCreateNestedOneWithoutTenantInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutAcademicYearsInput = {
@@ -1819,8 +4117,15 @@ export type TenantUpdateWithoutAcademicYearsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.TenantMemberUpdateManyWithoutTenantNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUpdateManyWithoutTenantNestedInput
   sessions?: Prisma.AuthSessionUpdateManyWithoutTenantNestedInput
   academicSections?: Prisma.AcademicSectionUpdateManyWithoutTenantNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUpdateManyWithoutTenantNestedInput
+  academicComments?: Prisma.AcademicCommentUpdateManyWithoutTenantNestedInput
+  reportTemplates?: Prisma.ReportTemplateUpdateManyWithoutTenantNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUpdateManyWithoutTenantNestedInput
+  syncOperations?: Prisma.SyncOperationUpdateManyWithoutTenantNestedInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUpdateManyWithoutTenantNestedInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUpdateManyWithoutTenantNestedInput
   classes?: Prisma.SchoolClassUpdateManyWithoutTenantNestedInput
   students?: Prisma.StudentUpdateManyWithoutTenantNestedInput
@@ -1837,6 +4142,9 @@ export type TenantUpdateWithoutAcademicYearsInput = {
   feeAccounts?: Prisma.FeeAccountUpdateManyWithoutTenantNestedInput
   feePayments?: Prisma.FeePaymentUpdateManyWithoutTenantNestedInput
   schoolRequests?: Prisma.SchoolRequestUpdateManyWithoutTenantNestedInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUpdateManyWithoutTenantNestedInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUpdateOneWithoutTenantNestedInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutAcademicYearsInput = {
@@ -1858,8 +4166,15 @@ export type TenantUncheckedUpdateWithoutAcademicYearsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.TenantMemberUncheckedUpdateManyWithoutTenantNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedUpdateManyWithoutTenantNestedInput
   sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutTenantNestedInput
   academicSections?: Prisma.AcademicSectionUncheckedUpdateManyWithoutTenantNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedUpdateManyWithoutTenantNestedInput
+  academicComments?: Prisma.AcademicCommentUncheckedUpdateManyWithoutTenantNestedInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedUpdateManyWithoutTenantNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedUpdateManyWithoutTenantNestedInput
+  syncOperations?: Prisma.SyncOperationUncheckedUpdateManyWithoutTenantNestedInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUncheckedUpdateManyWithoutTenantNestedInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUncheckedUpdateManyWithoutTenantNestedInput
   classes?: Prisma.SchoolClassUncheckedUpdateManyWithoutTenantNestedInput
   students?: Prisma.StudentUncheckedUpdateManyWithoutTenantNestedInput
@@ -1876,6 +4191,9 @@ export type TenantUncheckedUpdateWithoutAcademicYearsInput = {
   feeAccounts?: Prisma.FeeAccountUncheckedUpdateManyWithoutTenantNestedInput
   feePayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutTenantNestedInput
   schoolRequests?: Prisma.SchoolRequestUncheckedUpdateManyWithoutTenantNestedInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUncheckedUpdateOneWithoutTenantNestedInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutClassesInput = {
@@ -1897,9 +4215,16 @@ export type TenantCreateWithoutClassesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.TenantMemberCreateNestedManyWithoutTenantInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpCreateNestedManyWithoutTenantInput
   sessions?: Prisma.AuthSessionCreateNestedManyWithoutTenantInput
   academicYears?: Prisma.AcademicYearCreateNestedManyWithoutTenantInput
   academicSections?: Prisma.AcademicSectionCreateNestedManyWithoutTenantInput
+  gradingPolicies?: Prisma.GradingPolicyCreateNestedManyWithoutTenantInput
+  academicComments?: Prisma.AcademicCommentCreateNestedManyWithoutTenantInput
+  reportTemplates?: Prisma.ReportTemplateCreateNestedManyWithoutTenantInput
+  reportIssuances?: Prisma.ReportIssuanceCreateNestedManyWithoutTenantInput
+  syncOperations?: Prisma.SyncOperationCreateNestedManyWithoutTenantInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionCreateNestedManyWithoutTenantInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewCreateNestedManyWithoutTenantInput
   students?: Prisma.StudentCreateNestedManyWithoutTenantInput
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutTenantInput
@@ -1915,6 +4240,9 @@ export type TenantCreateWithoutClassesInput = {
   feeAccounts?: Prisma.FeeAccountCreateNestedManyWithoutTenantInput
   feePayments?: Prisma.FeePaymentCreateNestedManyWithoutTenantInput
   schoolRequests?: Prisma.SchoolRequestCreateNestedManyWithoutTenantInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentCreateNestedManyWithoutTenantInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackCreateNestedOneWithoutTenantInput
+  platformCustomServices?: Prisma.PlatformCustomServiceCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutClassesInput = {
@@ -1936,9 +4264,16 @@ export type TenantUncheckedCreateWithoutClassesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.TenantMemberUncheckedCreateNestedManyWithoutTenantInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedCreateNestedManyWithoutTenantInput
   sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutTenantInput
   academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutTenantInput
   academicSections?: Prisma.AcademicSectionUncheckedCreateNestedManyWithoutTenantInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedCreateNestedManyWithoutTenantInput
+  academicComments?: Prisma.AcademicCommentUncheckedCreateNestedManyWithoutTenantInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedCreateNestedManyWithoutTenantInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedCreateNestedManyWithoutTenantInput
+  syncOperations?: Prisma.SyncOperationUncheckedCreateNestedManyWithoutTenantInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUncheckedCreateNestedManyWithoutTenantInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUncheckedCreateNestedManyWithoutTenantInput
   students?: Prisma.StudentUncheckedCreateNestedManyWithoutTenantInput
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutTenantInput
@@ -1954,6 +4289,9 @@ export type TenantUncheckedCreateWithoutClassesInput = {
   feeAccounts?: Prisma.FeeAccountUncheckedCreateNestedManyWithoutTenantInput
   feePayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutTenantInput
   schoolRequests?: Prisma.SchoolRequestUncheckedCreateNestedManyWithoutTenantInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedCreateNestedManyWithoutTenantInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUncheckedCreateNestedOneWithoutTenantInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutClassesInput = {
@@ -1991,9 +4329,16 @@ export type TenantUpdateWithoutClassesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.TenantMemberUpdateManyWithoutTenantNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUpdateManyWithoutTenantNestedInput
   sessions?: Prisma.AuthSessionUpdateManyWithoutTenantNestedInput
   academicYears?: Prisma.AcademicYearUpdateManyWithoutTenantNestedInput
   academicSections?: Prisma.AcademicSectionUpdateManyWithoutTenantNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUpdateManyWithoutTenantNestedInput
+  academicComments?: Prisma.AcademicCommentUpdateManyWithoutTenantNestedInput
+  reportTemplates?: Prisma.ReportTemplateUpdateManyWithoutTenantNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUpdateManyWithoutTenantNestedInput
+  syncOperations?: Prisma.SyncOperationUpdateManyWithoutTenantNestedInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUpdateManyWithoutTenantNestedInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUpdateManyWithoutTenantNestedInput
   students?: Prisma.StudentUpdateManyWithoutTenantNestedInput
   enrollments?: Prisma.EnrollmentUpdateManyWithoutTenantNestedInput
@@ -2009,6 +4354,9 @@ export type TenantUpdateWithoutClassesInput = {
   feeAccounts?: Prisma.FeeAccountUpdateManyWithoutTenantNestedInput
   feePayments?: Prisma.FeePaymentUpdateManyWithoutTenantNestedInput
   schoolRequests?: Prisma.SchoolRequestUpdateManyWithoutTenantNestedInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUpdateManyWithoutTenantNestedInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUpdateOneWithoutTenantNestedInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutClassesInput = {
@@ -2030,9 +4378,16 @@ export type TenantUncheckedUpdateWithoutClassesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.TenantMemberUncheckedUpdateManyWithoutTenantNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedUpdateManyWithoutTenantNestedInput
   sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutTenantNestedInput
   academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutTenantNestedInput
   academicSections?: Prisma.AcademicSectionUncheckedUpdateManyWithoutTenantNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedUpdateManyWithoutTenantNestedInput
+  academicComments?: Prisma.AcademicCommentUncheckedUpdateManyWithoutTenantNestedInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedUpdateManyWithoutTenantNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedUpdateManyWithoutTenantNestedInput
+  syncOperations?: Prisma.SyncOperationUncheckedUpdateManyWithoutTenantNestedInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUncheckedUpdateManyWithoutTenantNestedInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUncheckedUpdateManyWithoutTenantNestedInput
   students?: Prisma.StudentUncheckedUpdateManyWithoutTenantNestedInput
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutTenantNestedInput
@@ -2048,6 +4403,9 @@ export type TenantUncheckedUpdateWithoutClassesInput = {
   feeAccounts?: Prisma.FeeAccountUncheckedUpdateManyWithoutTenantNestedInput
   feePayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutTenantNestedInput
   schoolRequests?: Prisma.SchoolRequestUncheckedUpdateManyWithoutTenantNestedInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUncheckedUpdateOneWithoutTenantNestedInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutStudentsInput = {
@@ -2069,9 +4427,16 @@ export type TenantCreateWithoutStudentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.TenantMemberCreateNestedManyWithoutTenantInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpCreateNestedManyWithoutTenantInput
   sessions?: Prisma.AuthSessionCreateNestedManyWithoutTenantInput
   academicYears?: Prisma.AcademicYearCreateNestedManyWithoutTenantInput
   academicSections?: Prisma.AcademicSectionCreateNestedManyWithoutTenantInput
+  gradingPolicies?: Prisma.GradingPolicyCreateNestedManyWithoutTenantInput
+  academicComments?: Prisma.AcademicCommentCreateNestedManyWithoutTenantInput
+  reportTemplates?: Prisma.ReportTemplateCreateNestedManyWithoutTenantInput
+  reportIssuances?: Prisma.ReportIssuanceCreateNestedManyWithoutTenantInput
+  syncOperations?: Prisma.SyncOperationCreateNestedManyWithoutTenantInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionCreateNestedManyWithoutTenantInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewCreateNestedManyWithoutTenantInput
   classes?: Prisma.SchoolClassCreateNestedManyWithoutTenantInput
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutTenantInput
@@ -2087,6 +4452,9 @@ export type TenantCreateWithoutStudentsInput = {
   feeAccounts?: Prisma.FeeAccountCreateNestedManyWithoutTenantInput
   feePayments?: Prisma.FeePaymentCreateNestedManyWithoutTenantInput
   schoolRequests?: Prisma.SchoolRequestCreateNestedManyWithoutTenantInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentCreateNestedManyWithoutTenantInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackCreateNestedOneWithoutTenantInput
+  platformCustomServices?: Prisma.PlatformCustomServiceCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutStudentsInput = {
@@ -2108,9 +4476,16 @@ export type TenantUncheckedCreateWithoutStudentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.TenantMemberUncheckedCreateNestedManyWithoutTenantInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedCreateNestedManyWithoutTenantInput
   sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutTenantInput
   academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutTenantInput
   academicSections?: Prisma.AcademicSectionUncheckedCreateNestedManyWithoutTenantInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedCreateNestedManyWithoutTenantInput
+  academicComments?: Prisma.AcademicCommentUncheckedCreateNestedManyWithoutTenantInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedCreateNestedManyWithoutTenantInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedCreateNestedManyWithoutTenantInput
+  syncOperations?: Prisma.SyncOperationUncheckedCreateNestedManyWithoutTenantInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUncheckedCreateNestedManyWithoutTenantInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUncheckedCreateNestedManyWithoutTenantInput
   classes?: Prisma.SchoolClassUncheckedCreateNestedManyWithoutTenantInput
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutTenantInput
@@ -2126,6 +4501,9 @@ export type TenantUncheckedCreateWithoutStudentsInput = {
   feeAccounts?: Prisma.FeeAccountUncheckedCreateNestedManyWithoutTenantInput
   feePayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutTenantInput
   schoolRequests?: Prisma.SchoolRequestUncheckedCreateNestedManyWithoutTenantInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedCreateNestedManyWithoutTenantInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUncheckedCreateNestedOneWithoutTenantInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutStudentsInput = {
@@ -2163,9 +4541,16 @@ export type TenantUpdateWithoutStudentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.TenantMemberUpdateManyWithoutTenantNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUpdateManyWithoutTenantNestedInput
   sessions?: Prisma.AuthSessionUpdateManyWithoutTenantNestedInput
   academicYears?: Prisma.AcademicYearUpdateManyWithoutTenantNestedInput
   academicSections?: Prisma.AcademicSectionUpdateManyWithoutTenantNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUpdateManyWithoutTenantNestedInput
+  academicComments?: Prisma.AcademicCommentUpdateManyWithoutTenantNestedInput
+  reportTemplates?: Prisma.ReportTemplateUpdateManyWithoutTenantNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUpdateManyWithoutTenantNestedInput
+  syncOperations?: Prisma.SyncOperationUpdateManyWithoutTenantNestedInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUpdateManyWithoutTenantNestedInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUpdateManyWithoutTenantNestedInput
   classes?: Prisma.SchoolClassUpdateManyWithoutTenantNestedInput
   enrollments?: Prisma.EnrollmentUpdateManyWithoutTenantNestedInput
@@ -2181,6 +4566,9 @@ export type TenantUpdateWithoutStudentsInput = {
   feeAccounts?: Prisma.FeeAccountUpdateManyWithoutTenantNestedInput
   feePayments?: Prisma.FeePaymentUpdateManyWithoutTenantNestedInput
   schoolRequests?: Prisma.SchoolRequestUpdateManyWithoutTenantNestedInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUpdateManyWithoutTenantNestedInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUpdateOneWithoutTenantNestedInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutStudentsInput = {
@@ -2202,9 +4590,16 @@ export type TenantUncheckedUpdateWithoutStudentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.TenantMemberUncheckedUpdateManyWithoutTenantNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedUpdateManyWithoutTenantNestedInput
   sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutTenantNestedInput
   academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutTenantNestedInput
   academicSections?: Prisma.AcademicSectionUncheckedUpdateManyWithoutTenantNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedUpdateManyWithoutTenantNestedInput
+  academicComments?: Prisma.AcademicCommentUncheckedUpdateManyWithoutTenantNestedInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedUpdateManyWithoutTenantNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedUpdateManyWithoutTenantNestedInput
+  syncOperations?: Prisma.SyncOperationUncheckedUpdateManyWithoutTenantNestedInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUncheckedUpdateManyWithoutTenantNestedInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUncheckedUpdateManyWithoutTenantNestedInput
   classes?: Prisma.SchoolClassUncheckedUpdateManyWithoutTenantNestedInput
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutTenantNestedInput
@@ -2220,6 +4615,9 @@ export type TenantUncheckedUpdateWithoutStudentsInput = {
   feeAccounts?: Prisma.FeeAccountUncheckedUpdateManyWithoutTenantNestedInput
   feePayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutTenantNestedInput
   schoolRequests?: Prisma.SchoolRequestUncheckedUpdateManyWithoutTenantNestedInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUncheckedUpdateOneWithoutTenantNestedInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutEnrollmentsInput = {
@@ -2241,9 +4639,16 @@ export type TenantCreateWithoutEnrollmentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.TenantMemberCreateNestedManyWithoutTenantInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpCreateNestedManyWithoutTenantInput
   sessions?: Prisma.AuthSessionCreateNestedManyWithoutTenantInput
   academicYears?: Prisma.AcademicYearCreateNestedManyWithoutTenantInput
   academicSections?: Prisma.AcademicSectionCreateNestedManyWithoutTenantInput
+  gradingPolicies?: Prisma.GradingPolicyCreateNestedManyWithoutTenantInput
+  academicComments?: Prisma.AcademicCommentCreateNestedManyWithoutTenantInput
+  reportTemplates?: Prisma.ReportTemplateCreateNestedManyWithoutTenantInput
+  reportIssuances?: Prisma.ReportIssuanceCreateNestedManyWithoutTenantInput
+  syncOperations?: Prisma.SyncOperationCreateNestedManyWithoutTenantInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionCreateNestedManyWithoutTenantInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewCreateNestedManyWithoutTenantInput
   classes?: Prisma.SchoolClassCreateNestedManyWithoutTenantInput
   students?: Prisma.StudentCreateNestedManyWithoutTenantInput
@@ -2259,6 +4664,9 @@ export type TenantCreateWithoutEnrollmentsInput = {
   feeAccounts?: Prisma.FeeAccountCreateNestedManyWithoutTenantInput
   feePayments?: Prisma.FeePaymentCreateNestedManyWithoutTenantInput
   schoolRequests?: Prisma.SchoolRequestCreateNestedManyWithoutTenantInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentCreateNestedManyWithoutTenantInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackCreateNestedOneWithoutTenantInput
+  platformCustomServices?: Prisma.PlatformCustomServiceCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutEnrollmentsInput = {
@@ -2280,9 +4688,16 @@ export type TenantUncheckedCreateWithoutEnrollmentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.TenantMemberUncheckedCreateNestedManyWithoutTenantInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedCreateNestedManyWithoutTenantInput
   sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutTenantInput
   academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutTenantInput
   academicSections?: Prisma.AcademicSectionUncheckedCreateNestedManyWithoutTenantInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedCreateNestedManyWithoutTenantInput
+  academicComments?: Prisma.AcademicCommentUncheckedCreateNestedManyWithoutTenantInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedCreateNestedManyWithoutTenantInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedCreateNestedManyWithoutTenantInput
+  syncOperations?: Prisma.SyncOperationUncheckedCreateNestedManyWithoutTenantInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUncheckedCreateNestedManyWithoutTenantInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUncheckedCreateNestedManyWithoutTenantInput
   classes?: Prisma.SchoolClassUncheckedCreateNestedManyWithoutTenantInput
   students?: Prisma.StudentUncheckedCreateNestedManyWithoutTenantInput
@@ -2298,6 +4713,9 @@ export type TenantUncheckedCreateWithoutEnrollmentsInput = {
   feeAccounts?: Prisma.FeeAccountUncheckedCreateNestedManyWithoutTenantInput
   feePayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutTenantInput
   schoolRequests?: Prisma.SchoolRequestUncheckedCreateNestedManyWithoutTenantInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedCreateNestedManyWithoutTenantInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUncheckedCreateNestedOneWithoutTenantInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutEnrollmentsInput = {
@@ -2335,9 +4753,16 @@ export type TenantUpdateWithoutEnrollmentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.TenantMemberUpdateManyWithoutTenantNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUpdateManyWithoutTenantNestedInput
   sessions?: Prisma.AuthSessionUpdateManyWithoutTenantNestedInput
   academicYears?: Prisma.AcademicYearUpdateManyWithoutTenantNestedInput
   academicSections?: Prisma.AcademicSectionUpdateManyWithoutTenantNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUpdateManyWithoutTenantNestedInput
+  academicComments?: Prisma.AcademicCommentUpdateManyWithoutTenantNestedInput
+  reportTemplates?: Prisma.ReportTemplateUpdateManyWithoutTenantNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUpdateManyWithoutTenantNestedInput
+  syncOperations?: Prisma.SyncOperationUpdateManyWithoutTenantNestedInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUpdateManyWithoutTenantNestedInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUpdateManyWithoutTenantNestedInput
   classes?: Prisma.SchoolClassUpdateManyWithoutTenantNestedInput
   students?: Prisma.StudentUpdateManyWithoutTenantNestedInput
@@ -2353,6 +4778,9 @@ export type TenantUpdateWithoutEnrollmentsInput = {
   feeAccounts?: Prisma.FeeAccountUpdateManyWithoutTenantNestedInput
   feePayments?: Prisma.FeePaymentUpdateManyWithoutTenantNestedInput
   schoolRequests?: Prisma.SchoolRequestUpdateManyWithoutTenantNestedInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUpdateManyWithoutTenantNestedInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUpdateOneWithoutTenantNestedInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutEnrollmentsInput = {
@@ -2374,9 +4802,16 @@ export type TenantUncheckedUpdateWithoutEnrollmentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.TenantMemberUncheckedUpdateManyWithoutTenantNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedUpdateManyWithoutTenantNestedInput
   sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutTenantNestedInput
   academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutTenantNestedInput
   academicSections?: Prisma.AcademicSectionUncheckedUpdateManyWithoutTenantNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedUpdateManyWithoutTenantNestedInput
+  academicComments?: Prisma.AcademicCommentUncheckedUpdateManyWithoutTenantNestedInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedUpdateManyWithoutTenantNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedUpdateManyWithoutTenantNestedInput
+  syncOperations?: Prisma.SyncOperationUncheckedUpdateManyWithoutTenantNestedInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUncheckedUpdateManyWithoutTenantNestedInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUncheckedUpdateManyWithoutTenantNestedInput
   classes?: Prisma.SchoolClassUncheckedUpdateManyWithoutTenantNestedInput
   students?: Prisma.StudentUncheckedUpdateManyWithoutTenantNestedInput
@@ -2392,6 +4827,9 @@ export type TenantUncheckedUpdateWithoutEnrollmentsInput = {
   feeAccounts?: Prisma.FeeAccountUncheckedUpdateManyWithoutTenantNestedInput
   feePayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutTenantNestedInput
   schoolRequests?: Prisma.SchoolRequestUncheckedUpdateManyWithoutTenantNestedInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUncheckedUpdateOneWithoutTenantNestedInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutSubjectsInput = {
@@ -2413,9 +4851,16 @@ export type TenantCreateWithoutSubjectsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.TenantMemberCreateNestedManyWithoutTenantInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpCreateNestedManyWithoutTenantInput
   sessions?: Prisma.AuthSessionCreateNestedManyWithoutTenantInput
   academicYears?: Prisma.AcademicYearCreateNestedManyWithoutTenantInput
   academicSections?: Prisma.AcademicSectionCreateNestedManyWithoutTenantInput
+  gradingPolicies?: Prisma.GradingPolicyCreateNestedManyWithoutTenantInput
+  academicComments?: Prisma.AcademicCommentCreateNestedManyWithoutTenantInput
+  reportTemplates?: Prisma.ReportTemplateCreateNestedManyWithoutTenantInput
+  reportIssuances?: Prisma.ReportIssuanceCreateNestedManyWithoutTenantInput
+  syncOperations?: Prisma.SyncOperationCreateNestedManyWithoutTenantInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionCreateNestedManyWithoutTenantInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewCreateNestedManyWithoutTenantInput
   classes?: Prisma.SchoolClassCreateNestedManyWithoutTenantInput
   students?: Prisma.StudentCreateNestedManyWithoutTenantInput
@@ -2431,6 +4876,9 @@ export type TenantCreateWithoutSubjectsInput = {
   feeAccounts?: Prisma.FeeAccountCreateNestedManyWithoutTenantInput
   feePayments?: Prisma.FeePaymentCreateNestedManyWithoutTenantInput
   schoolRequests?: Prisma.SchoolRequestCreateNestedManyWithoutTenantInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentCreateNestedManyWithoutTenantInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackCreateNestedOneWithoutTenantInput
+  platformCustomServices?: Prisma.PlatformCustomServiceCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutSubjectsInput = {
@@ -2452,9 +4900,16 @@ export type TenantUncheckedCreateWithoutSubjectsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.TenantMemberUncheckedCreateNestedManyWithoutTenantInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedCreateNestedManyWithoutTenantInput
   sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutTenantInput
   academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutTenantInput
   academicSections?: Prisma.AcademicSectionUncheckedCreateNestedManyWithoutTenantInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedCreateNestedManyWithoutTenantInput
+  academicComments?: Prisma.AcademicCommentUncheckedCreateNestedManyWithoutTenantInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedCreateNestedManyWithoutTenantInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedCreateNestedManyWithoutTenantInput
+  syncOperations?: Prisma.SyncOperationUncheckedCreateNestedManyWithoutTenantInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUncheckedCreateNestedManyWithoutTenantInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUncheckedCreateNestedManyWithoutTenantInput
   classes?: Prisma.SchoolClassUncheckedCreateNestedManyWithoutTenantInput
   students?: Prisma.StudentUncheckedCreateNestedManyWithoutTenantInput
@@ -2470,6 +4925,9 @@ export type TenantUncheckedCreateWithoutSubjectsInput = {
   feeAccounts?: Prisma.FeeAccountUncheckedCreateNestedManyWithoutTenantInput
   feePayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutTenantInput
   schoolRequests?: Prisma.SchoolRequestUncheckedCreateNestedManyWithoutTenantInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedCreateNestedManyWithoutTenantInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUncheckedCreateNestedOneWithoutTenantInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutSubjectsInput = {
@@ -2507,9 +4965,16 @@ export type TenantUpdateWithoutSubjectsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.TenantMemberUpdateManyWithoutTenantNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUpdateManyWithoutTenantNestedInput
   sessions?: Prisma.AuthSessionUpdateManyWithoutTenantNestedInput
   academicYears?: Prisma.AcademicYearUpdateManyWithoutTenantNestedInput
   academicSections?: Prisma.AcademicSectionUpdateManyWithoutTenantNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUpdateManyWithoutTenantNestedInput
+  academicComments?: Prisma.AcademicCommentUpdateManyWithoutTenantNestedInput
+  reportTemplates?: Prisma.ReportTemplateUpdateManyWithoutTenantNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUpdateManyWithoutTenantNestedInput
+  syncOperations?: Prisma.SyncOperationUpdateManyWithoutTenantNestedInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUpdateManyWithoutTenantNestedInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUpdateManyWithoutTenantNestedInput
   classes?: Prisma.SchoolClassUpdateManyWithoutTenantNestedInput
   students?: Prisma.StudentUpdateManyWithoutTenantNestedInput
@@ -2525,6 +4990,9 @@ export type TenantUpdateWithoutSubjectsInput = {
   feeAccounts?: Prisma.FeeAccountUpdateManyWithoutTenantNestedInput
   feePayments?: Prisma.FeePaymentUpdateManyWithoutTenantNestedInput
   schoolRequests?: Prisma.SchoolRequestUpdateManyWithoutTenantNestedInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUpdateManyWithoutTenantNestedInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUpdateOneWithoutTenantNestedInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutSubjectsInput = {
@@ -2546,9 +5014,16 @@ export type TenantUncheckedUpdateWithoutSubjectsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.TenantMemberUncheckedUpdateManyWithoutTenantNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedUpdateManyWithoutTenantNestedInput
   sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutTenantNestedInput
   academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutTenantNestedInput
   academicSections?: Prisma.AcademicSectionUncheckedUpdateManyWithoutTenantNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedUpdateManyWithoutTenantNestedInput
+  academicComments?: Prisma.AcademicCommentUncheckedUpdateManyWithoutTenantNestedInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedUpdateManyWithoutTenantNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedUpdateManyWithoutTenantNestedInput
+  syncOperations?: Prisma.SyncOperationUncheckedUpdateManyWithoutTenantNestedInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUncheckedUpdateManyWithoutTenantNestedInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUncheckedUpdateManyWithoutTenantNestedInput
   classes?: Prisma.SchoolClassUncheckedUpdateManyWithoutTenantNestedInput
   students?: Prisma.StudentUncheckedUpdateManyWithoutTenantNestedInput
@@ -2564,6 +5039,9 @@ export type TenantUncheckedUpdateWithoutSubjectsInput = {
   feeAccounts?: Prisma.FeeAccountUncheckedUpdateManyWithoutTenantNestedInput
   feePayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutTenantNestedInput
   schoolRequests?: Prisma.SchoolRequestUncheckedUpdateManyWithoutTenantNestedInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUncheckedUpdateOneWithoutTenantNestedInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutOfferingsInput = {
@@ -2585,9 +5063,16 @@ export type TenantCreateWithoutOfferingsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.TenantMemberCreateNestedManyWithoutTenantInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpCreateNestedManyWithoutTenantInput
   sessions?: Prisma.AuthSessionCreateNestedManyWithoutTenantInput
   academicYears?: Prisma.AcademicYearCreateNestedManyWithoutTenantInput
   academicSections?: Prisma.AcademicSectionCreateNestedManyWithoutTenantInput
+  gradingPolicies?: Prisma.GradingPolicyCreateNestedManyWithoutTenantInput
+  academicComments?: Prisma.AcademicCommentCreateNestedManyWithoutTenantInput
+  reportTemplates?: Prisma.ReportTemplateCreateNestedManyWithoutTenantInput
+  reportIssuances?: Prisma.ReportIssuanceCreateNestedManyWithoutTenantInput
+  syncOperations?: Prisma.SyncOperationCreateNestedManyWithoutTenantInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionCreateNestedManyWithoutTenantInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewCreateNestedManyWithoutTenantInput
   classes?: Prisma.SchoolClassCreateNestedManyWithoutTenantInput
   students?: Prisma.StudentCreateNestedManyWithoutTenantInput
@@ -2603,6 +5088,9 @@ export type TenantCreateWithoutOfferingsInput = {
   feeAccounts?: Prisma.FeeAccountCreateNestedManyWithoutTenantInput
   feePayments?: Prisma.FeePaymentCreateNestedManyWithoutTenantInput
   schoolRequests?: Prisma.SchoolRequestCreateNestedManyWithoutTenantInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentCreateNestedManyWithoutTenantInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackCreateNestedOneWithoutTenantInput
+  platformCustomServices?: Prisma.PlatformCustomServiceCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutOfferingsInput = {
@@ -2624,9 +5112,16 @@ export type TenantUncheckedCreateWithoutOfferingsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.TenantMemberUncheckedCreateNestedManyWithoutTenantInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedCreateNestedManyWithoutTenantInput
   sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutTenantInput
   academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutTenantInput
   academicSections?: Prisma.AcademicSectionUncheckedCreateNestedManyWithoutTenantInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedCreateNestedManyWithoutTenantInput
+  academicComments?: Prisma.AcademicCommentUncheckedCreateNestedManyWithoutTenantInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedCreateNestedManyWithoutTenantInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedCreateNestedManyWithoutTenantInput
+  syncOperations?: Prisma.SyncOperationUncheckedCreateNestedManyWithoutTenantInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUncheckedCreateNestedManyWithoutTenantInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUncheckedCreateNestedManyWithoutTenantInput
   classes?: Prisma.SchoolClassUncheckedCreateNestedManyWithoutTenantInput
   students?: Prisma.StudentUncheckedCreateNestedManyWithoutTenantInput
@@ -2642,6 +5137,9 @@ export type TenantUncheckedCreateWithoutOfferingsInput = {
   feeAccounts?: Prisma.FeeAccountUncheckedCreateNestedManyWithoutTenantInput
   feePayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutTenantInput
   schoolRequests?: Prisma.SchoolRequestUncheckedCreateNestedManyWithoutTenantInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedCreateNestedManyWithoutTenantInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUncheckedCreateNestedOneWithoutTenantInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutOfferingsInput = {
@@ -2679,9 +5177,16 @@ export type TenantUpdateWithoutOfferingsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.TenantMemberUpdateManyWithoutTenantNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUpdateManyWithoutTenantNestedInput
   sessions?: Prisma.AuthSessionUpdateManyWithoutTenantNestedInput
   academicYears?: Prisma.AcademicYearUpdateManyWithoutTenantNestedInput
   academicSections?: Prisma.AcademicSectionUpdateManyWithoutTenantNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUpdateManyWithoutTenantNestedInput
+  academicComments?: Prisma.AcademicCommentUpdateManyWithoutTenantNestedInput
+  reportTemplates?: Prisma.ReportTemplateUpdateManyWithoutTenantNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUpdateManyWithoutTenantNestedInput
+  syncOperations?: Prisma.SyncOperationUpdateManyWithoutTenantNestedInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUpdateManyWithoutTenantNestedInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUpdateManyWithoutTenantNestedInput
   classes?: Prisma.SchoolClassUpdateManyWithoutTenantNestedInput
   students?: Prisma.StudentUpdateManyWithoutTenantNestedInput
@@ -2697,6 +5202,9 @@ export type TenantUpdateWithoutOfferingsInput = {
   feeAccounts?: Prisma.FeeAccountUpdateManyWithoutTenantNestedInput
   feePayments?: Prisma.FeePaymentUpdateManyWithoutTenantNestedInput
   schoolRequests?: Prisma.SchoolRequestUpdateManyWithoutTenantNestedInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUpdateManyWithoutTenantNestedInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUpdateOneWithoutTenantNestedInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutOfferingsInput = {
@@ -2718,9 +5226,16 @@ export type TenantUncheckedUpdateWithoutOfferingsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.TenantMemberUncheckedUpdateManyWithoutTenantNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedUpdateManyWithoutTenantNestedInput
   sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutTenantNestedInput
   academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutTenantNestedInput
   academicSections?: Prisma.AcademicSectionUncheckedUpdateManyWithoutTenantNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedUpdateManyWithoutTenantNestedInput
+  academicComments?: Prisma.AcademicCommentUncheckedUpdateManyWithoutTenantNestedInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedUpdateManyWithoutTenantNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedUpdateManyWithoutTenantNestedInput
+  syncOperations?: Prisma.SyncOperationUncheckedUpdateManyWithoutTenantNestedInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUncheckedUpdateManyWithoutTenantNestedInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUncheckedUpdateManyWithoutTenantNestedInput
   classes?: Prisma.SchoolClassUncheckedUpdateManyWithoutTenantNestedInput
   students?: Prisma.StudentUncheckedUpdateManyWithoutTenantNestedInput
@@ -2736,6 +5251,9 @@ export type TenantUncheckedUpdateWithoutOfferingsInput = {
   feeAccounts?: Prisma.FeeAccountUncheckedUpdateManyWithoutTenantNestedInput
   feePayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutTenantNestedInput
   schoolRequests?: Prisma.SchoolRequestUncheckedUpdateManyWithoutTenantNestedInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUncheckedUpdateOneWithoutTenantNestedInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutPeriodsInput = {
@@ -2757,9 +5275,16 @@ export type TenantCreateWithoutPeriodsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.TenantMemberCreateNestedManyWithoutTenantInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpCreateNestedManyWithoutTenantInput
   sessions?: Prisma.AuthSessionCreateNestedManyWithoutTenantInput
   academicYears?: Prisma.AcademicYearCreateNestedManyWithoutTenantInput
   academicSections?: Prisma.AcademicSectionCreateNestedManyWithoutTenantInput
+  gradingPolicies?: Prisma.GradingPolicyCreateNestedManyWithoutTenantInput
+  academicComments?: Prisma.AcademicCommentCreateNestedManyWithoutTenantInput
+  reportTemplates?: Prisma.ReportTemplateCreateNestedManyWithoutTenantInput
+  reportIssuances?: Prisma.ReportIssuanceCreateNestedManyWithoutTenantInput
+  syncOperations?: Prisma.SyncOperationCreateNestedManyWithoutTenantInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionCreateNestedManyWithoutTenantInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewCreateNestedManyWithoutTenantInput
   classes?: Prisma.SchoolClassCreateNestedManyWithoutTenantInput
   students?: Prisma.StudentCreateNestedManyWithoutTenantInput
@@ -2775,6 +5300,9 @@ export type TenantCreateWithoutPeriodsInput = {
   feeAccounts?: Prisma.FeeAccountCreateNestedManyWithoutTenantInput
   feePayments?: Prisma.FeePaymentCreateNestedManyWithoutTenantInput
   schoolRequests?: Prisma.SchoolRequestCreateNestedManyWithoutTenantInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentCreateNestedManyWithoutTenantInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackCreateNestedOneWithoutTenantInput
+  platformCustomServices?: Prisma.PlatformCustomServiceCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutPeriodsInput = {
@@ -2796,9 +5324,16 @@ export type TenantUncheckedCreateWithoutPeriodsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.TenantMemberUncheckedCreateNestedManyWithoutTenantInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedCreateNestedManyWithoutTenantInput
   sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutTenantInput
   academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutTenantInput
   academicSections?: Prisma.AcademicSectionUncheckedCreateNestedManyWithoutTenantInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedCreateNestedManyWithoutTenantInput
+  academicComments?: Prisma.AcademicCommentUncheckedCreateNestedManyWithoutTenantInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedCreateNestedManyWithoutTenantInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedCreateNestedManyWithoutTenantInput
+  syncOperations?: Prisma.SyncOperationUncheckedCreateNestedManyWithoutTenantInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUncheckedCreateNestedManyWithoutTenantInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUncheckedCreateNestedManyWithoutTenantInput
   classes?: Prisma.SchoolClassUncheckedCreateNestedManyWithoutTenantInput
   students?: Prisma.StudentUncheckedCreateNestedManyWithoutTenantInput
@@ -2814,6 +5349,9 @@ export type TenantUncheckedCreateWithoutPeriodsInput = {
   feeAccounts?: Prisma.FeeAccountUncheckedCreateNestedManyWithoutTenantInput
   feePayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutTenantInput
   schoolRequests?: Prisma.SchoolRequestUncheckedCreateNestedManyWithoutTenantInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedCreateNestedManyWithoutTenantInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUncheckedCreateNestedOneWithoutTenantInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutPeriodsInput = {
@@ -2851,9 +5389,16 @@ export type TenantUpdateWithoutPeriodsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.TenantMemberUpdateManyWithoutTenantNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUpdateManyWithoutTenantNestedInput
   sessions?: Prisma.AuthSessionUpdateManyWithoutTenantNestedInput
   academicYears?: Prisma.AcademicYearUpdateManyWithoutTenantNestedInput
   academicSections?: Prisma.AcademicSectionUpdateManyWithoutTenantNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUpdateManyWithoutTenantNestedInput
+  academicComments?: Prisma.AcademicCommentUpdateManyWithoutTenantNestedInput
+  reportTemplates?: Prisma.ReportTemplateUpdateManyWithoutTenantNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUpdateManyWithoutTenantNestedInput
+  syncOperations?: Prisma.SyncOperationUpdateManyWithoutTenantNestedInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUpdateManyWithoutTenantNestedInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUpdateManyWithoutTenantNestedInput
   classes?: Prisma.SchoolClassUpdateManyWithoutTenantNestedInput
   students?: Prisma.StudentUpdateManyWithoutTenantNestedInput
@@ -2869,6 +5414,9 @@ export type TenantUpdateWithoutPeriodsInput = {
   feeAccounts?: Prisma.FeeAccountUpdateManyWithoutTenantNestedInput
   feePayments?: Prisma.FeePaymentUpdateManyWithoutTenantNestedInput
   schoolRequests?: Prisma.SchoolRequestUpdateManyWithoutTenantNestedInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUpdateManyWithoutTenantNestedInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUpdateOneWithoutTenantNestedInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutPeriodsInput = {
@@ -2890,9 +5438,16 @@ export type TenantUncheckedUpdateWithoutPeriodsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.TenantMemberUncheckedUpdateManyWithoutTenantNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedUpdateManyWithoutTenantNestedInput
   sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutTenantNestedInput
   academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutTenantNestedInput
   academicSections?: Prisma.AcademicSectionUncheckedUpdateManyWithoutTenantNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedUpdateManyWithoutTenantNestedInput
+  academicComments?: Prisma.AcademicCommentUncheckedUpdateManyWithoutTenantNestedInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedUpdateManyWithoutTenantNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedUpdateManyWithoutTenantNestedInput
+  syncOperations?: Prisma.SyncOperationUncheckedUpdateManyWithoutTenantNestedInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUncheckedUpdateManyWithoutTenantNestedInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUncheckedUpdateManyWithoutTenantNestedInput
   classes?: Prisma.SchoolClassUncheckedUpdateManyWithoutTenantNestedInput
   students?: Prisma.StudentUncheckedUpdateManyWithoutTenantNestedInput
@@ -2908,6 +5463,9 @@ export type TenantUncheckedUpdateWithoutPeriodsInput = {
   feeAccounts?: Prisma.FeeAccountUncheckedUpdateManyWithoutTenantNestedInput
   feePayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutTenantNestedInput
   schoolRequests?: Prisma.SchoolRequestUncheckedUpdateManyWithoutTenantNestedInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUncheckedUpdateOneWithoutTenantNestedInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutAssessmentsInput = {
@@ -2929,9 +5487,16 @@ export type TenantCreateWithoutAssessmentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.TenantMemberCreateNestedManyWithoutTenantInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpCreateNestedManyWithoutTenantInput
   sessions?: Prisma.AuthSessionCreateNestedManyWithoutTenantInput
   academicYears?: Prisma.AcademicYearCreateNestedManyWithoutTenantInput
   academicSections?: Prisma.AcademicSectionCreateNestedManyWithoutTenantInput
+  gradingPolicies?: Prisma.GradingPolicyCreateNestedManyWithoutTenantInput
+  academicComments?: Prisma.AcademicCommentCreateNestedManyWithoutTenantInput
+  reportTemplates?: Prisma.ReportTemplateCreateNestedManyWithoutTenantInput
+  reportIssuances?: Prisma.ReportIssuanceCreateNestedManyWithoutTenantInput
+  syncOperations?: Prisma.SyncOperationCreateNestedManyWithoutTenantInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionCreateNestedManyWithoutTenantInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewCreateNestedManyWithoutTenantInput
   classes?: Prisma.SchoolClassCreateNestedManyWithoutTenantInput
   students?: Prisma.StudentCreateNestedManyWithoutTenantInput
@@ -2947,6 +5512,9 @@ export type TenantCreateWithoutAssessmentsInput = {
   feeAccounts?: Prisma.FeeAccountCreateNestedManyWithoutTenantInput
   feePayments?: Prisma.FeePaymentCreateNestedManyWithoutTenantInput
   schoolRequests?: Prisma.SchoolRequestCreateNestedManyWithoutTenantInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentCreateNestedManyWithoutTenantInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackCreateNestedOneWithoutTenantInput
+  platformCustomServices?: Prisma.PlatformCustomServiceCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutAssessmentsInput = {
@@ -2968,9 +5536,16 @@ export type TenantUncheckedCreateWithoutAssessmentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.TenantMemberUncheckedCreateNestedManyWithoutTenantInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedCreateNestedManyWithoutTenantInput
   sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutTenantInput
   academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutTenantInput
   academicSections?: Prisma.AcademicSectionUncheckedCreateNestedManyWithoutTenantInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedCreateNestedManyWithoutTenantInput
+  academicComments?: Prisma.AcademicCommentUncheckedCreateNestedManyWithoutTenantInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedCreateNestedManyWithoutTenantInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedCreateNestedManyWithoutTenantInput
+  syncOperations?: Prisma.SyncOperationUncheckedCreateNestedManyWithoutTenantInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUncheckedCreateNestedManyWithoutTenantInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUncheckedCreateNestedManyWithoutTenantInput
   classes?: Prisma.SchoolClassUncheckedCreateNestedManyWithoutTenantInput
   students?: Prisma.StudentUncheckedCreateNestedManyWithoutTenantInput
@@ -2986,6 +5561,9 @@ export type TenantUncheckedCreateWithoutAssessmentsInput = {
   feeAccounts?: Prisma.FeeAccountUncheckedCreateNestedManyWithoutTenantInput
   feePayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutTenantInput
   schoolRequests?: Prisma.SchoolRequestUncheckedCreateNestedManyWithoutTenantInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedCreateNestedManyWithoutTenantInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUncheckedCreateNestedOneWithoutTenantInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutAssessmentsInput = {
@@ -3023,9 +5601,16 @@ export type TenantUpdateWithoutAssessmentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.TenantMemberUpdateManyWithoutTenantNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUpdateManyWithoutTenantNestedInput
   sessions?: Prisma.AuthSessionUpdateManyWithoutTenantNestedInput
   academicYears?: Prisma.AcademicYearUpdateManyWithoutTenantNestedInput
   academicSections?: Prisma.AcademicSectionUpdateManyWithoutTenantNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUpdateManyWithoutTenantNestedInput
+  academicComments?: Prisma.AcademicCommentUpdateManyWithoutTenantNestedInput
+  reportTemplates?: Prisma.ReportTemplateUpdateManyWithoutTenantNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUpdateManyWithoutTenantNestedInput
+  syncOperations?: Prisma.SyncOperationUpdateManyWithoutTenantNestedInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUpdateManyWithoutTenantNestedInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUpdateManyWithoutTenantNestedInput
   classes?: Prisma.SchoolClassUpdateManyWithoutTenantNestedInput
   students?: Prisma.StudentUpdateManyWithoutTenantNestedInput
@@ -3041,6 +5626,9 @@ export type TenantUpdateWithoutAssessmentsInput = {
   feeAccounts?: Prisma.FeeAccountUpdateManyWithoutTenantNestedInput
   feePayments?: Prisma.FeePaymentUpdateManyWithoutTenantNestedInput
   schoolRequests?: Prisma.SchoolRequestUpdateManyWithoutTenantNestedInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUpdateManyWithoutTenantNestedInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUpdateOneWithoutTenantNestedInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutAssessmentsInput = {
@@ -3062,9 +5650,16 @@ export type TenantUncheckedUpdateWithoutAssessmentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.TenantMemberUncheckedUpdateManyWithoutTenantNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedUpdateManyWithoutTenantNestedInput
   sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutTenantNestedInput
   academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutTenantNestedInput
   academicSections?: Prisma.AcademicSectionUncheckedUpdateManyWithoutTenantNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedUpdateManyWithoutTenantNestedInput
+  academicComments?: Prisma.AcademicCommentUncheckedUpdateManyWithoutTenantNestedInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedUpdateManyWithoutTenantNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedUpdateManyWithoutTenantNestedInput
+  syncOperations?: Prisma.SyncOperationUncheckedUpdateManyWithoutTenantNestedInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUncheckedUpdateManyWithoutTenantNestedInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUncheckedUpdateManyWithoutTenantNestedInput
   classes?: Prisma.SchoolClassUncheckedUpdateManyWithoutTenantNestedInput
   students?: Prisma.StudentUncheckedUpdateManyWithoutTenantNestedInput
@@ -3080,6 +5675,9 @@ export type TenantUncheckedUpdateWithoutAssessmentsInput = {
   feeAccounts?: Prisma.FeeAccountUncheckedUpdateManyWithoutTenantNestedInput
   feePayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutTenantNestedInput
   schoolRequests?: Prisma.SchoolRequestUncheckedUpdateManyWithoutTenantNestedInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUncheckedUpdateOneWithoutTenantNestedInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutResultRunsInput = {
@@ -3101,9 +5699,16 @@ export type TenantCreateWithoutResultRunsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.TenantMemberCreateNestedManyWithoutTenantInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpCreateNestedManyWithoutTenantInput
   sessions?: Prisma.AuthSessionCreateNestedManyWithoutTenantInput
   academicYears?: Prisma.AcademicYearCreateNestedManyWithoutTenantInput
   academicSections?: Prisma.AcademicSectionCreateNestedManyWithoutTenantInput
+  gradingPolicies?: Prisma.GradingPolicyCreateNestedManyWithoutTenantInput
+  academicComments?: Prisma.AcademicCommentCreateNestedManyWithoutTenantInput
+  reportTemplates?: Prisma.ReportTemplateCreateNestedManyWithoutTenantInput
+  reportIssuances?: Prisma.ReportIssuanceCreateNestedManyWithoutTenantInput
+  syncOperations?: Prisma.SyncOperationCreateNestedManyWithoutTenantInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionCreateNestedManyWithoutTenantInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewCreateNestedManyWithoutTenantInput
   classes?: Prisma.SchoolClassCreateNestedManyWithoutTenantInput
   students?: Prisma.StudentCreateNestedManyWithoutTenantInput
@@ -3119,6 +5724,9 @@ export type TenantCreateWithoutResultRunsInput = {
   feeAccounts?: Prisma.FeeAccountCreateNestedManyWithoutTenantInput
   feePayments?: Prisma.FeePaymentCreateNestedManyWithoutTenantInput
   schoolRequests?: Prisma.SchoolRequestCreateNestedManyWithoutTenantInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentCreateNestedManyWithoutTenantInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackCreateNestedOneWithoutTenantInput
+  platformCustomServices?: Prisma.PlatformCustomServiceCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutResultRunsInput = {
@@ -3140,9 +5748,16 @@ export type TenantUncheckedCreateWithoutResultRunsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.TenantMemberUncheckedCreateNestedManyWithoutTenantInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedCreateNestedManyWithoutTenantInput
   sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutTenantInput
   academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutTenantInput
   academicSections?: Prisma.AcademicSectionUncheckedCreateNestedManyWithoutTenantInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedCreateNestedManyWithoutTenantInput
+  academicComments?: Prisma.AcademicCommentUncheckedCreateNestedManyWithoutTenantInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedCreateNestedManyWithoutTenantInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedCreateNestedManyWithoutTenantInput
+  syncOperations?: Prisma.SyncOperationUncheckedCreateNestedManyWithoutTenantInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUncheckedCreateNestedManyWithoutTenantInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUncheckedCreateNestedManyWithoutTenantInput
   classes?: Prisma.SchoolClassUncheckedCreateNestedManyWithoutTenantInput
   students?: Prisma.StudentUncheckedCreateNestedManyWithoutTenantInput
@@ -3158,6 +5773,9 @@ export type TenantUncheckedCreateWithoutResultRunsInput = {
   feeAccounts?: Prisma.FeeAccountUncheckedCreateNestedManyWithoutTenantInput
   feePayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutTenantInput
   schoolRequests?: Prisma.SchoolRequestUncheckedCreateNestedManyWithoutTenantInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedCreateNestedManyWithoutTenantInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUncheckedCreateNestedOneWithoutTenantInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutResultRunsInput = {
@@ -3195,9 +5813,16 @@ export type TenantUpdateWithoutResultRunsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.TenantMemberUpdateManyWithoutTenantNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUpdateManyWithoutTenantNestedInput
   sessions?: Prisma.AuthSessionUpdateManyWithoutTenantNestedInput
   academicYears?: Prisma.AcademicYearUpdateManyWithoutTenantNestedInput
   academicSections?: Prisma.AcademicSectionUpdateManyWithoutTenantNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUpdateManyWithoutTenantNestedInput
+  academicComments?: Prisma.AcademicCommentUpdateManyWithoutTenantNestedInput
+  reportTemplates?: Prisma.ReportTemplateUpdateManyWithoutTenantNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUpdateManyWithoutTenantNestedInput
+  syncOperations?: Prisma.SyncOperationUpdateManyWithoutTenantNestedInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUpdateManyWithoutTenantNestedInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUpdateManyWithoutTenantNestedInput
   classes?: Prisma.SchoolClassUpdateManyWithoutTenantNestedInput
   students?: Prisma.StudentUpdateManyWithoutTenantNestedInput
@@ -3213,6 +5838,9 @@ export type TenantUpdateWithoutResultRunsInput = {
   feeAccounts?: Prisma.FeeAccountUpdateManyWithoutTenantNestedInput
   feePayments?: Prisma.FeePaymentUpdateManyWithoutTenantNestedInput
   schoolRequests?: Prisma.SchoolRequestUpdateManyWithoutTenantNestedInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUpdateManyWithoutTenantNestedInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUpdateOneWithoutTenantNestedInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutResultRunsInput = {
@@ -3234,9 +5862,16 @@ export type TenantUncheckedUpdateWithoutResultRunsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.TenantMemberUncheckedUpdateManyWithoutTenantNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedUpdateManyWithoutTenantNestedInput
   sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutTenantNestedInput
   academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutTenantNestedInput
   academicSections?: Prisma.AcademicSectionUncheckedUpdateManyWithoutTenantNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedUpdateManyWithoutTenantNestedInput
+  academicComments?: Prisma.AcademicCommentUncheckedUpdateManyWithoutTenantNestedInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedUpdateManyWithoutTenantNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedUpdateManyWithoutTenantNestedInput
+  syncOperations?: Prisma.SyncOperationUncheckedUpdateManyWithoutTenantNestedInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUncheckedUpdateManyWithoutTenantNestedInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUncheckedUpdateManyWithoutTenantNestedInput
   classes?: Prisma.SchoolClassUncheckedUpdateManyWithoutTenantNestedInput
   students?: Prisma.StudentUncheckedUpdateManyWithoutTenantNestedInput
@@ -3252,6 +5887,9 @@ export type TenantUncheckedUpdateWithoutResultRunsInput = {
   feeAccounts?: Prisma.FeeAccountUncheckedUpdateManyWithoutTenantNestedInput
   feePayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutTenantNestedInput
   schoolRequests?: Prisma.SchoolRequestUncheckedUpdateManyWithoutTenantNestedInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUncheckedUpdateOneWithoutTenantNestedInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutResultSnapshotsInput = {
@@ -3273,9 +5911,16 @@ export type TenantCreateWithoutResultSnapshotsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.TenantMemberCreateNestedManyWithoutTenantInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpCreateNestedManyWithoutTenantInput
   sessions?: Prisma.AuthSessionCreateNestedManyWithoutTenantInput
   academicYears?: Prisma.AcademicYearCreateNestedManyWithoutTenantInput
   academicSections?: Prisma.AcademicSectionCreateNestedManyWithoutTenantInput
+  gradingPolicies?: Prisma.GradingPolicyCreateNestedManyWithoutTenantInput
+  academicComments?: Prisma.AcademicCommentCreateNestedManyWithoutTenantInput
+  reportTemplates?: Prisma.ReportTemplateCreateNestedManyWithoutTenantInput
+  reportIssuances?: Prisma.ReportIssuanceCreateNestedManyWithoutTenantInput
+  syncOperations?: Prisma.SyncOperationCreateNestedManyWithoutTenantInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionCreateNestedManyWithoutTenantInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewCreateNestedManyWithoutTenantInput
   classes?: Prisma.SchoolClassCreateNestedManyWithoutTenantInput
   students?: Prisma.StudentCreateNestedManyWithoutTenantInput
@@ -3291,6 +5936,9 @@ export type TenantCreateWithoutResultSnapshotsInput = {
   feeAccounts?: Prisma.FeeAccountCreateNestedManyWithoutTenantInput
   feePayments?: Prisma.FeePaymentCreateNestedManyWithoutTenantInput
   schoolRequests?: Prisma.SchoolRequestCreateNestedManyWithoutTenantInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentCreateNestedManyWithoutTenantInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackCreateNestedOneWithoutTenantInput
+  platformCustomServices?: Prisma.PlatformCustomServiceCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutResultSnapshotsInput = {
@@ -3312,9 +5960,16 @@ export type TenantUncheckedCreateWithoutResultSnapshotsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.TenantMemberUncheckedCreateNestedManyWithoutTenantInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedCreateNestedManyWithoutTenantInput
   sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutTenantInput
   academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutTenantInput
   academicSections?: Prisma.AcademicSectionUncheckedCreateNestedManyWithoutTenantInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedCreateNestedManyWithoutTenantInput
+  academicComments?: Prisma.AcademicCommentUncheckedCreateNestedManyWithoutTenantInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedCreateNestedManyWithoutTenantInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedCreateNestedManyWithoutTenantInput
+  syncOperations?: Prisma.SyncOperationUncheckedCreateNestedManyWithoutTenantInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUncheckedCreateNestedManyWithoutTenantInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUncheckedCreateNestedManyWithoutTenantInput
   classes?: Prisma.SchoolClassUncheckedCreateNestedManyWithoutTenantInput
   students?: Prisma.StudentUncheckedCreateNestedManyWithoutTenantInput
@@ -3330,6 +5985,9 @@ export type TenantUncheckedCreateWithoutResultSnapshotsInput = {
   feeAccounts?: Prisma.FeeAccountUncheckedCreateNestedManyWithoutTenantInput
   feePayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutTenantInput
   schoolRequests?: Prisma.SchoolRequestUncheckedCreateNestedManyWithoutTenantInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedCreateNestedManyWithoutTenantInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUncheckedCreateNestedOneWithoutTenantInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutResultSnapshotsInput = {
@@ -3367,9 +6025,16 @@ export type TenantUpdateWithoutResultSnapshotsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.TenantMemberUpdateManyWithoutTenantNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUpdateManyWithoutTenantNestedInput
   sessions?: Prisma.AuthSessionUpdateManyWithoutTenantNestedInput
   academicYears?: Prisma.AcademicYearUpdateManyWithoutTenantNestedInput
   academicSections?: Prisma.AcademicSectionUpdateManyWithoutTenantNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUpdateManyWithoutTenantNestedInput
+  academicComments?: Prisma.AcademicCommentUpdateManyWithoutTenantNestedInput
+  reportTemplates?: Prisma.ReportTemplateUpdateManyWithoutTenantNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUpdateManyWithoutTenantNestedInput
+  syncOperations?: Prisma.SyncOperationUpdateManyWithoutTenantNestedInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUpdateManyWithoutTenantNestedInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUpdateManyWithoutTenantNestedInput
   classes?: Prisma.SchoolClassUpdateManyWithoutTenantNestedInput
   students?: Prisma.StudentUpdateManyWithoutTenantNestedInput
@@ -3385,6 +6050,9 @@ export type TenantUpdateWithoutResultSnapshotsInput = {
   feeAccounts?: Prisma.FeeAccountUpdateManyWithoutTenantNestedInput
   feePayments?: Prisma.FeePaymentUpdateManyWithoutTenantNestedInput
   schoolRequests?: Prisma.SchoolRequestUpdateManyWithoutTenantNestedInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUpdateManyWithoutTenantNestedInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUpdateOneWithoutTenantNestedInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutResultSnapshotsInput = {
@@ -3406,9 +6074,16 @@ export type TenantUncheckedUpdateWithoutResultSnapshotsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.TenantMemberUncheckedUpdateManyWithoutTenantNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedUpdateManyWithoutTenantNestedInput
   sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutTenantNestedInput
   academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutTenantNestedInput
   academicSections?: Prisma.AcademicSectionUncheckedUpdateManyWithoutTenantNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedUpdateManyWithoutTenantNestedInput
+  academicComments?: Prisma.AcademicCommentUncheckedUpdateManyWithoutTenantNestedInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedUpdateManyWithoutTenantNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedUpdateManyWithoutTenantNestedInput
+  syncOperations?: Prisma.SyncOperationUncheckedUpdateManyWithoutTenantNestedInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUncheckedUpdateManyWithoutTenantNestedInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUncheckedUpdateManyWithoutTenantNestedInput
   classes?: Prisma.SchoolClassUncheckedUpdateManyWithoutTenantNestedInput
   students?: Prisma.StudentUncheckedUpdateManyWithoutTenantNestedInput
@@ -3424,6 +6099,221 @@ export type TenantUncheckedUpdateWithoutResultSnapshotsInput = {
   feeAccounts?: Prisma.FeeAccountUncheckedUpdateManyWithoutTenantNestedInput
   feePayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutTenantNestedInput
   schoolRequests?: Prisma.SchoolRequestUncheckedUpdateManyWithoutTenantNestedInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUncheckedUpdateOneWithoutTenantNestedInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUncheckedUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantCreateWithoutClassCouncilSessionsInput = {
+  id?: string
+  code: string
+  slug: string
+  name: string
+  town: string
+  region: string
+  division: string
+  status?: $Enums.TenantStatus
+  listedPublicly?: boolean
+  verifiedAt?: Date | string | null
+  verifiedById?: string | null
+  verificationNote?: string | null
+  logoAssetId?: string | null
+  coverAssetId?: string | null
+  academicSetupReviewRequired?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  members?: Prisma.TenantMemberCreateNestedManyWithoutTenantInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpCreateNestedManyWithoutTenantInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutTenantInput
+  academicYears?: Prisma.AcademicYearCreateNestedManyWithoutTenantInput
+  academicSections?: Prisma.AcademicSectionCreateNestedManyWithoutTenantInput
+  gradingPolicies?: Prisma.GradingPolicyCreateNestedManyWithoutTenantInput
+  academicComments?: Prisma.AcademicCommentCreateNestedManyWithoutTenantInput
+  reportTemplates?: Prisma.ReportTemplateCreateNestedManyWithoutTenantInput
+  reportIssuances?: Prisma.ReportIssuanceCreateNestedManyWithoutTenantInput
+  syncOperations?: Prisma.SyncOperationCreateNestedManyWithoutTenantInput
+  sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewCreateNestedManyWithoutTenantInput
+  classes?: Prisma.SchoolClassCreateNestedManyWithoutTenantInput
+  students?: Prisma.StudentCreateNestedManyWithoutTenantInput
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutTenantInput
+  subjects?: Prisma.SubjectCreateNestedManyWithoutTenantInput
+  offerings?: Prisma.SubjectOfferingCreateNestedManyWithoutTenantInput
+  periods?: Prisma.AcademicPeriodCreateNestedManyWithoutTenantInput
+  assessments?: Prisma.AssessmentCreateNestedManyWithoutTenantInput
+  resultRuns?: Prisma.ResultRunCreateNestedManyWithoutTenantInput
+  resultSnapshots?: Prisma.ResultSnapshotCreateNestedManyWithoutTenantInput
+  marks?: Prisma.MarkCreateNestedManyWithoutTenantInput
+  media?: Prisma.MediaAssetCreateNestedManyWithoutTenantInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutTenantInput
+  feeAccounts?: Prisma.FeeAccountCreateNestedManyWithoutTenantInput
+  feePayments?: Prisma.FeePaymentCreateNestedManyWithoutTenantInput
+  schoolRequests?: Prisma.SchoolRequestCreateNestedManyWithoutTenantInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentCreateNestedManyWithoutTenantInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackCreateNestedOneWithoutTenantInput
+  platformCustomServices?: Prisma.PlatformCustomServiceCreateNestedManyWithoutTenantInput
+}
+
+export type TenantUncheckedCreateWithoutClassCouncilSessionsInput = {
+  id?: string
+  code: string
+  slug: string
+  name: string
+  town: string
+  region: string
+  division: string
+  status?: $Enums.TenantStatus
+  listedPublicly?: boolean
+  verifiedAt?: Date | string | null
+  verifiedById?: string | null
+  verificationNote?: string | null
+  logoAssetId?: string | null
+  coverAssetId?: string | null
+  academicSetupReviewRequired?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  members?: Prisma.TenantMemberUncheckedCreateNestedManyWithoutTenantInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedCreateNestedManyWithoutTenantInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutTenantInput
+  academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutTenantInput
+  academicSections?: Prisma.AcademicSectionUncheckedCreateNestedManyWithoutTenantInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedCreateNestedManyWithoutTenantInput
+  academicComments?: Prisma.AcademicCommentUncheckedCreateNestedManyWithoutTenantInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedCreateNestedManyWithoutTenantInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedCreateNestedManyWithoutTenantInput
+  syncOperations?: Prisma.SyncOperationUncheckedCreateNestedManyWithoutTenantInput
+  sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUncheckedCreateNestedManyWithoutTenantInput
+  classes?: Prisma.SchoolClassUncheckedCreateNestedManyWithoutTenantInput
+  students?: Prisma.StudentUncheckedCreateNestedManyWithoutTenantInput
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutTenantInput
+  subjects?: Prisma.SubjectUncheckedCreateNestedManyWithoutTenantInput
+  offerings?: Prisma.SubjectOfferingUncheckedCreateNestedManyWithoutTenantInput
+  periods?: Prisma.AcademicPeriodUncheckedCreateNestedManyWithoutTenantInput
+  assessments?: Prisma.AssessmentUncheckedCreateNestedManyWithoutTenantInput
+  resultRuns?: Prisma.ResultRunUncheckedCreateNestedManyWithoutTenantInput
+  resultSnapshots?: Prisma.ResultSnapshotUncheckedCreateNestedManyWithoutTenantInput
+  marks?: Prisma.MarkUncheckedCreateNestedManyWithoutTenantInput
+  media?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutTenantInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutTenantInput
+  feeAccounts?: Prisma.FeeAccountUncheckedCreateNestedManyWithoutTenantInput
+  feePayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutTenantInput
+  schoolRequests?: Prisma.SchoolRequestUncheckedCreateNestedManyWithoutTenantInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedCreateNestedManyWithoutTenantInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUncheckedCreateNestedOneWithoutTenantInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUncheckedCreateNestedManyWithoutTenantInput
+}
+
+export type TenantCreateOrConnectWithoutClassCouncilSessionsInput = {
+  where: Prisma.TenantWhereUniqueInput
+  create: Prisma.XOR<Prisma.TenantCreateWithoutClassCouncilSessionsInput, Prisma.TenantUncheckedCreateWithoutClassCouncilSessionsInput>
+}
+
+export type TenantUpsertWithoutClassCouncilSessionsInput = {
+  update: Prisma.XOR<Prisma.TenantUpdateWithoutClassCouncilSessionsInput, Prisma.TenantUncheckedUpdateWithoutClassCouncilSessionsInput>
+  create: Prisma.XOR<Prisma.TenantCreateWithoutClassCouncilSessionsInput, Prisma.TenantUncheckedCreateWithoutClassCouncilSessionsInput>
+  where?: Prisma.TenantWhereInput
+}
+
+export type TenantUpdateToOneWithWhereWithoutClassCouncilSessionsInput = {
+  where?: Prisma.TenantWhereInput
+  data: Prisma.XOR<Prisma.TenantUpdateWithoutClassCouncilSessionsInput, Prisma.TenantUncheckedUpdateWithoutClassCouncilSessionsInput>
+}
+
+export type TenantUpdateWithoutClassCouncilSessionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  town?: Prisma.StringFieldUpdateOperationsInput | string
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  listedPublicly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  academicSetupReviewRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  members?: Prisma.TenantMemberUpdateManyWithoutTenantNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUpdateManyWithoutTenantNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutTenantNestedInput
+  academicYears?: Prisma.AcademicYearUpdateManyWithoutTenantNestedInput
+  academicSections?: Prisma.AcademicSectionUpdateManyWithoutTenantNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUpdateManyWithoutTenantNestedInput
+  academicComments?: Prisma.AcademicCommentUpdateManyWithoutTenantNestedInput
+  reportTemplates?: Prisma.ReportTemplateUpdateManyWithoutTenantNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUpdateManyWithoutTenantNestedInput
+  syncOperations?: Prisma.SyncOperationUpdateManyWithoutTenantNestedInput
+  sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUpdateManyWithoutTenantNestedInput
+  classes?: Prisma.SchoolClassUpdateManyWithoutTenantNestedInput
+  students?: Prisma.StudentUpdateManyWithoutTenantNestedInput
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutTenantNestedInput
+  subjects?: Prisma.SubjectUpdateManyWithoutTenantNestedInput
+  offerings?: Prisma.SubjectOfferingUpdateManyWithoutTenantNestedInput
+  periods?: Prisma.AcademicPeriodUpdateManyWithoutTenantNestedInput
+  assessments?: Prisma.AssessmentUpdateManyWithoutTenantNestedInput
+  resultRuns?: Prisma.ResultRunUpdateManyWithoutTenantNestedInput
+  resultSnapshots?: Prisma.ResultSnapshotUpdateManyWithoutTenantNestedInput
+  marks?: Prisma.MarkUpdateManyWithoutTenantNestedInput
+  media?: Prisma.MediaAssetUpdateManyWithoutTenantNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutTenantNestedInput
+  feeAccounts?: Prisma.FeeAccountUpdateManyWithoutTenantNestedInput
+  feePayments?: Prisma.FeePaymentUpdateManyWithoutTenantNestedInput
+  schoolRequests?: Prisma.SchoolRequestUpdateManyWithoutTenantNestedInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUpdateManyWithoutTenantNestedInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUpdateOneWithoutTenantNestedInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantUncheckedUpdateWithoutClassCouncilSessionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  town?: Prisma.StringFieldUpdateOperationsInput | string
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  listedPublicly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  academicSetupReviewRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  members?: Prisma.TenantMemberUncheckedUpdateManyWithoutTenantNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedUpdateManyWithoutTenantNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutTenantNestedInput
+  academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutTenantNestedInput
+  academicSections?: Prisma.AcademicSectionUncheckedUpdateManyWithoutTenantNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedUpdateManyWithoutTenantNestedInput
+  academicComments?: Prisma.AcademicCommentUncheckedUpdateManyWithoutTenantNestedInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedUpdateManyWithoutTenantNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedUpdateManyWithoutTenantNestedInput
+  syncOperations?: Prisma.SyncOperationUncheckedUpdateManyWithoutTenantNestedInput
+  sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUncheckedUpdateManyWithoutTenantNestedInput
+  classes?: Prisma.SchoolClassUncheckedUpdateManyWithoutTenantNestedInput
+  students?: Prisma.StudentUncheckedUpdateManyWithoutTenantNestedInput
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutTenantNestedInput
+  subjects?: Prisma.SubjectUncheckedUpdateManyWithoutTenantNestedInput
+  offerings?: Prisma.SubjectOfferingUncheckedUpdateManyWithoutTenantNestedInput
+  periods?: Prisma.AcademicPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  assessments?: Prisma.AssessmentUncheckedUpdateManyWithoutTenantNestedInput
+  resultRuns?: Prisma.ResultRunUncheckedUpdateManyWithoutTenantNestedInput
+  resultSnapshots?: Prisma.ResultSnapshotUncheckedUpdateManyWithoutTenantNestedInput
+  marks?: Prisma.MarkUncheckedUpdateManyWithoutTenantNestedInput
+  media?: Prisma.MediaAssetUncheckedUpdateManyWithoutTenantNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutTenantNestedInput
+  feeAccounts?: Prisma.FeeAccountUncheckedUpdateManyWithoutTenantNestedInput
+  feePayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutTenantNestedInput
+  schoolRequests?: Prisma.SchoolRequestUncheckedUpdateManyWithoutTenantNestedInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUncheckedUpdateOneWithoutTenantNestedInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutMarksInput = {
@@ -3445,9 +6335,16 @@ export type TenantCreateWithoutMarksInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.TenantMemberCreateNestedManyWithoutTenantInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpCreateNestedManyWithoutTenantInput
   sessions?: Prisma.AuthSessionCreateNestedManyWithoutTenantInput
   academicYears?: Prisma.AcademicYearCreateNestedManyWithoutTenantInput
   academicSections?: Prisma.AcademicSectionCreateNestedManyWithoutTenantInput
+  gradingPolicies?: Prisma.GradingPolicyCreateNestedManyWithoutTenantInput
+  academicComments?: Prisma.AcademicCommentCreateNestedManyWithoutTenantInput
+  reportTemplates?: Prisma.ReportTemplateCreateNestedManyWithoutTenantInput
+  reportIssuances?: Prisma.ReportIssuanceCreateNestedManyWithoutTenantInput
+  syncOperations?: Prisma.SyncOperationCreateNestedManyWithoutTenantInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionCreateNestedManyWithoutTenantInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewCreateNestedManyWithoutTenantInput
   classes?: Prisma.SchoolClassCreateNestedManyWithoutTenantInput
   students?: Prisma.StudentCreateNestedManyWithoutTenantInput
@@ -3463,6 +6360,9 @@ export type TenantCreateWithoutMarksInput = {
   feeAccounts?: Prisma.FeeAccountCreateNestedManyWithoutTenantInput
   feePayments?: Prisma.FeePaymentCreateNestedManyWithoutTenantInput
   schoolRequests?: Prisma.SchoolRequestCreateNestedManyWithoutTenantInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentCreateNestedManyWithoutTenantInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackCreateNestedOneWithoutTenantInput
+  platformCustomServices?: Prisma.PlatformCustomServiceCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutMarksInput = {
@@ -3484,9 +6384,16 @@ export type TenantUncheckedCreateWithoutMarksInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.TenantMemberUncheckedCreateNestedManyWithoutTenantInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedCreateNestedManyWithoutTenantInput
   sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutTenantInput
   academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutTenantInput
   academicSections?: Prisma.AcademicSectionUncheckedCreateNestedManyWithoutTenantInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedCreateNestedManyWithoutTenantInput
+  academicComments?: Prisma.AcademicCommentUncheckedCreateNestedManyWithoutTenantInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedCreateNestedManyWithoutTenantInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedCreateNestedManyWithoutTenantInput
+  syncOperations?: Prisma.SyncOperationUncheckedCreateNestedManyWithoutTenantInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUncheckedCreateNestedManyWithoutTenantInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUncheckedCreateNestedManyWithoutTenantInput
   classes?: Prisma.SchoolClassUncheckedCreateNestedManyWithoutTenantInput
   students?: Prisma.StudentUncheckedCreateNestedManyWithoutTenantInput
@@ -3502,6 +6409,9 @@ export type TenantUncheckedCreateWithoutMarksInput = {
   feeAccounts?: Prisma.FeeAccountUncheckedCreateNestedManyWithoutTenantInput
   feePayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutTenantInput
   schoolRequests?: Prisma.SchoolRequestUncheckedCreateNestedManyWithoutTenantInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedCreateNestedManyWithoutTenantInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUncheckedCreateNestedOneWithoutTenantInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutMarksInput = {
@@ -3539,9 +6449,16 @@ export type TenantUpdateWithoutMarksInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.TenantMemberUpdateManyWithoutTenantNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUpdateManyWithoutTenantNestedInput
   sessions?: Prisma.AuthSessionUpdateManyWithoutTenantNestedInput
   academicYears?: Prisma.AcademicYearUpdateManyWithoutTenantNestedInput
   academicSections?: Prisma.AcademicSectionUpdateManyWithoutTenantNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUpdateManyWithoutTenantNestedInput
+  academicComments?: Prisma.AcademicCommentUpdateManyWithoutTenantNestedInput
+  reportTemplates?: Prisma.ReportTemplateUpdateManyWithoutTenantNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUpdateManyWithoutTenantNestedInput
+  syncOperations?: Prisma.SyncOperationUpdateManyWithoutTenantNestedInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUpdateManyWithoutTenantNestedInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUpdateManyWithoutTenantNestedInput
   classes?: Prisma.SchoolClassUpdateManyWithoutTenantNestedInput
   students?: Prisma.StudentUpdateManyWithoutTenantNestedInput
@@ -3557,6 +6474,9 @@ export type TenantUpdateWithoutMarksInput = {
   feeAccounts?: Prisma.FeeAccountUpdateManyWithoutTenantNestedInput
   feePayments?: Prisma.FeePaymentUpdateManyWithoutTenantNestedInput
   schoolRequests?: Prisma.SchoolRequestUpdateManyWithoutTenantNestedInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUpdateManyWithoutTenantNestedInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUpdateOneWithoutTenantNestedInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutMarksInput = {
@@ -3578,9 +6498,16 @@ export type TenantUncheckedUpdateWithoutMarksInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.TenantMemberUncheckedUpdateManyWithoutTenantNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedUpdateManyWithoutTenantNestedInput
   sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutTenantNestedInput
   academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutTenantNestedInput
   academicSections?: Prisma.AcademicSectionUncheckedUpdateManyWithoutTenantNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedUpdateManyWithoutTenantNestedInput
+  academicComments?: Prisma.AcademicCommentUncheckedUpdateManyWithoutTenantNestedInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedUpdateManyWithoutTenantNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedUpdateManyWithoutTenantNestedInput
+  syncOperations?: Prisma.SyncOperationUncheckedUpdateManyWithoutTenantNestedInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUncheckedUpdateManyWithoutTenantNestedInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUncheckedUpdateManyWithoutTenantNestedInput
   classes?: Prisma.SchoolClassUncheckedUpdateManyWithoutTenantNestedInput
   students?: Prisma.StudentUncheckedUpdateManyWithoutTenantNestedInput
@@ -3596,6 +6523,9 @@ export type TenantUncheckedUpdateWithoutMarksInput = {
   feeAccounts?: Prisma.FeeAccountUncheckedUpdateManyWithoutTenantNestedInput
   feePayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutTenantNestedInput
   schoolRequests?: Prisma.SchoolRequestUncheckedUpdateManyWithoutTenantNestedInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUncheckedUpdateOneWithoutTenantNestedInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutMediaInput = {
@@ -3617,9 +6547,16 @@ export type TenantCreateWithoutMediaInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.TenantMemberCreateNestedManyWithoutTenantInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpCreateNestedManyWithoutTenantInput
   sessions?: Prisma.AuthSessionCreateNestedManyWithoutTenantInput
   academicYears?: Prisma.AcademicYearCreateNestedManyWithoutTenantInput
   academicSections?: Prisma.AcademicSectionCreateNestedManyWithoutTenantInput
+  gradingPolicies?: Prisma.GradingPolicyCreateNestedManyWithoutTenantInput
+  academicComments?: Prisma.AcademicCommentCreateNestedManyWithoutTenantInput
+  reportTemplates?: Prisma.ReportTemplateCreateNestedManyWithoutTenantInput
+  reportIssuances?: Prisma.ReportIssuanceCreateNestedManyWithoutTenantInput
+  syncOperations?: Prisma.SyncOperationCreateNestedManyWithoutTenantInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionCreateNestedManyWithoutTenantInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewCreateNestedManyWithoutTenantInput
   classes?: Prisma.SchoolClassCreateNestedManyWithoutTenantInput
   students?: Prisma.StudentCreateNestedManyWithoutTenantInput
@@ -3635,6 +6572,9 @@ export type TenantCreateWithoutMediaInput = {
   feeAccounts?: Prisma.FeeAccountCreateNestedManyWithoutTenantInput
   feePayments?: Prisma.FeePaymentCreateNestedManyWithoutTenantInput
   schoolRequests?: Prisma.SchoolRequestCreateNestedManyWithoutTenantInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentCreateNestedManyWithoutTenantInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackCreateNestedOneWithoutTenantInput
+  platformCustomServices?: Prisma.PlatformCustomServiceCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutMediaInput = {
@@ -3656,9 +6596,16 @@ export type TenantUncheckedCreateWithoutMediaInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.TenantMemberUncheckedCreateNestedManyWithoutTenantInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedCreateNestedManyWithoutTenantInput
   sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutTenantInput
   academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutTenantInput
   academicSections?: Prisma.AcademicSectionUncheckedCreateNestedManyWithoutTenantInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedCreateNestedManyWithoutTenantInput
+  academicComments?: Prisma.AcademicCommentUncheckedCreateNestedManyWithoutTenantInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedCreateNestedManyWithoutTenantInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedCreateNestedManyWithoutTenantInput
+  syncOperations?: Prisma.SyncOperationUncheckedCreateNestedManyWithoutTenantInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUncheckedCreateNestedManyWithoutTenantInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUncheckedCreateNestedManyWithoutTenantInput
   classes?: Prisma.SchoolClassUncheckedCreateNestedManyWithoutTenantInput
   students?: Prisma.StudentUncheckedCreateNestedManyWithoutTenantInput
@@ -3674,6 +6621,9 @@ export type TenantUncheckedCreateWithoutMediaInput = {
   feeAccounts?: Prisma.FeeAccountUncheckedCreateNestedManyWithoutTenantInput
   feePayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutTenantInput
   schoolRequests?: Prisma.SchoolRequestUncheckedCreateNestedManyWithoutTenantInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedCreateNestedManyWithoutTenantInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUncheckedCreateNestedOneWithoutTenantInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutMediaInput = {
@@ -3711,9 +6661,16 @@ export type TenantUpdateWithoutMediaInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.TenantMemberUpdateManyWithoutTenantNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUpdateManyWithoutTenantNestedInput
   sessions?: Prisma.AuthSessionUpdateManyWithoutTenantNestedInput
   academicYears?: Prisma.AcademicYearUpdateManyWithoutTenantNestedInput
   academicSections?: Prisma.AcademicSectionUpdateManyWithoutTenantNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUpdateManyWithoutTenantNestedInput
+  academicComments?: Prisma.AcademicCommentUpdateManyWithoutTenantNestedInput
+  reportTemplates?: Prisma.ReportTemplateUpdateManyWithoutTenantNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUpdateManyWithoutTenantNestedInput
+  syncOperations?: Prisma.SyncOperationUpdateManyWithoutTenantNestedInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUpdateManyWithoutTenantNestedInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUpdateManyWithoutTenantNestedInput
   classes?: Prisma.SchoolClassUpdateManyWithoutTenantNestedInput
   students?: Prisma.StudentUpdateManyWithoutTenantNestedInput
@@ -3729,6 +6686,9 @@ export type TenantUpdateWithoutMediaInput = {
   feeAccounts?: Prisma.FeeAccountUpdateManyWithoutTenantNestedInput
   feePayments?: Prisma.FeePaymentUpdateManyWithoutTenantNestedInput
   schoolRequests?: Prisma.SchoolRequestUpdateManyWithoutTenantNestedInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUpdateManyWithoutTenantNestedInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUpdateOneWithoutTenantNestedInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutMediaInput = {
@@ -3750,9 +6710,16 @@ export type TenantUncheckedUpdateWithoutMediaInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.TenantMemberUncheckedUpdateManyWithoutTenantNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedUpdateManyWithoutTenantNestedInput
   sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutTenantNestedInput
   academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutTenantNestedInput
   academicSections?: Prisma.AcademicSectionUncheckedUpdateManyWithoutTenantNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedUpdateManyWithoutTenantNestedInput
+  academicComments?: Prisma.AcademicCommentUncheckedUpdateManyWithoutTenantNestedInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedUpdateManyWithoutTenantNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedUpdateManyWithoutTenantNestedInput
+  syncOperations?: Prisma.SyncOperationUncheckedUpdateManyWithoutTenantNestedInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUncheckedUpdateManyWithoutTenantNestedInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUncheckedUpdateManyWithoutTenantNestedInput
   classes?: Prisma.SchoolClassUncheckedUpdateManyWithoutTenantNestedInput
   students?: Prisma.StudentUncheckedUpdateManyWithoutTenantNestedInput
@@ -3768,6 +6735,9 @@ export type TenantUncheckedUpdateWithoutMediaInput = {
   feeAccounts?: Prisma.FeeAccountUncheckedUpdateManyWithoutTenantNestedInput
   feePayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutTenantNestedInput
   schoolRequests?: Prisma.SchoolRequestUncheckedUpdateManyWithoutTenantNestedInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUncheckedUpdateOneWithoutTenantNestedInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutAuditEventsInput = {
@@ -3789,9 +6759,16 @@ export type TenantCreateWithoutAuditEventsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.TenantMemberCreateNestedManyWithoutTenantInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpCreateNestedManyWithoutTenantInput
   sessions?: Prisma.AuthSessionCreateNestedManyWithoutTenantInput
   academicYears?: Prisma.AcademicYearCreateNestedManyWithoutTenantInput
   academicSections?: Prisma.AcademicSectionCreateNestedManyWithoutTenantInput
+  gradingPolicies?: Prisma.GradingPolicyCreateNestedManyWithoutTenantInput
+  academicComments?: Prisma.AcademicCommentCreateNestedManyWithoutTenantInput
+  reportTemplates?: Prisma.ReportTemplateCreateNestedManyWithoutTenantInput
+  reportIssuances?: Prisma.ReportIssuanceCreateNestedManyWithoutTenantInput
+  syncOperations?: Prisma.SyncOperationCreateNestedManyWithoutTenantInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionCreateNestedManyWithoutTenantInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewCreateNestedManyWithoutTenantInput
   classes?: Prisma.SchoolClassCreateNestedManyWithoutTenantInput
   students?: Prisma.StudentCreateNestedManyWithoutTenantInput
@@ -3807,6 +6784,9 @@ export type TenantCreateWithoutAuditEventsInput = {
   feeAccounts?: Prisma.FeeAccountCreateNestedManyWithoutTenantInput
   feePayments?: Prisma.FeePaymentCreateNestedManyWithoutTenantInput
   schoolRequests?: Prisma.SchoolRequestCreateNestedManyWithoutTenantInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentCreateNestedManyWithoutTenantInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackCreateNestedOneWithoutTenantInput
+  platformCustomServices?: Prisma.PlatformCustomServiceCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutAuditEventsInput = {
@@ -3828,9 +6808,16 @@ export type TenantUncheckedCreateWithoutAuditEventsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.TenantMemberUncheckedCreateNestedManyWithoutTenantInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedCreateNestedManyWithoutTenantInput
   sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutTenantInput
   academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutTenantInput
   academicSections?: Prisma.AcademicSectionUncheckedCreateNestedManyWithoutTenantInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedCreateNestedManyWithoutTenantInput
+  academicComments?: Prisma.AcademicCommentUncheckedCreateNestedManyWithoutTenantInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedCreateNestedManyWithoutTenantInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedCreateNestedManyWithoutTenantInput
+  syncOperations?: Prisma.SyncOperationUncheckedCreateNestedManyWithoutTenantInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUncheckedCreateNestedManyWithoutTenantInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUncheckedCreateNestedManyWithoutTenantInput
   classes?: Prisma.SchoolClassUncheckedCreateNestedManyWithoutTenantInput
   students?: Prisma.StudentUncheckedCreateNestedManyWithoutTenantInput
@@ -3846,6 +6833,9 @@ export type TenantUncheckedCreateWithoutAuditEventsInput = {
   feeAccounts?: Prisma.FeeAccountUncheckedCreateNestedManyWithoutTenantInput
   feePayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutTenantInput
   schoolRequests?: Prisma.SchoolRequestUncheckedCreateNestedManyWithoutTenantInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedCreateNestedManyWithoutTenantInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUncheckedCreateNestedOneWithoutTenantInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutAuditEventsInput = {
@@ -3883,9 +6873,16 @@ export type TenantUpdateWithoutAuditEventsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.TenantMemberUpdateManyWithoutTenantNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUpdateManyWithoutTenantNestedInput
   sessions?: Prisma.AuthSessionUpdateManyWithoutTenantNestedInput
   academicYears?: Prisma.AcademicYearUpdateManyWithoutTenantNestedInput
   academicSections?: Prisma.AcademicSectionUpdateManyWithoutTenantNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUpdateManyWithoutTenantNestedInput
+  academicComments?: Prisma.AcademicCommentUpdateManyWithoutTenantNestedInput
+  reportTemplates?: Prisma.ReportTemplateUpdateManyWithoutTenantNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUpdateManyWithoutTenantNestedInput
+  syncOperations?: Prisma.SyncOperationUpdateManyWithoutTenantNestedInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUpdateManyWithoutTenantNestedInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUpdateManyWithoutTenantNestedInput
   classes?: Prisma.SchoolClassUpdateManyWithoutTenantNestedInput
   students?: Prisma.StudentUpdateManyWithoutTenantNestedInput
@@ -3901,6 +6898,9 @@ export type TenantUpdateWithoutAuditEventsInput = {
   feeAccounts?: Prisma.FeeAccountUpdateManyWithoutTenantNestedInput
   feePayments?: Prisma.FeePaymentUpdateManyWithoutTenantNestedInput
   schoolRequests?: Prisma.SchoolRequestUpdateManyWithoutTenantNestedInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUpdateManyWithoutTenantNestedInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUpdateOneWithoutTenantNestedInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutAuditEventsInput = {
@@ -3922,9 +6922,16 @@ export type TenantUncheckedUpdateWithoutAuditEventsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.TenantMemberUncheckedUpdateManyWithoutTenantNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedUpdateManyWithoutTenantNestedInput
   sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutTenantNestedInput
   academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutTenantNestedInput
   academicSections?: Prisma.AcademicSectionUncheckedUpdateManyWithoutTenantNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedUpdateManyWithoutTenantNestedInput
+  academicComments?: Prisma.AcademicCommentUncheckedUpdateManyWithoutTenantNestedInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedUpdateManyWithoutTenantNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedUpdateManyWithoutTenantNestedInput
+  syncOperations?: Prisma.SyncOperationUncheckedUpdateManyWithoutTenantNestedInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUncheckedUpdateManyWithoutTenantNestedInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUncheckedUpdateManyWithoutTenantNestedInput
   classes?: Prisma.SchoolClassUncheckedUpdateManyWithoutTenantNestedInput
   students?: Prisma.StudentUncheckedUpdateManyWithoutTenantNestedInput
@@ -3940,6 +6947,9 @@ export type TenantUncheckedUpdateWithoutAuditEventsInput = {
   feeAccounts?: Prisma.FeeAccountUncheckedUpdateManyWithoutTenantNestedInput
   feePayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutTenantNestedInput
   schoolRequests?: Prisma.SchoolRequestUncheckedUpdateManyWithoutTenantNestedInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUncheckedUpdateOneWithoutTenantNestedInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutFeeAccountsInput = {
@@ -3961,9 +6971,16 @@ export type TenantCreateWithoutFeeAccountsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.TenantMemberCreateNestedManyWithoutTenantInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpCreateNestedManyWithoutTenantInput
   sessions?: Prisma.AuthSessionCreateNestedManyWithoutTenantInput
   academicYears?: Prisma.AcademicYearCreateNestedManyWithoutTenantInput
   academicSections?: Prisma.AcademicSectionCreateNestedManyWithoutTenantInput
+  gradingPolicies?: Prisma.GradingPolicyCreateNestedManyWithoutTenantInput
+  academicComments?: Prisma.AcademicCommentCreateNestedManyWithoutTenantInput
+  reportTemplates?: Prisma.ReportTemplateCreateNestedManyWithoutTenantInput
+  reportIssuances?: Prisma.ReportIssuanceCreateNestedManyWithoutTenantInput
+  syncOperations?: Prisma.SyncOperationCreateNestedManyWithoutTenantInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionCreateNestedManyWithoutTenantInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewCreateNestedManyWithoutTenantInput
   classes?: Prisma.SchoolClassCreateNestedManyWithoutTenantInput
   students?: Prisma.StudentCreateNestedManyWithoutTenantInput
@@ -3979,6 +6996,9 @@ export type TenantCreateWithoutFeeAccountsInput = {
   auditEvents?: Prisma.AuditEventCreateNestedManyWithoutTenantInput
   feePayments?: Prisma.FeePaymentCreateNestedManyWithoutTenantInput
   schoolRequests?: Prisma.SchoolRequestCreateNestedManyWithoutTenantInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentCreateNestedManyWithoutTenantInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackCreateNestedOneWithoutTenantInput
+  platformCustomServices?: Prisma.PlatformCustomServiceCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutFeeAccountsInput = {
@@ -4000,9 +7020,16 @@ export type TenantUncheckedCreateWithoutFeeAccountsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.TenantMemberUncheckedCreateNestedManyWithoutTenantInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedCreateNestedManyWithoutTenantInput
   sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutTenantInput
   academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutTenantInput
   academicSections?: Prisma.AcademicSectionUncheckedCreateNestedManyWithoutTenantInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedCreateNestedManyWithoutTenantInput
+  academicComments?: Prisma.AcademicCommentUncheckedCreateNestedManyWithoutTenantInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedCreateNestedManyWithoutTenantInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedCreateNestedManyWithoutTenantInput
+  syncOperations?: Prisma.SyncOperationUncheckedCreateNestedManyWithoutTenantInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUncheckedCreateNestedManyWithoutTenantInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUncheckedCreateNestedManyWithoutTenantInput
   classes?: Prisma.SchoolClassUncheckedCreateNestedManyWithoutTenantInput
   students?: Prisma.StudentUncheckedCreateNestedManyWithoutTenantInput
@@ -4018,6 +7045,9 @@ export type TenantUncheckedCreateWithoutFeeAccountsInput = {
   auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutTenantInput
   feePayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutTenantInput
   schoolRequests?: Prisma.SchoolRequestUncheckedCreateNestedManyWithoutTenantInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedCreateNestedManyWithoutTenantInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUncheckedCreateNestedOneWithoutTenantInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutFeeAccountsInput = {
@@ -4055,9 +7085,16 @@ export type TenantUpdateWithoutFeeAccountsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.TenantMemberUpdateManyWithoutTenantNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUpdateManyWithoutTenantNestedInput
   sessions?: Prisma.AuthSessionUpdateManyWithoutTenantNestedInput
   academicYears?: Prisma.AcademicYearUpdateManyWithoutTenantNestedInput
   academicSections?: Prisma.AcademicSectionUpdateManyWithoutTenantNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUpdateManyWithoutTenantNestedInput
+  academicComments?: Prisma.AcademicCommentUpdateManyWithoutTenantNestedInput
+  reportTemplates?: Prisma.ReportTemplateUpdateManyWithoutTenantNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUpdateManyWithoutTenantNestedInput
+  syncOperations?: Prisma.SyncOperationUpdateManyWithoutTenantNestedInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUpdateManyWithoutTenantNestedInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUpdateManyWithoutTenantNestedInput
   classes?: Prisma.SchoolClassUpdateManyWithoutTenantNestedInput
   students?: Prisma.StudentUpdateManyWithoutTenantNestedInput
@@ -4073,6 +7110,9 @@ export type TenantUpdateWithoutFeeAccountsInput = {
   auditEvents?: Prisma.AuditEventUpdateManyWithoutTenantNestedInput
   feePayments?: Prisma.FeePaymentUpdateManyWithoutTenantNestedInput
   schoolRequests?: Prisma.SchoolRequestUpdateManyWithoutTenantNestedInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUpdateManyWithoutTenantNestedInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUpdateOneWithoutTenantNestedInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutFeeAccountsInput = {
@@ -4094,9 +7134,16 @@ export type TenantUncheckedUpdateWithoutFeeAccountsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.TenantMemberUncheckedUpdateManyWithoutTenantNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedUpdateManyWithoutTenantNestedInput
   sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutTenantNestedInput
   academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutTenantNestedInput
   academicSections?: Prisma.AcademicSectionUncheckedUpdateManyWithoutTenantNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedUpdateManyWithoutTenantNestedInput
+  academicComments?: Prisma.AcademicCommentUncheckedUpdateManyWithoutTenantNestedInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedUpdateManyWithoutTenantNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedUpdateManyWithoutTenantNestedInput
+  syncOperations?: Prisma.SyncOperationUncheckedUpdateManyWithoutTenantNestedInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUncheckedUpdateManyWithoutTenantNestedInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUncheckedUpdateManyWithoutTenantNestedInput
   classes?: Prisma.SchoolClassUncheckedUpdateManyWithoutTenantNestedInput
   students?: Prisma.StudentUncheckedUpdateManyWithoutTenantNestedInput
@@ -4112,6 +7159,9 @@ export type TenantUncheckedUpdateWithoutFeeAccountsInput = {
   auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutTenantNestedInput
   feePayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutTenantNestedInput
   schoolRequests?: Prisma.SchoolRequestUncheckedUpdateManyWithoutTenantNestedInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUncheckedUpdateOneWithoutTenantNestedInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutFeePaymentsInput = {
@@ -4133,9 +7183,16 @@ export type TenantCreateWithoutFeePaymentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.TenantMemberCreateNestedManyWithoutTenantInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpCreateNestedManyWithoutTenantInput
   sessions?: Prisma.AuthSessionCreateNestedManyWithoutTenantInput
   academicYears?: Prisma.AcademicYearCreateNestedManyWithoutTenantInput
   academicSections?: Prisma.AcademicSectionCreateNestedManyWithoutTenantInput
+  gradingPolicies?: Prisma.GradingPolicyCreateNestedManyWithoutTenantInput
+  academicComments?: Prisma.AcademicCommentCreateNestedManyWithoutTenantInput
+  reportTemplates?: Prisma.ReportTemplateCreateNestedManyWithoutTenantInput
+  reportIssuances?: Prisma.ReportIssuanceCreateNestedManyWithoutTenantInput
+  syncOperations?: Prisma.SyncOperationCreateNestedManyWithoutTenantInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionCreateNestedManyWithoutTenantInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewCreateNestedManyWithoutTenantInput
   classes?: Prisma.SchoolClassCreateNestedManyWithoutTenantInput
   students?: Prisma.StudentCreateNestedManyWithoutTenantInput
@@ -4151,6 +7208,9 @@ export type TenantCreateWithoutFeePaymentsInput = {
   auditEvents?: Prisma.AuditEventCreateNestedManyWithoutTenantInput
   feeAccounts?: Prisma.FeeAccountCreateNestedManyWithoutTenantInput
   schoolRequests?: Prisma.SchoolRequestCreateNestedManyWithoutTenantInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentCreateNestedManyWithoutTenantInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackCreateNestedOneWithoutTenantInput
+  platformCustomServices?: Prisma.PlatformCustomServiceCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutFeePaymentsInput = {
@@ -4172,9 +7232,16 @@ export type TenantUncheckedCreateWithoutFeePaymentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.TenantMemberUncheckedCreateNestedManyWithoutTenantInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedCreateNestedManyWithoutTenantInput
   sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutTenantInput
   academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutTenantInput
   academicSections?: Prisma.AcademicSectionUncheckedCreateNestedManyWithoutTenantInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedCreateNestedManyWithoutTenantInput
+  academicComments?: Prisma.AcademicCommentUncheckedCreateNestedManyWithoutTenantInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedCreateNestedManyWithoutTenantInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedCreateNestedManyWithoutTenantInput
+  syncOperations?: Prisma.SyncOperationUncheckedCreateNestedManyWithoutTenantInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUncheckedCreateNestedManyWithoutTenantInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUncheckedCreateNestedManyWithoutTenantInput
   classes?: Prisma.SchoolClassUncheckedCreateNestedManyWithoutTenantInput
   students?: Prisma.StudentUncheckedCreateNestedManyWithoutTenantInput
@@ -4190,6 +7257,9 @@ export type TenantUncheckedCreateWithoutFeePaymentsInput = {
   auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutTenantInput
   feeAccounts?: Prisma.FeeAccountUncheckedCreateNestedManyWithoutTenantInput
   schoolRequests?: Prisma.SchoolRequestUncheckedCreateNestedManyWithoutTenantInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedCreateNestedManyWithoutTenantInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUncheckedCreateNestedOneWithoutTenantInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutFeePaymentsInput = {
@@ -4227,9 +7297,16 @@ export type TenantUpdateWithoutFeePaymentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.TenantMemberUpdateManyWithoutTenantNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUpdateManyWithoutTenantNestedInput
   sessions?: Prisma.AuthSessionUpdateManyWithoutTenantNestedInput
   academicYears?: Prisma.AcademicYearUpdateManyWithoutTenantNestedInput
   academicSections?: Prisma.AcademicSectionUpdateManyWithoutTenantNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUpdateManyWithoutTenantNestedInput
+  academicComments?: Prisma.AcademicCommentUpdateManyWithoutTenantNestedInput
+  reportTemplates?: Prisma.ReportTemplateUpdateManyWithoutTenantNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUpdateManyWithoutTenantNestedInput
+  syncOperations?: Prisma.SyncOperationUpdateManyWithoutTenantNestedInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUpdateManyWithoutTenantNestedInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUpdateManyWithoutTenantNestedInput
   classes?: Prisma.SchoolClassUpdateManyWithoutTenantNestedInput
   students?: Prisma.StudentUpdateManyWithoutTenantNestedInput
@@ -4245,6 +7322,9 @@ export type TenantUpdateWithoutFeePaymentsInput = {
   auditEvents?: Prisma.AuditEventUpdateManyWithoutTenantNestedInput
   feeAccounts?: Prisma.FeeAccountUpdateManyWithoutTenantNestedInput
   schoolRequests?: Prisma.SchoolRequestUpdateManyWithoutTenantNestedInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUpdateManyWithoutTenantNestedInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUpdateOneWithoutTenantNestedInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutFeePaymentsInput = {
@@ -4266,9 +7346,16 @@ export type TenantUncheckedUpdateWithoutFeePaymentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.TenantMemberUncheckedUpdateManyWithoutTenantNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedUpdateManyWithoutTenantNestedInput
   sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutTenantNestedInput
   academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutTenantNestedInput
   academicSections?: Prisma.AcademicSectionUncheckedUpdateManyWithoutTenantNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedUpdateManyWithoutTenantNestedInput
+  academicComments?: Prisma.AcademicCommentUncheckedUpdateManyWithoutTenantNestedInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedUpdateManyWithoutTenantNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedUpdateManyWithoutTenantNestedInput
+  syncOperations?: Prisma.SyncOperationUncheckedUpdateManyWithoutTenantNestedInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUncheckedUpdateManyWithoutTenantNestedInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUncheckedUpdateManyWithoutTenantNestedInput
   classes?: Prisma.SchoolClassUncheckedUpdateManyWithoutTenantNestedInput
   students?: Prisma.StudentUncheckedUpdateManyWithoutTenantNestedInput
@@ -4284,6 +7371,9 @@ export type TenantUncheckedUpdateWithoutFeePaymentsInput = {
   auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutTenantNestedInput
   feeAccounts?: Prisma.FeeAccountUncheckedUpdateManyWithoutTenantNestedInput
   schoolRequests?: Prisma.SchoolRequestUncheckedUpdateManyWithoutTenantNestedInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUncheckedUpdateOneWithoutTenantNestedInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutSchoolRequestsInput = {
@@ -4305,9 +7395,16 @@ export type TenantCreateWithoutSchoolRequestsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.TenantMemberCreateNestedManyWithoutTenantInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpCreateNestedManyWithoutTenantInput
   sessions?: Prisma.AuthSessionCreateNestedManyWithoutTenantInput
   academicYears?: Prisma.AcademicYearCreateNestedManyWithoutTenantInput
   academicSections?: Prisma.AcademicSectionCreateNestedManyWithoutTenantInput
+  gradingPolicies?: Prisma.GradingPolicyCreateNestedManyWithoutTenantInput
+  academicComments?: Prisma.AcademicCommentCreateNestedManyWithoutTenantInput
+  reportTemplates?: Prisma.ReportTemplateCreateNestedManyWithoutTenantInput
+  reportIssuances?: Prisma.ReportIssuanceCreateNestedManyWithoutTenantInput
+  syncOperations?: Prisma.SyncOperationCreateNestedManyWithoutTenantInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionCreateNestedManyWithoutTenantInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewCreateNestedManyWithoutTenantInput
   classes?: Prisma.SchoolClassCreateNestedManyWithoutTenantInput
   students?: Prisma.StudentCreateNestedManyWithoutTenantInput
@@ -4323,6 +7420,9 @@ export type TenantCreateWithoutSchoolRequestsInput = {
   auditEvents?: Prisma.AuditEventCreateNestedManyWithoutTenantInput
   feeAccounts?: Prisma.FeeAccountCreateNestedManyWithoutTenantInput
   feePayments?: Prisma.FeePaymentCreateNestedManyWithoutTenantInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentCreateNestedManyWithoutTenantInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackCreateNestedOneWithoutTenantInput
+  platformCustomServices?: Prisma.PlatformCustomServiceCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutSchoolRequestsInput = {
@@ -4344,9 +7444,16 @@ export type TenantUncheckedCreateWithoutSchoolRequestsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.TenantMemberUncheckedCreateNestedManyWithoutTenantInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedCreateNestedManyWithoutTenantInput
   sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutTenantInput
   academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutTenantInput
   academicSections?: Prisma.AcademicSectionUncheckedCreateNestedManyWithoutTenantInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedCreateNestedManyWithoutTenantInput
+  academicComments?: Prisma.AcademicCommentUncheckedCreateNestedManyWithoutTenantInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedCreateNestedManyWithoutTenantInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedCreateNestedManyWithoutTenantInput
+  syncOperations?: Prisma.SyncOperationUncheckedCreateNestedManyWithoutTenantInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUncheckedCreateNestedManyWithoutTenantInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUncheckedCreateNestedManyWithoutTenantInput
   classes?: Prisma.SchoolClassUncheckedCreateNestedManyWithoutTenantInput
   students?: Prisma.StudentUncheckedCreateNestedManyWithoutTenantInput
@@ -4362,6 +7469,9 @@ export type TenantUncheckedCreateWithoutSchoolRequestsInput = {
   auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutTenantInput
   feeAccounts?: Prisma.FeeAccountUncheckedCreateNestedManyWithoutTenantInput
   feePayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutTenantInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedCreateNestedManyWithoutTenantInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUncheckedCreateNestedOneWithoutTenantInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutSchoolRequestsInput = {
@@ -4399,9 +7509,16 @@ export type TenantUpdateWithoutSchoolRequestsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.TenantMemberUpdateManyWithoutTenantNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUpdateManyWithoutTenantNestedInput
   sessions?: Prisma.AuthSessionUpdateManyWithoutTenantNestedInput
   academicYears?: Prisma.AcademicYearUpdateManyWithoutTenantNestedInput
   academicSections?: Prisma.AcademicSectionUpdateManyWithoutTenantNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUpdateManyWithoutTenantNestedInput
+  academicComments?: Prisma.AcademicCommentUpdateManyWithoutTenantNestedInput
+  reportTemplates?: Prisma.ReportTemplateUpdateManyWithoutTenantNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUpdateManyWithoutTenantNestedInput
+  syncOperations?: Prisma.SyncOperationUpdateManyWithoutTenantNestedInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUpdateManyWithoutTenantNestedInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUpdateManyWithoutTenantNestedInput
   classes?: Prisma.SchoolClassUpdateManyWithoutTenantNestedInput
   students?: Prisma.StudentUpdateManyWithoutTenantNestedInput
@@ -4417,6 +7534,9 @@ export type TenantUpdateWithoutSchoolRequestsInput = {
   auditEvents?: Prisma.AuditEventUpdateManyWithoutTenantNestedInput
   feeAccounts?: Prisma.FeeAccountUpdateManyWithoutTenantNestedInput
   feePayments?: Prisma.FeePaymentUpdateManyWithoutTenantNestedInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUpdateManyWithoutTenantNestedInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUpdateOneWithoutTenantNestedInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutSchoolRequestsInput = {
@@ -4438,9 +7558,16 @@ export type TenantUncheckedUpdateWithoutSchoolRequestsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.TenantMemberUncheckedUpdateManyWithoutTenantNestedInput
+  passwordResetOtps?: Prisma.TeacherPasswordResetOtpUncheckedUpdateManyWithoutTenantNestedInput
   sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutTenantNestedInput
   academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutTenantNestedInput
   academicSections?: Prisma.AcademicSectionUncheckedUpdateManyWithoutTenantNestedInput
+  gradingPolicies?: Prisma.GradingPolicyUncheckedUpdateManyWithoutTenantNestedInput
+  academicComments?: Prisma.AcademicCommentUncheckedUpdateManyWithoutTenantNestedInput
+  reportTemplates?: Prisma.ReportTemplateUncheckedUpdateManyWithoutTenantNestedInput
+  reportIssuances?: Prisma.ReportIssuanceUncheckedUpdateManyWithoutTenantNestedInput
+  syncOperations?: Prisma.SyncOperationUncheckedUpdateManyWithoutTenantNestedInput
+  classCouncilSessions?: Prisma.ClassCouncilSessionUncheckedUpdateManyWithoutTenantNestedInput
   sectionBackfillReviews?: Prisma.AcademicSectionBackfillReviewUncheckedUpdateManyWithoutTenantNestedInput
   classes?: Prisma.SchoolClassUncheckedUpdateManyWithoutTenantNestedInput
   students?: Prisma.StudentUncheckedUpdateManyWithoutTenantNestedInput
@@ -4456,6 +7583,9 @@ export type TenantUncheckedUpdateWithoutSchoolRequestsInput = {
   auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutTenantNestedInput
   feeAccounts?: Prisma.FeeAccountUncheckedUpdateManyWithoutTenantNestedInput
   feePayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutTenantNestedInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  platformOnboardingTrack?: Prisma.PlatformOnboardingTrackUncheckedUpdateOneWithoutTenantNestedInput
+  platformCustomServices?: Prisma.PlatformCustomServiceUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 
@@ -4465,9 +7595,16 @@ export type TenantUncheckedUpdateWithoutSchoolRequestsInput = {
 
 export type TenantCountOutputType = {
   members: number
+  passwordResetOtps: number
   sessions: number
   academicYears: number
   academicSections: number
+  gradingPolicies: number
+  academicComments: number
+  reportTemplates: number
+  reportIssuances: number
+  syncOperations: number
+  classCouncilSessions: number
   sectionBackfillReviews: number
   classes: number
   students: number
@@ -4484,13 +7621,22 @@ export type TenantCountOutputType = {
   feeAccounts: number
   feePayments: number
   schoolRequests: number
+  platformAgreementDocuments: number
+  platformCustomServices: number
 }
 
 export type TenantCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   members?: boolean | TenantCountOutputTypeCountMembersArgs
+  passwordResetOtps?: boolean | TenantCountOutputTypeCountPasswordResetOtpsArgs
   sessions?: boolean | TenantCountOutputTypeCountSessionsArgs
   academicYears?: boolean | TenantCountOutputTypeCountAcademicYearsArgs
   academicSections?: boolean | TenantCountOutputTypeCountAcademicSectionsArgs
+  gradingPolicies?: boolean | TenantCountOutputTypeCountGradingPoliciesArgs
+  academicComments?: boolean | TenantCountOutputTypeCountAcademicCommentsArgs
+  reportTemplates?: boolean | TenantCountOutputTypeCountReportTemplatesArgs
+  reportIssuances?: boolean | TenantCountOutputTypeCountReportIssuancesArgs
+  syncOperations?: boolean | TenantCountOutputTypeCountSyncOperationsArgs
+  classCouncilSessions?: boolean | TenantCountOutputTypeCountClassCouncilSessionsArgs
   sectionBackfillReviews?: boolean | TenantCountOutputTypeCountSectionBackfillReviewsArgs
   classes?: boolean | TenantCountOutputTypeCountClassesArgs
   students?: boolean | TenantCountOutputTypeCountStudentsArgs
@@ -4507,6 +7653,8 @@ export type TenantCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions
   feeAccounts?: boolean | TenantCountOutputTypeCountFeeAccountsArgs
   feePayments?: boolean | TenantCountOutputTypeCountFeePaymentsArgs
   schoolRequests?: boolean | TenantCountOutputTypeCountSchoolRequestsArgs
+  platformAgreementDocuments?: boolean | TenantCountOutputTypeCountPlatformAgreementDocumentsArgs
+  platformCustomServices?: boolean | TenantCountOutputTypeCountPlatformCustomServicesArgs
 }
 
 /**
@@ -4529,6 +7677,13 @@ export type TenantCountOutputTypeCountMembersArgs<ExtArgs extends runtime.Types.
 /**
  * TenantCountOutputType without action
  */
+export type TenantCountOutputTypeCountPasswordResetOtpsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TeacherPasswordResetOtpWhereInput
+}
+
+/**
+ * TenantCountOutputType without action
+ */
 export type TenantCountOutputTypeCountSessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.AuthSessionWhereInput
 }
@@ -4545,6 +7700,48 @@ export type TenantCountOutputTypeCountAcademicYearsArgs<ExtArgs extends runtime.
  */
 export type TenantCountOutputTypeCountAcademicSectionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.AcademicSectionWhereInput
+}
+
+/**
+ * TenantCountOutputType without action
+ */
+export type TenantCountOutputTypeCountGradingPoliciesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.GradingPolicyWhereInput
+}
+
+/**
+ * TenantCountOutputType without action
+ */
+export type TenantCountOutputTypeCountAcademicCommentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AcademicCommentWhereInput
+}
+
+/**
+ * TenantCountOutputType without action
+ */
+export type TenantCountOutputTypeCountReportTemplatesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ReportTemplateWhereInput
+}
+
+/**
+ * TenantCountOutputType without action
+ */
+export type TenantCountOutputTypeCountReportIssuancesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ReportIssuanceWhereInput
+}
+
+/**
+ * TenantCountOutputType without action
+ */
+export type TenantCountOutputTypeCountSyncOperationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SyncOperationWhereInput
+}
+
+/**
+ * TenantCountOutputType without action
+ */
+export type TenantCountOutputTypeCountClassCouncilSessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ClassCouncilSessionWhereInput
 }
 
 /**
@@ -4659,6 +7856,20 @@ export type TenantCountOutputTypeCountSchoolRequestsArgs<ExtArgs extends runtime
   where?: Prisma.SchoolRequestWhereInput
 }
 
+/**
+ * TenantCountOutputType without action
+ */
+export type TenantCountOutputTypeCountPlatformAgreementDocumentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PlatformAgreementDocumentWhereInput
+}
+
+/**
+ * TenantCountOutputType without action
+ */
+export type TenantCountOutputTypeCountPlatformCustomServicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PlatformCustomServiceWhereInput
+}
+
 
 export type TenantSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -4679,9 +7890,16 @@ export type TenantSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   createdAt?: boolean
   updatedAt?: boolean
   members?: boolean | Prisma.Tenant$membersArgs<ExtArgs>
+  passwordResetOtps?: boolean | Prisma.Tenant$passwordResetOtpsArgs<ExtArgs>
   sessions?: boolean | Prisma.Tenant$sessionsArgs<ExtArgs>
   academicYears?: boolean | Prisma.Tenant$academicYearsArgs<ExtArgs>
   academicSections?: boolean | Prisma.Tenant$academicSectionsArgs<ExtArgs>
+  gradingPolicies?: boolean | Prisma.Tenant$gradingPoliciesArgs<ExtArgs>
+  academicComments?: boolean | Prisma.Tenant$academicCommentsArgs<ExtArgs>
+  reportTemplates?: boolean | Prisma.Tenant$reportTemplatesArgs<ExtArgs>
+  reportIssuances?: boolean | Prisma.Tenant$reportIssuancesArgs<ExtArgs>
+  syncOperations?: boolean | Prisma.Tenant$syncOperationsArgs<ExtArgs>
+  classCouncilSessions?: boolean | Prisma.Tenant$classCouncilSessionsArgs<ExtArgs>
   sectionBackfillReviews?: boolean | Prisma.Tenant$sectionBackfillReviewsArgs<ExtArgs>
   classes?: boolean | Prisma.Tenant$classesArgs<ExtArgs>
   students?: boolean | Prisma.Tenant$studentsArgs<ExtArgs>
@@ -4698,6 +7916,9 @@ export type TenantSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   feeAccounts?: boolean | Prisma.Tenant$feeAccountsArgs<ExtArgs>
   feePayments?: boolean | Prisma.Tenant$feePaymentsArgs<ExtArgs>
   schoolRequests?: boolean | Prisma.Tenant$schoolRequestsArgs<ExtArgs>
+  platformAgreementDocuments?: boolean | Prisma.Tenant$platformAgreementDocumentsArgs<ExtArgs>
+  platformOnboardingTrack?: boolean | Prisma.Tenant$platformOnboardingTrackArgs<ExtArgs>
+  platformCustomServices?: boolean | Prisma.Tenant$platformCustomServicesArgs<ExtArgs>
   _count?: boolean | Prisma.TenantCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["tenant"]>
 
@@ -4764,9 +7985,16 @@ export type TenantSelectScalar = {
 export type TenantOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "code" | "slug" | "name" | "town" | "region" | "division" | "status" | "listedPublicly" | "verifiedAt" | "verifiedById" | "verificationNote" | "logoAssetId" | "coverAssetId" | "academicSetupReviewRequired" | "createdAt" | "updatedAt", ExtArgs["result"]["tenant"]>
 export type TenantInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   members?: boolean | Prisma.Tenant$membersArgs<ExtArgs>
+  passwordResetOtps?: boolean | Prisma.Tenant$passwordResetOtpsArgs<ExtArgs>
   sessions?: boolean | Prisma.Tenant$sessionsArgs<ExtArgs>
   academicYears?: boolean | Prisma.Tenant$academicYearsArgs<ExtArgs>
   academicSections?: boolean | Prisma.Tenant$academicSectionsArgs<ExtArgs>
+  gradingPolicies?: boolean | Prisma.Tenant$gradingPoliciesArgs<ExtArgs>
+  academicComments?: boolean | Prisma.Tenant$academicCommentsArgs<ExtArgs>
+  reportTemplates?: boolean | Prisma.Tenant$reportTemplatesArgs<ExtArgs>
+  reportIssuances?: boolean | Prisma.Tenant$reportIssuancesArgs<ExtArgs>
+  syncOperations?: boolean | Prisma.Tenant$syncOperationsArgs<ExtArgs>
+  classCouncilSessions?: boolean | Prisma.Tenant$classCouncilSessionsArgs<ExtArgs>
   sectionBackfillReviews?: boolean | Prisma.Tenant$sectionBackfillReviewsArgs<ExtArgs>
   classes?: boolean | Prisma.Tenant$classesArgs<ExtArgs>
   students?: boolean | Prisma.Tenant$studentsArgs<ExtArgs>
@@ -4783,6 +8011,9 @@ export type TenantInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   feeAccounts?: boolean | Prisma.Tenant$feeAccountsArgs<ExtArgs>
   feePayments?: boolean | Prisma.Tenant$feePaymentsArgs<ExtArgs>
   schoolRequests?: boolean | Prisma.Tenant$schoolRequestsArgs<ExtArgs>
+  platformAgreementDocuments?: boolean | Prisma.Tenant$platformAgreementDocumentsArgs<ExtArgs>
+  platformOnboardingTrack?: boolean | Prisma.Tenant$platformOnboardingTrackArgs<ExtArgs>
+  platformCustomServices?: boolean | Prisma.Tenant$platformCustomServicesArgs<ExtArgs>
   _count?: boolean | Prisma.TenantCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type TenantIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -4792,9 +8023,16 @@ export type $TenantPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
   name: "Tenant"
   objects: {
     members: Prisma.$TenantMemberPayload<ExtArgs>[]
+    passwordResetOtps: Prisma.$TeacherPasswordResetOtpPayload<ExtArgs>[]
     sessions: Prisma.$AuthSessionPayload<ExtArgs>[]
     academicYears: Prisma.$AcademicYearPayload<ExtArgs>[]
     academicSections: Prisma.$AcademicSectionPayload<ExtArgs>[]
+    gradingPolicies: Prisma.$GradingPolicyPayload<ExtArgs>[]
+    academicComments: Prisma.$AcademicCommentPayload<ExtArgs>[]
+    reportTemplates: Prisma.$ReportTemplatePayload<ExtArgs>[]
+    reportIssuances: Prisma.$ReportIssuancePayload<ExtArgs>[]
+    syncOperations: Prisma.$SyncOperationPayload<ExtArgs>[]
+    classCouncilSessions: Prisma.$ClassCouncilSessionPayload<ExtArgs>[]
     sectionBackfillReviews: Prisma.$AcademicSectionBackfillReviewPayload<ExtArgs>[]
     classes: Prisma.$SchoolClassPayload<ExtArgs>[]
     students: Prisma.$StudentPayload<ExtArgs>[]
@@ -4811,6 +8049,9 @@ export type $TenantPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     feeAccounts: Prisma.$FeeAccountPayload<ExtArgs>[]
     feePayments: Prisma.$FeePaymentPayload<ExtArgs>[]
     schoolRequests: Prisma.$SchoolRequestPayload<ExtArgs>[]
+    platformAgreementDocuments: Prisma.$PlatformAgreementDocumentPayload<ExtArgs>[]
+    platformOnboardingTrack: Prisma.$PlatformOnboardingTrackPayload<ExtArgs> | null
+    platformCustomServices: Prisma.$PlatformCustomServicePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -5225,9 +8466,16 @@ readonly fields: TenantFieldRefs;
 export interface Prisma__TenantClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   members<T extends Prisma.Tenant$membersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$membersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TenantMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  passwordResetOtps<T extends Prisma.Tenant$passwordResetOtpsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$passwordResetOtpsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TeacherPasswordResetOtpPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   sessions<T extends Prisma.Tenant$sessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$sessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuthSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   academicYears<T extends Prisma.Tenant$academicYearsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$academicYearsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AcademicYearPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   academicSections<T extends Prisma.Tenant$academicSectionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$academicSectionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AcademicSectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  gradingPolicies<T extends Prisma.Tenant$gradingPoliciesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$gradingPoliciesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GradingPolicyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  academicComments<T extends Prisma.Tenant$academicCommentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$academicCommentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AcademicCommentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  reportTemplates<T extends Prisma.Tenant$reportTemplatesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$reportTemplatesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReportTemplatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  reportIssuances<T extends Prisma.Tenant$reportIssuancesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$reportIssuancesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReportIssuancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  syncOperations<T extends Prisma.Tenant$syncOperationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$syncOperationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SyncOperationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  classCouncilSessions<T extends Prisma.Tenant$classCouncilSessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$classCouncilSessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClassCouncilSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   sectionBackfillReviews<T extends Prisma.Tenant$sectionBackfillReviewsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$sectionBackfillReviewsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AcademicSectionBackfillReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   classes<T extends Prisma.Tenant$classesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$classesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SchoolClassPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   students<T extends Prisma.Tenant$studentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$studentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StudentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -5244,6 +8492,9 @@ export interface Prisma__TenantClient<T, Null = never, ExtArgs extends runtime.T
   feeAccounts<T extends Prisma.Tenant$feeAccountsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$feeAccountsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FeeAccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   feePayments<T extends Prisma.Tenant$feePaymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$feePaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FeePaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   schoolRequests<T extends Prisma.Tenant$schoolRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$schoolRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SchoolRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  platformAgreementDocuments<T extends Prisma.Tenant$platformAgreementDocumentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$platformAgreementDocumentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlatformAgreementDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  platformOnboardingTrack<T extends Prisma.Tenant$platformOnboardingTrackArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$platformOnboardingTrackArgs<ExtArgs>>): Prisma.Prisma__PlatformOnboardingTrackClient<runtime.Types.Result.GetResult<Prisma.$PlatformOnboardingTrackPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  platformCustomServices<T extends Prisma.Tenant$platformCustomServicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$platformCustomServicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlatformCustomServicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -5707,6 +8958,30 @@ export type Tenant$membersArgs<ExtArgs extends runtime.Types.Extensions.Internal
 }
 
 /**
+ * Tenant.passwordResetOtps
+ */
+export type Tenant$passwordResetOtpsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TeacherPasswordResetOtp
+   */
+  select?: Prisma.TeacherPasswordResetOtpSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TeacherPasswordResetOtp
+   */
+  omit?: Prisma.TeacherPasswordResetOtpOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TeacherPasswordResetOtpInclude<ExtArgs> | null
+  where?: Prisma.TeacherPasswordResetOtpWhereInput
+  orderBy?: Prisma.TeacherPasswordResetOtpOrderByWithRelationInput | Prisma.TeacherPasswordResetOtpOrderByWithRelationInput[]
+  cursor?: Prisma.TeacherPasswordResetOtpWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TeacherPasswordResetOtpScalarFieldEnum | Prisma.TeacherPasswordResetOtpScalarFieldEnum[]
+}
+
+/**
  * Tenant.sessions
  */
 export type Tenant$sessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -5776,6 +9051,150 @@ export type Tenant$academicSectionsArgs<ExtArgs extends runtime.Types.Extensions
   take?: number
   skip?: number
   distinct?: Prisma.AcademicSectionScalarFieldEnum | Prisma.AcademicSectionScalarFieldEnum[]
+}
+
+/**
+ * Tenant.gradingPolicies
+ */
+export type Tenant$gradingPoliciesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the GradingPolicy
+   */
+  select?: Prisma.GradingPolicySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the GradingPolicy
+   */
+  omit?: Prisma.GradingPolicyOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.GradingPolicyInclude<ExtArgs> | null
+  where?: Prisma.GradingPolicyWhereInput
+  orderBy?: Prisma.GradingPolicyOrderByWithRelationInput | Prisma.GradingPolicyOrderByWithRelationInput[]
+  cursor?: Prisma.GradingPolicyWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.GradingPolicyScalarFieldEnum | Prisma.GradingPolicyScalarFieldEnum[]
+}
+
+/**
+ * Tenant.academicComments
+ */
+export type Tenant$academicCommentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AcademicComment
+   */
+  select?: Prisma.AcademicCommentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AcademicComment
+   */
+  omit?: Prisma.AcademicCommentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AcademicCommentInclude<ExtArgs> | null
+  where?: Prisma.AcademicCommentWhereInput
+  orderBy?: Prisma.AcademicCommentOrderByWithRelationInput | Prisma.AcademicCommentOrderByWithRelationInput[]
+  cursor?: Prisma.AcademicCommentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AcademicCommentScalarFieldEnum | Prisma.AcademicCommentScalarFieldEnum[]
+}
+
+/**
+ * Tenant.reportTemplates
+ */
+export type Tenant$reportTemplatesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ReportTemplate
+   */
+  select?: Prisma.ReportTemplateSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ReportTemplate
+   */
+  omit?: Prisma.ReportTemplateOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ReportTemplateInclude<ExtArgs> | null
+  where?: Prisma.ReportTemplateWhereInput
+  orderBy?: Prisma.ReportTemplateOrderByWithRelationInput | Prisma.ReportTemplateOrderByWithRelationInput[]
+  cursor?: Prisma.ReportTemplateWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ReportTemplateScalarFieldEnum | Prisma.ReportTemplateScalarFieldEnum[]
+}
+
+/**
+ * Tenant.reportIssuances
+ */
+export type Tenant$reportIssuancesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ReportIssuance
+   */
+  select?: Prisma.ReportIssuanceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ReportIssuance
+   */
+  omit?: Prisma.ReportIssuanceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ReportIssuanceInclude<ExtArgs> | null
+  where?: Prisma.ReportIssuanceWhereInput
+  orderBy?: Prisma.ReportIssuanceOrderByWithRelationInput | Prisma.ReportIssuanceOrderByWithRelationInput[]
+  cursor?: Prisma.ReportIssuanceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ReportIssuanceScalarFieldEnum | Prisma.ReportIssuanceScalarFieldEnum[]
+}
+
+/**
+ * Tenant.syncOperations
+ */
+export type Tenant$syncOperationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SyncOperation
+   */
+  select?: Prisma.SyncOperationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SyncOperation
+   */
+  omit?: Prisma.SyncOperationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SyncOperationInclude<ExtArgs> | null
+  where?: Prisma.SyncOperationWhereInput
+  orderBy?: Prisma.SyncOperationOrderByWithRelationInput | Prisma.SyncOperationOrderByWithRelationInput[]
+  cursor?: Prisma.SyncOperationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SyncOperationScalarFieldEnum | Prisma.SyncOperationScalarFieldEnum[]
+}
+
+/**
+ * Tenant.classCouncilSessions
+ */
+export type Tenant$classCouncilSessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ClassCouncilSession
+   */
+  select?: Prisma.ClassCouncilSessionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ClassCouncilSession
+   */
+  omit?: Prisma.ClassCouncilSessionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ClassCouncilSessionInclude<ExtArgs> | null
+  where?: Prisma.ClassCouncilSessionWhereInput
+  orderBy?: Prisma.ClassCouncilSessionOrderByWithRelationInput | Prisma.ClassCouncilSessionOrderByWithRelationInput[]
+  cursor?: Prisma.ClassCouncilSessionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ClassCouncilSessionScalarFieldEnum | Prisma.ClassCouncilSessionScalarFieldEnum[]
 }
 
 /**
@@ -6160,6 +9579,73 @@ export type Tenant$schoolRequestsArgs<ExtArgs extends runtime.Types.Extensions.I
   take?: number
   skip?: number
   distinct?: Prisma.SchoolRequestScalarFieldEnum | Prisma.SchoolRequestScalarFieldEnum[]
+}
+
+/**
+ * Tenant.platformAgreementDocuments
+ */
+export type Tenant$platformAgreementDocumentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PlatformAgreementDocument
+   */
+  select?: Prisma.PlatformAgreementDocumentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PlatformAgreementDocument
+   */
+  omit?: Prisma.PlatformAgreementDocumentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PlatformAgreementDocumentInclude<ExtArgs> | null
+  where?: Prisma.PlatformAgreementDocumentWhereInput
+  orderBy?: Prisma.PlatformAgreementDocumentOrderByWithRelationInput | Prisma.PlatformAgreementDocumentOrderByWithRelationInput[]
+  cursor?: Prisma.PlatformAgreementDocumentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PlatformAgreementDocumentScalarFieldEnum | Prisma.PlatformAgreementDocumentScalarFieldEnum[]
+}
+
+/**
+ * Tenant.platformOnboardingTrack
+ */
+export type Tenant$platformOnboardingTrackArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PlatformOnboardingTrack
+   */
+  select?: Prisma.PlatformOnboardingTrackSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PlatformOnboardingTrack
+   */
+  omit?: Prisma.PlatformOnboardingTrackOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PlatformOnboardingTrackInclude<ExtArgs> | null
+  where?: Prisma.PlatformOnboardingTrackWhereInput
+}
+
+/**
+ * Tenant.platformCustomServices
+ */
+export type Tenant$platformCustomServicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PlatformCustomService
+   */
+  select?: Prisma.PlatformCustomServiceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PlatformCustomService
+   */
+  omit?: Prisma.PlatformCustomServiceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PlatformCustomServiceInclude<ExtArgs> | null
+  where?: Prisma.PlatformCustomServiceWhereInput
+  orderBy?: Prisma.PlatformCustomServiceOrderByWithRelationInput | Prisma.PlatformCustomServiceOrderByWithRelationInput[]
+  cursor?: Prisma.PlatformCustomServiceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PlatformCustomServiceScalarFieldEnum | Prisma.PlatformCustomServiceScalarFieldEnum[]
 }
 
 /**

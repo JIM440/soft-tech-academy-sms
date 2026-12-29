@@ -265,6 +265,7 @@ export type MediaAssetWhereInput = {
   originalName?: Prisma.StringNullableFilter<"MediaAsset"> | string | null
   createdAt?: Prisma.DateTimeFilter<"MediaAsset"> | Date | string
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentListRelationFilter
 }
 
 export type MediaAssetOrderByWithRelationInput = {
@@ -280,6 +281,7 @@ export type MediaAssetOrderByWithRelationInput = {
   originalName?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   tenant?: Prisma.TenantOrderByWithRelationInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentOrderByRelationAggregateInput
 }
 
 export type MediaAssetWhereUniqueInput = Prisma.AtLeast<{
@@ -299,6 +301,7 @@ export type MediaAssetWhereUniqueInput = Prisma.AtLeast<{
   originalName?: Prisma.StringNullableFilter<"MediaAsset"> | string | null
   createdAt?: Prisma.DateTimeFilter<"MediaAsset"> | Date | string
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentListRelationFilter
 }, "id" | "tenantId_id" | "objectKey">
 
 export type MediaAssetOrderByWithAggregationInput = {
@@ -349,6 +352,7 @@ export type MediaAssetCreateInput = {
   originalName?: string | null
   createdAt?: Date | string
   tenant: Prisma.TenantCreateNestedOneWithoutMediaInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentCreateNestedManyWithoutAssetInput
 }
 
 export type MediaAssetUncheckedCreateInput = {
@@ -363,6 +367,7 @@ export type MediaAssetUncheckedCreateInput = {
   purpose: string
   originalName?: string | null
   createdAt?: Date | string
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedCreateNestedManyWithoutAssetInput
 }
 
 export type MediaAssetUpdateInput = {
@@ -377,6 +382,7 @@ export type MediaAssetUpdateInput = {
   originalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tenant?: Prisma.TenantUpdateOneRequiredWithoutMediaNestedInput
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUpdateManyWithoutAssetNestedInput
 }
 
 export type MediaAssetUncheckedUpdateInput = {
@@ -391,6 +397,7 @@ export type MediaAssetUncheckedUpdateInput = {
   purpose?: Prisma.StringFieldUpdateOperationsInput | string
   originalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedUpdateManyWithoutAssetNestedInput
 }
 
 export type MediaAssetCreateManyInput = {
@@ -442,6 +449,11 @@ export type MediaAssetListRelationFilter = {
 
 export type MediaAssetOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type MediaAssetScalarRelationFilter = {
+  is?: Prisma.MediaAssetWhereInput
+  isNot?: Prisma.MediaAssetWhereInput
 }
 
 export type MediaAssetTenantIdIdCompoundUniqueInput = {
@@ -541,6 +553,20 @@ export type MediaAssetUncheckedUpdateManyWithoutTenantNestedInput = {
   deleteMany?: Prisma.MediaAssetScalarWhereInput | Prisma.MediaAssetScalarWhereInput[]
 }
 
+export type MediaAssetCreateNestedOneWithoutPlatformAgreementDocumentsInput = {
+  create?: Prisma.XOR<Prisma.MediaAssetCreateWithoutPlatformAgreementDocumentsInput, Prisma.MediaAssetUncheckedCreateWithoutPlatformAgreementDocumentsInput>
+  connectOrCreate?: Prisma.MediaAssetCreateOrConnectWithoutPlatformAgreementDocumentsInput
+  connect?: Prisma.MediaAssetWhereUniqueInput
+}
+
+export type MediaAssetUpdateOneRequiredWithoutPlatformAgreementDocumentsNestedInput = {
+  create?: Prisma.XOR<Prisma.MediaAssetCreateWithoutPlatformAgreementDocumentsInput, Prisma.MediaAssetUncheckedCreateWithoutPlatformAgreementDocumentsInput>
+  connectOrCreate?: Prisma.MediaAssetCreateOrConnectWithoutPlatformAgreementDocumentsInput
+  upsert?: Prisma.MediaAssetUpsertWithoutPlatformAgreementDocumentsInput
+  connect?: Prisma.MediaAssetWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MediaAssetUpdateToOneWithWhereWithoutPlatformAgreementDocumentsInput, Prisma.MediaAssetUpdateWithoutPlatformAgreementDocumentsInput>, Prisma.MediaAssetUncheckedUpdateWithoutPlatformAgreementDocumentsInput>
+}
+
 export type BigIntFieldUpdateOperationsInput = {
   set?: bigint | number
   increment?: bigint | number
@@ -564,6 +590,7 @@ export type MediaAssetCreateWithoutTenantInput = {
   purpose: string
   originalName?: string | null
   createdAt?: Date | string
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentCreateNestedManyWithoutAssetInput
 }
 
 export type MediaAssetUncheckedCreateWithoutTenantInput = {
@@ -577,6 +604,7 @@ export type MediaAssetUncheckedCreateWithoutTenantInput = {
   purpose: string
   originalName?: string | null
   createdAt?: Date | string
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedCreateNestedManyWithoutAssetInput
 }
 
 export type MediaAssetCreateOrConnectWithoutTenantInput = {
@@ -622,6 +650,78 @@ export type MediaAssetScalarWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"MediaAsset"> | Date | string
 }
 
+export type MediaAssetCreateWithoutPlatformAgreementDocumentsInput = {
+  id?: string
+  objectKey: string
+  resourceType: string
+  mimeType: string
+  bytes: bigint | number
+  checksum: string
+  visibility?: $Enums.MediaVisibility
+  purpose: string
+  originalName?: string | null
+  createdAt?: Date | string
+  tenant: Prisma.TenantCreateNestedOneWithoutMediaInput
+}
+
+export type MediaAssetUncheckedCreateWithoutPlatformAgreementDocumentsInput = {
+  id?: string
+  tenantId: string
+  objectKey: string
+  resourceType: string
+  mimeType: string
+  bytes: bigint | number
+  checksum: string
+  visibility?: $Enums.MediaVisibility
+  purpose: string
+  originalName?: string | null
+  createdAt?: Date | string
+}
+
+export type MediaAssetCreateOrConnectWithoutPlatformAgreementDocumentsInput = {
+  where: Prisma.MediaAssetWhereUniqueInput
+  create: Prisma.XOR<Prisma.MediaAssetCreateWithoutPlatformAgreementDocumentsInput, Prisma.MediaAssetUncheckedCreateWithoutPlatformAgreementDocumentsInput>
+}
+
+export type MediaAssetUpsertWithoutPlatformAgreementDocumentsInput = {
+  update: Prisma.XOR<Prisma.MediaAssetUpdateWithoutPlatformAgreementDocumentsInput, Prisma.MediaAssetUncheckedUpdateWithoutPlatformAgreementDocumentsInput>
+  create: Prisma.XOR<Prisma.MediaAssetCreateWithoutPlatformAgreementDocumentsInput, Prisma.MediaAssetUncheckedCreateWithoutPlatformAgreementDocumentsInput>
+  where?: Prisma.MediaAssetWhereInput
+}
+
+export type MediaAssetUpdateToOneWithWhereWithoutPlatformAgreementDocumentsInput = {
+  where?: Prisma.MediaAssetWhereInput
+  data: Prisma.XOR<Prisma.MediaAssetUpdateWithoutPlatformAgreementDocumentsInput, Prisma.MediaAssetUncheckedUpdateWithoutPlatformAgreementDocumentsInput>
+}
+
+export type MediaAssetUpdateWithoutPlatformAgreementDocumentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  objectKey?: Prisma.StringFieldUpdateOperationsInput | string
+  resourceType?: Prisma.StringFieldUpdateOperationsInput | string
+  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  bytes?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  checksum?: Prisma.StringFieldUpdateOperationsInput | string
+  visibility?: Prisma.EnumMediaVisibilityFieldUpdateOperationsInput | $Enums.MediaVisibility
+  purpose?: Prisma.StringFieldUpdateOperationsInput | string
+  originalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutMediaNestedInput
+}
+
+export type MediaAssetUncheckedUpdateWithoutPlatformAgreementDocumentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  objectKey?: Prisma.StringFieldUpdateOperationsInput | string
+  resourceType?: Prisma.StringFieldUpdateOperationsInput | string
+  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  bytes?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  checksum?: Prisma.StringFieldUpdateOperationsInput | string
+  visibility?: Prisma.EnumMediaVisibilityFieldUpdateOperationsInput | $Enums.MediaVisibility
+  purpose?: Prisma.StringFieldUpdateOperationsInput | string
+  originalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 export type MediaAssetCreateManyTenantInput = {
   id?: string
   objectKey: string
@@ -646,6 +746,7 @@ export type MediaAssetUpdateWithoutTenantInput = {
   purpose?: Prisma.StringFieldUpdateOperationsInput | string
   originalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUpdateManyWithoutAssetNestedInput
 }
 
 export type MediaAssetUncheckedUpdateWithoutTenantInput = {
@@ -659,6 +760,7 @@ export type MediaAssetUncheckedUpdateWithoutTenantInput = {
   purpose?: Prisma.StringFieldUpdateOperationsInput | string
   originalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  platformAgreementDocuments?: Prisma.PlatformAgreementDocumentUncheckedUpdateManyWithoutAssetNestedInput
 }
 
 export type MediaAssetUncheckedUpdateManyWithoutTenantInput = {
@@ -675,6 +777,35 @@ export type MediaAssetUncheckedUpdateManyWithoutTenantInput = {
 }
 
 
+/**
+ * Count Type MediaAssetCountOutputType
+ */
+
+export type MediaAssetCountOutputType = {
+  platformAgreementDocuments: number
+}
+
+export type MediaAssetCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  platformAgreementDocuments?: boolean | MediaAssetCountOutputTypeCountPlatformAgreementDocumentsArgs
+}
+
+/**
+ * MediaAssetCountOutputType without action
+ */
+export type MediaAssetCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MediaAssetCountOutputType
+   */
+  select?: Prisma.MediaAssetCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * MediaAssetCountOutputType without action
+ */
+export type MediaAssetCountOutputTypeCountPlatformAgreementDocumentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PlatformAgreementDocumentWhereInput
+}
+
 
 export type MediaAssetSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -689,6 +820,8 @@ export type MediaAssetSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   originalName?: boolean
   createdAt?: boolean
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
+  platformAgreementDocuments?: boolean | Prisma.MediaAsset$platformAgreementDocumentsArgs<ExtArgs>
+  _count?: boolean | Prisma.MediaAssetCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["mediaAsset"]>
 
 export type MediaAssetSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -738,6 +871,8 @@ export type MediaAssetSelectScalar = {
 export type MediaAssetOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "objectKey" | "resourceType" | "mimeType" | "bytes" | "checksum" | "visibility" | "purpose" | "originalName" | "createdAt", ExtArgs["result"]["mediaAsset"]>
 export type MediaAssetInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
+  platformAgreementDocuments?: boolean | Prisma.MediaAsset$platformAgreementDocumentsArgs<ExtArgs>
+  _count?: boolean | Prisma.MediaAssetCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type MediaAssetIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
@@ -750,6 +885,7 @@ export type $MediaAssetPayload<ExtArgs extends runtime.Types.Extensions.Internal
   name: "MediaAsset"
   objects: {
     tenant: Prisma.$TenantPayload<ExtArgs>
+    platformAgreementDocuments: Prisma.$PlatformAgreementDocumentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1158,6 +1294,7 @@ readonly fields: MediaAssetFieldRefs;
 export interface Prisma__MediaAssetClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   tenant<T extends Prisma.TenantDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TenantDefaultArgs<ExtArgs>>): Prisma.Prisma__TenantClient<runtime.Types.Result.GetResult<Prisma.$TenantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  platformAgreementDocuments<T extends Prisma.MediaAsset$platformAgreementDocumentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MediaAsset$platformAgreementDocumentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlatformAgreementDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1596,6 +1733,30 @@ export type MediaAssetDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.In
    * Limit how many MediaAssets to delete.
    */
   limit?: number
+}
+
+/**
+ * MediaAsset.platformAgreementDocuments
+ */
+export type MediaAsset$platformAgreementDocumentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PlatformAgreementDocument
+   */
+  select?: Prisma.PlatformAgreementDocumentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PlatformAgreementDocument
+   */
+  omit?: Prisma.PlatformAgreementDocumentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PlatformAgreementDocumentInclude<ExtArgs> | null
+  where?: Prisma.PlatformAgreementDocumentWhereInput
+  orderBy?: Prisma.PlatformAgreementDocumentOrderByWithRelationInput | Prisma.PlatformAgreementDocumentOrderByWithRelationInput[]
+  cursor?: Prisma.PlatformAgreementDocumentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PlatformAgreementDocumentScalarFieldEnum | Prisma.PlatformAgreementDocumentScalarFieldEnum[]
 }
 
 /**

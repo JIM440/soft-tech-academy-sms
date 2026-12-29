@@ -53,12 +53,23 @@ export const AnyNull = runtime.AnyNull
 export const ModelName = {
   Tenant: 'Tenant',
   TenantMember: 'TenantMember',
+  TeacherPasswordResetOtp: 'TeacherPasswordResetOtp',
   AcademicSection: 'AcademicSection',
+  GradingPolicy: 'GradingPolicy',
+  AcademicComment: 'AcademicComment',
+  ReportTemplate: 'ReportTemplate',
+  ReportIssuance: 'ReportIssuance',
+  SyncOperation: 'SyncOperation',
   AcademicSectionBackfillReview: 'AcademicSectionBackfillReview',
   PlatformIdentity: 'PlatformIdentity',
   PlatformAuthSession: 'PlatformAuthSession',
   PlatformAuditEvent: 'PlatformAuditEvent',
+  PlatformRecoveryDrill: 'PlatformRecoveryDrill',
   PlatformWebsiteContent: 'PlatformWebsiteContent',
+  PlatformWebsiteContentRevision: 'PlatformWebsiteContentRevision',
+  PlatformAgreementDocument: 'PlatformAgreementDocument',
+  PlatformOnboardingTrack: 'PlatformOnboardingTrack',
+  PlatformCustomService: 'PlatformCustomService',
   PlatformPriceVersion: 'PlatformPriceVersion',
   PlatformRefundApproval: 'PlatformRefundApproval',
   PlatformPartnershipAgreement: 'PlatformPartnershipAgreement',
@@ -83,6 +94,8 @@ export const ModelName = {
   Assessment: 'Assessment',
   ResultRun: 'ResultRun',
   ResultSnapshot: 'ResultSnapshot',
+  ClassCouncilSession: 'ClassCouncilSession',
+  ClassCouncilDecision: 'ClassCouncilDecision',
   Mark: 'Mark',
   MediaAsset: 'MediaAsset',
   IntroductoryOfferRequest: 'IntroductoryOfferRequest',
@@ -149,6 +162,20 @@ export const TenantMemberScalarFieldEnum = {
 export type TenantMemberScalarFieldEnum = (typeof TenantMemberScalarFieldEnum)[keyof typeof TenantMemberScalarFieldEnum]
 
 
+export const TeacherPasswordResetOtpScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  memberId: 'memberId',
+  codeHash: 'codeHash',
+  attempts: 'attempts',
+  expiresAt: 'expiresAt',
+  usedAt: 'usedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type TeacherPasswordResetOtpScalarFieldEnum = (typeof TeacherPasswordResetOtpScalarFieldEnum)[keyof typeof TeacherPasswordResetOtpScalarFieldEnum]
+
+
 export const AcademicSectionScalarFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
@@ -163,6 +190,84 @@ export const AcademicSectionScalarFieldEnum = {
 } as const
 
 export type AcademicSectionScalarFieldEnum = (typeof AcademicSectionScalarFieldEnum)[keyof typeof AcademicSectionScalarFieldEnum]
+
+
+export const GradingPolicyScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  sectionId: 'sectionId',
+  version: 'version',
+  assessmentMode: 'assessmentMode',
+  config: 'config',
+  createdBy: 'createdBy',
+  createdAt: 'createdAt'
+} as const
+
+export type GradingPolicyScalarFieldEnum = (typeof GradingPolicyScalarFieldEnum)[keyof typeof GradingPolicyScalarFieldEnum]
+
+
+export const AcademicCommentScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  sectionId: 'sectionId',
+  code: 'code',
+  language: 'language',
+  minimumPercent: 'minimumPercent',
+  maximumPercent: 'maximumPercent',
+  text: 'text',
+  active: 'active',
+  createdBy: 'createdBy',
+  createdAt: 'createdAt'
+} as const
+
+export type AcademicCommentScalarFieldEnum = (typeof AcademicCommentScalarFieldEnum)[keyof typeof AcademicCommentScalarFieldEnum]
+
+
+export const ReportTemplateScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  sectionId: 'sectionId',
+  name: 'name',
+  kind: 'kind',
+  language: 'language',
+  config: 'config',
+  active: 'active',
+  createdBy: 'createdBy',
+  createdAt: 'createdAt'
+} as const
+
+export type ReportTemplateScalarFieldEnum = (typeof ReportTemplateScalarFieldEnum)[keyof typeof ReportTemplateScalarFieldEnum]
+
+
+export const ReportIssuanceScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  sectionId: 'sectionId',
+  resultRunId: 'resultRunId',
+  templateId: 'templateId',
+  snapshotVersion: 'snapshotVersion',
+  language: 'language',
+  format: 'format',
+  assetId: 'assetId',
+  learnerCount: 'learnerCount',
+  issuedBy: 'issuedBy',
+  createdAt: 'createdAt'
+} as const
+
+export type ReportIssuanceScalarFieldEnum = (typeof ReportIssuanceScalarFieldEnum)[keyof typeof ReportIssuanceScalarFieldEnum]
+
+
+export const SyncOperationScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  operationId: 'operationId',
+  actorId: 'actorId',
+  payloadHash: 'payloadHash',
+  result: 'result',
+  createdAt: 'createdAt'
+} as const
+
+export type SyncOperationScalarFieldEnum = (typeof SyncOperationScalarFieldEnum)[keyof typeof SyncOperationScalarFieldEnum]
 
 
 export const AcademicSectionBackfillReviewScalarFieldEnum = {
@@ -188,6 +293,7 @@ export const PlatformIdentityScalarFieldEnum = {
   role: 'role',
   mfaRequired: 'mfaRequired',
   mfaSecretEncrypted: 'mfaSecretEncrypted',
+  mfaRecoveryCodeHashes: 'mfaRecoveryCodeHashes',
   active: 'active',
   createdAt: 'createdAt'
 } as const
@@ -220,6 +326,26 @@ export const PlatformAuditEventScalarFieldEnum = {
 export type PlatformAuditEventScalarFieldEnum = (typeof PlatformAuditEventScalarFieldEnum)[keyof typeof PlatformAuditEventScalarFieldEnum]
 
 
+export const PlatformRecoveryDrillScalarFieldEnum = {
+  id: 'id',
+  environment: 'environment',
+  backupReference: 'backupReference',
+  backupCapturedAt: 'backupCapturedAt',
+  restoreStartedAt: 'restoreStartedAt',
+  restoreCompletedAt: 'restoreCompletedAt',
+  rpoMinutes: 'rpoMinutes',
+  rtoSeconds: 'rtoSeconds',
+  status: 'status',
+  checks: 'checks',
+  findings: 'findings',
+  followUp: 'followUp',
+  recordedById: 'recordedById',
+  createdAt: 'createdAt'
+} as const
+
+export type PlatformRecoveryDrillScalarFieldEnum = (typeof PlatformRecoveryDrillScalarFieldEnum)[keyof typeof PlatformRecoveryDrillScalarFieldEnum]
+
+
 export const PlatformWebsiteContentScalarFieldEnum = {
   id: 'id',
   type: 'type',
@@ -234,6 +360,77 @@ export const PlatformWebsiteContentScalarFieldEnum = {
 } as const
 
 export type PlatformWebsiteContentScalarFieldEnum = (typeof PlatformWebsiteContentScalarFieldEnum)[keyof typeof PlatformWebsiteContentScalarFieldEnum]
+
+
+export const PlatformWebsiteContentRevisionScalarFieldEnum = {
+  id: 'id',
+  websiteContentId: 'websiteContentId',
+  version: 'version',
+  status: 'status',
+  position: 'position',
+  payload: 'payload',
+  changedById: 'changedById',
+  createdAt: 'createdAt'
+} as const
+
+export type PlatformWebsiteContentRevisionScalarFieldEnum = (typeof PlatformWebsiteContentRevisionScalarFieldEnum)[keyof typeof PlatformWebsiteContentRevisionScalarFieldEnum]
+
+
+export const PlatformAgreementDocumentScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  assetId: 'assetId',
+  version: 'version',
+  title: 'title',
+  terms: 'terms',
+  status: 'status',
+  validFrom: 'validFrom',
+  validUntil: 'validUntil',
+  createdById: 'createdById',
+  reviewedById: 'reviewedById',
+  reviewedAt: 'reviewedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type PlatformAgreementDocumentScalarFieldEnum = (typeof PlatformAgreementDocumentScalarFieldEnum)[keyof typeof PlatformAgreementDocumentScalarFieldEnum]
+
+
+export const PlatformOnboardingTrackScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  migrationStatus: 'migrationStatus',
+  migrationTargetAt: 'migrationTargetAt',
+  migrationCompletedAt: 'migrationCompletedAt',
+  trainingStatus: 'trainingStatus',
+  trainingTargetAt: 'trainingTargetAt',
+  trainingCompletedAt: 'trainingCompletedAt',
+  notes: 'notes',
+  updatedById: 'updatedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PlatformOnboardingTrackScalarFieldEnum = (typeof PlatformOnboardingTrackScalarFieldEnum)[keyof typeof PlatformOnboardingTrackScalarFieldEnum]
+
+
+export const PlatformCustomServiceScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  title: 'title',
+  scope: 'scope',
+  status: 'status',
+  amount: 'amount',
+  currency: 'currency',
+  targetAt: 'targetAt',
+  version: 'version',
+  notes: 'notes',
+  createdById: 'createdById',
+  updatedById: 'updatedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PlatformCustomServiceScalarFieldEnum = (typeof PlatformCustomServiceScalarFieldEnum)[keyof typeof PlatformCustomServiceScalarFieldEnum]
 
 
 export const PlatformPriceVersionScalarFieldEnum = {
@@ -497,7 +694,8 @@ export const SchoolClassScalarFieldEnum = {
   name: 'name',
   level: 'level',
   active: 'active',
-  position: 'position'
+  position: 'position',
+  classTeacherId: 'classTeacherId'
 } as const
 
 export type SchoolClassScalarFieldEnum = (typeof SchoolClassScalarFieldEnum)[keyof typeof SchoolClassScalarFieldEnum]
@@ -509,7 +707,9 @@ export const StudentScalarFieldEnum = {
   matricule: 'matricule',
   givenName: 'givenName',
   familyName: 'familyName',
+  lifecycleStatus: 'lifecycleStatus',
   gender: 'gender',
+  customFields: 'customFields',
   portraitAssetId: 'portraitAssetId',
   createdAt: 'createdAt'
 } as const
@@ -523,6 +723,7 @@ export const ParentStudentAccessScalarFieldEnum = {
   memberId: 'memberId',
   studentId: 'studentId',
   active: 'active',
+  resultsEligible: 'resultsEligible',
   createdAt: 'createdAt'
 } as const
 
@@ -639,6 +840,41 @@ export const ResultSnapshotScalarFieldEnum = {
 export type ResultSnapshotScalarFieldEnum = (typeof ResultSnapshotScalarFieldEnum)[keyof typeof ResultSnapshotScalarFieldEnum]
 
 
+export const ClassCouncilSessionScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  sectionId: 'sectionId',
+  sourceClassId: 'sourceClassId',
+  sourceAcademicYearId: 'sourceAcademicYearId',
+  destinationAcademicYearId: 'destinationAcademicYearId',
+  resultRunId: 'resultRunId',
+  sourceSnapshotVersion: 'sourceSnapshotVersion',
+  createdBy: 'createdBy',
+  createdAt: 'createdAt'
+} as const
+
+export type ClassCouncilSessionScalarFieldEnum = (typeof ClassCouncilSessionScalarFieldEnum)[keyof typeof ClassCouncilSessionScalarFieldEnum]
+
+
+export const ClassCouncilDecisionScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  sessionId: 'sessionId',
+  sectionId: 'sectionId',
+  studentId: 'studentId',
+  sourceEnrollmentId: 'sourceEnrollmentId',
+  action: 'action',
+  targetSectionId: 'targetSectionId',
+  targetClassId: 'targetClassId',
+  targetAcademicYearId: 'targetAcademicYearId',
+  note: 'note',
+  decidedBy: 'decidedBy',
+  createdAt: 'createdAt'
+} as const
+
+export type ClassCouncilDecisionScalarFieldEnum = (typeof ClassCouncilDecisionScalarFieldEnum)[keyof typeof ClassCouncilDecisionScalarFieldEnum]
+
+
 export const MarkScalarFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
@@ -646,6 +882,7 @@ export const MarkScalarFieldEnum = {
   assessmentId: 'assessmentId',
   enrollmentId: 'enrollmentId',
   score: 'score',
+  competencyCode: 'competencyCode',
   status: 'status',
   version: 'version',
   updatedBy: 'updatedBy',
@@ -727,6 +964,7 @@ export const FeePaymentScalarFieldEnum = {
   amount: 'amount',
   method: 'method',
   reference: 'reference',
+  payerName: 'payerName',
   status: 'status',
   recordedBy: 'recordedBy',
   reversedBy: 'reversedBy',
@@ -761,19 +999,19 @@ export const SortOrder = {
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
+
+
 export const NullableJsonNullValueInput = {
   DbNull: DbNull,
   JsonNull: JsonNull
 } as const
 
 export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
-
-
-export const JsonNullValueInput = {
-  JsonNull: JsonNull
-} as const
-
-export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {

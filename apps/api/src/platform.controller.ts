@@ -3,6 +3,7 @@ import { ApiBearerAuth, ApiTags } from "@nestjs/swagger";
 import { z } from "zod";
 import { createHash, randomBytes } from "node:crypto";
 import { PrismaService } from "./prisma.service.js";
+import { ObjectStorageService } from "./object-storage.service.js";
 import { PlatformJwtGuard, type PlatformRequest } from "./platform-auth.guard.js";
 import type { Prisma } from "./generated/prisma/client.js";
 
@@ -10,15 +11,23 @@ const offerStatus = z.enum(["NEW", "CONTACTED", "QUALIFIED", "DECLINED", "CONVER
 const tenantStatus = z.enum(["PENDING", "ACTIVE", "SUSPENDED", "ARCHIVED"]);
 const quoteStatus = z.enum(["DRAFT", "SENT", "ACCEPTED", "DECLINED", "EXPIRED"]);
 const parsePage = (value: string | undefined, fallback: number, max: number) => Math.min(max, Math.max(1, Number.parseInt(value ?? String(fallback), 10) || fallback));
-const websiteType = z.enum(["FEATURE", "TESTIMONIAL"]);
+const websiteType = z.enum(["FEATURE", "TESTIMONIAL", "METRIC"]);
 const websiteStatus = z.enum(["DRAFT", "PUBLISHED", "HIDDEN"]);
+function pdfSafe(value: string) { return value.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^\x20-\x7e]/g, "?").replaceAll("\\", "\\\\").replaceAll("(", "\\(").replaceAll(")", "\\)"); }
+function createAgreementPdf(lines: string[]) {
+  const wrapped = lines.flatMap((line) => { const cleanLine = line.replace(/\s+/g, " ").trim(); const pieces = cleanLine.match(/.{1,88}/g); return pieces?.length ? pieces : [""]; });
+  const pages = Array.from({ length: Math.max(1, Math.ceil(wrapped.length / 48)) }, (_, index) => wrapped.slice(index * 48, index * 48 + 48));
+  const objects = ["<< /Type /Catalog /Pages 2 0 R >>", `<< /Type /Pages /Kids [${pages.map((_, index) => `${4 + index * 2} 0 R`).join(" ")}] /Count ${pages.length} >>`, "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>"];
+  pages.forEach((page, pageIndex) => { const content = page.map((line, lineIndex) => `BT /F1 ${pageIndex === 0 && lineIndex === 0 ? 16 : 10} Tf 48 ${790 - lineIndex * 15} Td (${pdfSafe(line)}) Tj ET`).join("\n"); objects.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents ${5 + pageIndex * 2} 0 R >>`); objects.push(`<< /Length ${Buffer.byteLength(content, "ascii")} >>\nstream\n${content}\nendstream`); });
+  let pdf = "%PDF-1.4\n"; const offsets = [0]; objects.forEach((object, index) => { offsets.push(Buffer.byteLength(pdf, "ascii")); pdf += `${index + 1} 0 obj\n${object}\nendobj\n`; }); const xref = Buffer.byteLength(pdf, "ascii"); pdf += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n${offsets.slice(1).map((offset) => `${String(offset).padStart(10, "0")} 00000 n \n`).join("")}trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`; return Buffer.from(pdf, "ascii");
+}
 
 @ApiTags("platform-operations")
 @ApiBearerAuth()
 @Controller("v1/platform")
 @UseGuards(PlatformJwtGuard)
 export class PlatformController {
-  constructor(@Inject(PrismaService) private readonly prisma: PrismaService) {}
+  constructor(@Inject(PrismaService) private readonly prisma: PrismaService, @Inject(ObjectStorageService) private readonly storage: ObjectStorageService) {}
 
   private allow(request: PlatformRequest, roles: string[]) {
     if (!request.principal || !roles.includes(request.principal.role)) throw new ForbiddenException({ code: "PLATFORM_ROLE_REQUIRED" });
@@ -30,6 +39,20 @@ export class PlatformController {
     this.allow(request, ["SUPER_ADMIN", "COMMERCIAL_SUPPORT"]);
     const type = websiteType.safeParse(typeInput); const status = websiteStatus.safeParse(statusInput); const query = queryInput?.trim().slice(0, 120) ?? "";
     const data = await this.prisma.platformWebsiteContent.findMany({ where: { ...(type.success ? { type: type.data } : {}), ...(status.success ? { status: status.data } : {}), ...(query ? { slug: { contains: query, mode: "insensitive" } } : {}) }, orderBy: [{ type: "asc" }, { position: "asc" }, { slug: "asc" }] });
+    return { data };
+  }
+
+  @Get("website-media")
+  websiteMedia(@Req() request: PlatformRequest) {
+    this.allow(request, ["SUPER_ADMIN", "COMMERCIAL_SUPPORT"]);
+    const data = (process.env.PUBLIC_MEDIA_APPROVED_PATHS ?? "").split(",").map((item) => item.trim()).filter((item) => /^\/reference\/[a-zA-Z0-9._/-]+$/.test(item) && !item.includes(".."));
+    return { data };
+  }
+
+  @Get("website-content/:id/revisions")
+  async websiteContentRevisions(@Req() request: PlatformRequest, @Param("id") id: string) {
+    this.allow(request, ["SUPER_ADMIN", "COMMERCIAL_SUPPORT"]);
+    const data = await this.prisma.platformWebsiteContentRevision.findMany({ where: { websiteContentId: id }, orderBy: { version: "desc" }, take: 50, select: { id: true, version: true, status: true, position: true, payload: true, changedById: true, createdAt: true } });
     return { data };
   }
 
@@ -46,21 +69,29 @@ export class PlatformController {
   @Patch("website-content/:id")
   async updateWebsiteContent(@Req() request: PlatformRequest, @Param("id") id: string, @Body() body: unknown) {
     const actor = this.allow(request, ["SUPER_ADMIN", "COMMERCIAL_SUPPORT"]);
-    const parsed = z.object({ expectedVersion: z.number().int().positive(), position: z.number().int().min(0).max(10000).optional(), payload: z.record(z.string(), z.unknown()).optional(), status: websiteStatus.optional() }).refine((value) => value.position !== undefined || value.payload !== undefined || value.status !== undefined).safeParse(body);
+    const parsed = z.object({ expectedVersion: z.number().int().positive(), restoreVersion: z.number().int().positive().optional(), position: z.number().int().min(0).max(10000).optional(), payload: z.record(z.string(), z.unknown()).optional(), status: websiteStatus.optional() }).refine((value) => value.restoreVersion !== undefined ? value.position === undefined && value.payload === undefined && value.status === undefined : value.position !== undefined || value.payload !== undefined || value.status !== undefined).safeParse(body);
     if (!parsed.success) throw new BadRequestException({ code: "INVALID_WEBSITE_CONTENT_UPDATE" });
     if (parsed.data.status === "PUBLISHED" && actor.role !== "SUPER_ADMIN") throw new ForbiddenException({ code: "SUPER_ADMIN_PUBLICATION_REQUIRED" });
-    const existing = await this.prisma.platformWebsiteContent.findUnique({ where: { id } });
-    if (!existing) throw new BadRequestException({ code: "WEBSITE_CONTENT_NOT_FOUND" });
-    if (existing.version !== parsed.data.expectedVersion) throw new ConflictException({ code: "WEBSITE_CONTENT_VERSION_CONFLICT", currentVersion: existing.version });
-    if (parsed.data.status === "PUBLISHED") this.validateWebsitePublication(existing.type, existing.slug, parsed.data.payload ?? existing.payload);
-    const updated = await this.prisma.platformWebsiteContent.updateMany({ where: { id, version: parsed.data.expectedVersion }, data: { ...(parsed.data.position !== undefined ? { position: parsed.data.position } : {}), ...(parsed.data.payload ? { payload: parsed.data.payload as Prisma.InputJsonObject } : {}), ...(parsed.data.status ? { status: parsed.data.status } : {}), version: { increment: 1 }, updatedById: actor.id } });
-    if (!updated.count) throw new ConflictException({ code: "WEBSITE_CONTENT_VERSION_CONFLICT" });
-    const data = await this.prisma.platformWebsiteContent.findUniqueOrThrow({ where: { id } });
-    await this.prisma.platformAuditEvent.create({ data: { actorId: actor.id, action: `WEBSITE_CONTENT_${data.status}`, targetType: "PlatformWebsiteContent", targetId: id, metadata: { type: data.type, slug: data.slug, version: data.version } } });
+    const data = await this.prisma.$transaction(async (tx) => {
+      const existing = await tx.platformWebsiteContent.findUnique({ where: { id } });
+      if (!existing) throw new BadRequestException({ code: "WEBSITE_CONTENT_NOT_FOUND" });
+      if (existing.version !== parsed.data.expectedVersion) throw new ConflictException({ code: "WEBSITE_CONTENT_VERSION_CONFLICT", currentVersion: existing.version });
+      const revision = parsed.data.restoreVersion === undefined ? null : await tx.platformWebsiteContentRevision.findUnique({ where: { websiteContentId_version: { websiteContentId: id, version: parsed.data.restoreVersion } } });
+      if (parsed.data.restoreVersion !== undefined && !revision) throw new BadRequestException({ code: "WEBSITE_CONTENT_REVISION_NOT_FOUND" });
+      const nextPayload = revision?.payload ?? parsed.data.payload ?? existing.payload;
+      const nextStatus = revision ? "DRAFT" : parsed.data.status;
+      if (nextStatus === "PUBLISHED") this.validateWebsitePublication(existing.type, existing.slug, nextPayload);
+      const updated = await tx.platformWebsiteContent.updateMany({ where: { id, version: parsed.data.expectedVersion }, data: { ...(revision ? { payload: revision.payload as Prisma.InputJsonObject, position: revision.position, status: "DRAFT" as const } : { ...(parsed.data.position !== undefined ? { position: parsed.data.position } : {}), ...(parsed.data.payload ? { payload: parsed.data.payload as Prisma.InputJsonObject } : {}), ...(parsed.data.status ? { status: parsed.data.status } : {}) }), version: { increment: 1 }, updatedById: actor.id } });
+      if (!updated.count) throw new ConflictException({ code: "WEBSITE_CONTENT_VERSION_CONFLICT" });
+      await tx.platformWebsiteContentRevision.create({ data: { websiteContentId: id, version: existing.version, status: existing.status, position: existing.position, payload: existing.payload as Prisma.InputJsonValue, changedById: actor.id } });
+      const restored = await tx.platformWebsiteContent.findUniqueOrThrow({ where: { id } });
+      await tx.platformAuditEvent.create({ data: { actorId: actor.id, action: revision ? "WEBSITE_CONTENT_RESTORED" : `WEBSITE_CONTENT_${restored.status}`, targetType: "PlatformWebsiteContent", targetId: id, metadata: { type: restored.type, slug: restored.slug, version: restored.version, ...(revision ? { restoredVersion: parsed.data.restoreVersion } : {}) } } });
+      return restored;
+    });
     return { data };
   }
 
-  private validateWebsitePublication(type: "FEATURE" | "TESTIMONIAL", slug: string, payload: unknown) {
+  private validateWebsitePublication(type: "FEATURE" | "TESTIMONIAL" | "METRIC", slug: string, payload: unknown) {
     const value = z.record(z.string(), z.unknown()).safeParse(payload);
     if (!value.success) throw new BadRequestException({ code: "WEBSITE_CONTENT_INVALID_PAYLOAD" });
     const localized = (key: string) => z.object({ en: z.string().trim().min(1), fr: z.string().trim().min(1) }).safeParse(value.data[key]).success;
@@ -74,9 +105,15 @@ export class PlatformController {
       if (!localized("title") || !localized("summary") || !localized("limits")) throw new BadRequestException({ code: "FEATURE_TRANSLATIONS_REQUIRED", message: "English and French title, summary, and current limits are required." });
       return;
     }
+    if (type === "METRIC") {
+      const value = z.object({ label: z.object({ en: z.string().trim().min(2).max(120), fr: z.string().trim().min(2).max(120) }), value: z.union([z.string().trim().min(1).max(80), z.number().finite().nonnegative()]), source: z.string().trim().min(4).max(300), verifiedAt: z.string().datetime({ offset: true }), metricApprovalRecord: z.string().trim().min(4).max(180), publicDisclosure: z.literal(true) }).safeParse(payload);
+      if (!value.success || new Date(value.data.verifiedAt).getTime() > Date.now()) throw new BadRequestException({ code: "PUBLIC_METRIC_APPROVAL_REQUIRED", message: "Metrics require bilingual labels, a non-sensitive value, source, past verification date, approval reference, and public disclosure." });
+      return;
+    }
     const required = ["fullName", "role", "institution", "quote", "mediaApprovalRecord", "imageAlt"];
     const mediaPath = z.string().regex(/^\/reference\/[a-zA-Z0-9._/-]+$/).safeParse(value.data.imageUrl);
-    if (required.some((key) => !z.string().trim().min(2).safeParse(value.data[key]).success) || value.data.publicationConsent !== true || !localized("quoteTranslation") || !mediaPath.success || mediaPath.data.includes("..")) throw new BadRequestException({ code: "TESTIMONIAL_APPROVAL_REQUIRED", message: "Full attribution, approved English and French copy, a public approved image, its alt text, a consent record, and publication consent are required." });
+    const approvedMedia = new Set((process.env.PUBLIC_MEDIA_APPROVED_PATHS ?? "").split(",").map((item) => item.trim()).filter(Boolean));
+    if (required.some((key) => !z.string().trim().min(2).safeParse(value.data[key]).success) || value.data.publicationConsent !== true || !localized("quoteTranslation") || !mediaPath.success || mediaPath.data.includes("..") || !approvedMedia.has(mediaPath.data)) throw new BadRequestException({ code: "TESTIMONIAL_APPROVAL_REQUIRED", message: "Full attribution, approved English and French copy, an allowlisted public image, its alt text, a consent record, and publication consent are required." });
   }
 
   @Get("overview")
@@ -203,9 +240,14 @@ export class PlatformController {
     if (["SUSPENDED", "ARCHIVED"].includes(parsed.data.status) && !parsed.data.reason) throw new BadRequestException({ code: "REASON_REQUIRED", message: "A reason is required to suspend or archive an institution." });
     if (parsed.data.status === "ACTIVE" && !parsed.data.verified) throw new BadRequestException({ code: "VERIFICATION_REQUIRED", message: "Verify the institution before activating it." });
     const result = await this.prisma.$transaction(async (tx) => {
+      await tx.$queryRaw`SELECT "id" FROM "Tenant" WHERE "id" = ${id}::uuid FOR UPDATE`;
       const existing = await tx.tenant.findUnique({ where: { id }, select: { id: true, name: true, status: true } });
       if (!existing) throw new BadRequestException({ code: "INSTITUTION_NOT_FOUND" });
       const tenant = await tx.tenant.update({ where: { id }, data: { status: parsed.data.status, listedPublicly: parsed.data.listedPublicly, verifiedAt: parsed.data.verified ? new Date() : null, verifiedById: parsed.data.verified ? actor.id : null, verificationNote: parsed.data.reason ?? null } });
+      if (parsed.data.status === "ACTIVE") {
+        const priorCoverage = await tx.platformSubscription.findFirst({ where: { tenantId: id }, select: { id: true } });
+        if (!priorCoverage) { const startsAt = new Date(); await tx.platformSubscription.create({ data: { tenantId: id, planName: "Activation trial", amount: 0, startsAt, endsAt: new Date(startsAt.getTime() + 30 * 86400_000), status: "TRIAL", createdById: actor.id } }); }
+      }
       await tx.platformAuditEvent.create({ data: { actorId: actor.id, action: "INSTITUTION_CONTROL_UPDATED", targetType: "Tenant", targetId: id, metadata: { fromStatus: existing.status, status: tenant.status, verified: Boolean(tenant.verifiedAt), listedPublicly: tenant.listedPublicly, reason: parsed.data.reason ?? null } } });
       return tenant;
     });
@@ -313,6 +355,49 @@ export class PlatformController {
     return { data: data.map((item) => ({ ...item, tenant: names.get(item.tenantId) ?? null })) };
   }
 
+  @Get("agreements")
+  async institutionAgreements(@Req() request: PlatformRequest, @Query("tenantId") tenantId?: string) {
+    this.allow(request, ["SUPER_ADMIN", "COMMERCIAL_SUPPORT"]);
+    const data = await this.prisma.platformAgreementDocument.findMany({ where: tenantId ? { tenantId } : {}, orderBy: [{ createdAt: "desc" }], take: 200 });
+    const tenants = await this.prisma.tenant.findMany({ where: { id: { in: data.map((item) => item.tenantId) } }, select: { id: true, name: true, code: true } }); const names = new Map(tenants.map((item) => [item.id, item]));
+    return { data: data.map((item) => ({ ...item, tenant: names.get(item.tenantId) ?? null })) };
+  }
+
+  @Post("agreements")
+  async generateInstitutionAgreement(@Req() request: PlatformRequest, @Body() body: unknown) {
+    const actor = this.allow(request, ["SUPER_ADMIN", "COMMERCIAL_SUPPORT"]);
+    const parsed = z.object({ tenantId: z.string().uuid(), title: z.string().trim().min(4).max(180), planName: z.string().trim().min(2).max(100), amount: z.number().nonnegative().max(9999999999), currency: z.string().trim().length(3).transform((value) => value.toUpperCase()), scope: z.string().trim().min(10).max(3000), paymentTerms: z.string().trim().min(5).max(1000), validFrom: z.string().datetime({ offset: true }), validUntil: z.string().datetime({ offset: true }) }).safeParse(body);
+    if (!parsed.success || new Date(parsed.data?.validUntil ?? 0) <= new Date(parsed.data?.validFrom ?? 0)) throw new BadRequestException({ code: "INVALID_INSTITUTION_AGREEMENT" });
+    const tenant = await this.prisma.tenant.findUnique({ where: { id: parsed.data.tenantId }, select: { id: true, name: true, code: true, status: true } });
+    if (!tenant || tenant.status === "ARCHIVED") throw new BadRequestException({ code: "INSTITUTION_NOT_AVAILABLE" });
+    const terms = { planName: parsed.data.planName, amount: parsed.data.amount, currency: parsed.data.currency, scope: parsed.data.scope, paymentTerms: parsed.data.paymentTerms, institution: tenant.name, institutionCode: tenant.code };
+    const latest = await this.prisma.platformAgreementDocument.findFirst({ where: { tenantId: tenant.id }, orderBy: { version: "desc" }, select: { version: true } }); const version = (latest?.version ?? 0) + 1;
+    const lines = [`${parsed.data.title} · Version ${version}`, `Institution: ${tenant.name} (${tenant.code})`, `Plan: ${terms.planName}`, `Price: ${terms.amount.toLocaleString()} ${terms.currency}`, `Valid: ${new Date(parsed.data.validFrom).toISOString().slice(0, 10)} to ${new Date(parsed.data.validUntil).toISOString().slice(0, 10)}`, "Scope:", ...parsed.data.scope.match(/.{1,95}(?:\s|$)/g) ?? [parsed.data.scope], "Payment terms:", ...parsed.data.paymentTerms.match(/.{1,95}(?:\s|$)/g) ?? [parsed.data.paymentTerms], "Acceptance must be recorded by an authorized institution administrator."];
+    const asset = await this.storage.uploadPrivate({ tenantId: tenant.id, purpose: "contract", mimeType: "application/pdf", resourceType: "raw", originalName: `agreement-v${version}.pdf`, buffer: createAgreementPdf(lines) });
+    const data = await this.prisma.platformAgreementDocument.create({ data: { tenantId: tenant.id, assetId: asset.id, version, title: parsed.data.title, terms: terms as Prisma.InputJsonObject, validFrom: new Date(parsed.data.validFrom), validUntil: new Date(parsed.data.validUntil), createdById: actor.id } });
+    await this.prisma.platformAuditEvent.create({ data: { actorId: actor.id, action: "INSTITUTION_AGREEMENT_GENERATED", targetType: "PlatformAgreementDocument", targetId: data.id, metadata: { tenantId: tenant.id, version, assetId: asset.id } } });
+    return { data: { ...data, tenant } };
+  }
+
+  @Patch("agreements/:id")
+  async issueInstitutionAgreement(@Req() request: PlatformRequest, @Param("id") id: string, @Body() body: unknown) {
+    const actor = this.allow(request, ["SUPER_ADMIN"]); const parsed = z.object({ status: z.literal("ISSUED") }).safeParse(body);
+    if (!parsed.success) throw new BadRequestException({ code: "INVALID_AGREEMENT_ACTION" });
+    const changed = await this.prisma.platformAgreementDocument.updateMany({ where: { id, status: "DRAFT" }, data: { status: "ISSUED" } });
+    if (!changed.count) throw new ConflictException({ code: "AGREEMENT_NOT_DRAFT" });
+    const data = await this.prisma.platformAgreementDocument.findUniqueOrThrow({ where: { id } });
+    await this.prisma.platformAuditEvent.create({ data: { actorId: actor.id, action: "INSTITUTION_AGREEMENT_ISSUED", targetType: "PlatformAgreementDocument", targetId: id, metadata: { tenantId: data.tenantId, version: data.version } } });
+    return { data };
+  }
+
+  @Post("agreements/:id/download")
+  async downloadInstitutionAgreement(@Req() request: PlatformRequest, @Param("id") id: string, @Query("tenantId") tenantId?: string) {
+    const actor = this.allow(request, ["SUPER_ADMIN", "COMMERCIAL_SUPPORT"]);
+    const agreement = await this.prisma.platformAgreementDocument.findFirst({ where: { id, ...(tenantId ? { tenantId } : {}), status: { in: ["ISSUED", "ACCEPTED"] } }, select: { tenantId: true, assetId: true } });
+    if (!agreement) throw new BadRequestException({ code: "AGREEMENT_NOT_AVAILABLE" }); const grant = await this.storage.issueDownloadGrant(agreement.tenantId, agreement.assetId, 300); if (!grant) throw new BadRequestException({ code: "AGREEMENT_FILE_NOT_AVAILABLE" });
+    await this.prisma.platformAuditEvent.create({ data: { actorId: actor.id, action: "INSTITUTION_AGREEMENT_DOWNLOAD_GRANTED", targetType: "PlatformAgreementDocument", targetId: id, metadata: { tenantId: agreement.tenantId, expiresAt: grant.expiresAt } } }); return { data: grant };
+  }
+
   @Post("subscriptions")
   async createSubscription(@Req() request: PlatformRequest, @Body() body: unknown) {
     const actor = this.allow(request, ["SUPER_ADMIN", "COMMERCIAL_SUPPORT"]);
@@ -322,7 +407,13 @@ export class PlatformController {
     if (!tenant) throw new BadRequestException({ code: "INSTITUTION_NOT_FOUND" });
     const price = await this.prisma.platformPriceVersion.findUnique({ where: { id: parsed.data.priceVersionId }, select: { planName: true, amount: true, status: true } });
     if (!price || price.status !== "APPROVED" || price.planName !== parsed.data.planName || Number(price.amount) !== parsed.data.amount) throw new BadRequestException({ code: "PRICE_VERSION_INVALID", message: "Choose an approved price version matching the plan and amount." });
-    const data = await this.prisma.platformSubscription.create({ data: { tenantId: parsed.data.tenantId, priceVersionId: parsed.data.priceVersionId, planName: parsed.data.planName, amount: parsed.data.amount, startsAt: new Date(parsed.data.startsAt), endsAt: new Date(parsed.data.endsAt), status: parsed.data.status, createdById: actor.id } });
+    const startsAt = new Date(parsed.data.startsAt); const endsAt = new Date(parsed.data.endsAt);
+    const data = await this.prisma.$transaction(async (tx) => {
+      await tx.$queryRaw`SELECT "id" FROM "Tenant" WHERE "id" = ${parsed.data.tenantId}::uuid FOR UPDATE`;
+      const overlapping = await tx.platformSubscription.findFirst({ where: { tenantId: parsed.data.tenantId, status: { in: ["TRIAL", "ACTIVE"] }, startsAt: { lt: endsAt }, endsAt: { gt: startsAt } }, select: { id: true } });
+      if (overlapping) throw new ConflictException({ code: "SUBSCRIPTION_COVERAGE_OVERLAP", message: "This institution already has trial or paid coverage during those dates." });
+      return tx.platformSubscription.create({ data: { tenantId: parsed.data.tenantId, priceVersionId: parsed.data.priceVersionId, planName: parsed.data.planName, amount: parsed.data.amount, startsAt, endsAt, status: parsed.data.status, createdById: actor.id } });
+    }, { isolationLevel: "Serializable" });
     await this.prisma.platformAuditEvent.create({ data: { actorId: actor.id, action: "SUBSCRIPTION_CREATED", targetType: "PlatformSubscription", targetId: data.id, metadata: { tenantId: data.tenantId, status: data.status, amount: String(data.amount) } } });
     return { data };
   }
@@ -332,7 +423,13 @@ export class PlatformController {
     const actor = this.allow(request, ["SUPER_ADMIN"]);
     const parsed = z.object({ status: z.enum(["TRIAL", "PAST_DUE", "SUSPENDED", "CANCELLED", "EXPIRED"]), expectedVersion: z.number().int().positive() }).safeParse(body);
     if (!parsed.success) throw new BadRequestException({ code: "INVALID_SUBSCRIPTION_UPDATE" });
-    const changed = await this.prisma.platformSubscription.updateMany({ where: { id, version: parsed.data.expectedVersion }, data: { status: parsed.data.status, version: { increment: 1 } } });
+    const current = await this.prisma.platformSubscription.findUnique({ where: { id }, select: { tenantId: true, startsAt: true, endsAt: true } });
+    if (!current) throw new ConflictException({ code: "SUBSCRIPTION_VERSION_CONFLICT" });
+    const changed = await this.prisma.$transaction(async (tx) => {
+      await tx.$queryRaw`SELECT "id" FROM "Tenant" WHERE "id" = ${current.tenantId}::uuid FOR UPDATE`;
+      if (parsed.data.status === "TRIAL") { const overlapping = await tx.platformSubscription.findFirst({ where: { tenantId: current.tenantId, id: { not: id }, status: { in: ["TRIAL", "ACTIVE"] }, startsAt: { lt: current.endsAt }, endsAt: { gt: current.startsAt } }, select: { id: true } }); if (overlapping) throw new ConflictException({ code: "SUBSCRIPTION_COVERAGE_OVERLAP" }); }
+      return tx.platformSubscription.updateMany({ where: { id, version: parsed.data.expectedVersion }, data: { status: parsed.data.status, version: { increment: 1 } } });
+    }, { isolationLevel: "Serializable" });
     if (!changed.count) throw new ConflictException({ code: "SUBSCRIPTION_VERSION_CONFLICT" });
     const result = await this.prisma.platformSubscription.findUniqueOrThrow({ where: { id } });
     await this.prisma.platformAuditEvent.create({ data: { actorId: actor.id, action: "SUBSCRIPTION_STATUS_CHANGED", targetType: "PlatformSubscription", targetId: id, metadata: { status: result.status, version: result.version } } });
@@ -364,10 +461,13 @@ export class PlatformController {
     const price = await this.prisma.platformPriceVersion.findUnique({ where: { id }, select: { status: true, createdById: true, planName: true } });
     if (!price || price.status !== "DRAFT") throw new ConflictException({ code: "PRICE_NOT_PENDING" });
     if (price.createdById === actor.id) throw new ForbiddenException({ code: "SEPARATION_OF_DUTIES", message: "A different operator must approve a price version." });
-    const updated = await this.prisma.platformPriceVersion.updateMany({ where: { id, status: "DRAFT" }, data: { status: parsed.data.status, reviewedById: actor.id, reviewedAt: new Date() } });
-    if (!updated.count) throw new ConflictException({ code: "PRICE_NOT_PENDING" });
-    const result = await this.prisma.platformPriceVersion.findUniqueOrThrow({ where: { id } });
-    await this.prisma.platformAuditEvent.create({ data: { actorId: actor.id, action: `PRICE_VERSION_${parsed.data.status}`, targetType: "PlatformPriceVersion", targetId: id, metadata: { planName: price.planName, status: result.status } } });
+    const result = await this.prisma.$transaction(async (tx) => {
+      const updated = await tx.platformPriceVersion.updateMany({ where: { id, status: "DRAFT" }, data: { status: parsed.data.status, reviewedById: actor.id, reviewedAt: new Date() } });
+      if (!updated.count) throw new ConflictException({ code: "PRICE_NOT_PENDING" });
+      const reviewed = await tx.platformPriceVersion.findUniqueOrThrow({ where: { id } });
+      await tx.platformAuditEvent.create({ data: { actorId: actor.id, action: `PRICE_VERSION_${parsed.data.status}`, targetType: "PlatformPriceVersion", targetId: id, metadata: { planName: price.planName, status: reviewed.status } } });
+      return reviewed;
+    });
     return { data: result };
   }
 
@@ -405,13 +505,16 @@ export class PlatformController {
     const actor = this.allow(request, ["SUPER_ADMIN", "FINANCE_APPROVER"]);
     const parsed = z.object({ status: z.enum(["APPROVED", "REJECTED"]), reviewNote: z.string().trim().min(3).max(500) }).safeParse(body);
     if (!parsed.success) throw new BadRequestException({ code: "INVALID_REFUND_REVIEW" });
-    const item = await this.prisma.platformRefundApproval.findUnique({ where: { id }, select: { status: true, createdById: true } });
-    if (!item || item.status !== "PENDING") throw new ConflictException({ code: "REFUND_NOT_PENDING" });
-    if (item.createdById === actor.id) throw new ForbiddenException({ code: "SEPARATION_OF_DUTIES" });
-    const update = await this.prisma.platformRefundApproval.updateMany({ where: { id, status: "PENDING" }, data: { status: parsed.data.status, reviewNote: parsed.data.reviewNote, reviewedById: actor.id, reviewedAt: new Date() } });
-    if (!update.count) throw new ConflictException({ code: "REFUND_NOT_PENDING" });
-    const result = await this.prisma.platformRefundApproval.findUniqueOrThrow({ where: { id } });
-    await this.prisma.platformAuditEvent.create({ data: { actorId: actor.id, action: `REFUND_${parsed.data.status}`, targetType: "PlatformRefundApproval", targetId: id, metadata: { reviewNote: parsed.data.reviewNote, externalPayoutRequired: parsed.data.status === "APPROVED" } } });
+    const result = await this.prisma.$transaction(async (tx) => {
+      const item = await tx.platformRefundApproval.findUnique({ where: { id }, select: { status: true, createdById: true } });
+      if (!item || item.status !== "PENDING") throw new ConflictException({ code: "REFUND_NOT_PENDING" });
+      if (item.createdById === actor.id) throw new ForbiddenException({ code: "SEPARATION_OF_DUTIES" });
+      const update = await tx.platformRefundApproval.updateMany({ where: { id, status: "PENDING" }, data: { status: parsed.data.status, reviewNote: parsed.data.reviewNote, reviewedById: actor.id, reviewedAt: new Date() } });
+      if (!update.count) throw new ConflictException({ code: "REFUND_NOT_PENDING" });
+      const reviewed = await tx.platformRefundApproval.findUniqueOrThrow({ where: { id } });
+      await tx.platformAuditEvent.create({ data: { actorId: actor.id, action: `REFUND_${parsed.data.status}`, targetType: "PlatformRefundApproval", targetId: id, metadata: { reviewNote: parsed.data.reviewNote, externalPayoutRequired: parsed.data.status === "APPROVED" } } });
+      return reviewed;
+    });
     return { data: { ...result, payoutInstruction: result.status === "APPROVED" ? "Approved for external refund processing; no funds were moved by this app." : null } };
   }
 
@@ -439,13 +542,14 @@ export class PlatformController {
         if (Number(submitted._sum.amount ?? 0) + parsed.data.amount > Number(subscription.amount)) throw new ConflictException({ code: "PAYMENT_EXCEEDS_SUBSCRIPTION", message: "This payment evidence would exceed the subscription amount. Review existing partial payments first." });
         const duplicate = await tx.platformPaymentApproval.findUnique({ where: { tenantId_reference: { tenantId: subscription.tenantId, reference: parsed.data.reference } }, select: { id: true } });
         if (duplicate) throw new ConflictException({ code: "PAYMENT_REFERENCE_ALREADY_RECORDED", message: "That external payment reference is already recorded for this institution." });
-        return tx.platformPaymentApproval.create({ data: { subscriptionId: parsed.data.subscriptionId, amount: parsed.data.amount, reference: parsed.data.reference, receivedAt: new Date(parsed.data.receivedAt), tenantId: subscription.tenantId, currency: subscription.currency, createdById: actor.id, ...(parsed.data.evidenceNote ? { evidenceNote: parsed.data.evidenceNote } : {}) } });
+        const payment = await tx.platformPaymentApproval.create({ data: { subscriptionId: parsed.data.subscriptionId, amount: parsed.data.amount, reference: parsed.data.reference, receivedAt: new Date(parsed.data.receivedAt), tenantId: subscription.tenantId, currency: subscription.currency, createdById: actor.id, ...(parsed.data.evidenceNote ? { evidenceNote: parsed.data.evidenceNote } : {}) } });
+        await tx.platformAuditEvent.create({ data: { actorId: actor.id, action: "PAYMENT_EVIDENCE_SUBMITTED", targetType: "PlatformPaymentApproval", targetId: payment.id, metadata: { subscriptionId: payment.subscriptionId, amount: String(payment.amount), reference: payment.reference } } });
+        return payment;
       }, { isolationLevel: "Serializable" });
     } catch (error) {
       if (typeof error === "object" && error !== null && "code" in error && ["P2002", "P2034"].includes(String(error.code))) throw new ConflictException({ code: "PAYMENT_EVIDENCE_CONFLICT", message: "The payment reference or remaining balance changed. Refresh the subscription and try again." });
       throw error;
     }
-    await this.prisma.platformAuditEvent.create({ data: { actorId: actor.id, action: "PAYMENT_EVIDENCE_SUBMITTED", targetType: "PlatformPaymentApproval", targetId: data.id, metadata: { subscriptionId: data.subscriptionId, amount: String(data.amount), reference: data.reference } } });
     return { data };
   }
 
@@ -521,7 +625,9 @@ export class PlatformController {
     if (parsed.data.action === "REVOKE" && current.status !== "APPROVED") throw new ConflictException({ code: "SUPPORT_GRANT_NOT_ACTIVE" });
     if (parsed.data.action === "APPROVE" && current.requestedById === actor.id) throw new ForbiddenException({ code: "SEPARATION_OF_DUTIES", message: "Support access must be approved by a different operator." });
     const data = await this.prisma.$transaction(async (tx) => {
-      const updated = await tx.platformSupportGrant.update({ where: { id }, data: parsed.data.action === "APPROVE" ? { status: "APPROVED", approvedById: actor.id, approvedAt: new Date(), expiresAt: new Date(Date.now() + 60 * 60 * 1000) } : parsed.data.action === "REJECT" ? { status: "REJECTED", approvedById: actor.id, approvedAt: new Date() } : { status: "REVOKED", revokedAt: new Date() } });
+      const changed = await tx.platformSupportGrant.updateMany({ where: { id, status: current.status }, data: parsed.data.action === "APPROVE" ? { status: "APPROVED", approvedById: actor.id, approvedAt: new Date(), expiresAt: new Date(Date.now() + 60 * 60 * 1000) } : parsed.data.action === "REJECT" ? { status: "REJECTED", approvedById: actor.id, approvedAt: new Date() } : { status: "REVOKED", revokedAt: new Date() } });
+      if (!changed.count) throw new ConflictException({ code: parsed.data.action === "REVOKE" ? "SUPPORT_GRANT_NOT_ACTIVE" : "SUPPORT_REQUEST_NOT_PENDING" });
+      const updated = await tx.platformSupportGrant.findUniqueOrThrow({ where: { id } });
       await tx.platformAuditEvent.create({ data: { actorId: actor.id, action: `SUPPORT_ACCESS_${parsed.data.action}`, targetType: "PlatformSupportGrant", targetId: id, metadata: { tenantId: current.tenantId, reason: parsed.data.reason ?? null, expiresAt: updated.expiresAt } } });
       return updated;
     });
@@ -567,6 +673,59 @@ export class PlatformController {
     return { data: { id: updated.id, status: updated.status, updatedAt: updated.updatedAt } };
   }
 
+  @Get("onboarding-tracks")
+  async onboardingTracks(@Req() request: PlatformRequest) {
+    this.allow(request, ["SUPER_ADMIN", "COMMERCIAL_SUPPORT"]);
+    const tenants = await this.prisma.tenant.findMany({ orderBy: { createdAt: "desc" }, select: { id: true, code: true, name: true, status: true, platformOnboardingTrack: true }, take: 500 });
+    return { data: tenants };
+  }
+
+  @Patch("onboarding-tracks/:tenantId")
+  async updateOnboardingTrack(@Req() request: PlatformRequest, @Param("tenantId") tenantId: string, @Body() body: unknown) {
+    const actor = this.allow(request, ["SUPER_ADMIN", "COMMERCIAL_SUPPORT"]);
+    const parsed = z.object({ migrationStatus: z.enum(["NOT_STARTED", "IN_PROGRESS", "BLOCKED", "COMPLETED"]).optional(), migrationTargetAt: z.string().datetime({ offset: true }).nullable().optional(), trainingStatus: z.enum(["NOT_SCHEDULED", "SCHEDULED", "IN_PROGRESS", "COMPLETED", "BLOCKED"]).optional(), trainingTargetAt: z.string().datetime({ offset: true }).nullable().optional(), notes: z.string().trim().max(2000).nullable().optional() }).refine((value) => Object.values(value).some((entry) => entry !== undefined)).safeParse(body);
+    if (!parsed.success) throw new BadRequestException({ code: "INVALID_ONBOARDING_TRACK" });
+    if (!await this.prisma.tenant.findUnique({ where: { id: tenantId }, select: { id: true } })) throw new BadRequestException({ code: "INSTITUTION_NOT_FOUND" });
+    const current = await this.prisma.platformOnboardingTrack.findUnique({ where: { tenantId } });
+    const migrationStatus = parsed.data.migrationStatus ?? current?.migrationStatus ?? "NOT_STARTED"; const trainingStatus = parsed.data.trainingStatus ?? current?.trainingStatus ?? "NOT_SCHEDULED";
+    const data = await this.prisma.platformOnboardingTrack.upsert({ where: { tenantId }, create: { tenantId, updatedById: actor.id, migrationStatus, trainingStatus, ...(parsed.data.migrationTargetAt !== undefined ? { migrationTargetAt: parsed.data.migrationTargetAt ? new Date(parsed.data.migrationTargetAt) : null } : {}), ...(parsed.data.trainingTargetAt !== undefined ? { trainingTargetAt: parsed.data.trainingTargetAt ? new Date(parsed.data.trainingTargetAt) : null } : {}), ...(parsed.data.notes !== undefined ? { notes: parsed.data.notes } : {}), ...(migrationStatus === "COMPLETED" ? { migrationCompletedAt: new Date() } : {}), ...(trainingStatus === "COMPLETED" ? { trainingCompletedAt: new Date() } : {}) }, update: { updatedById: actor.id, migrationStatus, trainingStatus, ...(parsed.data.migrationTargetAt !== undefined ? { migrationTargetAt: parsed.data.migrationTargetAt ? new Date(parsed.data.migrationTargetAt) : null } : {}), ...(parsed.data.trainingTargetAt !== undefined ? { trainingTargetAt: parsed.data.trainingTargetAt ? new Date(parsed.data.trainingTargetAt) : null } : {}), ...(parsed.data.notes !== undefined ? { notes: parsed.data.notes } : {}), ...(parsed.data.migrationStatus !== undefined ? { migrationCompletedAt: migrationStatus === "COMPLETED" ? current?.migrationCompletedAt ?? new Date() : null } : {}), ...(parsed.data.trainingStatus !== undefined ? { trainingCompletedAt: trainingStatus === "COMPLETED" ? current?.trainingCompletedAt ?? new Date() : null } : {}) } });
+    await this.prisma.platformAuditEvent.create({ data: { actorId: actor.id, action: "INSTITUTION_ONBOARDING_TRACK_UPDATED", targetType: "PlatformOnboardingTrack", targetId: data.id, metadata: { tenantId, migrationStatus, trainingStatus } } }); return { data };
+  }
+
+  @Get("custom-services")
+  async customServices(@Req() request: PlatformRequest, @Query("tenantId") tenantId?: string) {
+    this.allow(request, ["SUPER_ADMIN", "COMMERCIAL_SUPPORT"]);
+    const data = await this.prisma.platformCustomService.findMany({ where: tenantId ? { tenantId } : {}, orderBy: [{ updatedAt: "desc" }], take: 200 });
+    const tenants = await this.prisma.tenant.findMany({ where: { id: { in: data.map((item) => item.tenantId) } }, select: { id: true, code: true, name: true } }); const names = new Map(tenants.map((item) => [item.id, item]));
+    return { data: data.map((item) => ({ ...item, tenant: names.get(item.tenantId) ?? null })) };
+  }
+
+  @Post("custom-services")
+  async createCustomService(@Req() request: PlatformRequest, @Body() body: unknown) {
+    const actor = this.allow(request, ["SUPER_ADMIN", "COMMERCIAL_SUPPORT"]);
+    const parsed = z.object({ tenantId: z.string().uuid(), title: z.string().trim().min(4).max(180), scope: z.string().trim().min(10).max(3000), notes: z.string().trim().max(2000).optional() }).safeParse(body);
+    if (!parsed.success) throw new BadRequestException({ code: "INVALID_CUSTOM_SERVICE" });
+    if (!await this.prisma.tenant.findUnique({ where: { id: parsed.data.tenantId }, select: { id: true } })) throw new BadRequestException({ code: "INSTITUTION_NOT_FOUND" });
+    const data = await this.prisma.platformCustomService.create({ data: { tenantId: parsed.data.tenantId, title: parsed.data.title, scope: parsed.data.scope, ...(parsed.data.notes ? { notes: parsed.data.notes } : {}), createdById: actor.id, updatedById: actor.id } });
+    await this.prisma.platformAuditEvent.create({ data: { actorId: actor.id, action: "CUSTOM_SERVICE_REQUESTED", targetType: "PlatformCustomService", targetId: data.id, metadata: { tenantId: data.tenantId, title: data.title } } }); return { data };
+  }
+
+  @Patch("custom-services/:id")
+  async updateCustomService(@Req() request: PlatformRequest, @Param("id") id: string, @Body() body: unknown) {
+    const actor = this.allow(request, ["SUPER_ADMIN", "COMMERCIAL_SUPPORT"]);
+    const parsed = z.object({ status: z.enum(["SCOPED", "PROPOSED", "APPROVED", "IN_PROGRESS", "COMPLETED", "DECLINED", "CANCELLED"]), expectedVersion: z.number().int().positive(), amount: z.number().nonnegative().max(9999999999).optional(), targetAt: z.string().datetime({ offset: true }).nullable().optional(), notes: z.string().trim().max(2000).nullable().optional() }).safeParse(body);
+    if (!parsed.success) throw new BadRequestException({ code: "INVALID_CUSTOM_SERVICE_UPDATE" });
+    const current = await this.prisma.platformCustomService.findUnique({ where: { id } });
+    if (!current || current.version !== parsed.data.expectedVersion) throw new ConflictException({ code: "CUSTOM_SERVICE_VERSION_CONFLICT" });
+    const allowed: Record<string, string[]> = { REQUESTED: ["SCOPED", "DECLINED", "CANCELLED"], SCOPED: ["PROPOSED", "CANCELLED"], PROPOSED: ["APPROVED", "DECLINED"], APPROVED: ["IN_PROGRESS", "CANCELLED"], IN_PROGRESS: ["COMPLETED", "CANCELLED"] };
+    if (!allowed[current.status]?.includes(parsed.data.status)) throw new ConflictException({ code: "CUSTOM_SERVICE_TRANSITION_INVALID", message: `Cannot move a ${current.status.toLowerCase()} service to ${parsed.data.status.toLowerCase()}.` });
+    if (parsed.data.status === "APPROVED" && current.updatedById === actor.id) throw new ForbiddenException({ code: "SEPARATION_OF_DUTIES", message: "A different operator must approve a custom-service proposal." });
+    if (parsed.data.status === "PROPOSED" && (parsed.data.amount === undefined || parsed.data.targetAt === undefined || parsed.data.targetAt === null)) throw new BadRequestException({ code: "CUSTOM_SERVICE_PROPOSAL_INCOMPLETE", message: "A proposal needs a price and target date." });
+    const changed = await this.prisma.platformCustomService.updateMany({ where: { id, version: parsed.data.expectedVersion }, data: { status: parsed.data.status, ...(parsed.data.amount !== undefined ? { amount: parsed.data.amount } : {}), ...(parsed.data.targetAt !== undefined ? { targetAt: parsed.data.targetAt ? new Date(parsed.data.targetAt) : null } : {}), ...(parsed.data.notes !== undefined ? { notes: parsed.data.notes } : {}), updatedById: actor.id, version: { increment: 1 } } });
+    if (!changed.count) throw new ConflictException({ code: "CUSTOM_SERVICE_VERSION_CONFLICT" }); const data = await this.prisma.platformCustomService.findUniqueOrThrow({ where: { id } });
+    await this.prisma.platformAuditEvent.create({ data: { actorId: actor.id, action: `CUSTOM_SERVICE_${data.status}`, targetType: "PlatformCustomService", targetId: id, metadata: { tenantId: data.tenantId, version: data.version } } }); return { data };
+  }
+
   @Get("partnership-finance")
   async partnershipFinance(@Req() request: PlatformRequest) {
     this.allow(request, ["SUPER_ADMIN", "FINANCE_APPROVER"]);
@@ -594,13 +753,16 @@ export class PlatformController {
     const actor = this.allow(request, ["SUPER_ADMIN", "FINANCE_APPROVER"]);
     const parsed = z.object({ status: z.enum(["APPROVED", "REJECTED"]) }).safeParse(body);
     if (!parsed.success) throw new BadRequestException({ code: "INVALID_PARTNERSHIP_REVIEW" });
-    const item = await this.prisma.platformPartnershipAgreement.findUnique({ where: { id } });
-    if (!item || item.status !== "DRAFT") throw new ConflictException({ code: "AGREEMENT_NOT_PENDING" });
-    if (item.createdById === actor.id) throw new ForbiddenException({ code: "SEPARATION_OF_DUTIES", message: "A different finance operator must review this agreement." });
-    const changed = await this.prisma.platformPartnershipAgreement.updateMany({ where: { id, status: "DRAFT" }, data: { status: parsed.data.status, reviewedById: actor.id, reviewedAt: new Date() } });
-    if (!changed.count) throw new ConflictException({ code: "AGREEMENT_NOT_PENDING" });
-    const data = await this.prisma.platformPartnershipAgreement.findUniqueOrThrow({ where: { id } });
-    await this.prisma.platformAuditEvent.create({ data: { actorId: actor.id, action: `PARTNERSHIP_AGREEMENT_${data.status}`, targetType: "PlatformPartnershipAgreement", targetId: id, metadata: { version: data.version } } });
+    const data = await this.prisma.$transaction(async (tx) => {
+      const item = await tx.platformPartnershipAgreement.findUnique({ where: { id } });
+      if (!item || item.status !== "DRAFT") throw new ConflictException({ code: "AGREEMENT_NOT_PENDING" });
+      if (item.createdById === actor.id) throw new ForbiddenException({ code: "SEPARATION_OF_DUTIES", message: "A different finance operator must review this agreement." });
+      const changed = await tx.platformPartnershipAgreement.updateMany({ where: { id, status: "DRAFT" }, data: { status: parsed.data.status, reviewedById: actor.id, reviewedAt: new Date() } });
+      if (!changed.count) throw new ConflictException({ code: "AGREEMENT_NOT_PENDING" });
+      const reviewed = await tx.platformPartnershipAgreement.findUniqueOrThrow({ where: { id } });
+      await tx.platformAuditEvent.create({ data: { actorId: actor.id, action: `PARTNERSHIP_AGREEMENT_${reviewed.status}`, targetType: "PlatformPartnershipAgreement", targetId: id, metadata: { version: reviewed.version } } });
+      return reviewed;
+    });
     return { data };
   }
 
@@ -609,8 +771,11 @@ export class PlatformController {
     const actor = this.allow(request, ["SUPER_ADMIN", "FINANCE_APPROVER"]);
     const parsed = z.object({ category: z.string().trim().min(2).max(100), description: z.string().trim().min(10).max(1000), amount: z.coerce.number().positive().max(999999999999), spentAt: z.string().datetime(), evidenceRef: z.string().trim().max(500).optional() }).safeParse(body);
     if (!parsed.success) throw new BadRequestException({ code: "INVALID_PLATFORM_EXPENSE" });
-    const data = await this.prisma.platformExpense.create({ data: { category: parsed.data.category, description: parsed.data.description, amount: parsed.data.amount, spentAt: new Date(parsed.data.spentAt), createdById: actor.id, ...(parsed.data.evidenceRef ? { evidenceRef: parsed.data.evidenceRef } : {}) } });
-    await this.prisma.platformAuditEvent.create({ data: { actorId: actor.id, action: "PLATFORM_EXPENSE_SUBMITTED", targetType: "PlatformExpense", targetId: data.id, metadata: { category: data.category, amount: String(data.amount) } } });
+    const data = await this.prisma.$transaction(async (tx) => {
+      const expense = await tx.platformExpense.create({ data: { category: parsed.data.category, description: parsed.data.description, amount: parsed.data.amount, spentAt: new Date(parsed.data.spentAt), createdById: actor.id, ...(parsed.data.evidenceRef ? { evidenceRef: parsed.data.evidenceRef } : {}) } });
+      await tx.platformAuditEvent.create({ data: { actorId: actor.id, action: "PLATFORM_EXPENSE_SUBMITTED", targetType: "PlatformExpense", targetId: expense.id, metadata: { category: expense.category, amount: String(expense.amount) } } });
+      return expense;
+    });
     return { data };
   }
 
@@ -619,13 +784,16 @@ export class PlatformController {
     const actor = this.allow(request, ["SUPER_ADMIN", "FINANCE_APPROVER"]);
     const parsed = z.object({ status: z.enum(["APPROVED", "REJECTED"]), reviewNote: z.string().trim().min(3).max(500) }).safeParse(body);
     if (!parsed.success) throw new BadRequestException({ code: "INVALID_EXPENSE_REVIEW" });
-    const item = await this.prisma.platformExpense.findUnique({ where: { id } });
-    if (!item || item.status !== "PENDING") throw new ConflictException({ code: "EXPENSE_NOT_PENDING" });
-    if (item.createdById === actor.id) throw new ForbiddenException({ code: "SEPARATION_OF_DUTIES", message: "A different finance operator must review this expense." });
-    const updated = await this.prisma.platformExpense.updateMany({ where: { id, status: "PENDING" }, data: { status: parsed.data.status, reviewNote: parsed.data.reviewNote, reviewedById: actor.id, reviewedAt: new Date() } });
-    if (!updated.count) throw new ConflictException({ code: "EXPENSE_NOT_PENDING" });
-    const data = await this.prisma.platformExpense.findUniqueOrThrow({ where: { id } });
-    await this.prisma.platformAuditEvent.create({ data: { actorId: actor.id, action: `PLATFORM_EXPENSE_${data.status}`, targetType: "PlatformExpense", targetId: id, metadata: { amount: String(data.amount), reviewNote: data.reviewNote } } });
+    const data = await this.prisma.$transaction(async (tx) => {
+      const item = await tx.platformExpense.findUnique({ where: { id } });
+      if (!item || item.status !== "PENDING") throw new ConflictException({ code: "EXPENSE_NOT_PENDING" });
+      if (item.createdById === actor.id) throw new ForbiddenException({ code: "SEPARATION_OF_DUTIES", message: "A different finance operator must review this expense." });
+      const updated = await tx.platformExpense.updateMany({ where: { id, status: "PENDING" }, data: { status: parsed.data.status, reviewNote: parsed.data.reviewNote, reviewedById: actor.id, reviewedAt: new Date() } });
+      if (!updated.count) throw new ConflictException({ code: "EXPENSE_NOT_PENDING" });
+      const reviewed = await tx.platformExpense.findUniqueOrThrow({ where: { id } });
+      await tx.platformAuditEvent.create({ data: { actorId: actor.id, action: `PLATFORM_EXPENSE_${reviewed.status}`, targetType: "PlatformExpense", targetId: id, metadata: { amount: String(reviewed.amount), reviewNote: reviewed.reviewNote } } });
+      return reviewed;
+    });
     return { data };
   }
 
@@ -667,13 +835,16 @@ export class PlatformController {
     const actor = this.allow(request, ["SUPER_ADMIN", "FINANCE_APPROVER"]);
     const parsed = z.object({ status: z.enum(["APPROVED", "REJECTED"]) }).safeParse(body);
     if (!parsed.success) throw new BadRequestException({ code: "INVALID_SNAPSHOT_REVIEW" });
-    const item = await this.prisma.platformFinanceSnapshot.findUnique({ where: { id } });
-    if (!item || item.status !== "PENDING") throw new ConflictException({ code: "SNAPSHOT_NOT_PENDING" });
-    if (item.createdById === actor.id) throw new ForbiddenException({ code: "SEPARATION_OF_DUTIES", message: "A different finance operator must review this snapshot." });
-    const changed = await this.prisma.platformFinanceSnapshot.updateMany({ where: { id, status: "PENDING" }, data: { status: parsed.data.status, reviewedById: actor.id, reviewedAt: new Date() } });
-    if (!changed.count) throw new ConflictException({ code: "SNAPSHOT_NOT_PENDING" });
-    const data = await this.prisma.platformFinanceSnapshot.findUniqueOrThrow({ where: { id } });
-    await this.prisma.platformAuditEvent.create({ data: { actorId: actor.id, action: `PLATFORM_FINANCE_SNAPSHOT_${data.status}`, targetType: "PlatformFinanceSnapshot", targetId: id, metadata: { distributableAmount: String(data.distributableAmount) } } });
+    const data = await this.prisma.$transaction(async (tx) => {
+      const item = await tx.platformFinanceSnapshot.findUnique({ where: { id } });
+      if (!item || item.status !== "PENDING") throw new ConflictException({ code: "SNAPSHOT_NOT_PENDING" });
+      if (item.createdById === actor.id) throw new ForbiddenException({ code: "SEPARATION_OF_DUTIES", message: "A different finance operator must review this snapshot." });
+      const changed = await tx.platformFinanceSnapshot.updateMany({ where: { id, status: "PENDING" }, data: { status: parsed.data.status, reviewedById: actor.id, reviewedAt: new Date() } });
+      if (!changed.count) throw new ConflictException({ code: "SNAPSHOT_NOT_PENDING" });
+      const reviewed = await tx.platformFinanceSnapshot.findUniqueOrThrow({ where: { id } });
+      await tx.platformAuditEvent.create({ data: { actorId: actor.id, action: `PLATFORM_FINANCE_SNAPSHOT_${reviewed.status}`, targetType: "PlatformFinanceSnapshot", targetId: id, metadata: { distributableAmount: String(reviewed.distributableAmount) } } });
+      return reviewed;
+    });
     return { data };
   }
 
@@ -692,13 +863,14 @@ export class PlatformController {
         if (partnerTarget === null) throw new BadRequestException({ code: "PARTNER_NOT_IN_AGREEMENT" });
         const prior = await tx.platformDistribution.aggregate({ where: { snapshotId, partnerName: parsed.data.partnerName, status: { in: ["PENDING", "APPROVED"] } }, _sum: { amount: true } });
         if (Number(prior._sum.amount ?? 0) + parsed.data.amount > partnerTarget) throw new ConflictException({ code: "DISTRIBUTION_EXCEEDS_APPROVED_SHARE", message: "Recorded and pending distributions cannot exceed the approved partner share." });
-        return tx.platformDistribution.create({ data: { snapshotId, partnerName: parsed.data.partnerName, amount: parsed.data.amount, reference: parsed.data.reference, distributedAt: new Date(parsed.data.distributedAt), createdById: actor.id } });
+        const distribution = await tx.platformDistribution.create({ data: { snapshotId, partnerName: parsed.data.partnerName, amount: parsed.data.amount, reference: parsed.data.reference, distributedAt: new Date(parsed.data.distributedAt), createdById: actor.id } });
+        await tx.platformAuditEvent.create({ data: { actorId: actor.id, action: "PARTNER_DISTRIBUTION_RECORDED", targetType: "PlatformDistribution", targetId: distribution.id, metadata: { snapshotId, partnerName: distribution.partnerName, amount: String(distribution.amount), reference: distribution.reference } } });
+        return distribution;
       }, { isolationLevel: "Serializable" });
     } catch (error) {
       if (typeof error === "object" && error !== null && "code" in error && ["P2002", "P2034"].includes(String(error.code))) throw new ConflictException({ code: "DISTRIBUTION_CONFLICT", message: "The distribution reference was already recorded or the partner balance changed. Refresh and try again." });
       throw error;
     }
-    await this.prisma.platformAuditEvent.create({ data: { actorId: actor.id, action: "PARTNER_DISTRIBUTION_RECORDED", targetType: "PlatformDistribution", targetId: data.id, metadata: { snapshotId, partnerName: data.partnerName, amount: String(data.amount), reference: data.reference } } });
     return { data };
   }
 
@@ -707,13 +879,16 @@ export class PlatformController {
     const actor = this.allow(request, ["SUPER_ADMIN", "FINANCE_APPROVER"]);
     const parsed = z.object({ status: z.enum(["APPROVED", "REJECTED"]), reviewNote: z.string().trim().min(3).max(500) }).safeParse(body);
     if (!parsed.success) throw new BadRequestException({ code: "INVALID_DISTRIBUTION_REVIEW" });
-    const item = await this.prisma.platformDistribution.findUnique({ where: { id } });
-    if (!item || item.status !== "PENDING") throw new ConflictException({ code: "DISTRIBUTION_NOT_PENDING" });
-    if (item.createdById === actor.id) throw new ForbiddenException({ code: "SEPARATION_OF_DUTIES", message: "A different finance operator must verify the external distribution record." });
-    const changed = await this.prisma.platformDistribution.updateMany({ where: { id, status: "PENDING" }, data: { status: parsed.data.status, reviewNote: parsed.data.reviewNote, reviewedById: actor.id, reviewedAt: new Date() } });
-    if (!changed.count) throw new ConflictException({ code: "DISTRIBUTION_NOT_PENDING" });
-    const data = await this.prisma.platformDistribution.findUniqueOrThrow({ where: { id } });
-    await this.prisma.platformAuditEvent.create({ data: { actorId: actor.id, action: `PARTNER_DISTRIBUTION_${data.status}`, targetType: "PlatformDistribution", targetId: id, metadata: { amount: String(data.amount), reference: data.reference, reviewNote: data.reviewNote } } });
+    const data = await this.prisma.$transaction(async (tx) => {
+      const item = await tx.platformDistribution.findUnique({ where: { id } });
+      if (!item || item.status !== "PENDING") throw new ConflictException({ code: "DISTRIBUTION_NOT_PENDING" });
+      if (item.createdById === actor.id) throw new ForbiddenException({ code: "SEPARATION_OF_DUTIES", message: "A different finance operator must verify the external distribution record." });
+      const changed = await tx.platformDistribution.updateMany({ where: { id, status: "PENDING" }, data: { status: parsed.data.status, reviewNote: parsed.data.reviewNote, reviewedById: actor.id, reviewedAt: new Date() } });
+      if (!changed.count) throw new ConflictException({ code: "DISTRIBUTION_NOT_PENDING" });
+      const reviewed = await tx.platformDistribution.findUniqueOrThrow({ where: { id } });
+      await tx.platformAuditEvent.create({ data: { actorId: actor.id, action: `PARTNER_DISTRIBUTION_${reviewed.status}`, targetType: "PlatformDistribution", targetId: id, metadata: { amount: String(reviewed.amount), reference: reviewed.reference, reviewNote: reviewed.reviewNote } } });
+      return reviewed;
+    });
     return { data };
   }
 
@@ -733,5 +908,30 @@ export class PlatformController {
     this.allow(request, ["SUPER_ADMIN"]);
     await this.prisma.$queryRaw`SELECT 1`;
     return { data: { api: "operational", database: "connected", checkedAt: new Date().toISOString() } };
+  }
+
+  @Get("recovery-drills")
+  async recoveryDrills(@Req() request: PlatformRequest) {
+    this.allow(request, ["SUPER_ADMIN"]);
+    return { data: await this.prisma.platformRecoveryDrill.findMany({ orderBy: { createdAt: "desc" }, take: 100, include: { recordedBy: { select: { id: true, fullName: true, email: true } } } }) };
+  }
+
+  @Post("recovery-drills")
+  async recordRecoveryDrill(@Req() request: PlatformRequest, @Body() body: unknown) {
+    const actor = this.allow(request, ["SUPER_ADMIN"]);
+    const checkSchema = z.object({ databaseIntegrity: z.boolean(), migrations: z.boolean(), tenantIsolation: z.boolean(), authentication: z.boolean(), studentRecords: z.boolean(), resultSnapshots: z.boolean(), privateFiles: z.boolean(), pointInTimeConsistency: z.boolean() });
+    const parsed = z.object({ backupReference: z.string().trim().min(4).max(180).regex(/^[a-zA-Z0-9._:-]+$/, "Use a non-secret backup identifier."), backupCapturedAt: z.string().datetime({ offset: true }), restoreStartedAt: z.string().datetime({ offset: true }), restoreCompletedAt: z.string().datetime({ offset: true }), rpoMinutes: z.number().int().min(0).max(10080), checks: checkSchema, findings: z.string().trim().max(2000).optional(), followUp: z.string().trim().max(2000).optional() }).safeParse(body);
+    if (!parsed.success) throw new BadRequestException({ code: "INVALID_RECOVERY_DRILL", issues: parsed.error.issues });
+    const backupCapturedAt = new Date(parsed.data.backupCapturedAt); const restoreStartedAt = new Date(parsed.data.restoreStartedAt); const restoreCompletedAt = new Date(parsed.data.restoreCompletedAt);
+    if (backupCapturedAt > restoreStartedAt || restoreStartedAt >= restoreCompletedAt || restoreCompletedAt > new Date()) throw new BadRequestException({ code: "RECOVERY_DRILL_TIME_ORDER", message: "Record a completed restore: backup capture, restore start, then restore completion." });
+    const checks = parsed.data.checks; const rtoSeconds = Math.ceil((restoreCompletedAt.getTime() - restoreStartedAt.getTime()) / 1000);
+    const passed = Object.values(checks).every(Boolean) && parsed.data.rpoMinutes <= 24 * 60 && rtoSeconds <= 8 * 60 * 60;
+    if (!passed && !parsed.data.findings?.trim()) throw new BadRequestException({ code: "RECOVERY_DRILL_FINDINGS_REQUIRED", message: "Describe failed checks in findings." });
+    const data = await this.prisma.$transaction(async (tx) => {
+      const drill = await tx.platformRecoveryDrill.create({ data: { environment: "ISOLATED_STAGING", backupReference: parsed.data.backupReference, backupCapturedAt, restoreStartedAt, restoreCompletedAt, rpoMinutes: parsed.data.rpoMinutes, rtoSeconds, status: passed ? "PASSED" : "FAILED", checks, findings: parsed.data.findings?.trim() || null, followUp: parsed.data.followUp?.trim() || null, recordedById: actor.id } });
+      await tx.platformAuditEvent.create({ data: { actorId: actor.id, action: `RECOVERY_DRILL_${drill.status}`, targetType: "PlatformRecoveryDrill", targetId: drill.id, metadata: { environment: drill.environment, backupReference: drill.backupReference, rpoMinutes: drill.rpoMinutes, rtoSeconds: drill.rtoSeconds, checks } } });
+      return drill;
+    });
+    return { data };
   }
 }

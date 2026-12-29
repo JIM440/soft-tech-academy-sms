@@ -22,7 +22,7 @@ export async function GET() {
   if (!token) return NextResponse.json({ message: "Sign in required." }, { status: 401 });
   const upstream = await fetch(`${api}/v1/auth/platform/me`, { headers: { authorization: `Bearer ${token}` }, cache: "no-store" }).catch(() => null);
   if (!upstream) return NextResponse.json({ message: "Platform session service is unavailable." }, { status: 503 });
-  if (!upstream.ok) jar.delete(accessName);
+  if (upstream.status === 401 || upstream.status === 403) jar.delete(accessName);
   const body = await upstream.json().catch(() => ({}));
   return NextResponse.json(body, { status: upstream.status, headers: { "Cache-Control": "no-store" } });
 }

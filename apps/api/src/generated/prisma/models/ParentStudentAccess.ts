@@ -30,6 +30,7 @@ export type ParentStudentAccessMinAggregateOutputType = {
   memberId: string | null
   studentId: string | null
   active: boolean | null
+  resultsEligible: boolean | null
   createdAt: Date | null
 }
 
@@ -39,6 +40,7 @@ export type ParentStudentAccessMaxAggregateOutputType = {
   memberId: string | null
   studentId: string | null
   active: boolean | null
+  resultsEligible: boolean | null
   createdAt: Date | null
 }
 
@@ -48,6 +50,7 @@ export type ParentStudentAccessCountAggregateOutputType = {
   memberId: number
   studentId: number
   active: number
+  resultsEligible: number
   createdAt: number
   _all: number
 }
@@ -59,6 +62,7 @@ export type ParentStudentAccessMinAggregateInputType = {
   memberId?: true
   studentId?: true
   active?: true
+  resultsEligible?: true
   createdAt?: true
 }
 
@@ -68,6 +72,7 @@ export type ParentStudentAccessMaxAggregateInputType = {
   memberId?: true
   studentId?: true
   active?: true
+  resultsEligible?: true
   createdAt?: true
 }
 
@@ -77,6 +82,7 @@ export type ParentStudentAccessCountAggregateInputType = {
   memberId?: true
   studentId?: true
   active?: true
+  resultsEligible?: true
   createdAt?: true
   _all?: true
 }
@@ -159,6 +165,7 @@ export type ParentStudentAccessGroupByOutputType = {
   memberId: string
   studentId: string
   active: boolean
+  resultsEligible: boolean
   createdAt: Date
   _count: ParentStudentAccessCountAggregateOutputType | null
   _min: ParentStudentAccessMinAggregateOutputType | null
@@ -189,6 +196,7 @@ export type ParentStudentAccessWhereInput = {
   memberId?: Prisma.UuidFilter<"ParentStudentAccess"> | string
   studentId?: Prisma.UuidFilter<"ParentStudentAccess"> | string
   active?: Prisma.BoolFilter<"ParentStudentAccess"> | boolean
+  resultsEligible?: Prisma.BoolFilter<"ParentStudentAccess"> | boolean
   createdAt?: Prisma.DateTimeFilter<"ParentStudentAccess"> | Date | string
   member?: Prisma.XOR<Prisma.TenantMemberScalarRelationFilter, Prisma.TenantMemberWhereInput>
   student?: Prisma.XOR<Prisma.StudentScalarRelationFilter, Prisma.StudentWhereInput>
@@ -200,6 +208,7 @@ export type ParentStudentAccessOrderByWithRelationInput = {
   memberId?: Prisma.SortOrder
   studentId?: Prisma.SortOrder
   active?: Prisma.SortOrder
+  resultsEligible?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   member?: Prisma.TenantMemberOrderByWithRelationInput
   student?: Prisma.StudentOrderByWithRelationInput
@@ -215,6 +224,7 @@ export type ParentStudentAccessWhereUniqueInput = Prisma.AtLeast<{
   memberId?: Prisma.UuidFilter<"ParentStudentAccess"> | string
   studentId?: Prisma.UuidFilter<"ParentStudentAccess"> | string
   active?: Prisma.BoolFilter<"ParentStudentAccess"> | boolean
+  resultsEligible?: Prisma.BoolFilter<"ParentStudentAccess"> | boolean
   createdAt?: Prisma.DateTimeFilter<"ParentStudentAccess"> | Date | string
   member?: Prisma.XOR<Prisma.TenantMemberScalarRelationFilter, Prisma.TenantMemberWhereInput>
   student?: Prisma.XOR<Prisma.StudentScalarRelationFilter, Prisma.StudentWhereInput>
@@ -226,6 +236,7 @@ export type ParentStudentAccessOrderByWithAggregationInput = {
   memberId?: Prisma.SortOrder
   studentId?: Prisma.SortOrder
   active?: Prisma.SortOrder
+  resultsEligible?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.ParentStudentAccessCountOrderByAggregateInput
   _max?: Prisma.ParentStudentAccessMaxOrderByAggregateInput
@@ -241,12 +252,14 @@ export type ParentStudentAccessScalarWhereWithAggregatesInput = {
   memberId?: Prisma.UuidWithAggregatesFilter<"ParentStudentAccess"> | string
   studentId?: Prisma.UuidWithAggregatesFilter<"ParentStudentAccess"> | string
   active?: Prisma.BoolWithAggregatesFilter<"ParentStudentAccess"> | boolean
+  resultsEligible?: Prisma.BoolWithAggregatesFilter<"ParentStudentAccess"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"ParentStudentAccess"> | Date | string
 }
 
 export type ParentStudentAccessCreateInput = {
   id?: string
   active?: boolean
+  resultsEligible?: boolean
   createdAt?: Date | string
   member: Prisma.TenantMemberCreateNestedOneWithoutParentStudentAccessInput
   student: Prisma.StudentCreateNestedOneWithoutParentAccessInput
@@ -258,12 +271,14 @@ export type ParentStudentAccessUncheckedCreateInput = {
   memberId: string
   studentId: string
   active?: boolean
+  resultsEligible?: boolean
   createdAt?: Date | string
 }
 
 export type ParentStudentAccessUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  resultsEligible?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   member?: Prisma.TenantMemberUpdateOneRequiredWithoutParentStudentAccessNestedInput
   student?: Prisma.StudentUpdateOneRequiredWithoutParentAccessNestedInput
@@ -275,6 +290,7 @@ export type ParentStudentAccessUncheckedUpdateInput = {
   memberId?: Prisma.StringFieldUpdateOperationsInput | string
   studentId?: Prisma.StringFieldUpdateOperationsInput | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  resultsEligible?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -284,12 +300,14 @@ export type ParentStudentAccessCreateManyInput = {
   memberId: string
   studentId: string
   active?: boolean
+  resultsEligible?: boolean
   createdAt?: Date | string
 }
 
 export type ParentStudentAccessUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  resultsEligible?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -299,6 +317,7 @@ export type ParentStudentAccessUncheckedUpdateManyInput = {
   memberId?: Prisma.StringFieldUpdateOperationsInput | string
   studentId?: Prisma.StringFieldUpdateOperationsInput | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  resultsEligible?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -324,6 +343,7 @@ export type ParentStudentAccessCountOrderByAggregateInput = {
   memberId?: Prisma.SortOrder
   studentId?: Prisma.SortOrder
   active?: Prisma.SortOrder
+  resultsEligible?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -333,6 +353,7 @@ export type ParentStudentAccessMaxOrderByAggregateInput = {
   memberId?: Prisma.SortOrder
   studentId?: Prisma.SortOrder
   active?: Prisma.SortOrder
+  resultsEligible?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -342,6 +363,7 @@ export type ParentStudentAccessMinOrderByAggregateInput = {
   memberId?: Prisma.SortOrder
   studentId?: Prisma.SortOrder
   active?: Prisma.SortOrder
+  resultsEligible?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -432,6 +454,7 @@ export type ParentStudentAccessUncheckedUpdateManyWithoutStudentNestedInput = {
 export type ParentStudentAccessCreateWithoutMemberInput = {
   id?: string
   active?: boolean
+  resultsEligible?: boolean
   createdAt?: Date | string
   student: Prisma.StudentCreateNestedOneWithoutParentAccessInput
 }
@@ -440,6 +463,7 @@ export type ParentStudentAccessUncheckedCreateWithoutMemberInput = {
   id?: string
   studentId: string
   active?: boolean
+  resultsEligible?: boolean
   createdAt?: Date | string
 }
 
@@ -478,12 +502,14 @@ export type ParentStudentAccessScalarWhereInput = {
   memberId?: Prisma.UuidFilter<"ParentStudentAccess"> | string
   studentId?: Prisma.UuidFilter<"ParentStudentAccess"> | string
   active?: Prisma.BoolFilter<"ParentStudentAccess"> | boolean
+  resultsEligible?: Prisma.BoolFilter<"ParentStudentAccess"> | boolean
   createdAt?: Prisma.DateTimeFilter<"ParentStudentAccess"> | Date | string
 }
 
 export type ParentStudentAccessCreateWithoutStudentInput = {
   id?: string
   active?: boolean
+  resultsEligible?: boolean
   createdAt?: Date | string
   member: Prisma.TenantMemberCreateNestedOneWithoutParentStudentAccessInput
 }
@@ -492,6 +518,7 @@ export type ParentStudentAccessUncheckedCreateWithoutStudentInput = {
   id?: string
   memberId: string
   active?: boolean
+  resultsEligible?: boolean
   createdAt?: Date | string
 }
 
@@ -525,12 +552,14 @@ export type ParentStudentAccessCreateManyMemberInput = {
   id?: string
   studentId: string
   active?: boolean
+  resultsEligible?: boolean
   createdAt?: Date | string
 }
 
 export type ParentStudentAccessUpdateWithoutMemberInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  resultsEligible?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   student?: Prisma.StudentUpdateOneRequiredWithoutParentAccessNestedInput
 }
@@ -539,6 +568,7 @@ export type ParentStudentAccessUncheckedUpdateWithoutMemberInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   studentId?: Prisma.StringFieldUpdateOperationsInput | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  resultsEligible?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -546,6 +576,7 @@ export type ParentStudentAccessUncheckedUpdateManyWithoutMemberInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   studentId?: Prisma.StringFieldUpdateOperationsInput | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  resultsEligible?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -553,12 +584,14 @@ export type ParentStudentAccessCreateManyStudentInput = {
   id?: string
   memberId: string
   active?: boolean
+  resultsEligible?: boolean
   createdAt?: Date | string
 }
 
 export type ParentStudentAccessUpdateWithoutStudentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  resultsEligible?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   member?: Prisma.TenantMemberUpdateOneRequiredWithoutParentStudentAccessNestedInput
 }
@@ -567,6 +600,7 @@ export type ParentStudentAccessUncheckedUpdateWithoutStudentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   memberId?: Prisma.StringFieldUpdateOperationsInput | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  resultsEligible?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -574,6 +608,7 @@ export type ParentStudentAccessUncheckedUpdateManyWithoutStudentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   memberId?: Prisma.StringFieldUpdateOperationsInput | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  resultsEligible?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -585,6 +620,7 @@ export type ParentStudentAccessSelect<ExtArgs extends runtime.Types.Extensions.I
   memberId?: boolean
   studentId?: boolean
   active?: boolean
+  resultsEligible?: boolean
   createdAt?: boolean
   member?: boolean | Prisma.TenantMemberDefaultArgs<ExtArgs>
   student?: boolean | Prisma.StudentDefaultArgs<ExtArgs>
@@ -596,6 +632,7 @@ export type ParentStudentAccessSelectCreateManyAndReturn<ExtArgs extends runtime
   memberId?: boolean
   studentId?: boolean
   active?: boolean
+  resultsEligible?: boolean
   createdAt?: boolean
   member?: boolean | Prisma.TenantMemberDefaultArgs<ExtArgs>
   student?: boolean | Prisma.StudentDefaultArgs<ExtArgs>
@@ -607,6 +644,7 @@ export type ParentStudentAccessSelectUpdateManyAndReturn<ExtArgs extends runtime
   memberId?: boolean
   studentId?: boolean
   active?: boolean
+  resultsEligible?: boolean
   createdAt?: boolean
   member?: boolean | Prisma.TenantMemberDefaultArgs<ExtArgs>
   student?: boolean | Prisma.StudentDefaultArgs<ExtArgs>
@@ -618,10 +656,11 @@ export type ParentStudentAccessSelectScalar = {
   memberId?: boolean
   studentId?: boolean
   active?: boolean
+  resultsEligible?: boolean
   createdAt?: boolean
 }
 
-export type ParentStudentAccessOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "memberId" | "studentId" | "active" | "createdAt", ExtArgs["result"]["parentStudentAccess"]>
+export type ParentStudentAccessOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "memberId" | "studentId" | "active" | "resultsEligible" | "createdAt", ExtArgs["result"]["parentStudentAccess"]>
 export type ParentStudentAccessInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   member?: boolean | Prisma.TenantMemberDefaultArgs<ExtArgs>
   student?: boolean | Prisma.StudentDefaultArgs<ExtArgs>
@@ -647,6 +686,7 @@ export type $ParentStudentAccessPayload<ExtArgs extends runtime.Types.Extensions
     memberId: string
     studentId: string
     active: boolean
+    resultsEligible: boolean
     createdAt: Date
   }, ExtArgs["result"]["parentStudentAccess"]>
   composites: {}
@@ -1078,6 +1118,7 @@ export interface ParentStudentAccessFieldRefs {
   readonly memberId: Prisma.FieldRef<"ParentStudentAccess", 'String'>
   readonly studentId: Prisma.FieldRef<"ParentStudentAccess", 'String'>
   readonly active: Prisma.FieldRef<"ParentStudentAccess", 'Boolean'>
+  readonly resultsEligible: Prisma.FieldRef<"ParentStudentAccess", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"ParentStudentAccess", 'DateTime'>
 }
     

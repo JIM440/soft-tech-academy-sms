@@ -42,6 +42,7 @@ export type SchoolClassMinAggregateOutputType = {
   level: string | null
   active: boolean | null
   position: number | null
+  classTeacherId: string | null
 }
 
 export type SchoolClassMaxAggregateOutputType = {
@@ -52,6 +53,7 @@ export type SchoolClassMaxAggregateOutputType = {
   level: string | null
   active: boolean | null
   position: number | null
+  classTeacherId: string | null
 }
 
 export type SchoolClassCountAggregateOutputType = {
@@ -62,6 +64,7 @@ export type SchoolClassCountAggregateOutputType = {
   level: number
   active: number
   position: number
+  classTeacherId: number
   _all: number
 }
 
@@ -82,6 +85,7 @@ export type SchoolClassMinAggregateInputType = {
   level?: true
   active?: true
   position?: true
+  classTeacherId?: true
 }
 
 export type SchoolClassMaxAggregateInputType = {
@@ -92,6 +96,7 @@ export type SchoolClassMaxAggregateInputType = {
   level?: true
   active?: true
   position?: true
+  classTeacherId?: true
 }
 
 export type SchoolClassCountAggregateInputType = {
@@ -102,6 +107,7 @@ export type SchoolClassCountAggregateInputType = {
   level?: true
   active?: true
   position?: true
+  classTeacherId?: true
   _all?: true
 }
 
@@ -199,6 +205,7 @@ export type SchoolClassGroupByOutputType = {
   level: string
   active: boolean
   position: number
+  classTeacherId: string | null
   _count: SchoolClassCountAggregateOutputType | null
   _avg: SchoolClassAvgAggregateOutputType | null
   _sum: SchoolClassSumAggregateOutputType | null
@@ -232,11 +239,15 @@ export type SchoolClassWhereInput = {
   level?: Prisma.StringFilter<"SchoolClass"> | string
   active?: Prisma.BoolFilter<"SchoolClass"> | boolean
   position?: Prisma.IntFilter<"SchoolClass"> | number
+  classTeacherId?: Prisma.UuidNullableFilter<"SchoolClass"> | string | null
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
+  classTeacher?: Prisma.XOR<Prisma.TenantMemberNullableScalarRelationFilter, Prisma.TenantMemberWhereInput> | null
   section?: Prisma.XOR<Prisma.AcademicSectionNullableScalarRelationFilter, Prisma.AcademicSectionWhereInput> | null
   enrollments?: Prisma.EnrollmentListRelationFilter
   offerings?: Prisma.SubjectOfferingListRelationFilter
   resultRuns?: Prisma.ResultRunListRelationFilter
+  councilSourceClasses?: Prisma.ClassCouncilSessionListRelationFilter
+  councilDecisionTargetClasses?: Prisma.ClassCouncilDecisionListRelationFilter
 }
 
 export type SchoolClassOrderByWithRelationInput = {
@@ -247,11 +258,15 @@ export type SchoolClassOrderByWithRelationInput = {
   level?: Prisma.SortOrder
   active?: Prisma.SortOrder
   position?: Prisma.SortOrder
+  classTeacherId?: Prisma.SortOrderInput | Prisma.SortOrder
   tenant?: Prisma.TenantOrderByWithRelationInput
+  classTeacher?: Prisma.TenantMemberOrderByWithRelationInput
   section?: Prisma.AcademicSectionOrderByWithRelationInput
   enrollments?: Prisma.EnrollmentOrderByRelationAggregateInput
   offerings?: Prisma.SubjectOfferingOrderByRelationAggregateInput
   resultRuns?: Prisma.ResultRunOrderByRelationAggregateInput
+  councilSourceClasses?: Prisma.ClassCouncilSessionOrderByRelationAggregateInput
+  councilDecisionTargetClasses?: Prisma.ClassCouncilDecisionOrderByRelationAggregateInput
 }
 
 export type SchoolClassWhereUniqueInput = Prisma.AtLeast<{
@@ -268,11 +283,15 @@ export type SchoolClassWhereUniqueInput = Prisma.AtLeast<{
   level?: Prisma.StringFilter<"SchoolClass"> | string
   active?: Prisma.BoolFilter<"SchoolClass"> | boolean
   position?: Prisma.IntFilter<"SchoolClass"> | number
+  classTeacherId?: Prisma.UuidNullableFilter<"SchoolClass"> | string | null
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
+  classTeacher?: Prisma.XOR<Prisma.TenantMemberNullableScalarRelationFilter, Prisma.TenantMemberWhereInput> | null
   section?: Prisma.XOR<Prisma.AcademicSectionNullableScalarRelationFilter, Prisma.AcademicSectionWhereInput> | null
   enrollments?: Prisma.EnrollmentListRelationFilter
   offerings?: Prisma.SubjectOfferingListRelationFilter
   resultRuns?: Prisma.ResultRunListRelationFilter
+  councilSourceClasses?: Prisma.ClassCouncilSessionListRelationFilter
+  councilDecisionTargetClasses?: Prisma.ClassCouncilDecisionListRelationFilter
 }, "id" | "tenantId_sectionId_name" | "tenantId_id" | "tenantId_sectionId_id">
 
 export type SchoolClassOrderByWithAggregationInput = {
@@ -283,6 +302,7 @@ export type SchoolClassOrderByWithAggregationInput = {
   level?: Prisma.SortOrder
   active?: Prisma.SortOrder
   position?: Prisma.SortOrder
+  classTeacherId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.SchoolClassCountOrderByAggregateInput
   _avg?: Prisma.SchoolClassAvgOrderByAggregateInput
   _max?: Prisma.SchoolClassMaxOrderByAggregateInput
@@ -301,6 +321,7 @@ export type SchoolClassScalarWhereWithAggregatesInput = {
   level?: Prisma.StringWithAggregatesFilter<"SchoolClass"> | string
   active?: Prisma.BoolWithAggregatesFilter<"SchoolClass"> | boolean
   position?: Prisma.IntWithAggregatesFilter<"SchoolClass"> | number
+  classTeacherId?: Prisma.UuidNullableWithAggregatesFilter<"SchoolClass"> | string | null
 }
 
 export type SchoolClassCreateInput = {
@@ -310,10 +331,13 @@ export type SchoolClassCreateInput = {
   active?: boolean
   position?: number
   tenant: Prisma.TenantCreateNestedOneWithoutClassesInput
+  classTeacher?: Prisma.TenantMemberCreateNestedOneWithoutClassTeacherForInput
   section?: Prisma.AcademicSectionCreateNestedOneWithoutSchoolClassesInput
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutSchoolClassInput
   offerings?: Prisma.SubjectOfferingCreateNestedManyWithoutSchoolClassInput
   resultRuns?: Prisma.ResultRunCreateNestedManyWithoutSchoolClassInput
+  councilSourceClasses?: Prisma.ClassCouncilSessionCreateNestedManyWithoutSourceClassInput
+  councilDecisionTargetClasses?: Prisma.ClassCouncilDecisionCreateNestedManyWithoutTargetClassInput
 }
 
 export type SchoolClassUncheckedCreateInput = {
@@ -324,9 +348,12 @@ export type SchoolClassUncheckedCreateInput = {
   level: string
   active?: boolean
   position?: number
+  classTeacherId?: string | null
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutSchoolClassInput
   offerings?: Prisma.SubjectOfferingUncheckedCreateNestedManyWithoutSchoolClassInput
   resultRuns?: Prisma.ResultRunUncheckedCreateNestedManyWithoutSchoolClassInput
+  councilSourceClasses?: Prisma.ClassCouncilSessionUncheckedCreateNestedManyWithoutSourceClassInput
+  councilDecisionTargetClasses?: Prisma.ClassCouncilDecisionUncheckedCreateNestedManyWithoutTargetClassInput
 }
 
 export type SchoolClassUpdateInput = {
@@ -336,10 +363,13 @@ export type SchoolClassUpdateInput = {
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   position?: Prisma.IntFieldUpdateOperationsInput | number
   tenant?: Prisma.TenantUpdateOneRequiredWithoutClassesNestedInput
+  classTeacher?: Prisma.TenantMemberUpdateOneWithoutClassTeacherForNestedInput
   section?: Prisma.AcademicSectionUpdateOneWithoutSchoolClassesNestedInput
   enrollments?: Prisma.EnrollmentUpdateManyWithoutSchoolClassNestedInput
   offerings?: Prisma.SubjectOfferingUpdateManyWithoutSchoolClassNestedInput
   resultRuns?: Prisma.ResultRunUpdateManyWithoutSchoolClassNestedInput
+  councilSourceClasses?: Prisma.ClassCouncilSessionUpdateManyWithoutSourceClassNestedInput
+  councilDecisionTargetClasses?: Prisma.ClassCouncilDecisionUpdateManyWithoutTargetClassNestedInput
 }
 
 export type SchoolClassUncheckedUpdateInput = {
@@ -350,9 +380,12 @@ export type SchoolClassUncheckedUpdateInput = {
   level?: Prisma.StringFieldUpdateOperationsInput | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   position?: Prisma.IntFieldUpdateOperationsInput | number
+  classTeacherId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutSchoolClassNestedInput
   offerings?: Prisma.SubjectOfferingUncheckedUpdateManyWithoutSchoolClassNestedInput
   resultRuns?: Prisma.ResultRunUncheckedUpdateManyWithoutSchoolClassNestedInput
+  councilSourceClasses?: Prisma.ClassCouncilSessionUncheckedUpdateManyWithoutSourceClassNestedInput
+  councilDecisionTargetClasses?: Prisma.ClassCouncilDecisionUncheckedUpdateManyWithoutTargetClassNestedInput
 }
 
 export type SchoolClassCreateManyInput = {
@@ -363,6 +396,7 @@ export type SchoolClassCreateManyInput = {
   level: string
   active?: boolean
   position?: number
+  classTeacherId?: string | null
 }
 
 export type SchoolClassUpdateManyMutationInput = {
@@ -381,6 +415,7 @@ export type SchoolClassUncheckedUpdateManyInput = {
   level?: Prisma.StringFieldUpdateOperationsInput | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   position?: Prisma.IntFieldUpdateOperationsInput | number
+  classTeacherId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type SchoolClassListRelationFilter = {
@@ -418,6 +453,7 @@ export type SchoolClassCountOrderByAggregateInput = {
   level?: Prisma.SortOrder
   active?: Prisma.SortOrder
   position?: Prisma.SortOrder
+  classTeacherId?: Prisma.SortOrder
 }
 
 export type SchoolClassAvgOrderByAggregateInput = {
@@ -432,6 +468,7 @@ export type SchoolClassMaxOrderByAggregateInput = {
   level?: Prisma.SortOrder
   active?: Prisma.SortOrder
   position?: Prisma.SortOrder
+  classTeacherId?: Prisma.SortOrder
 }
 
 export type SchoolClassMinOrderByAggregateInput = {
@@ -442,6 +479,7 @@ export type SchoolClassMinOrderByAggregateInput = {
   level?: Prisma.SortOrder
   active?: Prisma.SortOrder
   position?: Prisma.SortOrder
+  classTeacherId?: Prisma.SortOrder
 }
 
 export type SchoolClassSumOrderByAggregateInput = {
@@ -451,6 +489,11 @@ export type SchoolClassSumOrderByAggregateInput = {
 export type SchoolClassScalarRelationFilter = {
   is?: Prisma.SchoolClassWhereInput
   isNot?: Prisma.SchoolClassWhereInput
+}
+
+export type SchoolClassNullableScalarRelationFilter = {
+  is?: Prisma.SchoolClassWhereInput | null
+  isNot?: Prisma.SchoolClassWhereInput | null
 }
 
 export type SchoolClassCreateNestedManyWithoutTenantInput = {
@@ -492,6 +535,48 @@ export type SchoolClassUncheckedUpdateManyWithoutTenantNestedInput = {
   connect?: Prisma.SchoolClassWhereUniqueInput | Prisma.SchoolClassWhereUniqueInput[]
   update?: Prisma.SchoolClassUpdateWithWhereUniqueWithoutTenantInput | Prisma.SchoolClassUpdateWithWhereUniqueWithoutTenantInput[]
   updateMany?: Prisma.SchoolClassUpdateManyWithWhereWithoutTenantInput | Prisma.SchoolClassUpdateManyWithWhereWithoutTenantInput[]
+  deleteMany?: Prisma.SchoolClassScalarWhereInput | Prisma.SchoolClassScalarWhereInput[]
+}
+
+export type SchoolClassCreateNestedManyWithoutClassTeacherInput = {
+  create?: Prisma.XOR<Prisma.SchoolClassCreateWithoutClassTeacherInput, Prisma.SchoolClassUncheckedCreateWithoutClassTeacherInput> | Prisma.SchoolClassCreateWithoutClassTeacherInput[] | Prisma.SchoolClassUncheckedCreateWithoutClassTeacherInput[]
+  connectOrCreate?: Prisma.SchoolClassCreateOrConnectWithoutClassTeacherInput | Prisma.SchoolClassCreateOrConnectWithoutClassTeacherInput[]
+  createMany?: Prisma.SchoolClassCreateManyClassTeacherInputEnvelope
+  connect?: Prisma.SchoolClassWhereUniqueInput | Prisma.SchoolClassWhereUniqueInput[]
+}
+
+export type SchoolClassUncheckedCreateNestedManyWithoutClassTeacherInput = {
+  create?: Prisma.XOR<Prisma.SchoolClassCreateWithoutClassTeacherInput, Prisma.SchoolClassUncheckedCreateWithoutClassTeacherInput> | Prisma.SchoolClassCreateWithoutClassTeacherInput[] | Prisma.SchoolClassUncheckedCreateWithoutClassTeacherInput[]
+  connectOrCreate?: Prisma.SchoolClassCreateOrConnectWithoutClassTeacherInput | Prisma.SchoolClassCreateOrConnectWithoutClassTeacherInput[]
+  createMany?: Prisma.SchoolClassCreateManyClassTeacherInputEnvelope
+  connect?: Prisma.SchoolClassWhereUniqueInput | Prisma.SchoolClassWhereUniqueInput[]
+}
+
+export type SchoolClassUpdateManyWithoutClassTeacherNestedInput = {
+  create?: Prisma.XOR<Prisma.SchoolClassCreateWithoutClassTeacherInput, Prisma.SchoolClassUncheckedCreateWithoutClassTeacherInput> | Prisma.SchoolClassCreateWithoutClassTeacherInput[] | Prisma.SchoolClassUncheckedCreateWithoutClassTeacherInput[]
+  connectOrCreate?: Prisma.SchoolClassCreateOrConnectWithoutClassTeacherInput | Prisma.SchoolClassCreateOrConnectWithoutClassTeacherInput[]
+  upsert?: Prisma.SchoolClassUpsertWithWhereUniqueWithoutClassTeacherInput | Prisma.SchoolClassUpsertWithWhereUniqueWithoutClassTeacherInput[]
+  createMany?: Prisma.SchoolClassCreateManyClassTeacherInputEnvelope
+  set?: Prisma.SchoolClassWhereUniqueInput | Prisma.SchoolClassWhereUniqueInput[]
+  disconnect?: Prisma.SchoolClassWhereUniqueInput | Prisma.SchoolClassWhereUniqueInput[]
+  delete?: Prisma.SchoolClassWhereUniqueInput | Prisma.SchoolClassWhereUniqueInput[]
+  connect?: Prisma.SchoolClassWhereUniqueInput | Prisma.SchoolClassWhereUniqueInput[]
+  update?: Prisma.SchoolClassUpdateWithWhereUniqueWithoutClassTeacherInput | Prisma.SchoolClassUpdateWithWhereUniqueWithoutClassTeacherInput[]
+  updateMany?: Prisma.SchoolClassUpdateManyWithWhereWithoutClassTeacherInput | Prisma.SchoolClassUpdateManyWithWhereWithoutClassTeacherInput[]
+  deleteMany?: Prisma.SchoolClassScalarWhereInput | Prisma.SchoolClassScalarWhereInput[]
+}
+
+export type SchoolClassUncheckedUpdateManyWithoutClassTeacherNestedInput = {
+  create?: Prisma.XOR<Prisma.SchoolClassCreateWithoutClassTeacherInput, Prisma.SchoolClassUncheckedCreateWithoutClassTeacherInput> | Prisma.SchoolClassCreateWithoutClassTeacherInput[] | Prisma.SchoolClassUncheckedCreateWithoutClassTeacherInput[]
+  connectOrCreate?: Prisma.SchoolClassCreateOrConnectWithoutClassTeacherInput | Prisma.SchoolClassCreateOrConnectWithoutClassTeacherInput[]
+  upsert?: Prisma.SchoolClassUpsertWithWhereUniqueWithoutClassTeacherInput | Prisma.SchoolClassUpsertWithWhereUniqueWithoutClassTeacherInput[]
+  createMany?: Prisma.SchoolClassCreateManyClassTeacherInputEnvelope
+  set?: Prisma.SchoolClassWhereUniqueInput | Prisma.SchoolClassWhereUniqueInput[]
+  disconnect?: Prisma.SchoolClassWhereUniqueInput | Prisma.SchoolClassWhereUniqueInput[]
+  delete?: Prisma.SchoolClassWhereUniqueInput | Prisma.SchoolClassWhereUniqueInput[]
+  connect?: Prisma.SchoolClassWhereUniqueInput | Prisma.SchoolClassWhereUniqueInput[]
+  update?: Prisma.SchoolClassUpdateWithWhereUniqueWithoutClassTeacherInput | Prisma.SchoolClassUpdateWithWhereUniqueWithoutClassTeacherInput[]
+  updateMany?: Prisma.SchoolClassUpdateManyWithWhereWithoutClassTeacherInput | Prisma.SchoolClassUpdateManyWithWhereWithoutClassTeacherInput[]
   deleteMany?: Prisma.SchoolClassScalarWhereInput | Prisma.SchoolClassScalarWhereInput[]
 }
 
@@ -579,16 +664,49 @@ export type SchoolClassUpdateOneRequiredWithoutResultRunsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.SchoolClassUpdateToOneWithWhereWithoutResultRunsInput, Prisma.SchoolClassUpdateWithoutResultRunsInput>, Prisma.SchoolClassUncheckedUpdateWithoutResultRunsInput>
 }
 
+export type SchoolClassCreateNestedOneWithoutCouncilSourceClassesInput = {
+  create?: Prisma.XOR<Prisma.SchoolClassCreateWithoutCouncilSourceClassesInput, Prisma.SchoolClassUncheckedCreateWithoutCouncilSourceClassesInput>
+  connectOrCreate?: Prisma.SchoolClassCreateOrConnectWithoutCouncilSourceClassesInput
+  connect?: Prisma.SchoolClassWhereUniqueInput
+}
+
+export type SchoolClassUpdateOneRequiredWithoutCouncilSourceClassesNestedInput = {
+  create?: Prisma.XOR<Prisma.SchoolClassCreateWithoutCouncilSourceClassesInput, Prisma.SchoolClassUncheckedCreateWithoutCouncilSourceClassesInput>
+  connectOrCreate?: Prisma.SchoolClassCreateOrConnectWithoutCouncilSourceClassesInput
+  upsert?: Prisma.SchoolClassUpsertWithoutCouncilSourceClassesInput
+  connect?: Prisma.SchoolClassWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SchoolClassUpdateToOneWithWhereWithoutCouncilSourceClassesInput, Prisma.SchoolClassUpdateWithoutCouncilSourceClassesInput>, Prisma.SchoolClassUncheckedUpdateWithoutCouncilSourceClassesInput>
+}
+
+export type SchoolClassCreateNestedOneWithoutCouncilDecisionTargetClassesInput = {
+  create?: Prisma.XOR<Prisma.SchoolClassCreateWithoutCouncilDecisionTargetClassesInput, Prisma.SchoolClassUncheckedCreateWithoutCouncilDecisionTargetClassesInput>
+  connectOrCreate?: Prisma.SchoolClassCreateOrConnectWithoutCouncilDecisionTargetClassesInput
+  connect?: Prisma.SchoolClassWhereUniqueInput
+}
+
+export type SchoolClassUpdateOneWithoutCouncilDecisionTargetClassesNestedInput = {
+  create?: Prisma.XOR<Prisma.SchoolClassCreateWithoutCouncilDecisionTargetClassesInput, Prisma.SchoolClassUncheckedCreateWithoutCouncilDecisionTargetClassesInput>
+  connectOrCreate?: Prisma.SchoolClassCreateOrConnectWithoutCouncilDecisionTargetClassesInput
+  upsert?: Prisma.SchoolClassUpsertWithoutCouncilDecisionTargetClassesInput
+  disconnect?: Prisma.SchoolClassWhereInput | boolean
+  delete?: Prisma.SchoolClassWhereInput | boolean
+  connect?: Prisma.SchoolClassWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SchoolClassUpdateToOneWithWhereWithoutCouncilDecisionTargetClassesInput, Prisma.SchoolClassUpdateWithoutCouncilDecisionTargetClassesInput>, Prisma.SchoolClassUncheckedUpdateWithoutCouncilDecisionTargetClassesInput>
+}
+
 export type SchoolClassCreateWithoutTenantInput = {
   id?: string
   name: string
   level: string
   active?: boolean
   position?: number
+  classTeacher?: Prisma.TenantMemberCreateNestedOneWithoutClassTeacherForInput
   section?: Prisma.AcademicSectionCreateNestedOneWithoutSchoolClassesInput
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutSchoolClassInput
   offerings?: Prisma.SubjectOfferingCreateNestedManyWithoutSchoolClassInput
   resultRuns?: Prisma.ResultRunCreateNestedManyWithoutSchoolClassInput
+  councilSourceClasses?: Prisma.ClassCouncilSessionCreateNestedManyWithoutSourceClassInput
+  councilDecisionTargetClasses?: Prisma.ClassCouncilDecisionCreateNestedManyWithoutTargetClassInput
 }
 
 export type SchoolClassUncheckedCreateWithoutTenantInput = {
@@ -598,9 +716,12 @@ export type SchoolClassUncheckedCreateWithoutTenantInput = {
   level: string
   active?: boolean
   position?: number
+  classTeacherId?: string | null
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutSchoolClassInput
   offerings?: Prisma.SubjectOfferingUncheckedCreateNestedManyWithoutSchoolClassInput
   resultRuns?: Prisma.ResultRunUncheckedCreateNestedManyWithoutSchoolClassInput
+  councilSourceClasses?: Prisma.ClassCouncilSessionUncheckedCreateNestedManyWithoutSourceClassInput
+  councilDecisionTargetClasses?: Prisma.ClassCouncilDecisionUncheckedCreateNestedManyWithoutTargetClassInput
 }
 
 export type SchoolClassCreateOrConnectWithoutTenantInput = {
@@ -640,6 +761,62 @@ export type SchoolClassScalarWhereInput = {
   level?: Prisma.StringFilter<"SchoolClass"> | string
   active?: Prisma.BoolFilter<"SchoolClass"> | boolean
   position?: Prisma.IntFilter<"SchoolClass"> | number
+  classTeacherId?: Prisma.UuidNullableFilter<"SchoolClass"> | string | null
+}
+
+export type SchoolClassCreateWithoutClassTeacherInput = {
+  id?: string
+  name: string
+  level: string
+  active?: boolean
+  position?: number
+  tenant: Prisma.TenantCreateNestedOneWithoutClassesInput
+  section?: Prisma.AcademicSectionCreateNestedOneWithoutSchoolClassesInput
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutSchoolClassInput
+  offerings?: Prisma.SubjectOfferingCreateNestedManyWithoutSchoolClassInput
+  resultRuns?: Prisma.ResultRunCreateNestedManyWithoutSchoolClassInput
+  councilSourceClasses?: Prisma.ClassCouncilSessionCreateNestedManyWithoutSourceClassInput
+  councilDecisionTargetClasses?: Prisma.ClassCouncilDecisionCreateNestedManyWithoutTargetClassInput
+}
+
+export type SchoolClassUncheckedCreateWithoutClassTeacherInput = {
+  id?: string
+  sectionId?: string | null
+  name: string
+  level: string
+  active?: boolean
+  position?: number
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutSchoolClassInput
+  offerings?: Prisma.SubjectOfferingUncheckedCreateNestedManyWithoutSchoolClassInput
+  resultRuns?: Prisma.ResultRunUncheckedCreateNestedManyWithoutSchoolClassInput
+  councilSourceClasses?: Prisma.ClassCouncilSessionUncheckedCreateNestedManyWithoutSourceClassInput
+  councilDecisionTargetClasses?: Prisma.ClassCouncilDecisionUncheckedCreateNestedManyWithoutTargetClassInput
+}
+
+export type SchoolClassCreateOrConnectWithoutClassTeacherInput = {
+  where: Prisma.SchoolClassWhereUniqueInput
+  create: Prisma.XOR<Prisma.SchoolClassCreateWithoutClassTeacherInput, Prisma.SchoolClassUncheckedCreateWithoutClassTeacherInput>
+}
+
+export type SchoolClassCreateManyClassTeacherInputEnvelope = {
+  data: Prisma.SchoolClassCreateManyClassTeacherInput | Prisma.SchoolClassCreateManyClassTeacherInput[]
+  skipDuplicates?: boolean
+}
+
+export type SchoolClassUpsertWithWhereUniqueWithoutClassTeacherInput = {
+  where: Prisma.SchoolClassWhereUniqueInput
+  update: Prisma.XOR<Prisma.SchoolClassUpdateWithoutClassTeacherInput, Prisma.SchoolClassUncheckedUpdateWithoutClassTeacherInput>
+  create: Prisma.XOR<Prisma.SchoolClassCreateWithoutClassTeacherInput, Prisma.SchoolClassUncheckedCreateWithoutClassTeacherInput>
+}
+
+export type SchoolClassUpdateWithWhereUniqueWithoutClassTeacherInput = {
+  where: Prisma.SchoolClassWhereUniqueInput
+  data: Prisma.XOR<Prisma.SchoolClassUpdateWithoutClassTeacherInput, Prisma.SchoolClassUncheckedUpdateWithoutClassTeacherInput>
+}
+
+export type SchoolClassUpdateManyWithWhereWithoutClassTeacherInput = {
+  where: Prisma.SchoolClassScalarWhereInput
+  data: Prisma.XOR<Prisma.SchoolClassUpdateManyMutationInput, Prisma.SchoolClassUncheckedUpdateManyWithoutClassTeacherInput>
 }
 
 export type SchoolClassCreateWithoutSectionInput = {
@@ -649,9 +826,12 @@ export type SchoolClassCreateWithoutSectionInput = {
   active?: boolean
   position?: number
   tenant: Prisma.TenantCreateNestedOneWithoutClassesInput
+  classTeacher?: Prisma.TenantMemberCreateNestedOneWithoutClassTeacherForInput
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutSchoolClassInput
   offerings?: Prisma.SubjectOfferingCreateNestedManyWithoutSchoolClassInput
   resultRuns?: Prisma.ResultRunCreateNestedManyWithoutSchoolClassInput
+  councilSourceClasses?: Prisma.ClassCouncilSessionCreateNestedManyWithoutSourceClassInput
+  councilDecisionTargetClasses?: Prisma.ClassCouncilDecisionCreateNestedManyWithoutTargetClassInput
 }
 
 export type SchoolClassUncheckedCreateWithoutSectionInput = {
@@ -660,9 +840,12 @@ export type SchoolClassUncheckedCreateWithoutSectionInput = {
   level: string
   active?: boolean
   position?: number
+  classTeacherId?: string | null
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutSchoolClassInput
   offerings?: Prisma.SubjectOfferingUncheckedCreateNestedManyWithoutSchoolClassInput
   resultRuns?: Prisma.ResultRunUncheckedCreateNestedManyWithoutSchoolClassInput
+  councilSourceClasses?: Prisma.ClassCouncilSessionUncheckedCreateNestedManyWithoutSourceClassInput
+  councilDecisionTargetClasses?: Prisma.ClassCouncilDecisionUncheckedCreateNestedManyWithoutTargetClassInput
 }
 
 export type SchoolClassCreateOrConnectWithoutSectionInput = {
@@ -698,9 +881,12 @@ export type SchoolClassCreateWithoutEnrollmentsInput = {
   active?: boolean
   position?: number
   tenant: Prisma.TenantCreateNestedOneWithoutClassesInput
+  classTeacher?: Prisma.TenantMemberCreateNestedOneWithoutClassTeacherForInput
   section?: Prisma.AcademicSectionCreateNestedOneWithoutSchoolClassesInput
   offerings?: Prisma.SubjectOfferingCreateNestedManyWithoutSchoolClassInput
   resultRuns?: Prisma.ResultRunCreateNestedManyWithoutSchoolClassInput
+  councilSourceClasses?: Prisma.ClassCouncilSessionCreateNestedManyWithoutSourceClassInput
+  councilDecisionTargetClasses?: Prisma.ClassCouncilDecisionCreateNestedManyWithoutTargetClassInput
 }
 
 export type SchoolClassUncheckedCreateWithoutEnrollmentsInput = {
@@ -711,8 +897,11 @@ export type SchoolClassUncheckedCreateWithoutEnrollmentsInput = {
   level: string
   active?: boolean
   position?: number
+  classTeacherId?: string | null
   offerings?: Prisma.SubjectOfferingUncheckedCreateNestedManyWithoutSchoolClassInput
   resultRuns?: Prisma.ResultRunUncheckedCreateNestedManyWithoutSchoolClassInput
+  councilSourceClasses?: Prisma.ClassCouncilSessionUncheckedCreateNestedManyWithoutSourceClassInput
+  councilDecisionTargetClasses?: Prisma.ClassCouncilDecisionUncheckedCreateNestedManyWithoutTargetClassInput
 }
 
 export type SchoolClassCreateOrConnectWithoutEnrollmentsInput = {
@@ -738,9 +927,12 @@ export type SchoolClassUpdateWithoutEnrollmentsInput = {
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   position?: Prisma.IntFieldUpdateOperationsInput | number
   tenant?: Prisma.TenantUpdateOneRequiredWithoutClassesNestedInput
+  classTeacher?: Prisma.TenantMemberUpdateOneWithoutClassTeacherForNestedInput
   section?: Prisma.AcademicSectionUpdateOneWithoutSchoolClassesNestedInput
   offerings?: Prisma.SubjectOfferingUpdateManyWithoutSchoolClassNestedInput
   resultRuns?: Prisma.ResultRunUpdateManyWithoutSchoolClassNestedInput
+  councilSourceClasses?: Prisma.ClassCouncilSessionUpdateManyWithoutSourceClassNestedInput
+  councilDecisionTargetClasses?: Prisma.ClassCouncilDecisionUpdateManyWithoutTargetClassNestedInput
 }
 
 export type SchoolClassUncheckedUpdateWithoutEnrollmentsInput = {
@@ -751,8 +943,11 @@ export type SchoolClassUncheckedUpdateWithoutEnrollmentsInput = {
   level?: Prisma.StringFieldUpdateOperationsInput | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   position?: Prisma.IntFieldUpdateOperationsInput | number
+  classTeacherId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   offerings?: Prisma.SubjectOfferingUncheckedUpdateManyWithoutSchoolClassNestedInput
   resultRuns?: Prisma.ResultRunUncheckedUpdateManyWithoutSchoolClassNestedInput
+  councilSourceClasses?: Prisma.ClassCouncilSessionUncheckedUpdateManyWithoutSourceClassNestedInput
+  councilDecisionTargetClasses?: Prisma.ClassCouncilDecisionUncheckedUpdateManyWithoutTargetClassNestedInput
 }
 
 export type SchoolClassCreateWithoutOfferingsInput = {
@@ -762,9 +957,12 @@ export type SchoolClassCreateWithoutOfferingsInput = {
   active?: boolean
   position?: number
   tenant: Prisma.TenantCreateNestedOneWithoutClassesInput
+  classTeacher?: Prisma.TenantMemberCreateNestedOneWithoutClassTeacherForInput
   section?: Prisma.AcademicSectionCreateNestedOneWithoutSchoolClassesInput
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutSchoolClassInput
   resultRuns?: Prisma.ResultRunCreateNestedManyWithoutSchoolClassInput
+  councilSourceClasses?: Prisma.ClassCouncilSessionCreateNestedManyWithoutSourceClassInput
+  councilDecisionTargetClasses?: Prisma.ClassCouncilDecisionCreateNestedManyWithoutTargetClassInput
 }
 
 export type SchoolClassUncheckedCreateWithoutOfferingsInput = {
@@ -775,8 +973,11 @@ export type SchoolClassUncheckedCreateWithoutOfferingsInput = {
   level: string
   active?: boolean
   position?: number
+  classTeacherId?: string | null
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutSchoolClassInput
   resultRuns?: Prisma.ResultRunUncheckedCreateNestedManyWithoutSchoolClassInput
+  councilSourceClasses?: Prisma.ClassCouncilSessionUncheckedCreateNestedManyWithoutSourceClassInput
+  councilDecisionTargetClasses?: Prisma.ClassCouncilDecisionUncheckedCreateNestedManyWithoutTargetClassInput
 }
 
 export type SchoolClassCreateOrConnectWithoutOfferingsInput = {
@@ -802,9 +1003,12 @@ export type SchoolClassUpdateWithoutOfferingsInput = {
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   position?: Prisma.IntFieldUpdateOperationsInput | number
   tenant?: Prisma.TenantUpdateOneRequiredWithoutClassesNestedInput
+  classTeacher?: Prisma.TenantMemberUpdateOneWithoutClassTeacherForNestedInput
   section?: Prisma.AcademicSectionUpdateOneWithoutSchoolClassesNestedInput
   enrollments?: Prisma.EnrollmentUpdateManyWithoutSchoolClassNestedInput
   resultRuns?: Prisma.ResultRunUpdateManyWithoutSchoolClassNestedInput
+  councilSourceClasses?: Prisma.ClassCouncilSessionUpdateManyWithoutSourceClassNestedInput
+  councilDecisionTargetClasses?: Prisma.ClassCouncilDecisionUpdateManyWithoutTargetClassNestedInput
 }
 
 export type SchoolClassUncheckedUpdateWithoutOfferingsInput = {
@@ -815,8 +1019,11 @@ export type SchoolClassUncheckedUpdateWithoutOfferingsInput = {
   level?: Prisma.StringFieldUpdateOperationsInput | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   position?: Prisma.IntFieldUpdateOperationsInput | number
+  classTeacherId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutSchoolClassNestedInput
   resultRuns?: Prisma.ResultRunUncheckedUpdateManyWithoutSchoolClassNestedInput
+  councilSourceClasses?: Prisma.ClassCouncilSessionUncheckedUpdateManyWithoutSourceClassNestedInput
+  councilDecisionTargetClasses?: Prisma.ClassCouncilDecisionUncheckedUpdateManyWithoutTargetClassNestedInput
 }
 
 export type SchoolClassCreateWithoutResultRunsInput = {
@@ -826,9 +1033,12 @@ export type SchoolClassCreateWithoutResultRunsInput = {
   active?: boolean
   position?: number
   tenant: Prisma.TenantCreateNestedOneWithoutClassesInput
+  classTeacher?: Prisma.TenantMemberCreateNestedOneWithoutClassTeacherForInput
   section?: Prisma.AcademicSectionCreateNestedOneWithoutSchoolClassesInput
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutSchoolClassInput
   offerings?: Prisma.SubjectOfferingCreateNestedManyWithoutSchoolClassInput
+  councilSourceClasses?: Prisma.ClassCouncilSessionCreateNestedManyWithoutSourceClassInput
+  councilDecisionTargetClasses?: Prisma.ClassCouncilDecisionCreateNestedManyWithoutTargetClassInput
 }
 
 export type SchoolClassUncheckedCreateWithoutResultRunsInput = {
@@ -839,8 +1049,11 @@ export type SchoolClassUncheckedCreateWithoutResultRunsInput = {
   level: string
   active?: boolean
   position?: number
+  classTeacherId?: string | null
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutSchoolClassInput
   offerings?: Prisma.SubjectOfferingUncheckedCreateNestedManyWithoutSchoolClassInput
+  councilSourceClasses?: Prisma.ClassCouncilSessionUncheckedCreateNestedManyWithoutSourceClassInput
+  councilDecisionTargetClasses?: Prisma.ClassCouncilDecisionUncheckedCreateNestedManyWithoutTargetClassInput
 }
 
 export type SchoolClassCreateOrConnectWithoutResultRunsInput = {
@@ -866,9 +1079,12 @@ export type SchoolClassUpdateWithoutResultRunsInput = {
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   position?: Prisma.IntFieldUpdateOperationsInput | number
   tenant?: Prisma.TenantUpdateOneRequiredWithoutClassesNestedInput
+  classTeacher?: Prisma.TenantMemberUpdateOneWithoutClassTeacherForNestedInput
   section?: Prisma.AcademicSectionUpdateOneWithoutSchoolClassesNestedInput
   enrollments?: Prisma.EnrollmentUpdateManyWithoutSchoolClassNestedInput
   offerings?: Prisma.SubjectOfferingUpdateManyWithoutSchoolClassNestedInput
+  councilSourceClasses?: Prisma.ClassCouncilSessionUpdateManyWithoutSourceClassNestedInput
+  councilDecisionTargetClasses?: Prisma.ClassCouncilDecisionUpdateManyWithoutTargetClassNestedInput
 }
 
 export type SchoolClassUncheckedUpdateWithoutResultRunsInput = {
@@ -879,8 +1095,163 @@ export type SchoolClassUncheckedUpdateWithoutResultRunsInput = {
   level?: Prisma.StringFieldUpdateOperationsInput | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   position?: Prisma.IntFieldUpdateOperationsInput | number
+  classTeacherId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutSchoolClassNestedInput
   offerings?: Prisma.SubjectOfferingUncheckedUpdateManyWithoutSchoolClassNestedInput
+  councilSourceClasses?: Prisma.ClassCouncilSessionUncheckedUpdateManyWithoutSourceClassNestedInput
+  councilDecisionTargetClasses?: Prisma.ClassCouncilDecisionUncheckedUpdateManyWithoutTargetClassNestedInput
+}
+
+export type SchoolClassCreateWithoutCouncilSourceClassesInput = {
+  id?: string
+  name: string
+  level: string
+  active?: boolean
+  position?: number
+  tenant: Prisma.TenantCreateNestedOneWithoutClassesInput
+  classTeacher?: Prisma.TenantMemberCreateNestedOneWithoutClassTeacherForInput
+  section?: Prisma.AcademicSectionCreateNestedOneWithoutSchoolClassesInput
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutSchoolClassInput
+  offerings?: Prisma.SubjectOfferingCreateNestedManyWithoutSchoolClassInput
+  resultRuns?: Prisma.ResultRunCreateNestedManyWithoutSchoolClassInput
+  councilDecisionTargetClasses?: Prisma.ClassCouncilDecisionCreateNestedManyWithoutTargetClassInput
+}
+
+export type SchoolClassUncheckedCreateWithoutCouncilSourceClassesInput = {
+  id?: string
+  tenantId: string
+  sectionId?: string | null
+  name: string
+  level: string
+  active?: boolean
+  position?: number
+  classTeacherId?: string | null
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutSchoolClassInput
+  offerings?: Prisma.SubjectOfferingUncheckedCreateNestedManyWithoutSchoolClassInput
+  resultRuns?: Prisma.ResultRunUncheckedCreateNestedManyWithoutSchoolClassInput
+  councilDecisionTargetClasses?: Prisma.ClassCouncilDecisionUncheckedCreateNestedManyWithoutTargetClassInput
+}
+
+export type SchoolClassCreateOrConnectWithoutCouncilSourceClassesInput = {
+  where: Prisma.SchoolClassWhereUniqueInput
+  create: Prisma.XOR<Prisma.SchoolClassCreateWithoutCouncilSourceClassesInput, Prisma.SchoolClassUncheckedCreateWithoutCouncilSourceClassesInput>
+}
+
+export type SchoolClassUpsertWithoutCouncilSourceClassesInput = {
+  update: Prisma.XOR<Prisma.SchoolClassUpdateWithoutCouncilSourceClassesInput, Prisma.SchoolClassUncheckedUpdateWithoutCouncilSourceClassesInput>
+  create: Prisma.XOR<Prisma.SchoolClassCreateWithoutCouncilSourceClassesInput, Prisma.SchoolClassUncheckedCreateWithoutCouncilSourceClassesInput>
+  where?: Prisma.SchoolClassWhereInput
+}
+
+export type SchoolClassUpdateToOneWithWhereWithoutCouncilSourceClassesInput = {
+  where?: Prisma.SchoolClassWhereInput
+  data: Prisma.XOR<Prisma.SchoolClassUpdateWithoutCouncilSourceClassesInput, Prisma.SchoolClassUncheckedUpdateWithoutCouncilSourceClassesInput>
+}
+
+export type SchoolClassUpdateWithoutCouncilSourceClassesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  level?: Prisma.StringFieldUpdateOperationsInput | string
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutClassesNestedInput
+  classTeacher?: Prisma.TenantMemberUpdateOneWithoutClassTeacherForNestedInput
+  section?: Prisma.AcademicSectionUpdateOneWithoutSchoolClassesNestedInput
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutSchoolClassNestedInput
+  offerings?: Prisma.SubjectOfferingUpdateManyWithoutSchoolClassNestedInput
+  resultRuns?: Prisma.ResultRunUpdateManyWithoutSchoolClassNestedInput
+  councilDecisionTargetClasses?: Prisma.ClassCouncilDecisionUpdateManyWithoutTargetClassNestedInput
+}
+
+export type SchoolClassUncheckedUpdateWithoutCouncilSourceClassesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  level?: Prisma.StringFieldUpdateOperationsInput | string
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  classTeacherId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutSchoolClassNestedInput
+  offerings?: Prisma.SubjectOfferingUncheckedUpdateManyWithoutSchoolClassNestedInput
+  resultRuns?: Prisma.ResultRunUncheckedUpdateManyWithoutSchoolClassNestedInput
+  councilDecisionTargetClasses?: Prisma.ClassCouncilDecisionUncheckedUpdateManyWithoutTargetClassNestedInput
+}
+
+export type SchoolClassCreateWithoutCouncilDecisionTargetClassesInput = {
+  id?: string
+  name: string
+  level: string
+  active?: boolean
+  position?: number
+  tenant: Prisma.TenantCreateNestedOneWithoutClassesInput
+  classTeacher?: Prisma.TenantMemberCreateNestedOneWithoutClassTeacherForInput
+  section?: Prisma.AcademicSectionCreateNestedOneWithoutSchoolClassesInput
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutSchoolClassInput
+  offerings?: Prisma.SubjectOfferingCreateNestedManyWithoutSchoolClassInput
+  resultRuns?: Prisma.ResultRunCreateNestedManyWithoutSchoolClassInput
+  councilSourceClasses?: Prisma.ClassCouncilSessionCreateNestedManyWithoutSourceClassInput
+}
+
+export type SchoolClassUncheckedCreateWithoutCouncilDecisionTargetClassesInput = {
+  id?: string
+  tenantId: string
+  sectionId?: string | null
+  name: string
+  level: string
+  active?: boolean
+  position?: number
+  classTeacherId?: string | null
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutSchoolClassInput
+  offerings?: Prisma.SubjectOfferingUncheckedCreateNestedManyWithoutSchoolClassInput
+  resultRuns?: Prisma.ResultRunUncheckedCreateNestedManyWithoutSchoolClassInput
+  councilSourceClasses?: Prisma.ClassCouncilSessionUncheckedCreateNestedManyWithoutSourceClassInput
+}
+
+export type SchoolClassCreateOrConnectWithoutCouncilDecisionTargetClassesInput = {
+  where: Prisma.SchoolClassWhereUniqueInput
+  create: Prisma.XOR<Prisma.SchoolClassCreateWithoutCouncilDecisionTargetClassesInput, Prisma.SchoolClassUncheckedCreateWithoutCouncilDecisionTargetClassesInput>
+}
+
+export type SchoolClassUpsertWithoutCouncilDecisionTargetClassesInput = {
+  update: Prisma.XOR<Prisma.SchoolClassUpdateWithoutCouncilDecisionTargetClassesInput, Prisma.SchoolClassUncheckedUpdateWithoutCouncilDecisionTargetClassesInput>
+  create: Prisma.XOR<Prisma.SchoolClassCreateWithoutCouncilDecisionTargetClassesInput, Prisma.SchoolClassUncheckedCreateWithoutCouncilDecisionTargetClassesInput>
+  where?: Prisma.SchoolClassWhereInput
+}
+
+export type SchoolClassUpdateToOneWithWhereWithoutCouncilDecisionTargetClassesInput = {
+  where?: Prisma.SchoolClassWhereInput
+  data: Prisma.XOR<Prisma.SchoolClassUpdateWithoutCouncilDecisionTargetClassesInput, Prisma.SchoolClassUncheckedUpdateWithoutCouncilDecisionTargetClassesInput>
+}
+
+export type SchoolClassUpdateWithoutCouncilDecisionTargetClassesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  level?: Prisma.StringFieldUpdateOperationsInput | string
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutClassesNestedInput
+  classTeacher?: Prisma.TenantMemberUpdateOneWithoutClassTeacherForNestedInput
+  section?: Prisma.AcademicSectionUpdateOneWithoutSchoolClassesNestedInput
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutSchoolClassNestedInput
+  offerings?: Prisma.SubjectOfferingUpdateManyWithoutSchoolClassNestedInput
+  resultRuns?: Prisma.ResultRunUpdateManyWithoutSchoolClassNestedInput
+  councilSourceClasses?: Prisma.ClassCouncilSessionUpdateManyWithoutSourceClassNestedInput
+}
+
+export type SchoolClassUncheckedUpdateWithoutCouncilDecisionTargetClassesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  level?: Prisma.StringFieldUpdateOperationsInput | string
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  classTeacherId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutSchoolClassNestedInput
+  offerings?: Prisma.SubjectOfferingUncheckedUpdateManyWithoutSchoolClassNestedInput
+  resultRuns?: Prisma.ResultRunUncheckedUpdateManyWithoutSchoolClassNestedInput
+  councilSourceClasses?: Prisma.ClassCouncilSessionUncheckedUpdateManyWithoutSourceClassNestedInput
 }
 
 export type SchoolClassCreateManyTenantInput = {
@@ -890,6 +1261,7 @@ export type SchoolClassCreateManyTenantInput = {
   level: string
   active?: boolean
   position?: number
+  classTeacherId?: string | null
 }
 
 export type SchoolClassUpdateWithoutTenantInput = {
@@ -898,10 +1270,13 @@ export type SchoolClassUpdateWithoutTenantInput = {
   level?: Prisma.StringFieldUpdateOperationsInput | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   position?: Prisma.IntFieldUpdateOperationsInput | number
+  classTeacher?: Prisma.TenantMemberUpdateOneWithoutClassTeacherForNestedInput
   section?: Prisma.AcademicSectionUpdateOneWithoutSchoolClassesNestedInput
   enrollments?: Prisma.EnrollmentUpdateManyWithoutSchoolClassNestedInput
   offerings?: Prisma.SubjectOfferingUpdateManyWithoutSchoolClassNestedInput
   resultRuns?: Prisma.ResultRunUpdateManyWithoutSchoolClassNestedInput
+  councilSourceClasses?: Prisma.ClassCouncilSessionUpdateManyWithoutSourceClassNestedInput
+  councilDecisionTargetClasses?: Prisma.ClassCouncilDecisionUpdateManyWithoutTargetClassNestedInput
 }
 
 export type SchoolClassUncheckedUpdateWithoutTenantInput = {
@@ -911,12 +1286,63 @@ export type SchoolClassUncheckedUpdateWithoutTenantInput = {
   level?: Prisma.StringFieldUpdateOperationsInput | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   position?: Prisma.IntFieldUpdateOperationsInput | number
+  classTeacherId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutSchoolClassNestedInput
   offerings?: Prisma.SubjectOfferingUncheckedUpdateManyWithoutSchoolClassNestedInput
   resultRuns?: Prisma.ResultRunUncheckedUpdateManyWithoutSchoolClassNestedInput
+  councilSourceClasses?: Prisma.ClassCouncilSessionUncheckedUpdateManyWithoutSourceClassNestedInput
+  councilDecisionTargetClasses?: Prisma.ClassCouncilDecisionUncheckedUpdateManyWithoutTargetClassNestedInput
 }
 
 export type SchoolClassUncheckedUpdateManyWithoutTenantInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  level?: Prisma.StringFieldUpdateOperationsInput | string
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  classTeacherId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type SchoolClassCreateManyClassTeacherInput = {
+  id?: string
+  sectionId?: string | null
+  name: string
+  level: string
+  active?: boolean
+  position?: number
+}
+
+export type SchoolClassUpdateWithoutClassTeacherInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  level?: Prisma.StringFieldUpdateOperationsInput | string
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutClassesNestedInput
+  section?: Prisma.AcademicSectionUpdateOneWithoutSchoolClassesNestedInput
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutSchoolClassNestedInput
+  offerings?: Prisma.SubjectOfferingUpdateManyWithoutSchoolClassNestedInput
+  resultRuns?: Prisma.ResultRunUpdateManyWithoutSchoolClassNestedInput
+  councilSourceClasses?: Prisma.ClassCouncilSessionUpdateManyWithoutSourceClassNestedInput
+  councilDecisionTargetClasses?: Prisma.ClassCouncilDecisionUpdateManyWithoutTargetClassNestedInput
+}
+
+export type SchoolClassUncheckedUpdateWithoutClassTeacherInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  level?: Prisma.StringFieldUpdateOperationsInput | string
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutSchoolClassNestedInput
+  offerings?: Prisma.SubjectOfferingUncheckedUpdateManyWithoutSchoolClassNestedInput
+  resultRuns?: Prisma.ResultRunUncheckedUpdateManyWithoutSchoolClassNestedInput
+  councilSourceClasses?: Prisma.ClassCouncilSessionUncheckedUpdateManyWithoutSourceClassNestedInput
+  councilDecisionTargetClasses?: Prisma.ClassCouncilDecisionUncheckedUpdateManyWithoutTargetClassNestedInput
+}
+
+export type SchoolClassUncheckedUpdateManyWithoutClassTeacherInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -931,6 +1357,7 @@ export type SchoolClassCreateManySectionInput = {
   level: string
   active?: boolean
   position?: number
+  classTeacherId?: string | null
 }
 
 export type SchoolClassUpdateWithoutSectionInput = {
@@ -940,9 +1367,12 @@ export type SchoolClassUpdateWithoutSectionInput = {
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   position?: Prisma.IntFieldUpdateOperationsInput | number
   tenant?: Prisma.TenantUpdateOneRequiredWithoutClassesNestedInput
+  classTeacher?: Prisma.TenantMemberUpdateOneWithoutClassTeacherForNestedInput
   enrollments?: Prisma.EnrollmentUpdateManyWithoutSchoolClassNestedInput
   offerings?: Prisma.SubjectOfferingUpdateManyWithoutSchoolClassNestedInput
   resultRuns?: Prisma.ResultRunUpdateManyWithoutSchoolClassNestedInput
+  councilSourceClasses?: Prisma.ClassCouncilSessionUpdateManyWithoutSourceClassNestedInput
+  councilDecisionTargetClasses?: Prisma.ClassCouncilDecisionUpdateManyWithoutTargetClassNestedInput
 }
 
 export type SchoolClassUncheckedUpdateWithoutSectionInput = {
@@ -951,9 +1381,12 @@ export type SchoolClassUncheckedUpdateWithoutSectionInput = {
   level?: Prisma.StringFieldUpdateOperationsInput | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   position?: Prisma.IntFieldUpdateOperationsInput | number
+  classTeacherId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutSchoolClassNestedInput
   offerings?: Prisma.SubjectOfferingUncheckedUpdateManyWithoutSchoolClassNestedInput
   resultRuns?: Prisma.ResultRunUncheckedUpdateManyWithoutSchoolClassNestedInput
+  councilSourceClasses?: Prisma.ClassCouncilSessionUncheckedUpdateManyWithoutSourceClassNestedInput
+  councilDecisionTargetClasses?: Prisma.ClassCouncilDecisionUncheckedUpdateManyWithoutTargetClassNestedInput
 }
 
 export type SchoolClassUncheckedUpdateManyWithoutSectionInput = {
@@ -962,6 +1395,7 @@ export type SchoolClassUncheckedUpdateManyWithoutSectionInput = {
   level?: Prisma.StringFieldUpdateOperationsInput | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   position?: Prisma.IntFieldUpdateOperationsInput | number
+  classTeacherId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -973,12 +1407,16 @@ export type SchoolClassCountOutputType = {
   enrollments: number
   offerings: number
   resultRuns: number
+  councilSourceClasses: number
+  councilDecisionTargetClasses: number
 }
 
 export type SchoolClassCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   enrollments?: boolean | SchoolClassCountOutputTypeCountEnrollmentsArgs
   offerings?: boolean | SchoolClassCountOutputTypeCountOfferingsArgs
   resultRuns?: boolean | SchoolClassCountOutputTypeCountResultRunsArgs
+  councilSourceClasses?: boolean | SchoolClassCountOutputTypeCountCouncilSourceClassesArgs
+  councilDecisionTargetClasses?: boolean | SchoolClassCountOutputTypeCountCouncilDecisionTargetClassesArgs
 }
 
 /**
@@ -1012,6 +1450,20 @@ export type SchoolClassCountOutputTypeCountResultRunsArgs<ExtArgs extends runtim
   where?: Prisma.ResultRunWhereInput
 }
 
+/**
+ * SchoolClassCountOutputType without action
+ */
+export type SchoolClassCountOutputTypeCountCouncilSourceClassesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ClassCouncilSessionWhereInput
+}
+
+/**
+ * SchoolClassCountOutputType without action
+ */
+export type SchoolClassCountOutputTypeCountCouncilDecisionTargetClassesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ClassCouncilDecisionWhereInput
+}
+
 
 export type SchoolClassSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1021,11 +1473,15 @@ export type SchoolClassSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   level?: boolean
   active?: boolean
   position?: boolean
+  classTeacherId?: boolean
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
+  classTeacher?: boolean | Prisma.SchoolClass$classTeacherArgs<ExtArgs>
   section?: boolean | Prisma.SchoolClass$sectionArgs<ExtArgs>
   enrollments?: boolean | Prisma.SchoolClass$enrollmentsArgs<ExtArgs>
   offerings?: boolean | Prisma.SchoolClass$offeringsArgs<ExtArgs>
   resultRuns?: boolean | Prisma.SchoolClass$resultRunsArgs<ExtArgs>
+  councilSourceClasses?: boolean | Prisma.SchoolClass$councilSourceClassesArgs<ExtArgs>
+  councilDecisionTargetClasses?: boolean | Prisma.SchoolClass$councilDecisionTargetClassesArgs<ExtArgs>
   _count?: boolean | Prisma.SchoolClassCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["schoolClass"]>
 
@@ -1037,7 +1493,9 @@ export type SchoolClassSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   level?: boolean
   active?: boolean
   position?: boolean
+  classTeacherId?: boolean
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
+  classTeacher?: boolean | Prisma.SchoolClass$classTeacherArgs<ExtArgs>
   section?: boolean | Prisma.SchoolClass$sectionArgs<ExtArgs>
 }, ExtArgs["result"]["schoolClass"]>
 
@@ -1049,7 +1507,9 @@ export type SchoolClassSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   level?: boolean
   active?: boolean
   position?: boolean
+  classTeacherId?: boolean
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
+  classTeacher?: boolean | Prisma.SchoolClass$classTeacherArgs<ExtArgs>
   section?: boolean | Prisma.SchoolClass$sectionArgs<ExtArgs>
 }, ExtArgs["result"]["schoolClass"]>
 
@@ -1061,23 +1521,29 @@ export type SchoolClassSelectScalar = {
   level?: boolean
   active?: boolean
   position?: boolean
+  classTeacherId?: boolean
 }
 
-export type SchoolClassOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "sectionId" | "name" | "level" | "active" | "position", ExtArgs["result"]["schoolClass"]>
+export type SchoolClassOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "sectionId" | "name" | "level" | "active" | "position" | "classTeacherId", ExtArgs["result"]["schoolClass"]>
 export type SchoolClassInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
+  classTeacher?: boolean | Prisma.SchoolClass$classTeacherArgs<ExtArgs>
   section?: boolean | Prisma.SchoolClass$sectionArgs<ExtArgs>
   enrollments?: boolean | Prisma.SchoolClass$enrollmentsArgs<ExtArgs>
   offerings?: boolean | Prisma.SchoolClass$offeringsArgs<ExtArgs>
   resultRuns?: boolean | Prisma.SchoolClass$resultRunsArgs<ExtArgs>
+  councilSourceClasses?: boolean | Prisma.SchoolClass$councilSourceClassesArgs<ExtArgs>
+  councilDecisionTargetClasses?: boolean | Prisma.SchoolClass$councilDecisionTargetClassesArgs<ExtArgs>
   _count?: boolean | Prisma.SchoolClassCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type SchoolClassIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
+  classTeacher?: boolean | Prisma.SchoolClass$classTeacherArgs<ExtArgs>
   section?: boolean | Prisma.SchoolClass$sectionArgs<ExtArgs>
 }
 export type SchoolClassIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
+  classTeacher?: boolean | Prisma.SchoolClass$classTeacherArgs<ExtArgs>
   section?: boolean | Prisma.SchoolClass$sectionArgs<ExtArgs>
 }
 
@@ -1085,10 +1551,13 @@ export type $SchoolClassPayload<ExtArgs extends runtime.Types.Extensions.Interna
   name: "SchoolClass"
   objects: {
     tenant: Prisma.$TenantPayload<ExtArgs>
+    classTeacher: Prisma.$TenantMemberPayload<ExtArgs> | null
     section: Prisma.$AcademicSectionPayload<ExtArgs> | null
     enrollments: Prisma.$EnrollmentPayload<ExtArgs>[]
     offerings: Prisma.$SubjectOfferingPayload<ExtArgs>[]
     resultRuns: Prisma.$ResultRunPayload<ExtArgs>[]
+    councilSourceClasses: Prisma.$ClassCouncilSessionPayload<ExtArgs>[]
+    councilDecisionTargetClasses: Prisma.$ClassCouncilDecisionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1098,6 +1567,7 @@ export type $SchoolClassPayload<ExtArgs extends runtime.Types.Extensions.Interna
     level: string
     active: boolean
     position: number
+    classTeacherId: string | null
   }, ExtArgs["result"]["schoolClass"]>
   composites: {}
 }
@@ -1493,10 +1963,13 @@ readonly fields: SchoolClassFieldRefs;
 export interface Prisma__SchoolClassClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   tenant<T extends Prisma.TenantDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TenantDefaultArgs<ExtArgs>>): Prisma.Prisma__TenantClient<runtime.Types.Result.GetResult<Prisma.$TenantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  classTeacher<T extends Prisma.SchoolClass$classTeacherArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SchoolClass$classTeacherArgs<ExtArgs>>): Prisma.Prisma__TenantMemberClient<runtime.Types.Result.GetResult<Prisma.$TenantMemberPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   section<T extends Prisma.SchoolClass$sectionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SchoolClass$sectionArgs<ExtArgs>>): Prisma.Prisma__AcademicSectionClient<runtime.Types.Result.GetResult<Prisma.$AcademicSectionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   enrollments<T extends Prisma.SchoolClass$enrollmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SchoolClass$enrollmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EnrollmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   offerings<T extends Prisma.SchoolClass$offeringsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SchoolClass$offeringsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SubjectOfferingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   resultRuns<T extends Prisma.SchoolClass$resultRunsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SchoolClass$resultRunsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ResultRunPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  councilSourceClasses<T extends Prisma.SchoolClass$councilSourceClassesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SchoolClass$councilSourceClassesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClassCouncilSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  councilDecisionTargetClasses<T extends Prisma.SchoolClass$councilDecisionTargetClassesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SchoolClass$councilDecisionTargetClassesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClassCouncilDecisionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1533,6 +2006,7 @@ export interface SchoolClassFieldRefs {
   readonly level: Prisma.FieldRef<"SchoolClass", 'String'>
   readonly active: Prisma.FieldRef<"SchoolClass", 'Boolean'>
   readonly position: Prisma.FieldRef<"SchoolClass", 'Int'>
+  readonly classTeacherId: Prisma.FieldRef<"SchoolClass", 'String'>
 }
     
 
@@ -1934,6 +2408,25 @@ export type SchoolClassDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.I
 }
 
 /**
+ * SchoolClass.classTeacher
+ */
+export type SchoolClass$classTeacherArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TenantMember
+   */
+  select?: Prisma.TenantMemberSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TenantMember
+   */
+  omit?: Prisma.TenantMemberOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TenantMemberInclude<ExtArgs> | null
+  where?: Prisma.TenantMemberWhereInput
+}
+
+/**
  * SchoolClass.section
  */
 export type SchoolClass$sectionArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2022,6 +2515,54 @@ export type SchoolClass$resultRunsArgs<ExtArgs extends runtime.Types.Extensions.
   take?: number
   skip?: number
   distinct?: Prisma.ResultRunScalarFieldEnum | Prisma.ResultRunScalarFieldEnum[]
+}
+
+/**
+ * SchoolClass.councilSourceClasses
+ */
+export type SchoolClass$councilSourceClassesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ClassCouncilSession
+   */
+  select?: Prisma.ClassCouncilSessionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ClassCouncilSession
+   */
+  omit?: Prisma.ClassCouncilSessionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ClassCouncilSessionInclude<ExtArgs> | null
+  where?: Prisma.ClassCouncilSessionWhereInput
+  orderBy?: Prisma.ClassCouncilSessionOrderByWithRelationInput | Prisma.ClassCouncilSessionOrderByWithRelationInput[]
+  cursor?: Prisma.ClassCouncilSessionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ClassCouncilSessionScalarFieldEnum | Prisma.ClassCouncilSessionScalarFieldEnum[]
+}
+
+/**
+ * SchoolClass.councilDecisionTargetClasses
+ */
+export type SchoolClass$councilDecisionTargetClassesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ClassCouncilDecision
+   */
+  select?: Prisma.ClassCouncilDecisionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ClassCouncilDecision
+   */
+  omit?: Prisma.ClassCouncilDecisionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ClassCouncilDecisionInclude<ExtArgs> | null
+  where?: Prisma.ClassCouncilDecisionWhereInput
+  orderBy?: Prisma.ClassCouncilDecisionOrderByWithRelationInput | Prisma.ClassCouncilDecisionOrderByWithRelationInput[]
+  cursor?: Prisma.ClassCouncilDecisionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ClassCouncilDecisionScalarFieldEnum | Prisma.ClassCouncilDecisionScalarFieldEnum[]
 }
 
 /**
