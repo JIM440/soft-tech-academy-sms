@@ -2,6 +2,7 @@ import { BadRequestException, Body, ConflictException, Controller, ForbiddenExce
 import { ApiBearerAuth, ApiTags } from "@nestjs/swagger";
 import { z } from "zod";
 import { createHash, randomBytes } from "node:crypto";
+import * as argon2 from "argon2";
 import { PrismaService } from "./prisma.service.js";
 import { ObjectStorageService } from "./object-storage.service.js";
 import { PlatformJwtGuard, type PlatformRequest } from "./platform-auth.guard.js";
@@ -32,6 +33,22 @@ export class PlatformController {
   private allow(request: PlatformRequest, roles: string[]) {
     if (!request.principal || !roles.includes(request.principal.role)) throw new ForbiddenException({ code: "PLATFORM_ROLE_REQUIRED" });
     return request.principal;
+  }
+
+  @Patch("me")
+  async updateMyProfile(@Req() request: PlatformRequest, @Body() body: unknown) {
+    const actor = request.principal;
+    if (!actor) throw new ForbiddenException({ code: "PLATFORM_ROLE_REQUIRED" });
+    const parsed = z.object({ fullName: z.string().trim().min(2).max(160), avatarUrl: z.union([z.string().url().max(500), z.literal("")]) }).safeParse(body);
+    if (!parsed.success) throw new BadRequestException({ code: "INVALID_PROFILE" });
+    const avatarUrl = parsed.data.avatarUrl.trim();
+    if (avatarUrl && !avatarUrl.startsWith("https://")) throw new BadRequestException({ code: "INVALID_PROFILE_IMAGE_URL" });
+    const identity = await this.prisma.$transaction(async (tx) => {
+      const updated = await tx.platformIdentity.update({ where: { id: actor.id }, data: { fullName: parsed.data.fullName, avatarUrl: avatarUrl || null }, select: { id: true, fullName: true, email: true, role: true, active: true, mfaRequired: true, avatarUrl: true, createdAt: true } });
+      await tx.platformAuditEvent.create({ data: { actorId: actor.id, action: "PLATFORM_PROFILE_UPDATED", targetType: "PlatformIdentity", targetId: actor.id, metadata: { fullNameChanged: updated.fullName !== actor.fullName, avatarChanged: true } } });
+      return updated;
+    });
+    return { data: identity };
   }
 
   @Get("website-content")
@@ -121,6 +138,22 @@ export class PlatformController {
     this.allow(request, ["SUPER_ADMIN", "COMMERCIAL_SUPPORT", "FINANCE_APPROVER"]);
     const now = new Date();
     const approaching = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000);
+    const historyStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 5, 1));
+    const [tenantHistory, operatorHistory, tenantBaseline, operatorBaseline] = await Promise.all([
+      this.prisma.tenant.findMany({ where: { createdAt: { gte: historyStart } }, select: { createdAt: true } }),
+      this.prisma.platformIdentity.findMany({ where: { createdAt: { gte: historyStart } }, select: { createdAt: true } }),
+      this.prisma.tenant.count({ where: { createdAt: { lt: historyStart } } }),
+      this.prisma.platformIdentity.count({ where: { createdAt: { lt: historyStart } } }),
+    ]);
+    const growth = Array.from({ length: 6 }, (_, offset) => {
+      const monthStart = new Date(Date.UTC(historyStart.getUTCFullYear(), historyStart.getUTCMonth() + offset, 1));
+      const monthEnd = new Date(Date.UTC(historyStart.getUTCFullYear(), historyStart.getUTCMonth() + offset + 1, 1));
+      return {
+        month: monthStart.toLocaleString("en", { month: "short", timeZone: "UTC" }),
+        institutions: tenantBaseline + tenantHistory.filter(({ createdAt }) => createdAt < monthEnd).length,
+        platformAdmins: operatorBaseline + operatorHistory.filter(({ createdAt }) => createdAt < monthEnd).length,
+      };
+    });
     const activeTenantIds = await this.prisma.tenant.findMany({ where: { status: "ACTIVE" }, select: { id: true } });
     let activeEnrollments = 0; let activeTeachers = 0;
     for (let offset = 0; offset < activeTenantIds.length; offset += 10) {
@@ -145,7 +178,46 @@ export class PlatformController {
       this.prisma.platformSubscription.count({ where: { status: "ACTIVE", endsAt: { lte: now } } }),
       this.prisma.platformAuditEvent.findMany({ orderBy: { createdAt: "desc" }, take: 6, include: { actor: { select: { fullName: true, email: true } } } }),
     ]);
-    return { data: { institutions, activeInstitutions, pendingInstitutions, openOffers, totalOffers, activeEnrollments, activeTeachers, pendingPayments, expiringSubscriptions, overdueSubscriptions, recentActivity } };
+    return { data: { institutions, activeInstitutions, pendingInstitutions, openOffers, totalOffers, activeEnrollments, activeTeachers, pendingPayments, expiringSubscriptions, overdueSubscriptions, recentActivity, growth } };
+  }
+
+  @Get("resource-usage")
+  async resourceUsage(@Req() request: PlatformRequest, @Query("page") pageInput?: string, @Query("pageSize") pageSizeInput?: string, @Query("query") queryInput?: string, @Query("status") statusInput?: string) {
+    this.allow(request, ["SUPER_ADMIN", "FINANCE_APPROVER"]);
+    const page = parsePage(pageInput, 1, 100_000); const pageSize = parsePage(pageSizeInput, 20, 50);
+    const query = queryInput?.trim().slice(0, 120) ?? "";
+    const status = tenantStatus.safeParse(statusInput);
+    const where = { ...(status.success ? { status: status.data } : {}), ...(query ? { OR: [{ name: { contains: query, mode: "insensitive" as const } }, { code: { contains: query, mode: "insensitive" as const } }, { town: { contains: query, mode: "insensitive" as const } }] } : {}) };
+    const [tenants, total] = await Promise.all([
+      this.prisma.tenant.findMany({ where, orderBy: [{ name: "asc" }, { id: "asc" }], skip: (page - 1) * pageSize, take: pageSize, select: { id: true, name: true, code: true, town: true, status: true } }),
+      this.prisma.tenant.count({ where }),
+    ]);
+    const since = new Date(Date.now() - 30 * 86400_000);
+    const data = [];
+    for (let offset = 0; offset < tenants.length; offset += 10) {
+      const group = await Promise.all(tenants.slice(offset, offset + 10).map(async (tenant) => {
+        const [school, subscription, approvedPayments, pendingPayments] = await Promise.all([
+          this.prisma.withTenant(tenant.id, async (tx) => {
+            const [students, activeEnrollments, staff, activeStaff, enrollments, media, recentActivity] = await Promise.all([
+              tx.student.count({ where: { tenantId: tenant.id } }),
+              tx.enrollment.groupBy({ by: ["studentId"], where: { tenantId: tenant.id, status: "ACTIVE" } }),
+              tx.tenantMember.count({ where: { tenantId: tenant.id } }),
+              tx.tenantMember.count({ where: { tenantId: tenant.id, status: "ACTIVE" } }),
+              tx.enrollment.count({ where: { tenantId: tenant.id } }),
+              tx.mediaAsset.aggregate({ where: { tenantId: tenant.id }, _sum: { bytes: true }, _count: { _all: true } }),
+              tx.auditEvent.count({ where: { tenantId: tenant.id, createdAt: { gte: since } } }),
+            ]);
+            return { students, activeStudents: activeEnrollments.length, staff, activeStaff, enrollments, uploadedFiles: media._count._all, storedBytes: String(media._sum.bytes ?? 0n), activityLast30Days: recentActivity };
+          }),
+          this.prisma.platformSubscription.findFirst({ where: { tenantId: tenant.id }, orderBy: [{ createdAt: "desc" }, { version: "desc" }], select: { planName: true, amount: true, currency: true, status: true, endsAt: true } }),
+          this.prisma.platformPaymentApproval.aggregate({ where: { tenantId: tenant.id, status: "APPROVED" }, _sum: { amount: true }, _count: { _all: true } }),
+          this.prisma.platformPaymentApproval.count({ where: { tenantId: tenant.id, status: "PENDING" } }),
+        ]);
+        return { ...tenant, ...school, subscription: subscription ? { ...subscription, amount: String(subscription.amount) } : null, approvedPaymentCount: approvedPayments._count._all, approvedPaymentAmount: String(approvedPayments._sum.amount ?? 0), pendingPaymentCount: pendingPayments };
+      }));
+      data.push(...group);
+    }
+    return { data, page, pageSize, total, totalPages: Math.max(1, Math.ceil(total / pageSize)), periodDays: 30 };
   }
 
   @Get("institutions")
@@ -182,6 +254,37 @@ export class PlatformController {
       return created;
     });
     return { data: { id: tenant.id, name: tenant.name, code: tenant.code, slug: tenant.slug, town: tenant.town, region: tenant.region, status: tenant.status, listedPublicly: tenant.listedPublicly, verifiedAt: tenant.verifiedAt, createdAt: tenant.createdAt } };
+  }
+
+  @Get("students")
+  async platformStudents(@Req() request: PlatformRequest, @Query("tenantId") tenantId?: string, @Query("page") pageInput?: string, @Query("pageSize") pageSizeInput?: string, @Query("query") queryInput?: string, @Query("status") statusInput?: string) {
+    this.allow(request, ["SUPER_ADMIN"]);
+    if (!tenantId || !z.string().uuid().safeParse(tenantId).success) throw new BadRequestException({ code: "INSTITUTION_REQUIRED", message: "Choose an institution before viewing its student records." });
+    const tenant = await this.prisma.tenant.findUnique({ where: { id: tenantId }, select: { id: true, name: true, code: true } });
+    if (!tenant) throw new BadRequestException({ code: "INSTITUTION_NOT_FOUND" });
+    const page = parsePage(pageInput, 1, 100_000); const pageSize = parsePage(pageSizeInput, 20, 100);
+    const query = queryInput?.trim().slice(0, 120) ?? "";
+    const status = z.enum(["ACTIVE", "ARCHIVED", "GRADUATED"]).safeParse(statusInput);
+    const where = { tenantId, ...(status.success ? { lifecycleStatus: status.data } : {}), ...(query ? { OR: [{ givenName: { contains: query, mode: "insensitive" as const } }, { familyName: { contains: query, mode: "insensitive" as const } }, { matricule: { contains: query, mode: "insensitive" as const } }] } : {}) };
+    const [items, total] = await this.prisma.withTenant(tenantId, async (tx) => Promise.all([
+      tx.student.findMany({ where, orderBy: [{ familyName: "asc" }, { givenName: "asc" }, { id: "asc" }], skip: (page - 1) * pageSize, take: pageSize, select: { id: true, matricule: true, givenName: true, familyName: true, lifecycleStatus: true, enrollments: { orderBy: { version: "desc" }, take: 1, select: { schoolClass: { select: { name: true } }, academicYear: { select: { name: true } } } } } }),
+      tx.student.count({ where }),
+    ]));
+    return { institution: tenant, data: items, page, pageSize, total, totalPages: Math.max(1, Math.ceil(total / pageSize)) };
+  }
+
+  @Patch("students/:tenantId/:id")
+  async updatePlatformStudent(@Req() request: PlatformRequest, @Param("tenantId") tenantId: string, @Param("id") id: string, @Body() body: unknown) {
+    const actor = this.allow(request, ["SUPER_ADMIN"]);
+    if (!z.string().uuid().safeParse(tenantId).success || !z.string().uuid().safeParse(id).success) throw new BadRequestException({ code: "INVALID_STUDENT_REFERENCE" });
+    const parsed = z.object({ lifecycleStatus: z.enum(["ACTIVE", "ARCHIVED", "GRADUATED"]) }).safeParse(body);
+    if (!parsed.success) throw new BadRequestException({ code: "INVALID_STUDENT_STATUS" });
+    const before = await this.prisma.withTenant(tenantId, (tx) => tx.student.findFirst({ where: { tenantId, id }, select: { id: true, matricule: true, lifecycleStatus: true } }));
+    if (!before) throw new BadRequestException({ code: "STUDENT_NOT_FOUND" });
+    const changed = await this.prisma.withTenant(tenantId, (tx) => tx.student.updateMany({ where: { tenantId, id }, data: { lifecycleStatus: parsed.data.lifecycleStatus } }));
+    if (!changed.count) throw new BadRequestException({ code: "STUDENT_NOT_FOUND" });
+    await this.prisma.platformAuditEvent.create({ data: { actorId: actor.id, action: "STUDENT_LIFECYCLE_STATUS_CHANGED", targetType: "Student", targetId: id, metadata: { tenantId, matricule: before.matricule, fromStatus: before.lifecycleStatus, status: parsed.data.lifecycleStatus } } });
+    return { data: { id, lifecycleStatus: parsed.data.lifecycleStatus } };
   }
 
   @Post("institutions/:id/admin-invites")
@@ -255,58 +358,56 @@ export class PlatformController {
   }
 
   @Get("operators")
-  async operators(@Req() request: PlatformRequest) {
+  async operators(@Req() request: PlatformRequest, @Query("page") pageInput?: string, @Query("pageSize") pageSizeInput?: string) {
     this.allow(request, ["SUPER_ADMIN"]);
-    const [identities, invites] = await Promise.all([
-      this.prisma.platformIdentity.findMany({ orderBy: { createdAt: "desc" }, select: { id: true, fullName: true, email: true, role: true, active: true, mfaRequired: true, createdAt: true } }),
-      this.prisma.platformOperatorInvite.findMany({ where: { acceptedAt: null, revokedAt: null, expiresAt: { gt: new Date() } }, orderBy: { createdAt: "desc" }, select: { id: true, email: true, fullName: true, role: true, expiresAt: true, createdAt: true } }),
+    const page = parsePage(pageInput, 1, 100_000); const pageSize = parsePage(pageSizeInput, 20, 100);
+    const [identities, total] = await Promise.all([
+      this.prisma.platformIdentity.findMany({ orderBy: [{ createdAt: "desc" }, { id: "asc" }], skip: (page - 1) * pageSize, take: pageSize, select: { id: true, fullName: true, email: true, role: true, active: true, mfaRequired: true, avatarUrl: true, createdAt: true } }),
+      this.prisma.platformIdentity.count(),
     ]);
-    return { data: identities, invites };
+    return { data: identities, page, pageSize, total, totalPages: Math.max(1, Math.ceil(total / pageSize)) };
   }
 
-  @Post("operators/invites")
-  async inviteOperator(@Req() request: PlatformRequest, @Body() body: unknown) {
+  @Post("operators")
+  async createOperator(@Req() request: PlatformRequest, @Body() body: unknown) {
     const actor = this.allow(request, ["SUPER_ADMIN"]);
-    const parsed = z.object({ email: z.string().email().max(254), fullName: z.string().trim().min(2).max(160), role: z.enum(["SUPER_ADMIN", "COMMERCIAL_SUPPORT", "FINANCE_APPROVER"]) }).safeParse(body);
-    if (!parsed.success) throw new BadRequestException({ code: "INVALID_OPERATOR_INVITE" });
+    const parsed = z.object({ email: z.string().trim().email().max(254), fullName: z.string().trim().min(2).max(160), password: z.string().min(8).max(200), role: z.enum(["SUPER_ADMIN", "COMMERCIAL_SUPPORT", "FINANCE_APPROVER"]) }).safeParse(body);
+    if (!parsed.success) throw new BadRequestException({ code: "INVALID_OPERATOR" });
     const email = parsed.data.email.trim().toLowerCase();
     if (await this.prisma.platformIdentity.findUnique({ where: { email }, select: { id: true } })) throw new ConflictException({ code: "OPERATOR_EXISTS" });
-    const { createHash, randomBytes } = await import("node:crypto");
-    await this.prisma.platformOperatorInvite.updateMany({ where: { email, acceptedAt: null, revokedAt: null }, data: { revokedAt: new Date() } });
-    const token = randomBytes(32).toString("base64url");
-    const invite = await this.prisma.platformOperatorInvite.create({ data: { email, fullName: parsed.data.fullName, role: parsed.data.role, tokenHash: createHash("sha256").update(token).digest("hex"), invitedById: actor.id, expiresAt: new Date(Date.now() + 48 * 60 * 60 * 1000) } });
-    await this.prisma.platformAuditEvent.create({ data: { actorId: actor.id, action: "PLATFORM_OPERATOR_INVITED", targetType: "PlatformOperatorInvite", targetId: invite.id, metadata: { email, role: invite.role } } });
-    return { data: { id: invite.id, email, fullName: invite.fullName, role: invite.role, expiresAt: invite.expiresAt }, token };
+    const passwordHash = await argon2.hash(parsed.data.password, { type: argon2.argon2id, memoryCost: 19_456, timeCost: 2, parallelism: 1 });
+    try {
+      const identity = await this.prisma.$transaction(async (tx) => {
+        const created = await tx.platformIdentity.create({ data: { email, fullName: parsed.data.fullName, role: parsed.data.role, passwordHash, mfaRequired: false }, select: { id: true, fullName: true, email: true, role: true, active: true, mfaRequired: true, createdAt: true } });
+        await tx.platformAuditEvent.create({ data: { actorId: actor.id, action: "PLATFORM_OPERATOR_CREATED", targetType: "PlatformIdentity", targetId: created.id, metadata: { email, role: created.role } } });
+        return created;
+      });
+      return { data: identity };
+    } catch (error) {
+      if (error && typeof error === "object" && "code" in error && error.code === "P2002") throw new ConflictException({ code: "OPERATOR_EXISTS" });
+      throw error;
+    }
   }
 
   @Patch("operators/:id")
   async updateOperator(@Req() request: PlatformRequest, @Param("id") id: string, @Body() body: unknown) {
     const actor = this.allow(request, ["SUPER_ADMIN"]);
-    const parsed = z.object({ role: z.enum(["SUPER_ADMIN", "COMMERCIAL_SUPPORT", "FINANCE_APPROVER"]).optional(), active: z.boolean().optional() }).refine((value) => value.role !== undefined || value.active !== undefined).safeParse(body);
+    const parsed = z.object({ active: z.boolean() }).safeParse(body);
     if (!parsed.success) throw new BadRequestException({ code: "INVALID_OPERATOR_UPDATE" });
-    if (actor.id === id && (parsed.data.active === false || parsed.data.role && parsed.data.role !== "SUPER_ADMIN")) throw new ConflictException({ code: "CANNOT_CHANGE_OWN_ACCESS" });
+    if (actor.id === id && parsed.data.active === false) throw new ConflictException({ code: "CANNOT_CHANGE_OWN_ACCESS" });
     const target = await this.prisma.platformIdentity.findUnique({ where: { id }, select: { id: true, email: true, role: true } });
     if (!target) throw new BadRequestException({ code: "OPERATOR_NOT_FOUND" });
-    if ((parsed.data.active === false || (parsed.data.role && parsed.data.role !== "SUPER_ADMIN")) && target.role === "SUPER_ADMIN") {
+    if (parsed.data.active === false && target.role === "SUPER_ADMIN") {
       const activeAdmins = await this.prisma.platformIdentity.count({ where: { role: "SUPER_ADMIN", active: true } });
       if (activeAdmins <= 1) throw new ConflictException({ code: "LAST_SUPER_ADMIN", message: "Keep at least one active super administrator." });
     }
     const changed = await this.prisma.$transaction(async (tx) => {
-      const identity = await tx.platformIdentity.update({ where: { id }, data: { ...(parsed.data.role ? { role: parsed.data.role } : {}), ...(parsed.data.active !== undefined ? { active: parsed.data.active } : {}) }, select: { id: true, fullName: true, email: true, role: true, active: true, mfaRequired: true, createdAt: true } });
+      const identity = await tx.platformIdentity.update({ where: { id }, data: { active: parsed.data.active }, select: { id: true, fullName: true, email: true, role: true, active: true, mfaRequired: true, createdAt: true } });
       if (parsed.data.active === false) await tx.platformAuthSession.updateMany({ where: { identityId: id, revokedAt: null }, data: { revokedAt: new Date() } });
-      await tx.platformAuditEvent.create({ data: { actorId: actor.id, action: "PLATFORM_OPERATOR_ACCESS_CHANGED", targetType: "PlatformIdentity", targetId: id, metadata: { previousRole: target.role, nextRole: identity.role, active: identity.active } } });
+      await tx.platformAuditEvent.create({ data: { actorId: actor.id, action: "PLATFORM_OPERATOR_ACCESS_CHANGED", targetType: "PlatformIdentity", targetId: id, metadata: { role: target.role, active: identity.active } } });
       return identity;
     });
     return { data: changed };
-  }
-
-  @Patch("operator-invites/:id")
-  async revokeInvite(@Req() request: PlatformRequest, @Param("id") id: string) {
-    const actor = this.allow(request, ["SUPER_ADMIN"]);
-    const result = await this.prisma.platformOperatorInvite.updateMany({ where: { id, acceptedAt: null, revokedAt: null }, data: { revokedAt: new Date() } });
-    if (!result.count) throw new ConflictException({ code: "INVITE_NOT_ACTIVE" });
-    await this.prisma.platformAuditEvent.create({ data: { actorId: actor.id, action: "PLATFORM_OPERATOR_INVITE_REVOKED", targetType: "PlatformOperatorInvite", targetId: id } });
-    return { data: { revoked: true } };
   }
 
   @Get("quotes")
@@ -645,8 +746,9 @@ export class PlatformController {
   }
 
   @Get("service-requests")
-  async serviceRequests(@Req() request: PlatformRequest, @Query("status") statusInput?: string, @Query("query") queryInput?: string) {
+  async serviceRequests(@Req() request: PlatformRequest, @Query("page") pageInput?: string, @Query("pageSize") pageSizeInput?: string, @Query("status") statusInput?: string, @Query("query") queryInput?: string) {
     this.allow(request, ["SUPER_ADMIN", "COMMERCIAL_SUPPORT"]);
+    const page = parsePage(pageInput, 1, 100_000); const pageSize = parsePage(pageSizeInput, 20, 50);
     const statuses = z.enum(["OPEN", "IN_REVIEW", "RESOLVED"]).safeParse(statusInput);
     const query = queryInput?.trim().slice(0, 120) ?? "";
     const tenants = await this.prisma.tenant.findMany({ select: { id: true, name: true, code: true, status: true } });
@@ -658,7 +760,8 @@ export class PlatformController {
       }));
       results.push(...group.flat());
     }
-    return { data: results.sort((left, right) => right.updatedAt.getTime() - left.updatedAt.getTime()).slice(0, 200) };
+    const sorted = results.sort((left, right) => right.updatedAt.getTime() - left.updatedAt.getTime()).slice(0, 200);
+    return { data: sorted.slice((page - 1) * pageSize, page * pageSize), page, pageSize, total: sorted.length, totalPages: Math.max(1, Math.ceil(sorted.length / pageSize)) };
   }
 
   @Patch("service-requests/:tenantId/:id")

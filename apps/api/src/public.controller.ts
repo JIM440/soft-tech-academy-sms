@@ -68,7 +68,7 @@ export class PublicController {
     const parsed = introductoryOfferRequestSchema.safeParse(body);
     if (!parsed.success) throw new BadRequestException({ code: "INVALID_REQUEST", issues: parsed.error.issues });
     const request = await this.prisma.introductoryOfferRequest.create({
-      data: { ...parsed.data },
+      data: { ...parsed.data, studentCountBand: parsed.data.studentCountBand ?? "not-provided" },
       select: { id: true, createdAt: true },
     });
     return { data: request, message: "Your enquiry has been received. Our onboarding team will contact you." };

@@ -8,12 +8,13 @@ const cookieOptions = { httpOnly: true, sameSite: "strict" as const, secure: pro
 export async function POST(request: Request) {
   let body: unknown;
   try { body = await request.json(); } catch { return NextResponse.json({ message: "Invalid request." }, { status: 400 }); }
+  const rememberMe = typeof body === "object" && body !== null && "rememberMe" in body && (body as { rememberMe?: unknown }).rememberMe === true;
   const upstream = await fetch(`${api}/v1/auth/platform/sign-in`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body), cache: "no-store" }).catch(() => null);
   if (!upstream) return NextResponse.json({ message: "Platform sign-in service is unavailable." }, { status: 503 });
   const result = await upstream.json().catch(() => ({})) as { accessToken?: string; expiresIn?: number; identity?: unknown; code?: string; message?: string; error?: { code?: string; message?: string } };
   if (!upstream.ok || !result.accessToken) return NextResponse.json({ code: result.code ?? result.error?.code, message: result.message ?? result.error?.message ?? "Platform sign-in details could not be verified." }, { status: upstream.status || 401 });
   const jar = await cookies();
-  jar.set(accessName, result.accessToken, { ...cookieOptions, maxAge: result.expiresIn ?? 43_200 });
+  jar.set(accessName, result.accessToken, { ...cookieOptions, ...(rememberMe ? { maxAge: result.expiresIn ?? 30 * 24 * 60 * 60 } : {}) });
   return NextResponse.json({ identity: result.identity }, { headers: { "Cache-Control": "no-store" } });
 }
 

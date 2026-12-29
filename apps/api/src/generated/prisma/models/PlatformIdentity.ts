@@ -29,6 +29,7 @@ export type PlatformIdentityMinAggregateOutputType = {
   email: string | null
   passwordHash: string | null
   fullName: string | null
+  avatarUrl: string | null
   role: $Enums.PlatformRole | null
   mfaRequired: boolean | null
   mfaSecretEncrypted: string | null
@@ -41,6 +42,7 @@ export type PlatformIdentityMaxAggregateOutputType = {
   email: string | null
   passwordHash: string | null
   fullName: string | null
+  avatarUrl: string | null
   role: $Enums.PlatformRole | null
   mfaRequired: boolean | null
   mfaSecretEncrypted: string | null
@@ -53,6 +55,7 @@ export type PlatformIdentityCountAggregateOutputType = {
   email: number
   passwordHash: number
   fullName: number
+  avatarUrl: number
   role: number
   mfaRequired: number
   mfaSecretEncrypted: number
@@ -68,6 +71,7 @@ export type PlatformIdentityMinAggregateInputType = {
   email?: true
   passwordHash?: true
   fullName?: true
+  avatarUrl?: true
   role?: true
   mfaRequired?: true
   mfaSecretEncrypted?: true
@@ -80,6 +84,7 @@ export type PlatformIdentityMaxAggregateInputType = {
   email?: true
   passwordHash?: true
   fullName?: true
+  avatarUrl?: true
   role?: true
   mfaRequired?: true
   mfaSecretEncrypted?: true
@@ -92,6 +97,7 @@ export type PlatformIdentityCountAggregateInputType = {
   email?: true
   passwordHash?: true
   fullName?: true
+  avatarUrl?: true
   role?: true
   mfaRequired?: true
   mfaSecretEncrypted?: true
@@ -178,6 +184,7 @@ export type PlatformIdentityGroupByOutputType = {
   email: string
   passwordHash: string
   fullName: string
+  avatarUrl: string | null
   role: $Enums.PlatformRole
   mfaRequired: boolean
   mfaSecretEncrypted: string | null
@@ -212,6 +219,7 @@ export type PlatformIdentityWhereInput = {
   email?: Prisma.StringFilter<"PlatformIdentity"> | string
   passwordHash?: Prisma.StringFilter<"PlatformIdentity"> | string
   fullName?: Prisma.StringFilter<"PlatformIdentity"> | string
+  avatarUrl?: Prisma.StringNullableFilter<"PlatformIdentity"> | string | null
   role?: Prisma.EnumPlatformRoleFilter<"PlatformIdentity"> | $Enums.PlatformRole
   mfaRequired?: Prisma.BoolFilter<"PlatformIdentity"> | boolean
   mfaSecretEncrypted?: Prisma.StringNullableFilter<"PlatformIdentity"> | string | null
@@ -228,6 +236,7 @@ export type PlatformIdentityOrderByWithRelationInput = {
   email?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   fullName?: Prisma.SortOrder
+  avatarUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   role?: Prisma.SortOrder
   mfaRequired?: Prisma.SortOrder
   mfaSecretEncrypted?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -247,6 +256,7 @@ export type PlatformIdentityWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.PlatformIdentityWhereInput | Prisma.PlatformIdentityWhereInput[]
   passwordHash?: Prisma.StringFilter<"PlatformIdentity"> | string
   fullName?: Prisma.StringFilter<"PlatformIdentity"> | string
+  avatarUrl?: Prisma.StringNullableFilter<"PlatformIdentity"> | string | null
   role?: Prisma.EnumPlatformRoleFilter<"PlatformIdentity"> | $Enums.PlatformRole
   mfaRequired?: Prisma.BoolFilter<"PlatformIdentity"> | boolean
   mfaSecretEncrypted?: Prisma.StringNullableFilter<"PlatformIdentity"> | string | null
@@ -263,6 +273,7 @@ export type PlatformIdentityOrderByWithAggregationInput = {
   email?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   fullName?: Prisma.SortOrder
+  avatarUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   role?: Prisma.SortOrder
   mfaRequired?: Prisma.SortOrder
   mfaSecretEncrypted?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -282,6 +293,7 @@ export type PlatformIdentityScalarWhereWithAggregatesInput = {
   email?: Prisma.StringWithAggregatesFilter<"PlatformIdentity"> | string
   passwordHash?: Prisma.StringWithAggregatesFilter<"PlatformIdentity"> | string
   fullName?: Prisma.StringWithAggregatesFilter<"PlatformIdentity"> | string
+  avatarUrl?: Prisma.StringNullableWithAggregatesFilter<"PlatformIdentity"> | string | null
   role?: Prisma.EnumPlatformRoleWithAggregatesFilter<"PlatformIdentity"> | $Enums.PlatformRole
   mfaRequired?: Prisma.BoolWithAggregatesFilter<"PlatformIdentity"> | boolean
   mfaSecretEncrypted?: Prisma.StringNullableWithAggregatesFilter<"PlatformIdentity"> | string | null
@@ -295,6 +307,7 @@ export type PlatformIdentityCreateInput = {
   email: string
   passwordHash: string
   fullName: string
+  avatarUrl?: string | null
   role?: $Enums.PlatformRole
   mfaRequired?: boolean
   mfaSecretEncrypted?: string | null
@@ -311,6 +324,7 @@ export type PlatformIdentityUncheckedCreateInput = {
   email: string
   passwordHash: string
   fullName: string
+  avatarUrl?: string | null
   role?: $Enums.PlatformRole
   mfaRequired?: boolean
   mfaSecretEncrypted?: string | null
@@ -327,6 +341,7 @@ export type PlatformIdentityUpdateInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumPlatformRoleFieldUpdateOperationsInput | $Enums.PlatformRole
   mfaRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mfaSecretEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -343,6 +358,7 @@ export type PlatformIdentityUncheckedUpdateInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumPlatformRoleFieldUpdateOperationsInput | $Enums.PlatformRole
   mfaRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mfaSecretEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -359,6 +375,7 @@ export type PlatformIdentityCreateManyInput = {
   email: string
   passwordHash: string
   fullName: string
+  avatarUrl?: string | null
   role?: $Enums.PlatformRole
   mfaRequired?: boolean
   mfaSecretEncrypted?: string | null
@@ -372,6 +389,7 @@ export type PlatformIdentityUpdateManyMutationInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumPlatformRoleFieldUpdateOperationsInput | $Enums.PlatformRole
   mfaRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mfaSecretEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -385,6 +403,7 @@ export type PlatformIdentityUncheckedUpdateManyInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumPlatformRoleFieldUpdateOperationsInput | $Enums.PlatformRole
   mfaRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mfaSecretEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -406,6 +425,7 @@ export type PlatformIdentityCountOrderByAggregateInput = {
   email?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   fullName?: Prisma.SortOrder
+  avatarUrl?: Prisma.SortOrder
   role?: Prisma.SortOrder
   mfaRequired?: Prisma.SortOrder
   mfaSecretEncrypted?: Prisma.SortOrder
@@ -419,6 +439,7 @@ export type PlatformIdentityMaxOrderByAggregateInput = {
   email?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   fullName?: Prisma.SortOrder
+  avatarUrl?: Prisma.SortOrder
   role?: Prisma.SortOrder
   mfaRequired?: Prisma.SortOrder
   mfaSecretEncrypted?: Prisma.SortOrder
@@ -431,6 +452,7 @@ export type PlatformIdentityMinOrderByAggregateInput = {
   email?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   fullName?: Prisma.SortOrder
+  avatarUrl?: Prisma.SortOrder
   role?: Prisma.SortOrder
   mfaRequired?: Prisma.SortOrder
   mfaSecretEncrypted?: Prisma.SortOrder
@@ -510,6 +532,7 @@ export type PlatformIdentityCreateWithoutSessionsInput = {
   email: string
   passwordHash: string
   fullName: string
+  avatarUrl?: string | null
   role?: $Enums.PlatformRole
   mfaRequired?: boolean
   mfaSecretEncrypted?: string | null
@@ -525,6 +548,7 @@ export type PlatformIdentityUncheckedCreateWithoutSessionsInput = {
   email: string
   passwordHash: string
   fullName: string
+  avatarUrl?: string | null
   role?: $Enums.PlatformRole
   mfaRequired?: boolean
   mfaSecretEncrypted?: string | null
@@ -556,6 +580,7 @@ export type PlatformIdentityUpdateWithoutSessionsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumPlatformRoleFieldUpdateOperationsInput | $Enums.PlatformRole
   mfaRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mfaSecretEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -571,6 +596,7 @@ export type PlatformIdentityUncheckedUpdateWithoutSessionsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumPlatformRoleFieldUpdateOperationsInput | $Enums.PlatformRole
   mfaRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mfaSecretEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -586,6 +612,7 @@ export type PlatformIdentityCreateWithoutAuditEventsInput = {
   email: string
   passwordHash: string
   fullName: string
+  avatarUrl?: string | null
   role?: $Enums.PlatformRole
   mfaRequired?: boolean
   mfaSecretEncrypted?: string | null
@@ -601,6 +628,7 @@ export type PlatformIdentityUncheckedCreateWithoutAuditEventsInput = {
   email: string
   passwordHash: string
   fullName: string
+  avatarUrl?: string | null
   role?: $Enums.PlatformRole
   mfaRequired?: boolean
   mfaSecretEncrypted?: string | null
@@ -632,6 +660,7 @@ export type PlatformIdentityUpdateWithoutAuditEventsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumPlatformRoleFieldUpdateOperationsInput | $Enums.PlatformRole
   mfaRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mfaSecretEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -647,6 +676,7 @@ export type PlatformIdentityUncheckedUpdateWithoutAuditEventsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumPlatformRoleFieldUpdateOperationsInput | $Enums.PlatformRole
   mfaRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mfaSecretEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -662,6 +692,7 @@ export type PlatformIdentityCreateWithoutRecoveryDrillsInput = {
   email: string
   passwordHash: string
   fullName: string
+  avatarUrl?: string | null
   role?: $Enums.PlatformRole
   mfaRequired?: boolean
   mfaSecretEncrypted?: string | null
@@ -677,6 +708,7 @@ export type PlatformIdentityUncheckedCreateWithoutRecoveryDrillsInput = {
   email: string
   passwordHash: string
   fullName: string
+  avatarUrl?: string | null
   role?: $Enums.PlatformRole
   mfaRequired?: boolean
   mfaSecretEncrypted?: string | null
@@ -708,6 +740,7 @@ export type PlatformIdentityUpdateWithoutRecoveryDrillsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumPlatformRoleFieldUpdateOperationsInput | $Enums.PlatformRole
   mfaRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mfaSecretEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -723,6 +756,7 @@ export type PlatformIdentityUncheckedUpdateWithoutRecoveryDrillsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumPlatformRoleFieldUpdateOperationsInput | $Enums.PlatformRole
   mfaRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mfaSecretEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -787,6 +821,7 @@ export type PlatformIdentitySelect<ExtArgs extends runtime.Types.Extensions.Inte
   email?: boolean
   passwordHash?: boolean
   fullName?: boolean
+  avatarUrl?: boolean
   role?: boolean
   mfaRequired?: boolean
   mfaSecretEncrypted?: boolean
@@ -804,6 +839,7 @@ export type PlatformIdentitySelectCreateManyAndReturn<ExtArgs extends runtime.Ty
   email?: boolean
   passwordHash?: boolean
   fullName?: boolean
+  avatarUrl?: boolean
   role?: boolean
   mfaRequired?: boolean
   mfaSecretEncrypted?: boolean
@@ -817,6 +853,7 @@ export type PlatformIdentitySelectUpdateManyAndReturn<ExtArgs extends runtime.Ty
   email?: boolean
   passwordHash?: boolean
   fullName?: boolean
+  avatarUrl?: boolean
   role?: boolean
   mfaRequired?: boolean
   mfaSecretEncrypted?: boolean
@@ -830,6 +867,7 @@ export type PlatformIdentitySelectScalar = {
   email?: boolean
   passwordHash?: boolean
   fullName?: boolean
+  avatarUrl?: boolean
   role?: boolean
   mfaRequired?: boolean
   mfaSecretEncrypted?: boolean
@@ -838,7 +876,7 @@ export type PlatformIdentitySelectScalar = {
   createdAt?: boolean
 }
 
-export type PlatformIdentityOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "passwordHash" | "fullName" | "role" | "mfaRequired" | "mfaSecretEncrypted" | "mfaRecoveryCodeHashes" | "active" | "createdAt", ExtArgs["result"]["platformIdentity"]>
+export type PlatformIdentityOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "passwordHash" | "fullName" | "avatarUrl" | "role" | "mfaRequired" | "mfaSecretEncrypted" | "mfaRecoveryCodeHashes" | "active" | "createdAt", ExtArgs["result"]["platformIdentity"]>
 export type PlatformIdentityInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   sessions?: boolean | Prisma.PlatformIdentity$sessionsArgs<ExtArgs>
   auditEvents?: boolean | Prisma.PlatformIdentity$auditEventsArgs<ExtArgs>
@@ -860,6 +898,7 @@ export type $PlatformIdentityPayload<ExtArgs extends runtime.Types.Extensions.In
     email: string
     passwordHash: string
     fullName: string
+    avatarUrl: string | null
     role: $Enums.PlatformRole
     mfaRequired: boolean
     mfaSecretEncrypted: string | null
@@ -1296,6 +1335,7 @@ export interface PlatformIdentityFieldRefs {
   readonly email: Prisma.FieldRef<"PlatformIdentity", 'String'>
   readonly passwordHash: Prisma.FieldRef<"PlatformIdentity", 'String'>
   readonly fullName: Prisma.FieldRef<"PlatformIdentity", 'String'>
+  readonly avatarUrl: Prisma.FieldRef<"PlatformIdentity", 'String'>
   readonly role: Prisma.FieldRef<"PlatformIdentity", 'PlatformRole'>
   readonly mfaRequired: Prisma.FieldRef<"PlatformIdentity", 'Boolean'>
   readonly mfaSecretEncrypted: Prisma.FieldRef<"PlatformIdentity", 'String'>

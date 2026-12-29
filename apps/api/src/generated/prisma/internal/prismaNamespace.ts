@@ -4511,6 +4511,7 @@ export const PlatformIdentityScalarFieldEnum = {
   email: 'email',
   passwordHash: 'passwordHash',
   fullName: 'fullName',
+  avatarUrl: 'avatarUrl',
   role: 'role',
   mfaRequired: 'mfaRequired',
   mfaSecretEncrypted: 'mfaSecretEncrypted',

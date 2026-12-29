@@ -17,17 +17,25 @@ These accounts are seeded by `pnpm db:seed` only when `SEED_SAMPLE_DATA=true` an
 | Bursar | `bursar@softtech.local` |
 | Parent | `parent@softtech.local` |
 
-The demo tenant has fictional learners and staff, class and subject assignments, a mix of completed and missing marks, one published report linked to the parent account, fee accounts with paid and outstanding balances, and school requests in open, in-review, and resolved states. The names are fictional and reflect a typical Cameroonian school community. Riverstone Academy, Greenfield Bilingual School, and Pinecrest Learning Centre are also seeded as institution directory entries.
+The seed creates ten fictional school tenants. Each has twelve students and accounts for school administrator, principal, examination officer, teacher, bursar, and parent roles. The nine additional schools use account emails in the form `<school-slug>-<role>@softtech.local` (role labels: `administrator`, `principal`, `exams`, `teacher`, `bursar`, and `parent`). They all use the shared local demo password above.
+
+Mount Horizon College also includes class and subject assignments, a mix of completed and missing marks, one published report linked to the parent account, fee accounts with paid and outstanding balances, and school requests in open, in-review, and resolved states. The names are fictional and reflect a typical Cameroonian school community.
 
 Each of the other three listed demo schools has a school administrator account:
 
 | Institution | Email |
 | --- | --- |
-| Riverstone Academy | `riverstone-admin@softtech.local` |
-| Greenfield Bilingual School | `greenfield-admin@softtech.local` |
-| Pinecrest Learning Centre | `pinecrest-admin@softtech.local` |
+| Riverstone Academy | `riverstone-academy-administrator@softtech.local` |
+| Greenfield Bilingual School | `greenfield-bilingual-school-administrator@softtech.local` |
+| Pinecrest Learning Centre | `pinecrest-learning-centre-administrator@softtech.local` |
+| Coastal Heights School | `coastal-heights-school-administrator@softtech.local` |
+| Bambui Valley Academy | `bambui-valley-academy-administrator@softtech.local` |
+| Green Savannah College | `green-savannah-college-administrator@softtech.local` |
+| Sunrise Bilingual Academy | `sunrise-bilingual-academy-administrator@softtech.local` |
+| Kribi Oceanview School | `kribi-oceanview-school-administrator@softtech.local` |
+| Maroua Northstar College | `maroua-northstar-college-administrator@softtech.local` |
 
-They use the same local demo password above. Those schools are seeded for administrator sign-in and institution management demos; only Mount Horizon College has the fuller academic sample records.
+The other five role accounts at each school follow the same email pattern with role labels `principal`, `exams`, `teacher`, `bursar`, and `parent`. All sample accounts use the same local demo password above. Mount Horizon College has the fuller academic sample records; the other schools have student directory records and role accounts for sign-in demos.
 
 ## Platform admin
 

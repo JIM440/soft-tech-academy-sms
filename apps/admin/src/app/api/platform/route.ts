@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 
 const api = process.env.API_INTERNAL_URL ?? "http://localhost:4000/api";
 const accessName = "softtech_platform_access";
-const resources: Record<string, string> = { overview: "overview", institutions: "institutions", "institution-admin-invites": "institutions", offers: "offer-requests", "service-requests": "service-requests", "partnership-finance": "partnership-finance", "partnership-agreements": "partnership-finance", "platform-expenses": "partnership-finance", "finance-snapshots": "partnership-finance", "partner-distributions": "partnership-finance", activity: "activity", health: "health", "recovery-drills": "recovery-drills", "onboarding-tracks": "onboarding-tracks", "custom-services": "custom-services", agreements: "agreements", "agreement-download": "agreements", operators: "operators", "operator-invites": "operator-invites", quotes: "quotes", subscriptions: "subscriptions", payments: "payments", "support-grants": "support-grants", "support-metadata": "support-grants", pricing: "pricing", refunds: "refunds", "website-content": "website-content", "website-media": "website-media", "website-content-revisions": "website-content" };
+const resources: Record<string, string> = { overview: "overview", institutions: "institutions", students: "students", "resource-usage": "resource-usage", "institution-admin-invites": "institutions", offers: "offer-requests", "service-requests": "service-requests", "partnership-finance": "partnership-finance", "partnership-agreements": "partnership-finance", "platform-expenses": "partnership-finance", "finance-snapshots": "partnership-finance", "partner-distributions": "partnership-finance", activity: "activity", health: "health", "recovery-drills": "recovery-drills", "onboarding-tracks": "onboarding-tracks", "custom-services": "custom-services", agreements: "agreements", "agreement-download": "agreements", account: "me", operators: "operators", quotes: "quotes", subscriptions: "subscriptions", payments: "payments", "support-grants": "support-grants", "support-metadata": "support-grants", pricing: "pricing", refunds: "refunds", "website-content": "website-content", "website-media": "website-media", "website-content-revisions": "website-content" };
 const partnershipSections: Record<string, string> = { "partnership-agreements": "agreements", "platform-expenses": "expenses", "finance-snapshots": "snapshots" };
 
 async function forward(request: Request, method: "GET" | "POST" | "PATCH") {
@@ -29,17 +29,18 @@ async function forward(request: Request, method: "GET" | "POST" | "PATCH") {
   if (method === "PATCH" || method === "POST") {
     const id = incoming.searchParams.get("id");
     if (method === "PATCH") {
-      if (!id) return NextResponse.json({ message: "Record ID is required." }, { status: 400 });
-      if (resource === "service-requests") { const tenantId = incoming.searchParams.get("tenantId"); if (!tenantId) return NextResponse.json({ message: "Institution ID is required." }, { status: 400 }); path = `${api}/v1/platform/service-requests/${encodeURIComponent(tenantId)}/${encodeURIComponent(id)}`; }
+      if (rawResource === "account") path = `${api}/v1/platform/me`;
+      else if (!id) return NextResponse.json({ message: "Record ID is required." }, { status: 400 });
+      else if (resource === "service-requests") { const tenantId = incoming.searchParams.get("tenantId"); if (!tenantId) return NextResponse.json({ message: "Institution ID is required." }, { status: 400 }); path = `${api}/v1/platform/service-requests/${encodeURIComponent(tenantId)}/${encodeURIComponent(id)}`; }
+      else if (resource === "students") { const tenantId = incoming.searchParams.get("tenantId"); if (!tenantId) return NextResponse.json({ message: "Institution ID is required." }, { status: 400 }); path = `${api}/v1/platform/students/${encodeURIComponent(tenantId)}/${encodeURIComponent(id)}`; }
       else if (rawResource === "partner-distributions") path = `${api}/v1/platform/partnership-finance/distributions/${encodeURIComponent(id)}`;
       else if (partnershipSections[rawResource]) path = `${api}/v1/platform/partnership-finance/${partnershipSections[rawResource]}/${encodeURIComponent(id)}`;
       else if (rawResource === "onboarding-tracks") { const tenantId = incoming.searchParams.get("tenantId"); if (!tenantId) return NextResponse.json({ message: "Institution ID is required." }, { status: 400 }); path = `${api}/v1/platform/onboarding-tracks/${encodeURIComponent(tenantId)}`; }
       else if (resource === "offer-requests" || resource === "institutions" || resource === "operators" || resource === "quotes" || resource === "subscriptions" || resource === "payments" || resource === "support-grants" || resource === "pricing" || resource === "refunds" || resource === "website-content" || resource === "agreements" || resource === "custom-services") path = `${api}/v1/platform/${resource}/${encodeURIComponent(id)}`;
-      else if (resource === "operator-invites") path = `${api}/v1/platform/operator-invites/${encodeURIComponent(id)}`;
       else return NextResponse.json({ message: "This platform action is not available." }, { status: 405 });
     }
     if (method === "POST") {
-      if (resource === "operators") path = `${api}/v1/platform/operators/invites`;
+      if (resource === "operators") path = `${api}/v1/platform/operators`;
       else if (incoming.searchParams.get("resource") === "institution-admin-invites" && id) path = `${api}/v1/platform/institutions/${encodeURIComponent(id)}/admin-invites`;
       else if (rawResource === "partner-distributions" && id) path = `${api}/v1/platform/partnership-finance/snapshots/${encodeURIComponent(id)}/distributions`;
       else if (partnershipSections[rawResource]) path = `${api}/v1/platform/partnership-finance/${partnershipSections[rawResource]}`;

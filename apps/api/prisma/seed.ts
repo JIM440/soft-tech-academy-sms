@@ -17,6 +17,12 @@ const fixtures = [
   { id: "10000000-0000-4000-8000-000000000002", code: "DOU02", slug: "riverstone-academy", name: "Riverstone Academy", town: "Douala", region: "Littoral", division: "Wouri" },
   { id: "10000000-0000-4000-8000-000000000003", code: "YAO03", slug: "greenfield-bilingual-school", name: "Greenfield Bilingual School", town: "Yaoundé", region: "Centre", division: "Mfoundi" },
   { id: "10000000-0000-4000-8000-000000000004", code: "BAF04", slug: "pinecrest-learning-centre", name: "Pinecrest Learning Centre", town: "Bafoussam", region: "West", division: "Mifi" },
+  { id: "10000000-0000-4000-8000-000000000005", code: "LIM05", slug: "coastal-heights-school", name: "Coastal Heights School", town: "Limbe", region: "South-West", division: "Fako" },
+  { id: "10000000-0000-4000-8000-000000000006", code: "BAM06", slug: "bambui-valley-academy", name: "Bambui Valley Academy", town: "Bamenda", region: "North-West", division: "Mezam" },
+  { id: "10000000-0000-4000-8000-000000000007", code: "GAR07", slug: "green-savannah-college", name: "Green Savannah College", town: "Garoua", region: "North", division: "Benue" },
+  { id: "10000000-0000-4000-8000-000000000008", code: "BER08", slug: "sunrise-bilingual-academy", name: "Sunrise Bilingual Academy", town: "Bertoua", region: "East", division: "Lom-et-Djerem" },
+  { id: "10000000-0000-4000-8000-000000000009", code: "KRI09", slug: "kribi-oceanview-school", name: "Kribi Oceanview School", town: "Kribi", region: "South", division: "Ocean" },
+  { id: "10000000-0000-4000-8000-000000000010", code: "MAR10", slug: "maroua-northstar-college", name: "Maroua Northstar College", town: "Maroua", region: "Far North", division: "Diamaré" },
 ];
 
 try {
@@ -40,19 +46,39 @@ try {
     { id: "30000000-0000-4000-8000-000000000005", email: "bursar@softtech.local", fullName: "Carine Mbarga", role: "BURSAR" as const },
     { id: "30000000-0000-4000-8000-000000000006", email: "parent@softtech.local", fullName: "Jean Manga", role: "PARENT" as const },
   ];
-  const schoolAdmins = [
-    { tenantId: fixtures[1]!.id, id: "30000000-0000-4000-8000-000000000007", email: "riverstone-admin@softtech.local", fullName: "Riverstone Administrator" },
-    { tenantId: fixtures[2]!.id, id: "30000000-0000-4000-8000-000000000008", email: "greenfield-admin@softtech.local", fullName: "Greenfield Administrator" },
-    { tenantId: fixtures[3]!.id, id: "30000000-0000-4000-8000-000000000009", email: "pinecrest-admin@softtech.local", fullName: "Pinecrest Administrator" },
+  const roleProfiles = [
+    { role: "SCHOOL_ADMIN" as const, label: "administrator", person: "School Administrator" },
+    { role: "PRINCIPAL" as const, label: "principal", person: "School Principal" },
+    { role: "EXAM_OFFICER" as const, label: "exams", person: "Examination Officer" },
+    { role: "TEACHER" as const, label: "teacher", person: "Class Teacher" },
+    { role: "BURSAR" as const, label: "bursar", person: "School Bursar" },
+    { role: "PARENT" as const, label: "parent", person: "Parent Account" },
   ];
-  for (const member of schoolAdmins) await db.$transaction(async (tx) => {
-    await tx.$queryRaw`SELECT set_config('app.tenant_id', ${member.tenantId}, true)`;
-    await tx.tenantMember.upsert({
-      where: { id: member.id },
-      create: { id: member.id, tenantId: member.tenantId, email: member.email, normalizedEmail: member.email, fullName: member.fullName, passwordHash: demoPasswordHash, role: "SCHOOL_ADMIN", status: "ACTIVE", mustResetPassword: false },
-      update: { email: member.email, normalizedEmail: member.email, fullName: member.fullName, passwordHash: demoPasswordHash, role: "SCHOOL_ADMIN", status: "ACTIVE", mustResetPassword: false },
+  for (let schoolIndex = 1; schoolIndex < fixtures.length; schoolIndex += 1) {
+    const school = fixtures[schoolIndex]!;
+    await db.$transaction(async (tx) => {
+      await tx.$queryRaw`SELECT set_config('app.tenant_id', ${school.id}, true)`;
+      for (let roleIndex = 0; roleIndex < roleProfiles.length; roleIndex += 1) {
+        const profile = roleProfiles[roleIndex]!;
+        const memberId = `30000000-0000-4000-8000-${String(100 + schoolIndex * 10 + roleIndex).padStart(12, "0")}`;
+        const email = `${school.slug}-${profile.label}@softtech.local`;
+        const fullName = `${school.name} ${profile.person}`;
+        await tx.tenantMember.upsert({
+          where: { id: memberId },
+          create: { id: memberId, tenantId: school.id, email, normalizedEmail: email, fullName, passwordHash: demoPasswordHash, role: profile.role, status: "ACTIVE", mustResetPassword: false },
+          update: { email, normalizedEmail: email, fullName, passwordHash: demoPasswordHash, role: profile.role, status: "ACTIVE", mustResetPassword: false },
+        });
+      }
+      for (let studentIndex = 1; studentIndex <= 12; studentIndex += 1) {
+        const studentId = `35000000-0000-4000-8000-${String(schoolIndex * 100 + studentIndex).padStart(12, "0")}`;
+        await tx.student.upsert({
+          where: { id: studentId },
+          create: { id: studentId, tenantId: school.id, matricule: `${school.code}-${String(studentIndex).padStart(4, "0")}`, givenName: ["Aline", "Brice", "Chantal", "David", "Esther", "Fabrice", "Grace", "Herve", "Irene", "Joel", "Karen", "Loic"][studentIndex - 1]!, familyName: ["Manga", "Njoya", "Ewane", "Fonjong", "Tambe", "Asong", "Nkem", "Mballa", "Talla", "Fokam", "Mbarga", "Atangana"][studentIndex - 1]! },
+          update: { matricule: `${school.code}-${String(studentIndex).padStart(4, "0")}` },
+        });
+      }
     });
-  });
+  }
   await db.$transaction(async (tx) => {
     await tx.$queryRaw`SELECT set_config('app.tenant_id', ${demoTenantId}, true)`;
     for (const member of demoMembers) await tx.tenantMember.upsert({
@@ -150,5 +176,5 @@ try {
       }
     }
   });
-  process.stdout.write("Seeded four institution listings, nine school-role demo accounts, and section-reviewed academic records with a published parent report for Mount Horizon College.\n");
+  process.stdout.write("Seeded ten institution listings, six school-role accounts and twelve students per school, plus section-reviewed academic records with a published parent report for Mount Horizon College.\n");
 } finally { await db.$disconnect(); }

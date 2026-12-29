@@ -20,7 +20,7 @@ export const introductoryOfferRequestSchema = z.object({
   email: z.email().max(254),
   phone: z.string().trim().min(6).max(30),
   town: z.string().trim().min(2).max(100),
-  studentCountBand: z.enum(["under-200", "200-500", "501-1000", "over-1000"]),
+  studentCountBand: z.enum(["under-200", "200-500", "501-1000", "over-1000"]).optional(),
   locale: localeSchema,
 });
 export type IntroductoryOfferRequest = z.infer<typeof introductoryOfferRequestSchema>;

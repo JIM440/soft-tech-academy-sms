@@ -347,6 +347,7 @@ model PlatformIdentity {
   email               String                 @unique @db.VarChar(254)
   passwordHash        String                 @db.VarChar(255)
   fullName            String                 @db.VarChar(160)
+  avatarUrl           String?                @db.VarChar(500)
   role                PlatformRole           @default(SUPER_ADMIN)
   mfaRequired         Boolean                @default(true)
   mfaSecretEncrypted  String?                @db.VarChar(512)

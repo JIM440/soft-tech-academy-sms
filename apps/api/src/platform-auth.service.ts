@@ -4,7 +4,6 @@ import { createCipheriv, createDecipheriv, createHash, createHmac, randomBytes }
 import * as argon2 from "argon2";
 import { PrismaService } from "./prisma.service.js";
 
-const SESSION_HOURS = 12;
 const base32Alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
 
 function encodeBase32(bytes: Buffer) {
@@ -95,51 +94,17 @@ export class PlatformAuthService {
     return { secret, otpauthUri, account: { email: identity.email, fullName: identity.fullName } };
   }
 
-  async acceptInvite(input: { token: string; password: string }) {
-    const tokenHash = createHash("sha256").update(input.token).digest("hex");
-    const invite = await this.prisma.platformOperatorInvite.findUnique({ where: { tokenHash } });
-    if (!invite || invite.acceptedAt || invite.revokedAt || invite.expiresAt <= new Date()) throw new UnauthorizedException({ code: "INVITE_INVALID", message: "This invitation is invalid, expired, or already used." });
-    if (input.password.length < 16) throw new ConflictException({ code: "PASSWORD_TOO_SHORT", message: "Choose a password with at least 16 characters." });
-    const passwordHash = await argon2.hash(input.password, { type: argon2.argon2id, memoryCost: 19_456, timeCost: 2, parallelism: 1 });
-    try {
-      return await this.prisma.$transaction(async (tx) => {
-        const claimed = await tx.platformOperatorInvite.updateMany({ where: { id: invite.id, tokenHash, acceptedAt: null, revokedAt: null, expiresAt: { gt: new Date() } }, data: { acceptedAt: new Date() } });
-        if (!claimed.count) throw new ConflictException({ code: "INVITE_ALREADY_USED" });
-        const identity = await tx.platformIdentity.create({ data: { email: invite.email, fullName: invite.fullName, role: invite.role, passwordHash, mfaRequired: true }, select: { id: true, email: true, fullName: true, role: true } });
-        await tx.platformAuditEvent.create({ data: { actorId: identity.id, action: "PLATFORM_INVITE_ACCEPTED", targetType: "PlatformIdentity", targetId: identity.id, metadata: { inviteId: invite.id, invitedById: invite.invitedById } } });
-        return { identity };
-      });
-    } catch (error) {
-      if (error && typeof error === "object" && "code" in error && error.code === "P2002") throw new ConflictException({ code: "OPERATOR_EXISTS" });
-      throw error;
-    }
-  }
-
-  async signIn(input: { email: string; password: string; code?: string | undefined }) {
+  async signIn(input: { email: string; password: string; rememberMe?: boolean | undefined }) {
     const identity = await this.verifiedIdentity(input.email, input.password);
-    if (identity.mfaRequired) {
-      if (!identity.mfaSecretEncrypted) throw new ConflictException({ code: "MFA_SETUP_REQUIRED", message: "Set up an authenticator to finish platform sign-in." });
-      let secret = "";
-      try { secret = decryptSecret(identity.mfaSecretEncrypted); } catch { throw new UnauthorizedException({ code: "MFA_UNAVAILABLE", message: "The account authenticator could not be read. Contact a platform administrator." }); }
-      if (!input.code || !validTotp(secret, input.code)) {
-        const suppliedHash = input.code ? recoveryCodeHash(input.code) : "";
-        const hashes = identity.mfaRecoveryCodeHashes ?? [];
-        if (!suppliedHash || !hashes.includes(suppliedHash)) throw new UnauthorizedException({ code: "MFA_INVALID", message: "Enter the current authenticator code or an unused recovery code." });
-        await this.prisma.$transaction(async (tx) => {
-          const consumed = await tx.platformIdentity.updateMany({ where: { id: identity.id, active: true, mfaRecoveryCodeHashes: { has: suppliedHash } }, data: { mfaRecoveryCodeHashes: { set: hashes.filter((hash) => hash !== suppliedHash) } } });
-          if (consumed.count !== 1) throw new UnauthorizedException({ code: "MFA_INVALID", message: "That recovery code has already been used. Enter another code." });
-          await tx.platformAuditEvent.create({ data: { actorId: identity.id, action: "PLATFORM_MFA_RECOVERY_CODE_USED", targetType: "PlatformIdentity", targetId: identity.id } });
-        });
-      }
-    }
-    const session = await this.prisma.platformAuthSession.create({ data: { identityId: identity.id, expiresAt: new Date(Date.now() + SESSION_HOURS * 3_600_000) } });
-    const accessToken = await this.jwt.signAsync({ sub: identity.email, sid: session.id, identityId: identity.id, aud: "platform" }, { expiresIn: SESSION_HOURS * 60 * 60 });
+    const expiresIn = input.rememberMe ? 30 * 24 * 60 * 60 : 12 * 60 * 60;
+    const session = await this.prisma.platformAuthSession.create({ data: { identityId: identity.id, expiresAt: new Date(Date.now() + expiresIn * 1000) } });
+    const accessToken = await this.jwt.signAsync({ sub: identity.email, sid: session.id, identityId: identity.id, aud: "platform" }, { expiresIn });
     await this.prisma.platformAuditEvent.create({ data: { actorId: identity.id, action: "PLATFORM_SIGN_IN", targetType: "PlatformIdentity", targetId: identity.id } });
-    return { accessToken, expiresIn: SESSION_HOURS * 60 * 60, identity: { id: identity.id, fullName: identity.fullName, email: identity.email, role: identity.role } };
+    return { accessToken, expiresIn, identity: { id: identity.id, fullName: identity.fullName, email: identity.email, role: identity.role, avatarUrl: identity.avatarUrl } };
   }
 
   async authenticate(identityId: string, sessionId: string) {
-    const session = await this.prisma.platformAuthSession.findFirst({ where: { id: sessionId, identityId, revokedAt: null, expiresAt: { gt: new Date() }, identity: { active: true } }, include: { identity: { select: { id: true, fullName: true, email: true, role: true } } } });
+    const session = await this.prisma.platformAuthSession.findFirst({ where: { id: sessionId, identityId, revokedAt: null, expiresAt: { gt: new Date() }, identity: { active: true } }, include: { identity: { select: { id: true, fullName: true, email: true, role: true, avatarUrl: true } } } });
     if (!session) throw new UnauthorizedException({ code: "SESSION_EXPIRED", message: "Sign in again to continue." });
     await this.prisma.platformAuthSession.update({ where: { id: session.id }, data: { lastUsedAt: new Date() } });
     return session.identity;

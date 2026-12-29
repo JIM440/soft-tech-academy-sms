@@ -24,7 +24,7 @@ const demoRoles = [
   { label: "Bursar", email: "bursar@softtech.local" },
   { label: "Parent", email: "parent@softtech.local" },
 ] as const;
-const schoolLogo = (code: string) => `/reference/school-${Math.min(4, Math.max(1, Number(code.match(/\d+$/)?.[0]?.slice(-1)) || 1))}.png`;
+const schoolLogo = (_code: string) => "/reference/school-logo-placeholder.svg";
 
 export function SignInForm({ tenantSlug, marketingUrl, schoolUrl, institution, demoStart, activationComplete }: { tenantSlug: string; marketingUrl: string; schoolUrl: string; institution: Institution | null; demoStart: boolean; activationComplete?: boolean }) {
   const router = useRouter();
