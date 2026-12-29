@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm --filter @academy/api test
+      - run: pnpm --filter @academy/mobile test
+      - run: pnpm --filter @academy/api build
+      - run: pnpm --filter @academy/school build
+      - run: pnpm --filter @academy/admin build
+      - run: pnpm --filter @academy/mobile exec expo export --platform all --output-dir "$RUNNER_TEMP/academy-mobile-export"
+
+  postgres-integration:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: academy_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d academy_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/academy_test?schema=public
+      DIRECT_URL: postgresql://postgres:postgres@localhost:5432/academy_test?schema=public
+      TEST_DATABASE_URL: postgresql://academy_test_runner:academy_test_runner@localhost:5432/academy_test?schema=public
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Apply migrations as the database owner
+        run: pnpm --filter @academy/api exec prisma migrate deploy
+      - name: Grant schema access to a restricted RLS test role
+        run: |
+          PGPASSWORD=postgres psql -h localhost -U postgres -d academy_test -v ON_ERROR_STOP=1 -c "CREATE ROLE academy_test_runner LOGIN PASSWORD 'academy_test_runner' NOSUPERUSER NOBYPASSRLS"
+          PGPASSWORD=postgres psql -h localhost -U postgres -d academy_test -v ON_ERROR_STOP=1 -c "GRANT CONNECT ON DATABASE academy_test TO academy_test_runner; GRANT USAGE ON SCHEMA public TO academy_test_runner; GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO academy_test_runner; GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO academy_test_runner"
+      - name: Check row-level tenant isolation as the restricted role
+        run: pnpm --filter @academy/api test:integration

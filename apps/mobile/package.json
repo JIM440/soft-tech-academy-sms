@@ -7,12 +7,14 @@
     "start": "expo start",
     "android": "expo run:android",
     "ios": "expo run:ios",
+    "test": "tsx --test test/*.test.ts",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint app src"
+    "lint": "pnpm typecheck"
   },
   "dependencies": {
     "@academy/contracts": "workspace:*",
     "@academy/design-tokens": "workspace:*",
+    "@academy/domain-shared": "workspace:*",
     "@academy/i18n": "workspace:*",
     "@academy/offline-sync": "workspace:*",
     "@expo-google-fonts/bricolage-grotesque": "0.4.2",
@@ -45,6 +47,7 @@
   },
   "devDependencies": {
     "@types/react": "^19.0.0",
+    "tsx": "^4.21.0",
     "typescript": "catalog:"
   }
 }

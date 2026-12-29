@@ -5,7 +5,7 @@ import * as argon2 from "argon2";
 import { PrismaService } from "./prisma.service.js";
 
 const ACCESS_SECONDS = 10 * 60;
-const SESSION_DAYS = 30;
+const SESSION_DAYS = 20;
 
 @Injectable()
 export class AuthService {
@@ -14,11 +14,12 @@ export class AuthService {
     this.dummyHash = argon2.hash(randomBytes(32));
   }
 
-  private async tokens(session: { id: string; tenantId: string; memberId: string }, member: { fullName: string; email: string; role: string; version: number }, tenantSlug: string) {
+  private async tokens(session: { id: string; tenantId: string; memberId: string }, member: { fullName: string; email: string; role: string; version: number }, tenantSlug: string, expectedRefreshTokenHash?: string) {
     const refreshToken = randomBytes(32).toString("base64url");
     const refreshTokenHash = await argon2.hash(refreshToken);
     const expiresAt = new Date(Date.now() + SESSION_DAYS * 86400_000);
-    await this.prisma.withTenant(session.tenantId, (tx) => tx.authSession.update({ where: { id: session.id }, data: { refreshTokenHash, expiresAt, lastUsedAt: new Date() } }));
+    const changed = await this.prisma.withTenant(session.tenantId, (tx) => tx.authSession.updateMany({ where: { id: session.id, tenantId: session.tenantId, revokedAt: null, expiresAt: { gt: new Date() }, ...(expectedRefreshTokenHash ? { refreshTokenHash: expectedRefreshTokenHash } : {}) }, data: { refreshTokenHash, expiresAt, lastUsedAt: new Date() } }));
+    if (changed.count !== 1) throw new UnauthorizedException({ code: "SESSION_EXPIRED", message: "Sign in again to continue." });
     const accessToken = await this.jwt.signAsync({
       sub: member.email,
       sid: session.id,
@@ -74,10 +75,9 @@ export class AuthService {
     }
     const valid = await argon2.verify(session.refreshTokenHash, refreshToken).catch(() => false);
     if (!valid) {
-      await this.prisma.withTenant(session.tenantId, (tx) => tx.authSession.update({ where: { id: session.id }, data: { revokedAt: new Date() } }));
       throw new UnauthorizedException({ code: "SESSION_EXPIRED", message: "Sign in again to continue." });
     }
-    return this.tokens(session, session.member, tenantSlug);
+    return this.tokens(session, session.member, tenantSlug, session.refreshTokenHash);
   }
 
   async revoke(sessionId: string, tenantId: string) {

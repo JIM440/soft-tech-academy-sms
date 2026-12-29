@@ -1,0 +1,9 @@
+ALTER TYPE "ResultRunStatus" ADD VALUE IF NOT EXISTS 'REVIEWED';
+ALTER TYPE "ResultRunStatus" ADD VALUE IF NOT EXISTS 'RETURNED';
+
+ALTER TABLE "ResultRun"
+  ADD COLUMN "reviewedAt" TIMESTAMP(3),
+  ADD COLUMN "reviewedBy" UUID,
+  ADD COLUMN "returnedAt" TIMESTAMP(3),
+  ADD COLUMN "returnedBy" UUID,
+  ADD COLUMN "returnReason" VARCHAR(500);

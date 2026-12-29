@@ -1,0 +1,1 @@
+ALTER TABLE "Mark" ADD COLUMN "competencyCode" VARCHAR(24);

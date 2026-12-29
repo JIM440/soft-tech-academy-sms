@@ -1,0 +1,1 @@
+ALTER TABLE "ParentStudentAccess" ADD COLUMN "resultsEligible" BOOLEAN NOT NULL DEFAULT TRUE;

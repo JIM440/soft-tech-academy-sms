@@ -1,3 +1,5 @@
+export * from "./cameroon-geography.js";
+
 export type MarkStatus = "SCORED" | "ABSENT" | "EXEMPT" | "MISSING";
 export type ResultRunStatus = "DRAFT" | "SUBMITTED" | "APPROVED" | "PUBLISHED" | "REOPENED";
 export type SchoolRole = "SCHOOL_ADMIN" | "PRINCIPAL" | "EXAM_OFFICER" | "TEACHER" | "BURSAR";

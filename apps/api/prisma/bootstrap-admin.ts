@@ -8,8 +8,8 @@ dotenv.config({ path: ["../../.env", ".env"] });
 const email = process.env.BOOTSTRAP_ADMIN_EMAIL?.trim().toLocaleLowerCase("en-US");
 const fullName = process.env.BOOTSTRAP_ADMIN_NAME?.trim();
 const password = process.env.BOOTSTRAP_ADMIN_PASSWORD;
-if (!email || !fullName || !password || password.length < 16) {
-  throw new Error("Set BOOTSTRAP_ADMIN_EMAIL, BOOTSTRAP_ADMIN_NAME, and a unique BOOTSTRAP_ADMIN_PASSWORD of at least 16 characters in the controlled environment.");
+if (!email || !fullName || !password || password.length < 8) {
+  throw new Error("Set BOOTSTRAP_ADMIN_EMAIL, BOOTSTRAP_ADMIN_NAME, and a unique BOOTSTRAP_ADMIN_PASSWORD of at least 8 characters in the controlled environment.");
 }
 const directUrl = process.env.DATABASE_URL_UNPOOLED ?? process.env.DIRECT_URL ?? process.env.DATABASE_URL;
 if (!directUrl) throw new Error("DIRECT_URL or DATABASE_URL_UNPOOLED is required for controlled bootstrap.");

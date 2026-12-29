@@ -1,0 +1,1 @@
+ALTER TABLE "FeePayment" ADD COLUMN "payerName" VARCHAR(180);

@@ -1,8 +1,11 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import { Activity, BookOpenCheck, Building2, Calculator, Check, ChevronRight, CircleUserRound, ClipboardCheck, CreditCard, FileText, GraduationCap, LayoutDashboard, LogOut, Menu, Plus, Search, Settings2, ShieldCheck, Trash2, UsersRound, X } from "lucide-react";
+import Link from "next/link";
+import { Activity, BookOpenCheck, Building2, Calculator, Check, ChevronRight, CircleUserRound, ClipboardCheck, CreditCard, FileText, GraduationCap, LayoutDashboard, LogOut, Menu, MoreHorizontal, Plus, Search, Settings2, ShieldCheck, Trash2, UsersRound, X } from "lucide-react";
+import { AcademicSetupPanel } from "./academic-setup-panel";
+import { cacheWebRead, deleteWebDraft, listWebDrafts, queueWebDraft, readWebRead, recoverInterruptedWebDrafts, updateWebDraft, type WebMarkDraft } from "@/lib/offline-mark-drafts";
 
 type Session = { data?: { fullName: string; email: string; role: string; mustResetPassword: boolean } };
 type Institution = { name: string; code: string; town: string; region: string; crest: string };
@@ -14,21 +17,22 @@ type WorkspaceData = { students: Student[]; staff: Staff[]; classes: SchoolClass
 type Confirmation = { title: string; description: string; actionLabel: string; onConfirm: () => void };
 
 const institutions: Record<string, Institution> = {
-  "mount-horizon-college": { name: "Mount Horizon College", code: "BUEA01", town: "Buea", region: "South-West", crest: "/reference/school-1.png" },
-  "riverstone-academy": { name: "Riverstone Academy", code: "DOU02", town: "Douala", region: "Littoral", crest: "/reference/school-2.png" },
-  "greenfield-bilingual-school": { name: "Greenfield Bilingual School", code: "YAO03", town: "Yaoundé", region: "Centre", crest: "/reference/school-3.png" },
-  "pinecrest-learning-centre": { name: "Pinecrest Learning Centre", code: "BAF04", town: "Bafoussam", region: "West", crest: "/reference/school-4.png" },
+  "mount-horizon-college": { name: "Mount Horizon College", code: "BUEA01", town: "Buea", region: "South-West", crest: "/reference/school-logo-placeholder.svg" },
+  "riverstone-academy": { name: "Riverstone Academy", code: "DOU02", town: "Douala", region: "Littoral", crest: "/reference/school-logo-placeholder.svg" },
+  "greenfield-bilingual-school": { name: "Greenfield Bilingual School", code: "YAO03", town: "Yaoundé", region: "Centre", crest: "/reference/school-logo-placeholder.svg" },
+  "pinecrest-learning-centre": { name: "Pinecrest Learning Centre", code: "BAF04", town: "Bafoussam", region: "West", crest: "/reference/school-logo-placeholder.svg" },
 };
 const navigation = [
   { id: "Overview", icon: LayoutDashboard }, { id: "Students", icon: UsersRound }, { id: "Staff", icon: CircleUserRound },
   { id: "Academic setup", icon: BookOpenCheck }, { id: "Marks entry", icon: Calculator }, { id: "Results", icon: ClipboardCheck },
   { id: "Documents", icon: FileText }, { id: "School fees", icon: CreditCard }, { id: "School profile", icon: Building2 },
+  { id: "Parent access", icon: UsersRound },
   { id: "Requests", icon: Activity }, { id: "Audit log", icon: ShieldCheck },
 ];
 const roleLabels: Record<string, string> = { SCHOOL_ADMIN: "School administrator", PRINCIPAL: "Principal", EXAM_OFFICER: "Examination officer", TEACHER: "Teacher", BURSAR: "Bursar", PARENT: "Parent" };
 const roleNavigation: Record<string, string[]> = {
-  SCHOOL_ADMIN: ["Overview", "Students", "Staff", "Academic setup", "Marks entry", "Results", "Documents", "School fees", "School profile", "Requests", "Audit log"],
-  PRINCIPAL: ["Overview", "Students", "Staff", "Academic setup", "Results", "Documents", "School fees", "School profile", "Requests", "Audit log"],
+  SCHOOL_ADMIN: ["Overview", "Students", "Staff", "Parent access", "Academic setup", "Marks entry", "Results", "Documents", "School fees", "School profile", "Requests", "Audit log"],
+  PRINCIPAL: ["Overview", "Students", "Staff", "Parent access", "Academic setup", "Results", "Documents", "School fees", "School profile", "Requests", "Audit log"],
   EXAM_OFFICER: ["Overview", "Students", "Marks entry", "Results", "Documents", "Audit log"],
   TEACHER: ["Overview", "Marks entry", "Results"],
   BURSAR: ["Overview", "Students", "School fees"],
@@ -38,24 +42,7 @@ const uid = () => globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.ran
 const dateLabel = (value: string) => new Date(value).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
 
 function createInitialData(institution: Institution): WorkspaceData {
-  const classes: SchoolClass[] = [{ id: "class-1", name: "Form 1A", level: "Lower secondary" }, { id: "class-2", name: "Form 2A", level: "Lower secondary" }, { id: "class-3", name: "Form 3A", level: "Lower secondary" }, { id: "class-4", name: "Form 4A", level: "Upper secondary" }];
-  const names = ["Amara Nfor", "Daniel Ewane", "Esther Moki", "Joel Tanyi", "Linda Fomba", "Martin Asong", "Nadia Ngu", "Peter Muna", "Rita Sama", "Samuel Kotto", "Theresa Mbella", "Victor Enow", "Aline Manga", "Brice Njoya"];
-  const students = names.map((name, index) => ({ id: `student-${index + 1}`, matricule: `ST-${String(2401 + index)}`, name, gender: index % 2 ? "Male" : "Female", className: ["Aline Manga", "Brice Njoya"].includes(name) ? "Form 3A" : classes[Math.min(Math.floor(index / 3), classes.length - 1)]!.name }));
-  const staff: Staff[] = [
-    { id: "staff-1", name: "School Administrator", email: "administrator@softtech.local", role: "School administrator" },
-    { id: "staff-2", name: "Academic Principal", email: "principal@softtech.local", role: "Principal" },
-    { id: "staff-3", name: "Examination Officer", email: "exams@softtech.local", role: "Examination officer" },
-    { id: "staff-4", name: "Class Teacher", email: "teacher@softtech.local", role: "Teacher" },
-    { id: "staff-5", name: "Finance Officer", email: "bursar@softtech.local", role: "Bursar" },
-  ];
-  const subjects: Subject[] = [
-    { id: "subject-1", code: "ENG", name: "English Language", className: "Form 1A" }, { id: "subject-2", code: "MAT", name: "Mathematics", className: "Form 1A" },
-    { id: "subject-3", code: "FRE", name: "French", className: "Form 2A" }, { id: "subject-4", code: "BIO", name: "Biology", className: "Form 2A" },
-    { id: "subject-5", code: "PHY", name: "Physics", className: "Form 3A" }, { id: "subject-6", code: "HIS", name: "History", className: "Form 3A" },
-  ];
-  const marks: Record<string, number> = {};
-  students.forEach((student, i) => subjects.filter((item) => item.className === student.className).forEach((item, j) => { marks[`${student.id}:${item.id}`] = 10 + ((i * 7 + j * 3) % 10); }));
-  return { students, staff, classes, subjects, marks, fees: Object.fromEntries(students.map((student, i) => [student.id, i % 3 === 0 ? 100000 : i % 4 === 0 ? 50000 : 0])), tuition: 200000, documents: [], requests: [{ id: "request-1", title: "Update learner contact details", status: "Open", added: new Date().toISOString() }, { id: "request-2", title: "Review class transfer", status: "In review", added: new Date().toISOString() }], audit: [], resultsPublished: true, profile: { name: institution.name, code: institution.code, town: institution.town, region: institution.region } };
+  return { students: [], staff: [], classes: [], subjects: [], marks: {}, fees: {}, tuition: 0, documents: [], requests: [], audit: [], resultsPublished: false, profile: { name: institution.name, code: institution.code, town: institution.town, region: institution.region } };
 }
 
 export function DashboardClient({ slug, marketingUrl }: { slug: string; marketingUrl: string }) {
@@ -64,26 +51,27 @@ export function DashboardClient({ slug, marketingUrl }: { slug: string; marketin
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuTriggerRef = useRef<HTMLButtonElement>(null);
   const [confirmation, setConfirmation] = useState<Confirmation | null>(null);
   const [view, setView] = useState("Overview");
-  const school = institutions[slug] ?? { name: "Your institution", code: "", town: "", region: "", crest: "/logo-b.svg" };
+  const school = institutions[slug] ?? { name: "Your institution", code: "", town: "", region: "", crest: "/reference/school-logo-placeholder.svg" };
   const [data, setData] = useState<WorkspaceData>(() => createInitialData(school));
-  const [dataReady, setDataReady] = useState(false);
-  const key = `softtech-school-${slug}-workspace-v1`;
 
   useEffect(() => {
+    const cacheKey = `academy-offline-session:${slug}`;
+    const readCachedSession = () => { try { return localStorage.getItem(cacheKey); } catch { return null; } };
     void fetch("/api/session", { cache: "no-store" }).then(async (response) => {
-      if (!response.ok) { router.replace(`/s/${encodeURIComponent(slug)}/sign-in`); return null; }
-      return await response.json() as Session;
-    }).then((value) => { if (value) setSession(value); }).catch(() => setError("We couldn’t load your account. Try again.")).finally(() => setLoading(false));
+      if (response.status === 403) { const denial = await response.json().catch(() => ({})) as { code?: string; message?: string }; if (denial.code === "SUBSCRIPTION_COVERAGE_REQUIRED") { setError(denial.message ?? "Subscription coverage is required to use this institution workspace."); return null; } }
+      if (response.status === 401 || response.status === 403) { try { localStorage.removeItem(cacheKey); } catch { /* Storage may be disabled. */ } router.replace(`/s/${encodeURIComponent(slug)}/sign-in`); return null; }
+      if (!response.ok) { const cached = readCachedSession(); if (cached) return JSON.parse(cached) as Session; throw new Error("Account service is unavailable and no offline session is cached."); }
+      const value = await response.json() as Session; if (value.data) { try { localStorage.setItem(cacheKey, JSON.stringify(value)); } catch { /* Session remains usable online without the offline identity cache. */ } } return value;
+    }).then((value) => { if (value) setSession(value); }).catch(() => { const cached = readCachedSession(); if (cached) { try { setSession(JSON.parse(cached) as Session); } catch { try { localStorage.removeItem(cacheKey); } catch { /* Storage may be disabled. */ } setError("Offline account details could not be read. Reconnect and sign in again."); } } else setError("We couldn’t load your account. Try again."); }).finally(() => setLoading(false));
   }, [slug, router]);
   useEffect(() => {
-    try { const stored = localStorage.getItem(key); if (stored) { const defaults = createInitialData(school); const parsed: WorkspaceData = { ...defaults, ...JSON.parse(stored) as Partial<WorkspaceData> }; for (const childName of ["Aline Manga", "Brice Njoya"]) { if (!parsed.students.some((student) => student.name === childName)) { const child = defaults.students.find((student) => student.name === childName)!; parsed.students = [...parsed.students, child]; parsed.marks = { ...parsed.marks, ...Object.fromEntries(Object.entries(defaults.marks).filter(([markKey]) => markKey.startsWith(`${child.id}:`))) }; parsed.resultsPublished = true; } } setData(parsed); } }
-    catch { setData(createInitialData(school)); }
-    finally { setDataReady(true); }
-  }, [key]);
-  useEffect(() => { if (dataReady) localStorage.setItem(key, JSON.stringify(data)); }, [data, dataReady, key]);
-  useEffect(() => { if (!menuOpen) return; function handleKey(event: KeyboardEvent) { if (event.key === "Escape") setMenuOpen(false); } document.addEventListener("keydown", handleKey); return () => document.removeEventListener("keydown", handleKey); }, [menuOpen]);
+    if (!session) return;
+    void fetch("/api/school/v1/school-workspace/profile", { cache: "no-store" }).then(async (response) => { const result = await response.json() as { data?: TenantProfile; code?: string; message?: string }; if (response.ok && result.data) setData((current) => ({ ...current, profile: { name: result.data!.name, code: result.data!.code, town: result.data!.town, region: result.data!.region } })); else if (result.code === "SUBSCRIPTION_COVERAGE_REQUIRED") setError(result.message ?? "Subscription coverage is required. Open Documents to review institution agreements or contact SoftTech support."); }).catch(() => undefined);
+  }, [session]);
+  useEffect(() => { if (!menuOpen) return; document.querySelector<HTMLButtonElement>(".workspace-sidebar.is-open .workspace-nav-item")?.focus(); function handleKey(event: KeyboardEvent) { if (event.key === "Escape") setMenuOpen(false); } document.addEventListener("keydown", handleKey); return () => { document.removeEventListener("keydown", handleKey); menuTriggerRef.current?.focus(); }; }, [menuOpen]);
 
   function log(action: string, detail: string) {
     setData((current) => ({ ...current, audit: [{ id: uid(), action, detail, time: new Date().toISOString() }, ...current.audit].slice(0, 100) }));
@@ -92,36 +80,727 @@ export function DashboardClient({ slug, marketingUrl }: { slug: string; marketin
     setData((current) => next(current));
     log(action, detail);
   }
-  async function signOut() { await fetch("/api/session", { method: "DELETE" }); router.replace(`/s/${encodeURIComponent(slug)}/sign-in`); }
+  async function signOut() { await fetch("/api/session", { method: "DELETE" }).catch(() => undefined); try { localStorage.removeItem(`academy-offline-session:${slug}`); } catch { /* Storage may be disabled. */ } router.replace(`/s/${encodeURIComponent(slug)}/sign-in`); }
   const initials = (session?.data?.fullName ?? "ST").split(/\s+/).map((part) => part[0]).slice(0, 2).join("").toUpperCase();
   const roleLabel = roleLabels[session?.data?.role ?? ""] ?? "School account";
   const allowedViews = roleNavigation[session?.data?.role ?? ""] ?? roleNavigation.SCHOOL_ADMIN!;
   useEffect(() => { if (session && view !== "Account" && !allowedViews.includes(view)) setView("Overview"); }, [allowedViews, session, view]);
   const roleNav = navigation.filter(({ id }) => allowedViews.includes(id));
+  useEffect(() => { if (!session || typeof window === "undefined") return; const requested = new URLSearchParams(window.location.search).get("view"); if (requested && allowedViews.includes(requested)) setView(requested); }, [allowedViews, session]);
   const pageTitle = view === "Overview" ? (session?.data?.role === "PARENT" ? "Family overview" : session?.data?.role === "TEACHER" ? "Teaching overview" : session?.data?.role === "BURSAR" ? "Finance overview" : "School overview") : view === "Account" ? "Account settings" : view;
   useEffect(() => { document.title = `${pageTitle} | ${data.profile.name} | SoftTech SMS`; }, [data.profile.name, pageTitle]);
+  if (loading && !session) return <WorkspaceSessionSkeleton />;
+  if (!loading && !session && error) return <main className="system-state-shell"><section className="system-state-card system-state-load-error" role="alert" aria-labelledby="workspace-load-error"><Link className="system-state-brand" href="/"><img src="/logo-b.svg" alt="SoftTech Academy" /></Link><span className="system-state-icon is-error"><Activity size={24} /></span><p className="system-state-kicker">WORKSPACE UNAVAILABLE</p><h1 id="workspace-load-error">{error.includes("coverage") ? "Subscription coverage required" : "We couldn’t load your school workspace."}</h1><p className="system-state-copy">{error.includes("coverage") ? error : "Check your connection and try again. You can also return to school sign in."}</p><div className="system-state-actions"><button className="system-state-primary" onClick={() => window.location.reload()}>Try again</button><Link className="system-state-secondary" href={`/s/${encodeURIComponent(slug)}/sign-in`}>School sign in</Link></div></section></main>;
   const sidebar = <aside className={`workspace-sidebar${menuOpen ? " is-open" : ""}`} aria-label="School workspace navigation">
     <a className="workspace-brand" href={marketingUrl}><img src="/logo-b.svg" alt="" /><span><strong>SoftTech SMS</strong><small>School Management System</small></span></a>
     <div className="workspace-school"><span className="workspace-crest"><img src={school.crest} alt="" /></span><span className="workspace-school-name"><strong>{data.profile.name}</strong><small>{data.profile.code || "School workspace"}</small></span></div>
     <div className="nav-caption">WORKSPACE</div>
-    <nav className="workspace-nav">{roleNav.map(({ id, icon: Icon }) => <button type="button" key={id} className={`workspace-nav-item${view === id ? " active" : ""}`} onClick={() => { setView(id); setMenuOpen(false); }} aria-current={view === id ? "page" : undefined}><Icon size={18} strokeWidth={1.9} /><span>{id}</span></button>)}</nav>
-    <div className="workspace-profile"><span className="profile-avatar">{initials}</span><span className="profile-copy"><strong>{session?.data?.fullName ?? "School administrator"}</strong><small>{roleLabel}</small></span><button className="icon-quiet" type="button" aria-label="Account settings" onClick={() => { setView("Account"); setMenuOpen(false); }}><Settings2 size={17} /></button></div>
+    <nav id="school-workspace-navigation" className="workspace-nav">{roleNav.map(({ id, icon: Icon }) => <button type="button" key={id} className={`workspace-nav-item${view === id ? " active" : ""}`} onClick={() => { setView(id); setMenuOpen(false); }} aria-current={view === id ? "page" : undefined}><Icon size={18} strokeWidth={1.9} /><span>{id}</span></button>)}</nav>
+    <div className="workspace-profile"><span className="profile-avatar"><img src="/reference/profile-placeholder.webp" alt="" /></span><span className="profile-copy"><strong>{session?.data?.fullName ?? "School administrator"}</strong><small>{roleLabel}</small></span><button className="icon-quiet" type="button" aria-label="Account settings" onClick={() => { setView("Account"); setMenuOpen(false); }}><Settings2 size={17} /></button></div>
     <button type="button" className="workspace-signout" onClick={() => setConfirmation({ title: "Sign out?", description: "You can sign in again with your school account.", actionLabel: "Sign out", onConfirm: signOut })}><LogOut size={16} />Sign out</button>
   </aside>;
 
   return <main className="workspace-shell">
     {menuOpen && <button className="workspace-scrim" aria-label="Close navigation menu" onClick={() => setMenuOpen(false)} />}{sidebar}
     <section className="workspace-main">
-      <header className="workspace-topbar"><div className="topbar-left"><button className="mobile-menu-button" type="button" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen((value) => !value)}>{menuOpen ? <X size={21} /> : <Menu size={21} />}</button><span className="breadcrumb"><span>Workspace</span><ChevronRight size={15} />{view}</span></div><div className="topbar-actions"><span className="local-status"><span />Active session</span><label className="workspace-language"><span aria-hidden="true">◎</span><select aria-label="Language"><option>English</option><option>Français</option></select></label></div></header>
+      <header className="workspace-topbar"><div className="topbar-left"><button ref={menuTriggerRef} className="mobile-menu-button" type="button" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-controls="school-workspace-navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen((value) => !value)}>{menuOpen ? <X size={21} /> : <Menu size={21} />}</button><span className="breadcrumb"><span>Workspace</span><ChevronRight size={15} />{view}</span></div><div className="topbar-actions"><span className="local-status"><span />Active session</span><label className="workspace-language"><span aria-hidden="true">◎</span><select aria-label="Language"><option>English</option><option>Français</option></select></label></div></header>
       <div className="workspace-content">
         {error && <p className="workspace-error" role="alert">{error}</p>}
         {session?.data?.mustResetPassword && <p className="workspace-error" role="alert">Your account is marked for a password reset. Ask an administrator to complete account activation.</p>}
-        {view === "Overview" ? <Overview data={data} session={session} school={school} setView={setView} loading={loading} role={session?.data?.role ?? "SCHOOL_ADMIN"} /> : <WorkspaceSection view={view} data={data} setData={setData} update={update} log={log} session={session} askConfirm={(next) => setConfirmation(next)} />}
+        {view === "Overview" ? <Overview data={data} session={session} school={school} setView={setView} loading={loading} role={session?.data?.role ?? "SCHOOL_ADMIN"} /> : view === "Results" ? <ResultWorkflowPanel role={session?.data?.role ?? "SCHOOL_ADMIN"} /> : view === "Marks entry" ? <MarkOperationsPanel role={session?.data?.role ?? "SCHOOL_ADMIN"} tenantSlug={slug} actorEmail={session?.data?.email ?? ""} /> : view === "Students" ? <StudentManagementPanel role={session?.data?.role ?? "SCHOOL_ADMIN"} /> : view === "Staff" ? <StaffManagementPanel role={session?.data?.role ?? "SCHOOL_ADMIN"} /> : view === "Parent access" ? <ParentAccessPanel role={session?.data?.role ?? "SCHOOL_ADMIN"} /> : view === "Academic setup" ? <AcademicSetupPanel role={session?.data?.role ?? "SCHOOL_ADMIN"} /> : view === "School profile" ? <SchoolProfilePanel role={session?.data?.role ?? "SCHOOL_ADMIN"} /> : view === "Audit log" ? <AuditPanel role={session?.data?.role ?? "SCHOOL_ADMIN"} /> : view === "School fees" ? <SchoolFeesPanel role={session?.data?.role ?? "SCHOOL_ADMIN"} /> : view === "Requests" ? <SchoolRequestsPanel role={session?.data?.role ?? "SCHOOL_ADMIN"} /> : view === "Documents" ? <SchoolDocumentsPanel role={session?.data?.role ?? "SCHOOL_ADMIN"} /> : <AccountPanel session={session} institution={data.profile.name} />}
         <footer className="workspace-footer"><span>SoftTech School Management System</span><span>{data.profile.name} · {data.profile.code}</span></footer>
       </div>
     </section>
     {confirmation && <ConfirmationDialog confirmation={confirmation} onCancel={() => setConfirmation(null)} onConfirm={() => { const action = confirmation.onConfirm; setConfirmation(null); action(); }} />}
   </main>;
+}
+
+type ResultSummary = { overallPercent: number | null; overallGrade: string | null; passedSubjects: number; assessedSubjects: number; promotionEligible: boolean; rank?: number | null; honourRoll?: boolean; comments?: { en: string | null; fr: string | null }; subjects?: { code: string; name: string; averagePercent: number; grade: string | null; passed: boolean }[] };
+type ClassStatistics = { learnerCount: number; assessedLearnerCount: number; meanPercent: number | null; medianPercent: number | null; highestPercent: number | null; lowestPercent: number | null; passedCount: number; promotionEligibleCount: number; gradeDistribution: { grade: string; count: number }[]; subjects: { code: string; name: string; assessedLearners: number; meanPercent: number | null; highestPercent: number | null; lowestPercent: number | null }[] };
+type ResultRunRow = { id: string; sectionId?: string | null; status: string; version?: number; submittedAt?: string | null; approvedAt?: string | null; publishedAt?: string | null; schoolClass?: { name: string }; period?: { name: string; academicYear?: { name: string } }; studentName?: string; matricule?: string; summary?: ResultSummary | null; classStatistics?: ClassStatistics | null; learnerSummaries?: (ResultSummary & { matricule: string; fullName: string })[]; marks?: { subject: string; assessment: string; score: number | null; competencyCode?: string | null; status: string }[] };
+type StudentRow = { id: string; matricule: string; fullName: string; class: string | null; academicYear: string | null; sectionId: string | null; classId: string | null; academicYearId: string | null; enrollmentId: string | null; customFields?: { previousSchool?: string; birthDate?: string; needsTransport?: boolean } | null };
+type StudentSetup = { sections: { id: string; name: string }[]; classes: { id: string; name: string; level: string; sectionId: string | null }[]; academicYears: { id: string; name: string; active: boolean; sectionId: string | null }[] };
+function parseStudentCsv(text: string) {
+  const rows: string[][] = []; let row: string[] = []; let cell = ""; let quoted = false;
+  for (let index = 0; index < text.length; index += 1) { const char = text[index]!; if (char === '"' && quoted && text[index + 1] === '"') { cell += '"'; index += 1; } else if (char === '"') quoted = !quoted; else if (char === "," && !quoted) { row.push(cell); cell = ""; } else if ((char === "\n" || char === "\r") && !quoted) { if (char === "\r" && text[index + 1] === "\n") index += 1; row.push(cell); if (row.some((item) => item.trim())) rows.push(row); row = []; cell = ""; } else cell += char; }
+  row.push(cell); if (row.some((item) => item.trim())) rows.push(row);
+  const headers = rows.shift()?.map((item) => item.trim()) ?? [];
+  return rows.map((values) => Object.fromEntries(headers.map((header, index) => [header, values[index] ?? ""])));
+}
+type SectionInfo = { id: string; name: string; educationLevel: "PRIMARY" | "SECONDARY"; subsystem: "ANGLOPHONE" | "FRANCOPHONE"; defaultDocumentLanguage: "en" | "fr"; configurationReviewed: boolean };
+type BackfillReview = { id: string; targetType: string; targetId: string; createdAt: string };
+type SectionState = { academicSetupReviewRequired: boolean; sections: SectionInfo[]; pendingBackfill: BackfillReview[] };
+type SectionStructure = { classes: { id: string; name: string; level: string }[]; academicYears: { id: string; name: string; active: boolean }[]; subjects: { id: string; code: string; name: string }[]; offerings: { id: string; classId: string; subjectId: string; coefficient: number; maxMark: number }[]; periods: { id: string; name: string; kind: string; academicYearId: string; academicYear: { name: string } }[]; assessments: { id: string; name: string; periodId: string; offeringId: string; maxMark: number; weight: number }[] };
+function LegacyAcademicSetupPanel({ role }: { role: string }) {
+  const [state, setState] = useState<SectionState>({ academicSetupReviewRequired: true, sections: [], pendingBackfill: [] });
+  const [selectedSectionId, setSelectedSectionId] = useState("");
+  const [structure, setStructure] = useState<SectionStructure | null>(null);
+  const [name, setName] = useState("");
+  const [level, setLevel] = useState<"PRIMARY" | "SECONDARY">("SECONDARY");
+  const [subsystem, setSubsystem] = useState<"ANGLOPHONE" | "FRANCOPHONE">("ANGLOPHONE");
+  const [language, setLanguage] = useState<"en" | "fr">("en");
+  const [selections, setSelections] = useState<Record<string, string>>({});
+  const [note, setNote] = useState("");
+  const [className, setClassName] = useState("");
+  const [classLevel, setClassLevel] = useState("");
+  const [yearName, setYearName] = useState("");
+  const [yearStart, setYearStart] = useState("");
+  const [yearEnd, setYearEnd] = useState("");
+  const [subjectCode, setSubjectCode] = useState("");
+  const [subjectName, setSubjectName] = useState("");
+  const [busy, setBusy] = useState("");
+  const [error, setError] = useState("");
+  async function load() {
+    setError("");
+    try { const response = await fetch("/api/school/v1/academic/sections", { cache: "no-store" }); const result = await response.json() as { data?: SectionState; message?: string }; if (!response.ok || !result.data) throw new Error(result.message ?? "Could not load academic sections."); setState(result.data); setSelectedSectionId((current) => current || result.data!.sections[0]?.id || ""); }
+    catch (caught) { setError(caught instanceof Error ? caught.message : "Could not load academic sections."); }
+  }
+  useEffect(() => { void load(); }, []);
+  useEffect(() => {
+    if (!selectedSectionId) { setStructure(null); return; }
+    let cancelled = false;
+    void fetch(`/api/school/v1/academic/sections/${selectedSectionId}/structure`, { cache: "no-store" }).then(async (response) => { const result = await response.json() as { data?: SectionStructure }; if (response.ok && result.data && !cancelled) setStructure(result.data); }).catch(() => undefined);
+    return () => { cancelled = true; };
+  }, [selectedSectionId, state.sections.length]);
+  async function send(path: string, method: "POST" | "PATCH", body: unknown, key: string) {
+    setBusy(key); setError("");
+    try { const response = await fetch(`/api/school/v1/academic/sections${path}`, { method, headers: { "content-type": "application/json" }, body: JSON.stringify(body) }); const result = await response.json().catch(() => ({})) as { message?: string }; if (!response.ok) throw new Error(result.message ?? "Academic setup could not be saved."); await load(); }
+    catch (caught) { setError(caught instanceof Error ? caught.message : "Academic setup could not be saved."); }
+    finally { setBusy(""); }
+  }
+  const canManage = role === "SCHOOL_ADMIN" || role === "PRINCIPAL";
+  return <><div className="module-toolbar"><div><h1>Academic sections</h1><p>Manage independent primary and secondary curricula within this institution.</p></div><button type="button" className="module-secondary" onClick={() => void load()}>Refresh</button></div>{error && <p className="workspace-error" role="alert">{error}</p>}
+    {state.academicSetupReviewRequired && <section className="workspace-surface module-card"><h2>Legacy academic setup needs review</h2><p className="module-help">Existing classes, years, subjects, offerings, periods, enrollments, and assessments were left unassigned because their curriculum could not be safely inferred. Create the correct section, then assign linked records in the listed order.</p><span className="status-chip">{state.pendingBackfill.length} records need review</span></section>}
+    {canManage && <section className="workspace-surface module-card"><h2>Create academic section</h2><form className="module-form" onSubmit={(event) => { event.preventDefault(); void send("", "POST", { name, educationLevel: level, subsystem, defaultDocumentLanguage: language }, "create").then(() => setName("")); }}><label>Section name<input required minLength={2} maxLength={120} value={name} onChange={(event) => setName(event.target.value)} placeholder="Anglophone Primary" /></label><label>Education level<select value={level} onChange={(event) => setLevel(event.target.value as typeof level)}><option value="PRIMARY">Primary</option><option value="SECONDARY">Secondary</option></select></label><label>Curriculum<select value={subsystem} onChange={(event) => setSubsystem(event.target.value as typeof subsystem)}><option value="ANGLOPHONE">Anglophone</option><option value="FRANCOPHONE">Francophone</option></select></label><label>Document language<select value={language} onChange={(event) => setLanguage(event.target.value as typeof language)}><option value="en">English</option><option value="fr">French</option></select></label><button className="module-primary" type="submit" disabled={busy === "create"}>{busy === "create" ? "Creating…" : "Create section"}</button></form></section>}
+    <section className="workspace-surface module-card"><h2>Active sections</h2>{state.sections.length ? <div className="module-table-wrap"><table className="module-table"><thead><tr><th>Section</th><th>Level</th><th>Curriculum</th><th>Reports</th><th>Configuration</th></tr></thead><tbody>{state.sections.map((section) => <tr key={section.id}><td><strong>{section.name}</strong></td><td>{section.educationLevel}</td><td>{section.subsystem}</td><td>{section.defaultDocumentLanguage.toUpperCase()}</td><td><span className={`status-chip ${section.configurationReviewed ? "pass" : ""}`}>{section.configurationReviewed ? "Reviewed" : "Needs review"}</span>{canManage && !section.configurationReviewed && state.pendingBackfill.length === 0 && <div className="result-actions"><input aria-label={`Review note for ${section.name}`} value={note} onChange={(event) => setNote(event.target.value)} placeholder="Pilot validation note" /><button className="module-secondary" type="button" disabled={busy === section.id || note.trim().length < 5} onClick={() => void send(`/${section.id}/review-configuration`, "POST", { note }, section.id)}>Mark reviewed</button></div>}</td></tr>)}</tbody></table></div> : <p className="module-empty">No academic sections have been created.</p>}</section>
+    {canManage && state.pendingBackfill.length > 0 && <section className="workspace-surface module-card"><h2>Resolve legacy records</h2><p className="module-help">Map classes and years first. Then map offerings, periods, enrollments, and assessments only when their linked records match the chosen section.</p><div className="module-table-wrap"><table className="module-table"><thead><tr><th>Record type</th><th>Record ID</th><th>Assign section</th><th /></tr></thead><tbody>{state.pendingBackfill.map((item) => <tr key={item.id}><td><strong>{item.targetType}</strong></td><td><code>{item.targetId}</code></td><td><select aria-label={`Section for ${item.targetType} ${item.targetId}`} value={selections[item.id] ?? ""} onChange={(event) => setSelections((current) => ({ ...current, [item.id]: event.target.value }))}><option value="">Choose section</option>{state.sections.map((section) => <option key={section.id} value={section.id}>{section.name} · {section.educationLevel} · {section.subsystem}</option>)}</select></td><td><button className="module-secondary" type="button" disabled={busy === item.id || !selections[item.id]} onClick={() => void send(`/${selections[item.id]}/assign`, "PATCH", { targetType: item.targetType, targetId: item.targetId }, item.id)}>{busy === item.id ? "Saving…" : "Assign"}</button></td></tr>)}</tbody></table></div></section>}
+  </>;
+}
+
+function StudentManagementPanel({ role }: { role: string }) {
+  const [students, setStudents] = useState<StudentRow[]>([]);
+  const [setup, setSetup] = useState<StudentSetup>({ sections: [], classes: [], academicYears: [] });
+  const [givenName, setGivenName] = useState("");
+  const [familyName, setFamilyName] = useState("");
+  const [matricule, setMatricule] = useState("");
+  const [classId, setClassId] = useState("");
+  const [academicYearId, setAcademicYearId] = useState("");
+  const [previousSchool, setPreviousSchool] = useState("");
+  const [birthDate, setBirthDate] = useState("");
+  const [needsTransport, setNeedsTransport] = useState(false);
+  const [filterSectionId, setFilterSectionId] = useState("");
+  const [filterClassId, setFilterClassId] = useState("");
+  const [filterYearId, setFilterYearId] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [createOpen, setCreateOpen] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [lifecycleBusy, setLifecycleBusy] = useState("");
+  const [importRows, setImportRows] = useState<Record<string, string>[]>([]);
+  const [importReport, setImportReport] = useState<{ validRows: number; importedRows: number; issues: { row: number; message: string }[] } | null>(null);
+  async function load() {
+    setLoading(true); setError("");
+    try {
+      const filters = new URLSearchParams({ page: "1", pageSize: "30" });
+      if (filterSectionId) filters.set("sectionId", filterSectionId);
+      if (filterClassId) filters.set("classId", filterClassId);
+      if (filterYearId) filters.set("academicYearId", filterYearId);
+      const response = await fetch("/api/school/v1/mobile/students?" + filters.toString(), { cache: "no-store" });
+      const result = await response.json() as { data?: StudentRow[]; message?: string };
+      if (!response.ok) throw new Error(result.message ?? "Could not load student records.");
+      setStudents(result.data ?? []);
+    } catch (caught) { setError(caught instanceof Error ? caught.message : "Could not load student records."); }
+    finally { setLoading(false); }
+  }
+  useEffect(() => {
+    void fetch("/api/school/v1/results/options", { cache: "no-store" }).then(async (response) => {
+      const result = await response.json() as { data?: StudentSetup };
+      if (response.ok && result.data) { setSetup(result.data); setClassId(result.data.classes[0]?.id ?? ""); setAcademicYearId(result.data.academicYears.find((item) => item.active)?.id ?? result.data.academicYears[0]?.id ?? ""); }
+    }).catch(() => undefined);
+  }, []);
+  useEffect(() => { void load(); }, [filterSectionId, filterClassId, filterYearId]);
+  async function create(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault(); setBusy(true); setError("");
+    try {
+      const sectionId = setup.classes.find((item) => item.id === classId)?.sectionId;
+      if (!sectionId || setup.academicYears.find((item) => item.id === academicYearId)?.sectionId !== sectionId) throw new Error("Choose a class and academic year in the same reviewed section.");
+      const response = await fetch("/api/school/v1/mobile/students", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ givenName, familyName, ...(matricule.trim() ? { matricule: matricule.trim() } : {}), classId, academicYearId, sectionId, customFields: { ...(previousSchool.trim() ? { previousSchool: previousSchool.trim() } : {}), ...(birthDate ? { birthDate } : {}), needsTransport } }) });
+      const result = await response.json().catch(() => ({})) as { data?: { matricule: string }; message?: string };
+      if (!response.ok || !result.data) throw new Error(result.message ?? "Could not save the student record.");
+      setGivenName(""); setFamilyName(""); setMatricule(""); setCreateOpen(false); await load();
+    } catch (caught) { setError(caught instanceof Error ? caught.message : "Could not save the student record."); }
+    finally { setBusy(false); }
+  }
+  async function lifecycle(student: StudentRow, action: "ARCHIVE" | "GRADUATE" | "REPEAT") {
+    if (!student.enrollmentId) { setError("This student has no active enrollment to update."); return; }
+    const nextYear = setup.academicYears.find((item) => item.sectionId === student.sectionId && item.id !== student.academicYearId && item.active);
+    if (action === "REPEAT" && (!student.classId || !student.sectionId || !nextYear)) { setError("Choose another academic year in this section before repeating the enrollment."); return; }
+    setLifecycleBusy(student.id); setError("");
+    try {
+      const response = await fetch(`/api/school/v1/mobile/students/${student.id}/lifecycle`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(action === "REPEAT" ? { action, enrollmentId: student.enrollmentId, sectionId: student.sectionId, classId: student.classId, academicYearId: nextYear!.id } : { action, enrollmentId: student.enrollmentId }) });
+      const result = await response.json().catch(() => ({})) as { message?: string };
+      if (!response.ok) throw new Error(result.message ?? "Student lifecycle action could not be completed.");
+      await load();
+    } catch (caught) { setError(caught instanceof Error ? caught.message : "Student lifecycle action could not be completed."); }
+    finally { setLifecycleBusy(""); }
+  }
+  async function runImport(dryRun: boolean) {
+    setError("");
+    try { const response = await fetch("/api/school/v1/mobile/students/import", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ dryRun, rows: importRows.map((row) => ({ givenName: row.givenName, familyName: row.familyName, matricule: row.matricule, sectionId: row.sectionId, classId: row.classId, academicYearId: row.academicYearId, customFields: { ...(row.previousSchool ? { previousSchool: row.previousSchool } : {}), ...(row.birthDate ? { birthDate: row.birthDate } : {}), ...(row.needsTransport ? { needsTransport: row.needsTransport.toLowerCase() === "true" } : {}) } })) }) }); const result = await response.json() as { data?: { validRows: number; importedRows: number; issues: { row: number; message: string }[] }; message?: string }; if (!response.ok || !result.data) throw new Error(result.message ?? "Student import could not be processed."); setImportReport(result.data); if (!dryRun && result.data.importedRows) await load(); }
+    catch (caught) { setError(caught instanceof Error ? caught.message : "Student import could not be processed."); }
+  }
+  async function exportCsv() {
+    setError("");
+    try { const response = await fetch("/api/school/v1/mobile/students/export.csv", { cache: "no-store" }); const result = await response.json() as { data?: { csv: string; filename: string }; message?: string }; if (!response.ok || !result.data) throw new Error(result.message ?? "Student export could not be downloaded."); const link = document.createElement("a"); link.href = URL.createObjectURL(new Blob([result.data.csv], { type: "text/csv;charset=utf-8" })); link.download = result.data.filename; link.click(); URL.revokeObjectURL(link.href); }
+    catch (caught) { setError(caught instanceof Error ? caught.message : "Student export could not be downloaded."); }
+  }
+  const canCreate = role === "SCHOOL_ADMIN" || role === "PRINCIPAL";
+  return <><div className="module-toolbar"><div><h1>Students</h1><p>Records and current enrollments available to your account.</p></div><div className="module-toolbar-actions">{canCreate && <button className="module-primary" type="button" onClick={() => setCreateOpen(true)}><Plus size={16}/>Add student</button>}<button className="module-secondary" type="button" onClick={() => void load()} disabled={loading}>Refresh</button></div></div>{error && <p className="workspace-error" role="alert">{error}</p>}
+    {createOpen && <WorkspaceDialog title="Add student" description="Leave matricule blank to generate a stable school-unique identifier automatically." onClose={() => setCreateOpen(false)}><form className="module-form workspace-dialog-form" onSubmit={create}><label>Given name<input required maxLength={100} value={givenName} onChange={(event) => setGivenName(event.target.value)} /></label><label>Family name<input required maxLength={100} value={familyName} onChange={(event) => setFamilyName(event.target.value)} /></label><label>Matricule<input maxLength={50} value={matricule} onChange={(event) => setMatricule(event.target.value)} placeholder="Auto-generate" /></label><label>Previous school<input maxLength={100} value={previousSchool} onChange={(event) => setPreviousSchool(event.target.value)} /></label><label>Birth date<input type="date" value={birthDate} onChange={(event) => setBirthDate(event.target.value)} /></label><label className="workspace-check-field"><input type="checkbox" checked={needsTransport} onChange={(event) => setNeedsTransport(event.target.checked)} />Transport needed</label><label>Class<select required value={classId} onChange={(event) => setClassId(event.target.value)}><option value="">Select class</option>{setup.classes.map((item) => <option key={item.id} value={item.id}>{item.name} · {item.level}</option>)}</select></label><label>Academic year<select required value={academicYearId} onChange={(event) => setAcademicYearId(event.target.value)}><option value="">Select year</option>{setup.academicYears.map((item) => <option key={item.id} value={item.id}>{item.name}{item.active ? " · Active" : ""}</option>)}</select></label><div className="workspace-dialog-actions"><button className="module-secondary" type="button" onClick={() => setCreateOpen(false)}>Cancel</button><button className="module-primary" type="submit" disabled={busy}>{busy ? "Saving…" : "Save student"}</button></div></form></WorkspaceDialog>}
+    <section className="workspace-surface module-card"><div className="module-list-heading"><div><h2>Student records</h2><p>Filters apply within records authorized for your role.</p></div>{canCreate && <button className="module-secondary" type="button" onClick={() => void exportCsv()}>Export CSV</button>}</div>{canCreate && <div className="result-actions"><label>Import student CSV<input type="file" accept=".csv,text/csv" onChange={(event) => { const file = event.target.files?.[0]; if (file) void file.text().then((text) => { setImportRows(parseStudentCsv(text)); setImportReport(null); }).catch(() => setError("Could not read the selected CSV file.")); event.currentTarget.value = ""; }} /></label><button className="module-secondary" type="button" disabled={!importRows.length} onClick={() => void runImport(true)}>Validate CSV</button><button className="module-primary" type="button" disabled={!importRows.length || !importReport || !!importReport.issues.length} onClick={() => void runImport(false)}>Import valid rows</button></div>}{importReport && <p role="status">{importReport.validRows} valid · {importReport.issues.length} row issues · {importReport.importedRows} imported</p>}{importReport?.issues.map((issue) => <p className="workspace-error" key={issue.row}>Row {issue.row}: {issue.message}</p>)}<div className="result-actions"><label>Section<select aria-label="Filter students by section" value={filterSectionId} onChange={(event) => { setFilterSectionId(event.target.value); setFilterClassId(""); setFilterYearId(""); }}><option value="">All sections</option>{setup.sections.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label><label>Academic year<select aria-label="Filter students by academic year" value={filterYearId} onChange={(event) => setFilterYearId(event.target.value)}><option value="">All years</option>{setup.academicYears.filter((item) => !filterSectionId || item.sectionId === filterSectionId).map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label><label>Class<select aria-label="Filter students by class" value={filterClassId} onChange={(event) => setFilterClassId(event.target.value)}><option value="">All classes</option>{setup.classes.filter((item) => !filterSectionId || item.sectionId === filterSectionId).map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label></div>{loading ? <div className="loading-skeleton-table" role="status" aria-label="Loading student records" aria-busy="true">{[1, 2, 3, 4].map((item) => <div className="loading-skeleton loading-skeleton-row" key={item} />)}</div> : <div className="module-table-wrap"><table className="module-table"><thead><tr><th>Learner</th><th>Matricule</th><th>Class</th><th>Academic year</th><th>Lifecycle</th></tr></thead><tbody>{students.map((student) => <tr key={student.id}><td><strong>{student.fullName}</strong></td><td>{student.matricule}</td><td>{student.class ?? "—"}</td><td>{student.academicYear ?? "—"}</td><td><WorkspaceRowActions label={`Actions for ${student.fullName}`}><button type="button" role="menuitem" disabled={lifecycleBusy === student.id} onClick={() => void lifecycle(student, "REPEAT")}>Repeat enrollment</button><button type="button" role="menuitem" disabled={lifecycleBusy === student.id} onClick={() => void lifecycle(student, "GRADUATE")}>Graduate</button><button type="button" role="menuitem" className="danger-action" disabled={lifecycleBusy === student.id} onClick={() => void lifecycle(student, "ARCHIVE")}>Archive student</button></WorkspaceRowActions></td></tr>)}</tbody></table>{students.length === 0 && <p className="module-empty">No student records match these filters.</p>}</div>}</section>
+  </>;
+}
+
+type StaffRow = { id: string; fullName: string; email: string; role: "TEACHER" | "EXAM_OFFICER" | "BURSAR"; status: "ACTIVE" | "INACTIVE" };
+type ParentAccessRow = { id: string; active: boolean; resultsEligible: boolean; parent: { id: string; fullName: string; email: string; status: string }; student: { id: string; fullName: string; matricule: string } };
+function ParentAccessPanel({ role }: { role: string }) {
+  const [rows, setRows] = useState<ParentAccessRow[]>([]);
+  const [students, setStudents] = useState<StudentRow[]>([]);
+  const [fullName, setFullName] = useState(""); const [email, setEmail] = useState(""); const [studentId, setStudentId] = useState("");
+  const [credential, setCredential] = useState(""); const [busy, setBusy] = useState(""); const [error, setError] = useState("");
+  async function load() { setError(""); try { const [accessResponse, studentResponse] = await Promise.all([fetch("/api/school/v1/mobile/parents", { cache: "no-store" }), fetch("/api/school/v1/mobile/students?page=1&pageSize=30", { cache: "no-store" })]); const access = await accessResponse.json() as { data?: ParentAccessRow[]; message?: string }; const roster = await studentResponse.json() as { data?: StudentRow[]; message?: string }; if (!accessResponse.ok || !rosterResponseOk(studentResponse, roster) || !access.data) throw new Error(access.message ?? roster.message ?? "Could not load parent access."); setRows(access.data); setStudents(roster.data ?? []); setStudentId((value) => value || roster.data?.[0]?.id || ""); } catch (caught) { setError(caught instanceof Error ? caught.message : "Could not load parent access."); } }
+  function rosterResponseOk(response: Response, result: { data?: StudentRow[] }) { return response.ok && !!result.data; }
+  useEffect(() => { if (role === "SCHOOL_ADMIN" || role === "PRINCIPAL") void load(); }, [role]);
+  async function issue(event: React.FormEvent<HTMLFormElement>) { event.preventDefault(); setBusy("issue"); setCredential(""); setError(""); try { const response = await fetch("/api/school/v1/mobile/parents/issue", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ fullName, email, studentId }) }); const result = await response.json() as { data?: { temporaryPassword: string }; message?: string }; if (!response.ok || !result.data) throw new Error(result.message ?? "Parent access could not be issued."); setCredential(result.data.temporaryPassword); setFullName(""); setEmail(""); await load(); } catch (caught) { setError(caught instanceof Error ? caught.message : "Parent access could not be issued."); } finally { setBusy(""); } }
+  async function update(row: ParentAccessRow, patch: { active?: boolean; resultsEligible?: boolean }) { setBusy(row.id); setError(""); try { const response = await fetch(`/api/school/v1/mobile/parents/access/${row.id}`, { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify(patch) }); const result = await response.json() as { message?: string }; if (!response.ok) throw new Error(result.message ?? "Parent access could not be updated."); await load(); } catch (caught) { setError(caught instanceof Error ? caught.message : "Parent access could not be updated."); } finally { setBusy(""); } }
+  async function reset(parent: ParentAccessRow["parent"]) { setBusy(parent.id); setCredential(""); setError(""); try { const response = await fetch(`/api/school/v1/mobile/parents/${parent.id}/reset`, { method: "POST" }); const result = await response.json() as { data?: { temporaryPassword: string }; message?: string }; if (!response.ok || !result.data) throw new Error(result.message ?? "Credential reset failed."); setCredential(result.data.temporaryPassword); } catch (caught) { setError(caught instanceof Error ? caught.message : "Credential reset failed."); } finally { setBusy(""); } }
+  return <><div className="module-toolbar"><div><h1>Parent access</h1><p>Issue school credentials, manage child links, and control published result access separately.</p></div><button className="module-secondary" type="button" onClick={() => void load()}>Refresh</button></div>{error && <p className="workspace-error" role="alert">{error}</p>}{credential && <p className="status-chip pass" role="status">One-time temporary password: <code>{credential}</code></p>}<section className="workspace-surface module-card"><h2>Issue parent access</h2><form className="module-form" onSubmit={issue}><label>Parent name<input required minLength={2} value={fullName} onChange={(event) => setFullName(event.target.value)} /></label><label>Email<input required type="email" value={email} onChange={(event) => setEmail(event.target.value)} /></label><label>Child<select required value={studentId} onChange={(event) => setStudentId(event.target.value)}><option value="">Choose child</option>{students.map((student) => <option key={student.id} value={student.id}>{student.fullName} · {student.matricule}</option>)}</select></label><button className="module-primary" disabled={busy === "issue" || !students.length}>{busy === "issue" ? "Issuing…" : "Issue or link account"}</button></form></section><section className="workspace-surface module-card"><h2>Parent and child links</h2><div className="module-table-wrap"><table className="module-table"><thead><tr><th>Parent</th><th>Child</th><th>Account</th><th>Results</th><th>Actions</th></tr></thead><tbody>{rows.map((row) => <tr key={row.id}><td>{row.parent.fullName}<small>{row.parent.email}</small></td><td>{row.student.fullName} · {row.student.matricule}</td><td>{row.active ? "Linked" : "Revoked"}</td><td>{row.resultsEligible ? "Eligible" : "Restricted"}</td><td><div className="record-actions"><button className="row-action" disabled={busy === row.parent.id} onClick={() => void update(row, { active: !row.active })}>{row.active ? "Revoke" : "Restore"}</button><button className="row-action" disabled={busy === row.id || !row.active} onClick={() => void update(row, { resultsEligible: !row.resultsEligible })}>{row.resultsEligible ? "Restrict results" : "Allow results"}</button><button className="row-action" disabled={busy === row.parent.id} onClick={() => void reset(row.parent)}>Reset credential</button></div></td></tr>)}</tbody></table>{!rows.length && <p className="module-empty">No parent links have been issued.</p>}</div></section></>;
+}
+
+function StaffManagementPanel({ role }: { role: string }) {
+  const [staff, setStaff] = useState<StaffRow[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [createOpen, setCreateOpen] = useState(false);
+  const [fullName, setFullName] = useState("");
+  const [email, setEmail] = useState("");
+  const [staffRole, setStaffRole] = useState<StaffRow["role"]>("TEACHER");
+  const [temporaryPassword, setTemporaryPassword] = useState("");
+  const [busy, setBusy] = useState("");
+  const [error, setError] = useState("");
+  const canManage = role === "SCHOOL_ADMIN" || role === "PRINCIPAL";
+  async function load() {
+    setLoading(true); setError("");
+    try {
+      const response = await fetch("/api/school/v1/mobile/staff", { cache: "no-store" });
+      const result = await response.json() as { data?: StaffRow[]; message?: string };
+      if (!response.ok) throw new Error(result.message ?? "Could not load staff directory.");
+      setStaff(result.data ?? []);
+    } catch (caught) { setError(caught instanceof Error ? caught.message : "Could not load staff directory."); }
+    finally { setLoading(false); }
+  }
+  useEffect(() => { void load(); }, []);
+  async function create(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault(); setBusy("create"); setError(""); setTemporaryPassword("");
+    try {
+      const response = await fetch("/api/school/v1/mobile/staff/invite", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ fullName, email, role: staffRole }) });
+      const result = await response.json() as { data?: StaffRow; temporaryPassword?: string; message?: string };
+      if (!response.ok || !result.data || !result.temporaryPassword) throw new Error(result.message ?? "Could not create staff account.");
+      setTemporaryPassword(result.temporaryPassword); setFullName(""); setEmail(""); await load();
+    } catch (caught) { setError(caught instanceof Error ? caught.message : "Could not create staff account."); }
+    finally { setBusy(""); }
+  }
+  async function setStatus(member: StaffRow, status: StaffRow["status"]) {
+    setBusy(member.id); setError("");
+    try {
+      const response = await fetch(`/api/school/v1/mobile/staff/${member.id}/status`, { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ status }) });
+      const result = await response.json() as { message?: string };
+      if (!response.ok) throw new Error(result.message ?? "Could not update staff access.");
+      await load();
+    } catch (caught) { setError(caught instanceof Error ? caught.message : "Could not update staff access."); }
+    finally { setBusy(""); }
+  }
+  return <><div className="module-toolbar"><div><h1>Staff</h1><p>Manage school staff accounts and their access to the workspace.</p></div><div className="module-toolbar-actions">{canManage && <button className="module-primary" type="button" onClick={() => { setTemporaryPassword(""); setCreateOpen(true); }}><Plus size={16}/>Add staff</button>}<button className="module-secondary" type="button" onClick={() => void load()} disabled={loading}>Refresh</button></div></div>{error && <p className="workspace-error" role="alert">{error}</p>}{createOpen && <WorkspaceDialog title={temporaryPassword ? "Staff account created" : "Create staff account"} description={temporaryPassword ? "Copy this one-time password and share it with the staff member securely." : "Staff members must replace their temporary password after sign-in."} onClose={() => { setCreateOpen(false); setTemporaryPassword(""); }}><form className="module-form workspace-dialog-form" onSubmit={create}>{!temporaryPassword ? <><label>Full name<input required minLength={2} maxLength={160} value={fullName} onChange={(event) => setFullName(event.target.value)} /></label><label>Email<input required type="email" maxLength={254} value={email} onChange={(event) => setEmail(event.target.value)} /></label><label>Role<select value={staffRole} onChange={(event) => setStaffRole(event.target.value as StaffRow["role"])}><option value="TEACHER">Teacher</option><option value="EXAM_OFFICER">Examination officer</option><option value="BURSAR">Bursar</option></select></label></> : <label>Temporary password<input readOnly value={temporaryPassword} onFocus={(event) => event.currentTarget.select()} /></label>}<div className="workspace-dialog-actions">{temporaryPassword ? <button className="module-primary" type="button" onClick={() => { setCreateOpen(false); setTemporaryPassword(""); }}>Done</button> : <><button className="module-secondary" type="button" onClick={() => setCreateOpen(false)}>Cancel</button><button className="module-primary" disabled={busy === "create"}>{busy === "create" ? "Creating…" : "Create staff account"}</button></>}</div></form></WorkspaceDialog>}<section className="workspace-surface module-card"><div className="module-list-heading"><h2>Staff directory</h2><span className="count-pill">{staff.length}</span></div>{loading ? <div className="loading-skeleton-table" role="status" aria-label="Loading staff directory" aria-busy="true">{[1, 2, 3, 4].map((item) => <div className="loading-skeleton loading-skeleton-row" key={item}/>)}</div> : <div className="module-table-wrap"><table className="module-table"><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th>{canManage && <th>Actions</th>}</tr></thead><tbody>{staff.map((member) => <tr key={member.id}><td><strong>{member.fullName}</strong></td><td>{member.email}</td><td>{member.role.replaceAll("_", " ")}</td><td>{member.status}</td>{canManage && <td><WorkspaceRowActions label={`Actions for ${member.fullName}`}><button type="button" role="menuitem" disabled={busy === member.id} onClick={() => void setStatus(member, member.status === "ACTIVE" ? "INACTIVE" : "ACTIVE")}>{member.status === "ACTIVE" ? "Deactivate" : "Activate"} account</button></WorkspaceRowActions></td>}</tr>)}</tbody></table>{staff.length === 0 && <p className="module-empty">No staff records are available.</p>}</div>}</section></>;
+}
+
+type MarkAssessment = { id: string; name: string; maxMark: number; periodName: string; marksEntered: number; assessmentMode?: "NUMERIC" | "COMPETENCY" | "MIXED"; policyVersion?: number | null };
+type CompletionAssessment = { id: string; name: string; classId: string; className: string; subjectName: string; periodName: string; maxMark: number; expectedCount: number; completedCount: number; missingCount: number; absentCount: number; exemptCount: number; correctionPreview: { enrollmentId: string; fullName: string; matricule: string }[]; resultStatus: string | null; assessmentMode: "NUMERIC" | "COMPETENCY" | "MIXED"; policyVersion: number | null };
+type BatchPreviewRow = { line: number; matricule: string; enrollmentId?: string; score: number | null; competencyCode: string | null; status: MarkLearner["status"]; error: string; saved?: boolean; queued?: boolean };
+type MarkOffering = { id: string; className: string; subjectName: string; assessments: MarkAssessment[] };
+type MarkLearner = { enrollmentId: string; fullName: string; matricule: string; score: number | null; competencyCode?: string | null; status: "SCORED" | "ABSENT" | "EXEMPT" | "MISSING"; version: number };
+type AcademicContextChoices = { sections: { id: string; name: string }[]; classes: { id: string; name: string; level: string; sectionId: string | null }[]; academicYears: { id: string; name: string; active: boolean; sectionId: string | null }[] };
+type AcademicContextSelection = { sectionId: string; classId: string; academicYearId: string };
+function AcademicContextFilters({ choices, value, onChange }: { choices: AcademicContextChoices; value: AcademicContextSelection; onChange: (next: AcademicContextSelection) => void }) {
+  return <div className="result-actions"><label>Section<select aria-label="Filter by section" value={value.sectionId} onChange={(event) => onChange({ sectionId: event.target.value, classId: "", academicYearId: "" })}><option value="">All sections</option>{choices.sections.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label><label>Academic year<select aria-label="Filter by academic year" value={value.academicYearId} onChange={(event) => onChange({ ...value, academicYearId: event.target.value })}><option value="">All years</option>{choices.academicYears.filter((item) => !value.sectionId || item.sectionId === value.sectionId).map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label><label>Class<select aria-label="Filter by class" value={value.classId} onChange={(event) => onChange({ ...value, classId: event.target.value })}><option value="">All classes</option>{choices.classes.filter((item) => !value.sectionId || item.sectionId === value.sectionId).map((item) => <option key={item.id} value={item.id}>{item.name} · {item.level}</option>)}</select></label></div>;
+}
+function MarkCompletionDashboard({ rows, loading, onOpen }: { rows: CompletionAssessment[]; loading: boolean; onOpen: (row: CompletionAssessment) => void }) {
+  return <section className="workspace-surface module-card"><div className="module-list-heading"><div><h3>Marks completion</h3><p>Missing, absent, and exempt marks are separated so staff can find the right corrections.</p></div></div>{loading ? <div className="loading-skeleton-table" role="status" aria-label="Loading marks completion" aria-busy="true">{[1, 2, 3].map((item) => <div className="loading-skeleton loading-skeleton-row" key={item} />)}</div> : rows.length ? <div className="module-table-wrap"><table className="module-table"><thead><tr><th>Class and subject</th><th>Period</th><th>Completion</th><th>Missing</th><th>Absent / exempt</th><th>Corrections</th></tr></thead><tbody>{rows.map((row) => <tr key={row.id}><td><strong>{row.className}</strong><small>{row.subjectName} · {row.assessmentMode}{row.policyVersion ? ` policy v${row.policyVersion}` : ""}</small></td><td>{row.periodName}</td><td>{row.completedCount}/{row.expectedCount}</td><td>{row.missingCount}</td><td>{row.absentCount} / {row.exemptCount}</td><td>{row.missingCount ? <><button className="row-action" type="button" onClick={() => onOpen(row)}>Open corrections</button>{row.correctionPreview.length > 0 && <small>{row.correctionPreview.map((learner) => learner.fullName + " · " + learner.matricule).join(", ")}{row.missingCount > row.correctionPreview.length ? ` · +${row.missingCount - row.correctionPreview.length} more` : ""}</small>}</> : <span className="status-chip pass">Complete</span>}</td></tr>)}</tbody></table></div> : <p className="module-empty">No assessments match this section, year, and class selection.</p>}</section>;
+}
+
+function MarkOperationsPanel({ role, tenantSlug, actorEmail }: { role: string; tenantSlug: string; actorEmail: string }) {
+  const [offerings, setOfferings] = useState<MarkOffering[]>([]);
+  const [selected, setSelected] = useState<MarkAssessment | null>(null);
+  const [learners, setLearners] = useState<MarkLearner[]>([]);
+  const [completion, setCompletion] = useState<CompletionAssessment[]>([]);
+  const [completionLoading, setCompletionLoading] = useState(true);
+  const [drafts, setDrafts] = useState<Record<string, string>>({});
+  const [competencyDrafts, setCompetencyDrafts] = useState<Record<string, string>>({});
+  const [statusDrafts, setStatusDrafts] = useState<Record<string, MarkLearner["status"]>>({});
+  const [batchText, setBatchText] = useState("");
+  const [batchPreview, setBatchPreview] = useState<BatchPreviewRow[]>([]);
+  const [batchBusy, setBatchBusy] = useState(false);
+  const [competencyLevels, setCompetencyLevels] = useState<{ code: string; label: string; rank: number }[]>([]);
+  const [busy, setBusy] = useState("");
+  const [error, setError] = useState("");
+  const [syncNotice, setSyncNotice] = useState("");
+  const [localDrafts, setLocalDrafts] = useState<WebMarkDraft[]>([]);
+  const [online, setOnline] = useState(true);
+  const [choices, setChoices] = useState<AcademicContextChoices>({ sections: [], classes: [], academicYears: [] });
+  const [context, setContext] = useState<AcademicContextSelection>({ sectionId: "", classId: "", academicYearId: "" });
+  const syncInFlight = useRef(false);
+  async function refreshLocalDrafts() { if (!tenantSlug || !actorEmail) { setLocalDrafts([]); return []; } const rows = await listWebDrafts(tenantSlug, actorEmail); setLocalDrafts(rows); return rows; }
+  useEffect(() => { setOnline(navigator.onLine); const onOnline = () => setOnline(true); const onOffline = () => setOnline(false); window.addEventListener("online", onOnline); window.addEventListener("offline", onOffline); void recoverInterruptedWebDrafts(tenantSlug, actorEmail).then(setLocalDrafts).catch((caught) => setError(caught instanceof Error ? caught.message : "Could not open local draft storage.")); return () => { window.removeEventListener("online", onOnline); window.removeEventListener("offline", onOffline); }; }, [tenantSlug, actorEmail]);
+  async function loadAssignments() {
+    const cacheName = `assignments:${context.sectionId}:${context.classId}:${context.academicYearId}`;
+    try {
+      const query = new URLSearchParams({ page: "1", pageSize: "30" });
+      if (context.sectionId) query.set("sectionId", context.sectionId);
+      if (context.classId) query.set("classId", context.classId);
+      if (context.academicYearId) query.set("academicYearId", context.academicYearId);
+      const response = await fetch("/api/school/v1/mobile/assignments?" + query.toString(), { cache: "no-store" });
+      const result = await response.json() as { data?: { id: string; className: string; subjectName: string; assessments: MarkAssessment[] }[]; message?: string };
+      if (!response.ok) throw new Error(result.message ?? "Could not load assessment assignments.");
+      setOfferings(result.data ?? []); await cacheWebRead(tenantSlug, actorEmail, cacheName, result.data ?? []).catch(() => undefined);
+    } catch (caught) { const cached = await readWebRead<MarkOffering[]>(tenantSlug, actorEmail, cacheName).catch(() => null); if (cached) { setOfferings(cached); setSyncNotice("Showing the last authorized assessment list stored for this account."); } else setError(caught instanceof Error ? caught.message : "Could not load assessment assignments."); }
+  }
+  async function loadCompletion() {
+    const cacheName = `completion:${context.sectionId}:${context.classId}:${context.academicYearId}`;
+    setCompletionLoading(true);
+    try {
+      const query = new URLSearchParams({ page: "1", pageSize: "100" });
+      if (context.sectionId) query.set("sectionId", context.sectionId);
+      if (context.classId) query.set("classId", context.classId);
+      if (context.academicYearId) query.set("academicYearId", context.academicYearId);
+      const response = await fetch("/api/school/v1/mobile/assignments/completion?" + query.toString(), { cache: "no-store" });
+      const result = await response.json() as { data?: CompletionAssessment[]; message?: string };
+      if (!response.ok || !result.data) throw new Error(result.message ?? "Could not load marks completion.");
+      setCompletion(result.data); await cacheWebRead(tenantSlug, actorEmail, cacheName, result.data).catch(() => undefined);
+    } catch (caught) { const cached = await readWebRead<CompletionAssessment[]>(tenantSlug, actorEmail, cacheName).catch(() => null); if (cached) setCompletion(cached); else setError(caught instanceof Error ? caught.message : "Could not load marks completion."); }
+    finally { setCompletionLoading(false); }
+  }
+  useEffect(() => { const cacheName = "academic-context-options"; void fetch("/api/school/v1/results/options", { cache: "no-store" }).then(async (response) => { const result = await response.json() as { data?: AcademicContextChoices }; if (response.ok && result.data) { setChoices(result.data); await cacheWebRead(tenantSlug, actorEmail, cacheName, result.data).catch(() => undefined); } else throw new Error("Options are unavailable."); }).catch(async () => { const cached = await readWebRead<AcademicContextChoices>(tenantSlug, actorEmail, cacheName).catch(() => null); if (cached) setChoices(cached); }); }, [tenantSlug, actorEmail]);
+  useEffect(() => { void loadAssignments(); void loadCompletion(); }, [context]);
+  async function loadRoster(assessment: MarkAssessment) {
+    const cacheName = `roster:${assessment.id}`;
+    setSelected(assessment); setError(""); setLearners([]);
+    try {
+      const response = await fetch(`/api/school/v1/mobile/assessments/${assessment.id}/roster`, { cache: "no-store" });
+      const result = await response.json() as { data?: { assessment: { assessmentMode: "NUMERIC" | "COMPETENCY" | "MIXED"; policyVersion: number | null; gradingPolicy: { competencyLevels?: { code: string; label: string; rank: number }[] } | null }; students: MarkLearner[] }; message?: string };
+      if (!response.ok || !result.data) throw new Error(result.message ?? "Could not load learner roster.");
+      await cacheWebRead(tenantSlug, actorEmail, cacheName, result.data).catch(() => undefined);
+      const local = await listWebDrafts(tenantSlug, actorEmail); setLocalDrafts(local); const queuedByLearner = new Map(local.filter((draft) => draft.assessmentId === assessment.id && ["queued", "syncing"].includes(draft.state)).map((draft) => [draft.enrollmentId, draft.payload])); const students = result.data.students.map((item) => { const draft = queuedByLearner.get(item.enrollmentId); return draft ? { ...item, score: draft.score, competencyCode: draft.competencyCode, status: draft.status } : item; });
+      setSelected({ ...assessment, assessmentMode: result.data.assessment.assessmentMode, policyVersion: result.data.assessment.policyVersion }); setCompetencyLevels(result.data.assessment.gradingPolicy?.competencyLevels ?? []); setLearners(students); setDrafts(Object.fromEntries(students.map((item) => [item.enrollmentId, item.score === null ? "" : String(item.score)]))); setCompetencyDrafts(Object.fromEntries(students.map((item) => [item.enrollmentId, item.competencyCode ?? ""]))); setStatusDrafts(Object.fromEntries(students.map((item) => [item.enrollmentId, item.status])));
+      setBatchText(""); setBatchPreview([]);
+    } catch (caught) { const cached = await readWebRead<{ assessment: { assessmentMode: "NUMERIC" | "COMPETENCY" | "MIXED"; policyVersion: number | null; gradingPolicy: { competencyLevels?: { code: string; label: string; rank: number }[] } | null }; students: MarkLearner[] }>(tenantSlug, actorEmail, cacheName).catch(() => null); if (cached) { const local = await listWebDrafts(tenantSlug, actorEmail).catch(() => []); const queued = new Map(local.filter((draft) => draft.assessmentId === assessment.id && ["queued", "syncing"].includes(draft.state)).map((draft) => [draft.enrollmentId, draft.payload])); const students = cached.students.map((item) => { const draft = queued.get(item.enrollmentId); return draft ? { ...item, score: draft.score, competencyCode: draft.competencyCode, status: draft.status } : item; }); setSelected({ ...assessment, assessmentMode: cached.assessment.assessmentMode, policyVersion: cached.assessment.policyVersion }); setCompetencyLevels(cached.assessment.gradingPolicy?.competencyLevels ?? []); setLearners(students); setDrafts(Object.fromEntries(students.map((item) => [item.enrollmentId, item.score === null ? "" : String(item.score)]))); setCompetencyDrafts(Object.fromEntries(students.map((item) => [item.enrollmentId, item.competencyCode ?? ""]))); setStatusDrafts(Object.fromEntries(students.map((item) => [item.enrollmentId, item.status]))); setSyncNotice("Offline mode: showing the last roster cached for this signed-in account. Saves remain local until authorization is checked by the server."); } else setError(caught instanceof Error ? caught.message : "Could not load learner roster."); }
+  }
+  async function syncLocalDrafts(assessmentId = selected?.id) {
+    if (!assessmentId || !tenantSlug || !actorEmail || syncInFlight.current || !navigator.onLine) return;
+    syncInFlight.current = true; setBusy("sync"); setError(""); setSyncNotice("");
+    try {
+      const queued = (await listWebDrafts(tenantSlug, actorEmail)).filter((draft) => draft.assessmentId === assessmentId && draft.state === "queued").slice(0, 50);
+      if (!queued.length) return;
+      for (const draft of queued) await updateWebDraft({ ...draft, state: "syncing" });
+      setLocalDrafts(await listWebDrafts(tenantSlug, actorEmail));
+      const response = await fetch("/api/school/v1/mobile/marks/sync", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ protocolVersion: 1, operations: queued.map((draft) => ({ id: draft.id, value: draft.payload })) }) });
+      const result = await response.json().catch(() => null) as { data?: { results: { id: string; state: "applied" | "conflict" | "rejected"; message?: string }[] }; message?: string } | null;
+      if (!response.ok || !result?.data) throw new Error(result?.message ?? "The web draft batch could not be synchronized.");
+      const outcomes = new Map(result.data.results.map((item) => [item.id, item]));
+      for (const draft of queued) { const outcome = outcomes.get(draft.id); if (outcome?.state === "applied") await deleteWebDraft(draft.id, tenantSlug, actorEmail); else await updateWebDraft({ ...draft, state: outcome?.state ?? "queued", attempts: draft.attempts + 1, lastError: outcome?.message ?? "The server did not return a result. Retry is safe." }); }
+      const remaining = await listWebDrafts(tenantSlug, actorEmail); setLocalDrafts(remaining); const conflictCount = remaining.filter((draft) => draft.assessmentId === assessmentId && draft.state === "conflict").length; const rejectedCount = remaining.filter((draft) => draft.assessmentId === assessmentId && draft.state === "rejected").length; setSyncNotice(`${queued.length - conflictCount - rejectedCount} draft(s) synced${conflictCount ? ` · ${conflictCount} conflict(s)` : ""}${rejectedCount ? ` · ${rejectedCount} rejected` : ""}.`); if (selected?.id === assessmentId) await loadRoster(selected);
+    } catch (caught) {
+      const message = caught instanceof Error ? caught.message : "Connection interrupted. Drafts are still saved locally.";
+      const rows = await listWebDrafts(tenantSlug, actorEmail).catch(() => []);
+      await Promise.all(rows.filter((draft) => draft.assessmentId === assessmentId && (draft.state === "queued" || draft.state === "syncing")).map((draft) => updateWebDraft({ ...draft, state: "queued", attempts: draft.attempts + 1, lastError: message })));
+      setLocalDrafts(await listWebDrafts(tenantSlug, actorEmail).catch(() => rows)); setError(`${message} Drafts remain in this browser for retry.`);
+    } finally { syncInFlight.current = false; setBusy(""); }
+  }
+  useEffect(() => { if (online && selected) void syncLocalDrafts(selected.id); }, [online, selected?.id, tenantSlug, actorEmail]);
+  async function queueLocalMark(learner: MarkLearner, payload: WebMarkDraft["payload"], operationId: string, message = "Saved in this browser. It will sync when a connection is available.") {
+    const saved = await queueWebDraft({ operationId, tenantSlug, actorEmail, assessmentId: payload.assessmentId, enrollmentId: payload.enrollmentId, payload });
+    setLocalDrafts(await listWebDrafts(tenantSlug, actorEmail)); setLearners((items) => items.map((item) => item.enrollmentId === learner.enrollmentId ? { ...item, score: payload.score, competencyCode: payload.competencyCode, status: payload.status } : item)); setDrafts((current) => ({ ...current, [learner.enrollmentId]: payload.score === null ? "" : String(payload.score) })); setCompetencyDrafts((current) => ({ ...current, [learner.enrollmentId]: payload.competencyCode ?? "" })); setStatusDrafts((current) => ({ ...current, [learner.enrollmentId]: payload.status })); setSyncNotice(message); return saved;
+  }
+  async function saveMark(learner: MarkLearner) {
+    if (!selected) return;
+    const rawScore = drafts[learner.enrollmentId]?.trim() ?? "";
+    const competencyCode = competencyDrafts[learner.enrollmentId] || null;
+    const score = competencyCode ? null : rawScore ? Number(rawScore) : null;
+    if (selected.assessmentMode === "COMPETENCY" && !competencyCode && rawScore === "") { setError("Choose a competency level before saving."); return; }
+    if (rawScore && (!Number.isFinite(score) || score! < 0 || score! > selected.maxMark)) { setError(`Enter a score from 0 to ${selected.maxMark}.`); return; }
+    const selectedStatus = statusDrafts[learner.enrollmentId] ?? learner.status;
+    const status = selectedStatus === "ABSENT" || selectedStatus === "EXEMPT" ? selectedStatus : score !== null || competencyCode ? "SCORED" : "MISSING";
+    setBusy(learner.enrollmentId); setError(""); setSyncNotice("");
+    const operationId = crypto.randomUUID(); const payload: WebMarkDraft["payload"] = { assessmentId: selected.id, enrollmentId: learner.enrollmentId, score: status === "SCORED" ? score : null, competencyCode: status === "SCORED" ? competencyCode : null, status, expectedVersion: learner.version };
+    try {
+      const outstanding = (await listWebDrafts(tenantSlug, actorEmail)).find((draft) => draft.assessmentId === selected.id && draft.enrollmentId === learner.enrollmentId && draft.state === "queued");
+      if (outstanding) { await queueLocalMark(learner, payload, operationId, "This learner already has a queued draft. It remains local until the earlier operation is reconciled."); return; }
+      if (!navigator.onLine) { await queueLocalMark(learner, payload, operationId); return; }
+      let response: Response;
+      try { response = await fetch("/api/school/v1/mobile/marks", { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...payload, operationId }) }); }
+      catch { await queueLocalMark(learner, payload, operationId, "Connection lost. This mark is saved locally for retry."); return; }
+      if (response.status >= 500 || response.status === 408) { await queueLocalMark(learner, payload, operationId, "The server is temporarily unavailable. This mark is saved locally for retry."); return; }
+      const result = await response.json() as { data?: { score: number | null; competencyCode: string | null; status: MarkLearner["status"]; version: number }; message?: string };
+      if (!response.ok || !result.data) throw new Error(result.message ?? "Mark could not be saved. Reload the roster before retrying.");
+      setLearners((items) => items.map((item) => item.enrollmentId === learner.enrollmentId ? { ...item, ...result.data! } : item));
+      setStatusDrafts((current) => ({ ...current, [learner.enrollmentId]: result.data!.status }));
+    } catch (caught) { setError(caught instanceof Error ? caught.message : "Mark could not be saved."); }
+    finally { setBusy(""); }
+  }
+  function previewBatch() {
+    if (!selected) return;
+    const lines = batchText.split(/\r?\n/).map((value) => value.trim()).filter(Boolean);
+    const first = lines[0]?.split(/[\t,;]/).map((value) => value.trim().toLowerCase());
+    const hasHeader = first?.[0] === "matricule" || first?.[0] === "student";
+    const rows = (hasHeader ? lines.slice(1) : lines).map((line, index) => {
+      const columns = line.split(/[\t,;]/).map((value) => value.trim());
+      const matricule = columns[0] ?? "";
+      const learner = learners.find((item) => item.matricule.toLowerCase() === matricule.toLowerCase());
+      const rawScore = columns[1] ?? "";
+      const requestedStatus = (columns[2] ?? (rawScore || columns[3] ? "SCORED" : "MISSING")).toUpperCase();
+      const competencyCode = columns[3] || null;
+      const score = competencyCode || rawScore === "" ? null : Number(rawScore);
+      let error = !matricule ? "Matricule is required." : !learner ? "Learner is not in this assessment roster." : "";
+      if (!error && rawScore && competencyCode) error = "Choose either a numeric mark or competency code, not both.";
+      if (!error && !["SCORED", "MISSING", "ABSENT", "EXEMPT"].includes(requestedStatus)) error = "Status must be SCORED, MISSING, ABSENT, or EXEMPT.";
+      if (!error && requestedStatus === "SCORED" && score === null && !competencyCode) error = "A scored row needs a numeric mark or competency code.";
+      if (!error && requestedStatus !== "SCORED" && (score !== null || competencyCode)) error = "MISSING, ABSENT, and EXEMPT rows cannot include a score or competency.";
+      if (!error && score !== null && (!Number.isFinite(score) || score < 0 || score > selected.maxMark)) error = `Score must be between 0 and ${selected.maxMark}.`;
+      if (!error && competencyCode && !competencyLevels.some((level) => level.code === competencyCode)) error = "Competency code is not in the configured section scale.";
+      if (!error && competencyCode && selected.assessmentMode === "NUMERIC") error = "This assessment accepts numeric marks only.";
+      if (!error && requestedStatus === "SCORED" && selected.assessmentMode === "COMPETENCY" && !competencyCode) error = "Choose a competency code for this assessment.";
+      return { line: index + (hasHeader ? 2 : 1), matricule, ...(learner ? { enrollmentId: learner.enrollmentId } : {}), score, competencyCode, status: requestedStatus as MarkLearner["status"], error };
+    });
+    const seen = new Set<string>();
+    for (const row of rows) { const key = row.matricule.toLowerCase(); if (!row.error && seen.has(key)) row.error = "Duplicate matricule in pasted rows."; seen.add(key); }
+    setBatchPreview(rows);
+  }
+  async function applyBatch() {
+    if (!selected) return;
+    const validRows = batchPreview.filter((row) => !row.error && !row.saved && !row.queued && row.enrollmentId);
+    if (!validRows.length) return;
+    setBatchBusy(true); setError("");
+    const outcomes = await Promise.all(validRows.map(async (row) => {
+      const learner = learners.find((item) => item.enrollmentId === row.enrollmentId)!;
+      const operationId = crypto.randomUUID(); const payload = { assessmentId: selected.id, enrollmentId: learner.enrollmentId, score: row.status === "SCORED" ? row.score : null, competencyCode: row.status === "SCORED" ? row.competencyCode : null, status: row.status, expectedVersion: learner.version };
+      try {
+        if (!navigator.onLine) { await queueWebDraft({ operationId, tenantSlug, actorEmail, assessmentId: selected.id, enrollmentId: learner.enrollmentId, payload }); return { row, queued: true as const }; }
+        const response = await fetch("/api/school/v1/mobile/marks", { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...payload, operationId }) });
+        if (response.status >= 500 || response.status === 408) { await queueWebDraft({ operationId, tenantSlug, actorEmail, assessmentId: selected.id, enrollmentId: learner.enrollmentId, payload }); return { row, queued: true as const }; }
+        const result = await response.json() as { data?: { score: number | null; competencyCode: string | null; status: MarkLearner["status"]; version: number }; message?: string };
+        if (!response.ok || !result.data) return { row, error: result.message ?? "The row was rejected by the server." };
+        return { row, data: result.data };
+      } catch { try { await queueWebDraft({ operationId, tenantSlug, actorEmail, assessmentId: selected.id, enrollmentId: learner.enrollmentId, payload }); return { row, queued: true as const }; } catch { return { row, error: "Could not save this row locally. Check browser storage and retry." }; } }
+    }));
+    setLearners((current) => current.map((learner) => { const outcome = outcomes.find((item) => item.row.enrollmentId === learner.enrollmentId); return outcome?.data ? { ...learner, ...outcome.data } : outcome?.queued ? { ...learner, score: outcome.row.score, competencyCode: outcome.row.competencyCode, status: outcome.row.status } : learner; }));
+    setDrafts((current) => { const next = { ...current }; for (const outcome of outcomes) if ((outcome.data || outcome.queued) && outcome.row.enrollmentId) next[outcome.row.enrollmentId] = outcome.data?.score === null || outcome.row.score === null ? "" : String(outcome.data?.score ?? outcome.row.score); return next; });
+    setCompetencyDrafts((current) => { const next = { ...current }; for (const outcome of outcomes) if ((outcome.data || outcome.queued) && outcome.row.enrollmentId) next[outcome.row.enrollmentId] = outcome.data?.competencyCode ?? outcome.row.competencyCode ?? ""; return next; });
+    setStatusDrafts((current) => { const next = { ...current }; for (const outcome of outcomes) if ((outcome.data || outcome.queued) && outcome.row.enrollmentId) next[outcome.row.enrollmentId] = outcome.data?.status ?? outcome.row.status; return next; });
+    await refreshLocalDrafts(); const failed = new Map(outcomes.filter((item) => item.error).map((item) => [item.row.line, item.error!]));
+    setBatchPreview((current) => current.map((row) => { const failedMessage = failed.get(row.line); const succeeded = outcomes.some((item) => item.row.line === row.line && !!item.data); const queued = outcomes.some((item) => item.row.line === row.line && item.queued); return failedMessage ? { ...row, error: failedMessage } : succeeded ? { ...row, saved: true } : queued ? { ...row, queued: true } : row; }));
+    setBatchBusy(false);
+  }
+  const canEdit = ["SCHOOL_ADMIN", "PRINCIPAL", "TEACHER"].includes(role);
+  const selectedLocalDrafts = selected ? localDrafts.filter((draft) => draft.assessmentId === selected.id) : [];
+  return <><div className="module-toolbar"><div><h1>Marks entry</h1><p>Marks save online when connected and remain in this browser's scoped draft queue when offline.</p></div><div className="result-actions"><span className={`status-chip ${online ? "pass" : ""}`}>{online ? "Online" : "Offline"}</span>{selectedLocalDrafts.length > 0 && <span className="status-chip">{selectedLocalDrafts.length} local draft(s)</span>}<button type="button" className="module-secondary" onClick={() => { void loadAssignments(); void loadCompletion(); void refreshLocalDrafts(); }}>Refresh</button></div></div>{error && <p className="workspace-error" role="alert">{error}</p>}{syncNotice && <p className="module-help" role="status">{syncNotice}</p>}{selected && selectedLocalDrafts.length > 0 && <section className="workspace-surface module-card"><h3>Offline draft queue</h3><p className="module-help">Drafts are scoped to {tenantSlug} and {actorEmail}. They remain on this browser until synced or dismissed.</p><div className="module-records">{selectedLocalDrafts.map((draft) => <div className="module-record" key={draft.id}><span><strong>{learners.find((item) => item.enrollmentId === draft.enrollmentId)?.fullName ?? draft.enrollmentId.slice(0, 8)} · {draft.payload.status}</strong><small>{draft.state} · attempt {draft.attempts}{draft.lastError ? ` · ${draft.lastError}` : ""}</small></span></div>)}</div><div className="result-actions"><button type="button" className="module-primary" disabled={!online || busy === "sync" || !selectedLocalDrafts.some((draft) => draft.state === "queued")} onClick={() => void syncLocalDrafts(selected.id)}>{busy === "sync" ? "Syncing drafts…" : "Sync queued drafts"}</button>{selectedLocalDrafts.some((draft) => draft.state === "conflict" || draft.state === "rejected") && <button type="button" className="module-secondary" onClick={async () => { await Promise.all(selectedLocalDrafts.filter((draft) => draft.state === "conflict" || draft.state === "rejected").map((draft) => deleteWebDraft(draft.id, tenantSlug, actorEmail))); await refreshLocalDrafts(); }}>Dismiss conflict/rejected drafts</button>}</div></section>}{!selected ? <section className="workspace-surface module-card"><h2>Assessments</h2><AcademicContextFilters choices={choices} value={context} onChange={setContext} /><MarkCompletionDashboard rows={completion} loading={completionLoading} onOpen={(item) => void loadRoster({ id: item.id, name: item.name, maxMark: item.maxMark, periodName: item.periodName, marksEntered: item.completedCount, assessmentMode: item.assessmentMode, policyVersion: item.policyVersion })} />{offerings.map((offering) => <article key={offering.id} className="module-card"><h3>{offering.className} · {offering.subjectName}</h3>{offering.assessments.map((assessment) => <button type="button" className="module-secondary" key={assessment.id} onClick={() => void loadRoster(assessment)}>{assessment.name} · {assessment.periodName} · out of {assessment.maxMark} · {assessment.marksEntered} marks</button>)}</article>)}{offerings.length === 0 && !completion.length && !completionLoading && <p className="module-empty">No assessments match these filters or are assigned to this account.</p>}</section> : <section className="workspace-surface module-card"><div className="module-list-heading"><div><h2>{selected.name}</h2><p>Maximum score {selected.maxMark} · {selected.assessmentMode ?? "NUMERIC"} mode{selected.policyVersion ? ` · policy v${selected.policyVersion}` : " · default policy"}. {role === "TEACHER" ? "Only your current assignments are available." : "Authorized school assessment roster."}</p></div><button className="module-secondary" onClick={() => setSelected(null)}>Back to assessments</button></div><section className="module-card"><h3>Batch mark entry</h3><p className="module-help">Paste CSV or tab-separated rows in this order: matricule, score, status, competencyCode. Header row is optional. Leave score and competency blank for MISSING, ABSENT, or EXEMPT.</p><label>Paste mark rows<textarea rows={6} value={batchText} onChange={(event) => { setBatchText(event.target.value); setBatchPreview([]); }} placeholder="matricule,score,status,competencyCode&#10;STU-001,16,SCORED,&#10;STU-002,,ABSENT," /></label><div className="result-actions"><button type="button" className="module-secondary" onClick={() => { setBatchText(["matricule,score,status,competencyCode", ...learners.map((learner) => `${learner.matricule},,MISSING,`)].join("\n")); setBatchPreview([]); }}>Load roster template</button><button type="button" className="module-secondary" disabled={!batchText.trim() || batchBusy} onClick={previewBatch}>Preview and validate</button><button type="button" className="module-primary" disabled={!batchPreview.some((row) => !row.error && !row.saved && !row.queued) || batchBusy} onClick={() => void applyBatch()}>{batchBusy ? "Saving rows…" : `Save ${batchPreview.filter((row) => !row.error && !row.saved && !row.queued).length} valid rows`}</button></div>{batchPreview.length > 0 && <div className="module-table-wrap"><table className="module-table"><thead><tr><th>Line</th><th>Matricule</th><th>Value</th><th>Status</th><th>Validation</th></tr></thead><tbody>{batchPreview.map((row) => <tr key={`${row.line}-${row.matricule}`}><td>{row.line}</td><td>{row.matricule}</td><td>{row.competencyCode ?? row.score ?? "—"}</td><td>{row.status}</td><td>{row.saved ? <span className="status-chip pass">Saved</span> : row.queued ? <span className="status-chip">Queued locally</span> : row.error ? <span className="workspace-error">{row.error}</span> : <span className="status-chip pass">Valid</span>}</td></tr>)}</tbody></table></div>}</section><div className="module-table-wrap"><table className="module-table"><thead><tr><th>Learner</th><th>Matricule</th><th>Score / competency</th><th>Status</th><th /></tr></thead><tbody>{learners.map((learner) => <tr key={learner.enrollmentId}><td>{learner.fullName}</td><td>{learner.matricule}</td><td><input aria-label={`Score for ${learner.fullName}`} type="number" min="0" max={selected.maxMark} step="0.01" disabled={!canEdit || selected.assessmentMode === "COMPETENCY" || !!competencyDrafts[learner.enrollmentId]} value={drafts[learner.enrollmentId] ?? ""} onChange={(event) => setDrafts((current) => ({ ...current, [learner.enrollmentId]: event.target.value }))} /><select aria-label={`Competency level for ${learner.fullName}`} disabled={!canEdit || selected.assessmentMode === "NUMERIC"} value={competencyDrafts[learner.enrollmentId] ?? ""} onChange={(event) => setCompetencyDrafts((current) => ({ ...current, [learner.enrollmentId]: event.target.value }))}><option value="">{selected.assessmentMode === "MIXED" ? "Numeric mark" : "Choose level"}</option>{competencyLevels.map((level) => <option key={level.code} value={level.code}>{level.code} · {level.label}</option>)}</select></td><td>{learner.competencyCode && <small>{learner.competencyCode} · </small>}<select aria-label={`Mark status for ${learner.fullName}`} value={statusDrafts[learner.enrollmentId] ?? learner.status} onChange={(event) => { const value = event.target.value as MarkLearner["status"]; setStatusDrafts((current) => ({ ...current, [learner.enrollmentId]: value })); if (value !== "SCORED") { setDrafts((current) => ({ ...current, [learner.enrollmentId]: "" })); setCompetencyDrafts((current) => ({ ...current, [learner.enrollmentId]: "" })); } }}><option value="SCORED">Scored</option><option value="MISSING">Missing</option><option value="ABSENT">Absent</option><option value="EXEMPT">Exempt</option></select></td><td>{canEdit && <button className="module-secondary" disabled={busy === learner.enrollmentId || (selected.assessmentMode === "COMPETENCY" && !competencyDrafts[learner.enrollmentId])} onClick={() => void saveMark(learner)}>{busy === learner.enrollmentId ? "Saving…" : "Save"}</button>}</td></tr>)}</tbody></table>{learners.length === 0 && <p className="module-empty">No active learners are enrolled for this assessment.</p>}</div></section>}</>;
+}
+
+type TenantProfile = { id: string; code: string; slug: string; name: string; town: string; region: string; division: string; status: string; verifiedAt: string | null };
+function SchoolProfilePanel({ role }: { role: string }) {
+  const [profile, setProfile] = useState<TenantProfile | null>(null);
+  const [form, setForm] = useState({ name: "", town: "", region: "", division: "" });
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const canEdit = role === "SCHOOL_ADMIN" || role === "PRINCIPAL";
+  async function load() {
+    try { const response = await fetch("/api/school/v1/school-workspace/profile", { cache: "no-store" }); const result = await response.json() as { data?: TenantProfile; message?: string }; if (!response.ok || !result.data) throw new Error(result.message ?? "Could not load institution profile."); setProfile(result.data); setForm({ name: result.data.name, town: result.data.town, region: result.data.region, division: result.data.division }); }
+    catch (caught) { setError(caught instanceof Error ? caught.message : "Could not load institution profile."); }
+  }
+  useEffect(() => { void load(); }, []);
+  async function save(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault(); setBusy(true); setError("");
+    try { const response = await fetch("/api/school/v1/school-workspace/profile", { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify(form) }); const result = await response.json() as { data?: TenantProfile; message?: string }; if (!response.ok || !result.data) throw new Error(result.message ?? "Could not save institution profile."); setProfile(result.data); }
+    catch (caught) { setError(caught instanceof Error ? caught.message : "Could not save institution profile."); }
+    finally { setBusy(false); }
+  }
+  return <><div className="module-toolbar"><div><h1>School profile</h1><p>Institution details come from the school record.</p></div><button className="module-secondary" type="button" onClick={() => void load()}>Refresh</button></div>{error && <p className="workspace-error" role="alert">{error}</p>}{profile && <><section className="workspace-surface module-card"><div className="result-summary"><span><strong>{profile.status}</strong><small>Institution status</small></span><span><strong>{profile.code}</strong><small>Institution code</small></span><span><strong>{profile.verifiedAt ? new Date(profile.verifiedAt).toLocaleDateString() : "Pending"}</strong><small>Verification</small></span></div></section><section className="workspace-surface module-card"><h2>Institution details</h2><form className="profile-form" onSubmit={save}><label>Institution name<input disabled={!canEdit} required minLength={2} maxLength={180} value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} /></label><label>Institution code<input value={profile.code} disabled /></label><label>Institution slug<input value={profile.slug} disabled /></label><label>Town<input disabled={!canEdit} required value={form.town} onChange={(event) => setForm({ ...form, town: event.target.value })} /></label><label>Region<input disabled={!canEdit} required value={form.region} onChange={(event) => setForm({ ...form, region: event.target.value })} /></label><label>Division<input disabled={!canEdit} required value={form.division} onChange={(event) => setForm({ ...form, division: event.target.value })} /></label>{canEdit && <button className="module-primary" disabled={busy}>{busy ? "Saving…" : "Save institution details"}</button>}</form></section></>}</>;
+}
+
+type AuditRow = { id: string; action: string; targetType: string; targetId: string | null; actorId: string | null; reason: string | null; createdAt: string; metadata: unknown };
+function AuditPanel({ role }: { role: string }) {
+  const [events, setEvents] = useState<AuditRow[]>([]);
+  const [page, setPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+  const [error, setError] = useState("");
+  async function load(nextPage = page) {
+    try { const response = await fetch(`/api/school/v1/school-workspace/audit?page=${nextPage}`, { cache: "no-store" }); const result = await response.json() as { data?: AuditRow[]; pagination?: { totalPages: number }; message?: string }; if (!response.ok || !result.data || !result.pagination) throw new Error(result.message ?? "Could not load audit history."); setEvents(result.data); setPage(nextPage); setTotalPages(Math.max(1, result.pagination.totalPages)); }
+    catch (caught) { setError(caught instanceof Error ? caught.message : "Could not load audit history."); }
+  }
+  useEffect(() => { void load(1); }, []);
+  if (!["SCHOOL_ADMIN", "PRINCIPAL", "EXAM_OFFICER"].includes(role)) return <p className="workspace-error">Audit history is not available to this role.</p>;
+  return <><div className="module-toolbar"><div><h1>Audit log</h1><p>Tenant scoped record of school workspace changes.</p></div><button type="button" className="module-secondary" onClick={() => void load()}>Refresh</button></div>{error && <p className="workspace-error" role="alert">{error}</p>}<section className="workspace-surface module-card"><div className="module-table-wrap"><table className="module-table"><thead><tr><th>Action</th><th>Target</th><th>Actor</th><th>Reason</th><th>Time</th></tr></thead><tbody>{events.map((event) => <tr key={event.id}><td><strong>{event.action}</strong></td><td>{event.targetType}{event.targetId ? ` · ${event.targetId}` : ""}</td><td>{event.actorId ?? "System"}</td><td>{event.reason ?? "—"}</td><td>{new Date(event.createdAt).toLocaleString()}</td></tr>)}</tbody></table>{events.length === 0 && <p className="module-empty">No audit events recorded yet.</p>}</div><div className="pagination"><button disabled={page <= 1} onClick={() => void load(page - 1)}>Previous</button><span>Page {page} of {totalPages}</span><button disabled={page >= totalPages} onClick={() => void load(page + 1)}>Next</button></div></section></>;
+}
+
+type FeePaymentRow = { id: string; amount: number; payerName: string | null; recordedByName: string | null; method: string; reference: string | null; status: "POSTED" | "REVERSED"; reversalReason: string | null; createdAt: string };
+type FeeAccountRow = { id: string; studentId: string; academicYearId: string; academicYear: string; studentName: string; matricule: string; className: string | null; amountDue: number; amountPaid: number; balance: number; currency: string; payments: FeePaymentRow[] };
+function SchoolFeesPanel({ role }: { role: string }) {
+  const [accounts, setAccounts] = useState<FeeAccountRow[]>([]);
+  const [students, setStudents] = useState<StudentRow[]>([]);
+  const [years, setYears] = useState<{ id: string; name: string; active: boolean }[]>([]);
+  const [studentId, setStudentId] = useState("");
+  const [yearId, setYearId] = useState("");
+  const [amountDue, setAmountDue] = useState("");
+  const [paymentAmount, setPaymentAmount] = useState<Record<string, string>>({});
+  const [paymentMethod, setPaymentMethod] = useState<Record<string, string>>({});
+  const [payers, setPayers] = useState<Record<string, string>>({});
+  const [references, setReferences] = useState<Record<string, string>>({});
+  const [reasons, setReasons] = useState<Record<string, string>>({});
+  const [query, setQuery] = useState("");
+  const [busy, setBusy] = useState("");
+  const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
+  const canManageAccounts = role === "SCHOOL_ADMIN" || role === "PRINCIPAL";
+  async function load() {
+    setError("");
+    try {
+      const response = await fetch(`/api/school/v1/school-workspace/fees?query=${encodeURIComponent(query)}`, { cache: "no-store" });
+      const result = await response.json() as { data?: FeeAccountRow[]; message?: string };
+      if (!response.ok || !result.data) throw new Error(result.message ?? "Could not load fee accounts.");
+      setAccounts(result.data);
+    } catch (caught) { setError(caught instanceof Error ? caught.message : "Could not load fee accounts."); }
+  }
+  useEffect(() => { void load(); }, [query]);
+  useEffect(() => {
+    if (!canManageAccounts) return;
+    void Promise.all([fetch("/api/school/v1/mobile/students?page=1&pageSize=30", { cache: "no-store" }).then((response) => response.json()), fetch("/api/school/v1/results/options", { cache: "no-store" }).then((response) => response.json())]).then(([studentResult, optionsResult]) => {
+      const studentData = studentResult as { data?: StudentRow[] };
+      const options = optionsResult as { data?: { academicYears: { id: string; name: string; active: boolean }[] } };
+      setStudents(studentData.data ?? []); const nextYears = options.data?.academicYears ?? []; setYears(nextYears); setStudentId(studentData.data?.[0]?.id ?? ""); setYearId(nextYears.find((item) => item.active)?.id ?? nextYears[0]?.id ?? "");
+    }).catch(() => undefined);
+  }, [canManageAccounts]);
+  async function createAccount(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault(); setBusy("account"); setError(""); setNotice("");
+    try { const response = await fetch("/api/school/v1/school-workspace/fees/accounts", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ studentId, academicYearId: yearId, amountDue: Number(amountDue) }) }); const result = await response.json() as { message?: string }; if (!response.ok) throw new Error(result.message ?? "Fee account could not be saved."); setNotice("Fee account saved."); setAmountDue(""); await load(); }
+    catch (caught) { setError(caught instanceof Error ? caught.message : "Fee account could not be saved."); }
+    finally { setBusy(""); }
+  }
+  async function record(account: FeeAccountRow) {
+    setBusy(account.id); setError(""); setNotice("");
+    try { const reference = references[account.id]?.trim(); const response = await fetch(`/api/school/v1/school-workspace/fees/accounts/${account.id}/payments`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ amount: Number(paymentAmount[account.id]), payerName: payers[account.id]?.trim(), method: paymentMethod[account.id] ?? "CASH", ...(reference ? { reference } : {}) }) }); const result = await response.json() as { data?: { receiptNumber: string }; message?: string }; if (!response.ok || !result.data) throw new Error(result.message ?? "Payment could not be recorded."); setNotice(`Payment recorded · receipt ${result.data.receiptNumber}`); setPaymentAmount((current) => ({ ...current, [account.id]: "" })); setPayers((current) => ({ ...current, [account.id]: "" })); await load(); }
+    catch (caught) { setError(caught instanceof Error ? caught.message : "Payment could not be recorded."); }
+    finally { setBusy(""); }
+  }
+  async function reverse(payment: FeePaymentRow) {
+    setBusy(payment.id); setError("");
+    try { const response = await fetch(`/api/school/v1/school-workspace/fees/payments/${payment.id}/reverse`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ reason: reasons[payment.id] ?? "" }) }); const result = await response.json() as { message?: string }; if (!response.ok) throw new Error(result.message ?? "Payment could not be reversed."); await load(); }
+    catch (caught) { setError(caught instanceof Error ? caught.message : "Payment could not be reversed."); }
+    finally { setBusy(""); }
+  }
+  const collected = accounts.reduce((sum, item) => sum + item.amountPaid, 0);
+  const due = accounts.reduce((sum, item) => sum + item.amountDue, 0);
+  const outstanding = accounts.reduce((sum, item) => sum + item.balance, 0);
+  return <><div className="module-toolbar"><div><h1>School fees</h1><p>Record payments received outside this app. No payment processing is performed here.</p></div><button type="button" className="module-secondary" onClick={() => void load()}>Refresh</button></div>{error && <p className="workspace-error" role="alert">{error}</p>}{notice && <p className="module-notice" role="status">{notice}</p>}<section className="workspace-surface module-card"><div className="result-summary"><span><strong>{due.toLocaleString()} XAF</strong><small>Account charges</small></span><span><strong>{collected.toLocaleString()} XAF</strong><small>Recorded payments</small></span><span><strong>{outstanding.toLocaleString()} XAF</strong><small>Outstanding balance</small></span></div></section>{canManageAccounts && <section className="workspace-surface module-card"><h2>Set learner fee account</h2><form className="module-form" onSubmit={createAccount}><label>Learner<select required value={studentId} onChange={(event) => setStudentId(event.target.value)}><option value="">Select learner</option>{students.map((student) => <option key={student.id} value={student.id}>{student.fullName} · {student.matricule}</option>)}</select></label><label>Academic year<select required value={yearId} onChange={(event) => setYearId(event.target.value)}><option value="">Select year</option>{years.map((year) => <option key={year.id} value={year.id}>{year.name}{year.active ? " · Active" : ""}</option>)}</select></label><label>Amount due (XAF)<input required type="number" min="0.01" step="0.01" value={amountDue} onChange={(event) => setAmountDue(event.target.value)} /></label><button className="module-primary" disabled={busy === "account" || !studentId || !yearId}>{busy === "account" ? "Saving…" : "Save fee account"}</button></form></section>}<section className="workspace-surface module-card"><div className="module-list-heading"><h2>Fee accounts</h2><label className="table-search"><Search size={15} /><input aria-label="Search fee accounts" placeholder="Search learner" value={query} onChange={(event) => setQuery(event.target.value)} /></label></div>{accounts.map((account) => <article className="module-card" key={account.id}><div className="module-list-heading"><div><h3>{account.studentName} · {account.matricule}</h3><p>{account.className ?? "No active class"} · {account.academicYear}</p></div><span className="status-chip">Balance {account.balance.toLocaleString()} {account.currency}</span></div><p className="module-help">Due {account.amountDue.toLocaleString()} · Paid {account.amountPaid.toLocaleString()} {account.currency}</p>{role !== "PRINCIPAL" && account.balance > 0 && <div className="result-actions"><label>Amount<input type="number" min="0.01" max={account.balance} step="0.01" value={paymentAmount[account.id] ?? ""} onChange={(event) => setPaymentAmount((current) => ({ ...current, [account.id]: event.target.value }))} /></label><label>Paid by<input required value={payers[account.id] ?? ""} onChange={(event) => setPayers((current) => ({ ...current, [account.id]: event.target.value }))} /></label><label>Method<select value={paymentMethod[account.id] ?? "CASH"} onChange={(event) => setPaymentMethod((current) => ({ ...current, [account.id]: event.target.value }))}><option value="CASH">Cash</option><option value="BANK_TRANSFER">Bank transfer</option><option value="MOBILE_MONEY">Mobile money</option><option value="CHEQUE">Cheque</option><option value="OTHER">Other</option></select></label><label>Reference<input value={references[account.id] ?? ""} onChange={(event) => setReferences((current) => ({ ...current, [account.id]: event.target.value }))} /></label><button className="module-primary" disabled={Boolean(busy) || Number(paymentAmount[account.id]) <= 0 || (payers[account.id] ?? "").trim().length < 2} onClick={() => void record(account)}>{busy === account.id ? "Saving…" : "Record payment"}</button></div>}{account.payments.map((payment) => <div className="module-record" key={payment.id}><span><strong>{payment.amount.toLocaleString()} {account.currency} · {payment.method}</strong><small>Paid by {payment.payerName ?? "Payer not recorded"} · Recorded by {payment.recordedByName ?? "Former or unavailable staff"}</small><small>{payment.reference ?? "No reference"} · {dateLabel(payment.createdAt)} · {payment.status}</small>{payment.reversalReason && <small>Reversal: {payment.reversalReason}</small>}</span>{canManageAccounts && payment.status === "POSTED" && <span className="record-actions"><input aria-label={`Reason to reverse payment ${payment.id}`} value={reasons[payment.id] ?? ""} onChange={(event) => setReasons((current) => ({ ...current, [payment.id]: event.target.value }))} placeholder="Reversal reason" /><button className="row-action danger" disabled={Boolean(busy) || (reasons[payment.id] ?? "").trim().length < 5} onClick={() => void reverse(payment)}>Reverse</button></span>}</div>)}</article>)}{accounts.length === 0 && <p className="module-empty">No fee accounts are configured for these learners.</p>}</section></>;
+}
+
+type SchoolRequestRow = { id: string; title: string; description: string | null; status: "OPEN" | "IN_REVIEW" | "RESOLVED"; createdAt: string; updatedAt: string };
+function SchoolRequestsPanel({ role }: { role: string }) {
+  const [requests, setRequests] = useState<SchoolRequestRow[]>([]);
+  const [title, setTitle] = useState("");
+  const [description, setDescription] = useState("");
+  const [busy, setBusy] = useState("");
+  const [error, setError] = useState("");
+  const canManage = role === "SCHOOL_ADMIN" || role === "PRINCIPAL";
+  async function load() {
+    try { const response = await fetch("/api/school/v1/school-workspace/requests", { cache: "no-store" }); const result = await response.json() as { data?: SchoolRequestRow[]; message?: string }; if (!response.ok || !result.data) throw new Error(result.message ?? "Could not load school requests."); setRequests(result.data); }
+    catch (caught) { setError(caught instanceof Error ? caught.message : "Could not load school requests."); }
+  }
+  useEffect(() => { if (canManage) void load(); }, [canManage]);
+  async function create(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault(); setBusy("create"); setError("");
+    try { const response = await fetch("/api/school/v1/school-workspace/requests", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ title, ...(description.trim() ? { description: description.trim() } : {}) }) }); const result = await response.json() as { message?: string }; if (!response.ok) throw new Error(result.message ?? "Could not create request."); setTitle(""); setDescription(""); await load(); }
+    catch (caught) { setError(caught instanceof Error ? caught.message : "Could not create request."); }
+    finally { setBusy(""); }
+  }
+  async function updateStatus(item: SchoolRequestRow, status: SchoolRequestRow["status"]) {
+    setBusy(item.id); setError("");
+    try { const response = await fetch(`/api/school/v1/school-workspace/requests/${item.id}`, { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ status }) }); const result = await response.json() as { message?: string }; if (!response.ok) throw new Error(result.message ?? "Could not update request."); await load(); }
+    catch (caught) { setError(caught instanceof Error ? caught.message : "Could not update request."); }
+    finally { setBusy(""); }
+  }
+  if (!canManage) return <p className="workspace-error">Requests are not available to this role.</p>;
+  return <><div className="module-toolbar"><div><h1>Requests</h1><p>Track institution operations and follow-up items.</p></div><button className="module-secondary" onClick={() => void load()}>Refresh</button></div>{error && <p className="workspace-error" role="alert">{error}</p>}<section className="workspace-surface module-card"><h2>Create request</h2><form className="module-form request-form" onSubmit={create}><label>Request title<input value={title} onChange={(event) => setTitle(event.target.value)} maxLength={240} minLength={4} required /></label><label>Description<textarea value={description} onChange={(event) => setDescription(event.target.value)} maxLength={2000} /></label><button className="module-primary" disabled={busy === "create"}>{busy === "create" ? "Saving…" : "Create request"}</button></form></section><section className="workspace-surface module-card"><h2>Requests <span className="count-pill">{requests.length}</span></h2><div className="module-records">{requests.map((item) => <article className="module-record" key={item.id}><span><strong>{item.title}</strong><small>{item.description || "No description"}</small><small>Created {dateLabel(item.createdAt)} · Updated {dateLabel(item.updatedAt)}</small></span><span className="record-actions"><span className={`status-chip ${item.status === "RESOLVED" ? "pass" : ""}`}>{item.status.replaceAll("_", " ")}</span><select aria-label={`Status for ${item.title}`} value={item.status} disabled={busy === item.id} onChange={(event) => void updateStatus(item, event.target.value as SchoolRequestRow["status"])}><option value="OPEN">Open</option><option value="IN_REVIEW">In review</option><option value="RESOLVED">Resolved</option></select></span></article>)}</div>{requests.length === 0 && <p className="module-empty">No requests have been created.</p>}</section></>;
+}
+
+type SchoolDocumentRow = { id: string; originalName: string | null; mimeType: string; bytes: string; createdAt: string };
+function SchoolDocumentsPanel({ role }: { role: string }) {
+  const [documents, setDocuments] = useState<SchoolDocumentRow[]>([]);
+  const [busy, setBusy] = useState("");
+  const [error, setError] = useState("");
+  const canManage = role === "SCHOOL_ADMIN" || role === "PRINCIPAL";
+  async function load() {
+    try { const response = await fetch("/api/school/v1/school-workspace/documents", { cache: "no-store" }); const result = await response.json() as { data?: SchoolDocumentRow[]; message?: string }; if (!response.ok || !result.data) throw new Error(result.message ?? "Could not load school documents."); setDocuments(result.data); }
+    catch (caught) { setError(caught instanceof Error ? caught.message : "Could not load school documents."); }
+  }
+  useEffect(() => { void load(); }, []);
+  async function upload(file: File) {
+    setBusy("upload"); setError("");
+    try {
+      if (file.size > 5 * 1024 * 1024) throw new Error("School documents must be 5 MB or smaller.");
+      const bytes = new Uint8Array(await file.arrayBuffer()); let binary = "";
+      for (let offset = 0; offset < bytes.length; offset += 8192) binary += String.fromCharCode(...bytes.subarray(offset, Math.min(offset + 8192, bytes.length)));
+      const contentBase64 = btoa(binary);
+      const response = await fetch("/api/school/v1/school-workspace/documents", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ fileName: file.name, mimeType: file.type, contentBase64 }) });
+      const result = await response.json() as { message?: string };
+      if (!response.ok) throw new Error(result.message ?? "Document could not be uploaded. Check that private storage is configured.");
+      await load();
+    } catch (caught) { setError(caught instanceof Error ? caught.message : "Document could not be uploaded."); }
+    finally { setBusy(""); }
+  }
+  async function download(document: SchoolDocumentRow) {
+    setBusy(document.id); setError("");
+    try { const response = await fetch(`/api/school/v1/school-workspace/documents/${document.id}/download`, { method: "POST" }); const result = await response.json() as { data?: { url: string }; message?: string }; if (!response.ok || !result.data) throw new Error(result.message ?? "Could not create a download link."); window.location.assign(result.data.url); }
+    catch (caught) { setError(caught instanceof Error ? caught.message : "Could not download document."); }
+    finally { setBusy(""); }
+  }
+  async function remove(document: SchoolDocumentRow) {
+    if (!window.confirm(`Delete ${document.originalName ?? "this document"}?`)) return;
+    setBusy(document.id); setError("");
+    try { const response = await fetch(`/api/school/v1/school-workspace/documents/${document.id}/delete`, { method: "POST" }); const result = await response.json() as { message?: string }; if (!response.ok) throw new Error(result.message ?? "Could not delete document."); await load(); }
+    catch (caught) { setError(caught instanceof Error ? caught.message : "Could not delete document."); }
+    finally { setBusy(""); }
+  }
+  return <><div className="module-toolbar"><div><h1>School documents</h1><p>Private files are stored for this institution and downloads use expiring links.</p></div><button className="module-secondary" onClick={() => void load()}>Refresh</button></div>{error && <p className="workspace-error" role="alert">{error}</p>}{canManage && <section className="workspace-surface module-card"><h2>Upload document</h2><p className="module-help">PDF, CSV, or Excel workbook · up to 5 MB.</p><label className="upload-drop"><FileText size={22} /><strong>{busy === "upload" ? "Uploading…" : "Choose a school document"}</strong><small>Files are uploaded to private school storage.</small><input type="file" accept="application/pdf,text/csv,.xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" disabled={busy === "upload"} onChange={(event) => { const file = event.target.files?.[0]; if (file) void upload(file); event.currentTarget.value = ""; }} /></label></section>}<section className="workspace-surface module-card"><h2>Stored documents</h2><div className="module-records">{documents.map((document) => <div className="module-record" key={document.id}><span><strong>{document.originalName ?? "School document"}</strong><small>{(Number(document.bytes) / 1024).toFixed(0)} KB · {document.mimeType} · {dateLabel(document.createdAt)}</small></span><span className="record-actions"><button className="row-action" disabled={busy === document.id} onClick={() => void download(document)} aria-label={`Download ${document.originalName ?? "document"}`}><FileText size={15} /></button>{canManage && <button className="row-action danger" disabled={busy === document.id} onClick={() => void remove(document)} aria-label={`Delete ${document.originalName ?? "document"}`}><Trash2 size={15} /></button>}</span></div>)}</div>{documents.length === 0 && <p className="module-empty">No documents are stored for this institution.</p>}</section><InstitutionExportPanel role={role} /><SchoolAgreementPanel role={role} /></>;
+}
+
+type InstitutionExportRow = { id: string; originalName: string | null; bytes: string; checksum: string; createdAt: string };
+function InstitutionExportPanel({ role }: { role: string }) {
+  const [exports, setExports] = useState<InstitutionExportRow[]>([]); const [loading, setLoading] = useState(true); const [busy, setBusy] = useState(""); const [error, setError] = useState(""); const [notice, setNotice] = useState("");
+  const canManage = role === "SCHOOL_ADMIN" || role === "PRINCIPAL";
+  async function load() { setLoading(true); setError(""); try { const response = await fetch("/api/school/v1/institution-exports", { cache: "no-store" }); const result = await response.json() as { data?: InstitutionExportRow[]; message?: string }; if (!response.ok || !result.data) throw new Error(result.message ?? "Could not load export history."); setExports(result.data); } catch (caught) { setError(caught instanceof Error ? caught.message : "Could not load export history."); } finally { setLoading(false); } }
+  useEffect(() => { if (canManage) void load(); }, [canManage]);
+  async function create() { if (!window.confirm("Create a full institution archive? It contains student, staff, academic, results, fee, and audit records. The file will be stored privately.")) return; setBusy("create"); setError(""); setNotice(""); try { const response = await fetch("/api/school/v1/institution-exports", { method: "POST" }); const result = await response.json() as { data?: { filename: string; bytes: number }; message?: string }; if (!response.ok || !result.data) throw new Error(result.message ?? "Could not create institution export."); setNotice(`${result.data.filename} created (${(result.data.bytes / 1024).toFixed(0)} KB).`); await load(); } catch (caught) { setError(caught instanceof Error ? caught.message : "Could not create institution export."); } finally { setBusy(""); } }
+  async function download(item: InstitutionExportRow) { setBusy(item.id); setError(""); try { const response = await fetch(`/api/school/v1/institution-exports/${item.id}/download`, { method: "POST" }); const result = await response.json() as { data?: { url: string }; message?: string }; if (!response.ok || !result.data) throw new Error(result.message ?? "Could not create a download link."); window.location.assign(result.data.url); } catch (caught) { setError(caught instanceof Error ? caught.message : "Could not download export."); } finally { setBusy(""); } }
+  if (!canManage) return null;
+  return <section className="workspace-surface module-card"><div className="module-toolbar"><div><h2>Institution exit export</h2><p className="module-help">Create a private ZIP archive of tenant records and stored private files. Password hashes, sessions, and earlier export archives are excluded. Downloads use five minute links.</p></div><button className="module-primary" disabled={Boolean(busy)} onClick={() => void create()}>{busy === "create" ? "Preparing export…" : "Create full export"}</button></div>{error && <p className="workspace-error" role="alert">{error}</p>}{notice && <p className="module-help" role="status">{notice}</p>}{loading ? <div className="module-empty" aria-live="polite">Loading export history…</div> : exports.length ? <div className="module-records">{exports.map((item) => <div className="module-record" key={item.id}><span><strong>{item.originalName ?? "Institution export.zip"}</strong><small>{(Number(item.bytes) / 1024).toFixed(0)} KB · SHA-256 {item.checksum.slice(0, 12)}… · {dateLabel(item.createdAt)}</small></span><button className="row-action" disabled={Boolean(busy)} onClick={() => void download(item)} aria-label={`Download ${item.originalName ?? "institution export"}`}>{busy === item.id ? "…" : <FileText size={15} />}</button></div>)}</div> : <p className="module-empty">No institution exports have been issued.</p>}</section>;
+}
+
+type SchoolAgreement = { id: string; title: string; version: number; terms: Record<string, unknown>; status: "DRAFT" | "ISSUED" | "ACCEPTED" | "REJECTED" | "SUPERSEDED"; validFrom: string; validUntil: string; createdAt: string };
+function SchoolAgreementPanel({ role }: { role: string }) {
+  const [items, setItems] = useState<SchoolAgreement[]>([]); const [loading, setLoading] = useState(true); const [busy, setBusy] = useState(""); const [error, setError] = useState(""); const [notice, setNotice] = useState(""); const canRespond = role === "SCHOOL_ADMIN" || role === "PRINCIPAL";
+  async function load() { setLoading(true); setError(""); try { const response = await fetch("/api/school/v1/school-workspace/agreements", { cache: "no-store" }); const result = await response.json() as { data?: SchoolAgreement[]; message?: string }; if (!response.ok || !result.data) throw new Error(result.message ?? "Could not load institution agreements."); setItems(result.data); } catch (caught) { setError(caught instanceof Error ? caught.message : "Could not load institution agreements."); } finally { setLoading(false); } }
+  useEffect(() => { if (canRespond) void load(); }, [canRespond]);
+  async function respond(item: SchoolAgreement, status: "ACCEPTED" | "REJECTED") { if (!window.confirm(`${status === "ACCEPTED" ? "Accept" : "Reject"} ${item.title} v${item.version}?`)) return; setBusy(item.id); setError(""); try { const response = await fetch(`/api/school/v1/school-workspace/agreements/${item.id}/respond`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ status }) }); const result = await response.json() as { message?: string }; if (!response.ok) throw new Error(result.message ?? "Could not record agreement response."); setNotice(`Agreement ${status.toLowerCase()}.`); await load(); } catch (caught) { setError(caught instanceof Error ? caught.message : "Could not record agreement response."); } finally { setBusy(""); } }
+  async function download(item: SchoolAgreement) { setBusy(item.id); setError(""); try { const response = await fetch(`/api/school/v1/school-workspace/agreements/${item.id}/download`, { method: "POST" }); const result = await response.json() as { data?: { url: string }; message?: string }; if (!response.ok || !result.data) throw new Error(result.message ?? "Could not create a secure download link."); window.location.assign(result.data.url); } catch (caught) { setError(caught instanceof Error ? caught.message : "Could not download agreement."); } finally { setBusy(""); } }
+  if (!canRespond) return null;
+  return <section className="workspace-surface module-card"><div className="module-toolbar"><div><h2>Institution agreements</h2><p className="module-help">Review issued terms and record an authorized response. Decisions are audited.</p></div><button type="button" className="module-secondary" onClick={() => void load()} disabled={loading}>{loading ? "Loading…" : "Refresh"}</button></div>{error && <p className="workspace-error" role="alert">{error}</p>}{notice && <p className="module-help" role="status">{notice}</p>}{loading ? <p className="module-empty" role="status">Loading agreements…</p> : items.length ? <div className="module-records">{items.map((item) => <article className="module-record" key={item.id}><span><strong>{item.title} · v{item.version}</strong><small>{String(item.terms.planName ?? "Plan")} · {String(item.terms.amount ?? "")} {String(item.terms.currency ?? "")} · {dateLabel(item.validFrom)} — {dateLabel(item.validUntil)}</small><small>{String(item.terms.scope ?? "")}</small></span><span className="record-actions"><span className={`status-chip ${item.status === "ACCEPTED" ? "pass" : ""}`}>{item.status}</span>{["ISSUED", "ACCEPTED"].includes(item.status) && <button className="row-action" disabled={Boolean(busy)} onClick={() => void download(item)} aria-label={`Download ${item.title}`}>PDF</button>}{item.status === "ISSUED" && <><button className="module-primary" disabled={Boolean(busy)} onClick={() => void respond(item, "ACCEPTED")}>Accept</button><button className="module-secondary" disabled={Boolean(busy)} onClick={() => void respond(item, "REJECTED")}>Reject</button></>}</span></article>)}</div> : <p className="module-empty">No agreements have been issued.</p>}</section>;
+}
+
+function ResultWorkflowPanel({ role }: { role: string }) {
+  const [runs, setRuns] = useState<ResultRunRow[]>([]);
+  const [options, setOptions] = useState<{ sections: { id: string; name: string }[]; classes: { id: string; name: string; level: string; sectionId: string | null }[]; academicYears: { id: string; name: string; active: boolean; sectionId: string | null }[]; periods: { id: string; name: string; sectionId: string | null; academicYearId: string; academicYear: { name: string } }[] }>({ sections: [], classes: [], academicYears: [], periods: [] });
+  const [classId, setClassId] = useState("");
+  const [periodId, setPeriodId] = useState("");
+  const [context, setContext] = useState<AcademicContextSelection>({ sectionId: "", classId: "", academicYearId: "" });
+  const [loading, setLoading] = useState(true);
+  const [busy, setBusy] = useState("");
+  const [error, setError] = useState("");
+  const [reason, setReason] = useState("");
+  async function load() {
+    setLoading(true); setError("");
+    try {
+      const query = new URLSearchParams({ page: "1", pageSize: "30" });
+      if (context.sectionId) query.set("sectionId", context.sectionId);
+      if (context.classId) query.set("classId", context.classId);
+      if (context.academicYearId) query.set("academicYearId", context.academicYearId);
+      const response = await fetch("/api/school/v1/mobile/results?" + query.toString(), { cache: "no-store" });
+      const result = await response.json() as { data?: ResultRunRow[]; message?: string };
+      if (!response.ok) throw new Error(result.message ?? "Could not load school results.");
+      setRuns(result.data ?? []);
+    } catch (caught) { setError(caught instanceof Error ? caught.message : "Could not load school results."); }
+    finally { setLoading(false); }
+  }
+  useEffect(() => {
+    void load();
+    void fetch("/api/school/v1/results/options", { cache: "no-store" }).then(async (response) => {
+      const result = await response.json() as { data?: typeof options; message?: string };
+      if (!response.ok || !result.data) throw new Error(result.message ?? "Could not load result setup choices.");
+      setOptions(result.data); setClassId((value) => value || result.data!.classes[0]?.id || ""); setPeriodId((value) => value || result.data!.periods.find((item) => item.academicYear)?.id || "");
+    }).catch((caught) => setError(caught instanceof Error ? caught.message : "Could not load result setup choices."));
+  }, [context]);
+  async function act(runId: string, action: string) {
+    if (["reopen", "return"].includes(action) && reason.trim().length < 5) { setError("Add a reason of at least five characters."); return; }
+    setBusy(`${runId}:${action}`); setError("");
+    try {
+      const response = await fetch(`/api/school/v1/results/${runId}/${action}`, { method: "POST", headers: { "content-type": "application/json" }, ...(["reopen", "return"].includes(action) ? { body: JSON.stringify({ reason: reason.trim() }) } : {}) });
+      const result = await response.json().catch(() => ({})) as { message?: string };
+      if (!response.ok) throw new Error(result.message ?? "The result action could not be completed.");
+      setReason(""); await load();
+    } catch (caught) { setError(caught instanceof Error ? caught.message : "The result action could not be completed."); }
+    finally { setBusy(""); }
+  }
+  async function createRun() {
+    if (!classId || !periodId) { setError("Choose a class and academic period."); return; }
+    setBusy("create"); setError("");
+    try {
+      const response = await fetch("/api/school/v1/results/runs", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ classId, periodId }) });
+      const result = await response.json().catch(() => ({})) as { message?: string };
+      if (!response.ok) throw new Error(result.message ?? "Could not start the result run.");
+      await load();
+    } catch (caught) { setError(caught instanceof Error ? caught.message : "Could not start the result run."); }
+    finally { setBusy(""); }
+  }
+  const canFinalize = role === "SCHOOL_ADMIN" || role === "PRINCIPAL";
+  return <><div className="module-toolbar"><div><h1>Results</h1><p>Review result status and complete only the actions allowed for your school role.</p></div><button type="button" className="module-secondary" onClick={() => void load()} disabled={loading}>Refresh</button></div>
+    {(["SCHOOL_ADMIN", "PRINCIPAL", "EXAM_OFFICER"].includes(role)) && <section className="workspace-surface module-card result-create"><h2>Start a result run</h2><p className="module-help">Choose a class and period with configured assessments. Existing runs open at their current status.</p><div className="result-actions"><label>Class<select value={classId} onChange={(event) => setClassId(event.target.value)}><option value="">Select class</option>{options.classes.map((item) => <option key={item.id} value={item.id}>{item.name} · {item.level}</option>)}</select></label><label>Period<select value={periodId} onChange={(event) => setPeriodId(event.target.value)}><option value="">Select period</option>{options.periods.map((item) => <option key={item.id} value={item.id}>{item.academicYear.name} · {item.name}</option>)}</select></label><button type="button" className="module-primary" disabled={busy === "create" || !options.classes.length || !options.periods.length} onClick={() => void createRun()}>{busy === "create" ? "Opening…" : "Open result run"}</button></div></section>}
+    <section className="workspace-surface module-card"><h2>Filter result records</h2><AcademicContextFilters choices={options} value={context} onChange={setContext} /></section>
+    {error && <p className="workspace-error" role="alert">{error}</p>}
+    {loading ? <section className="workspace-surface module-card" aria-label="Loading result runs" aria-busy="true"><div className="loading-status" role="status"><span className="loading-spinner" aria-hidden="true" /> Loading authorized result runs</div><div className="loading-skeleton-table" aria-hidden="true">{[1, 2, 3].map((item) => <div className="loading-skeleton loading-skeleton-row" key={item} />)}</div></section> : runs.length === 0 ? <section className="workspace-surface module-card"><h2>No result runs</h2><p className="module-empty">There are no result runs available to this role yet. Result runs are created from the school’s academic setup.</p></section> : runs.map((run) => <section className="workspace-surface module-card" key={run.id}><div className="module-list-heading"><div><h2>{run.studentName ? `${run.studentName} · ${run.schoolClass?.name ?? "Class"}` : run.schoolClass?.name ?? "Class result"}</h2><p>{[run.period?.name, run.period?.academicYear?.name, run.matricule].filter(Boolean).join(" · ")}</p></div><span className={`status-chip ${run.status === "PUBLISHED" ? "pass" : ""}`}>{run.status}</span></div>
+      {run.summary && <p className="module-help">Overall {run.summary.overallPercent === null ? "—" : `${run.summary.overallPercent.toFixed(1)}%`}{run.summary.overallGrade ? ` · ${run.summary.overallGrade}` : ""}{run.summary.rank ? ` · Rank ${run.summary.rank}` : ""} · {run.summary.passedSubjects}/{run.summary.assessedSubjects} subjects passed · Promotion {run.summary.promotionEligible ? "eligible" : "not eligible"}</p>}{run.classStatistics && <SnapshotClassStatistics stats={run.classStatistics} />}{run.learnerSummaries && <ExaminationMastersheet learners={run.learnerSummaries} />}{["SCHOOL_ADMIN", "PRINCIPAL", "EXAM_OFFICER"].includes(role) && (run.approvedAt || run.publishedAt) && <SnapshotReconciliation runId={run.id} />}
+      {run.marks?.length ? <div className="module-table-wrap"><table className="module-table"><thead><tr><th>Subject</th><th>Assessment</th><th>Result</th></tr></thead><tbody>{run.marks.map((mark, index) => <tr key={`${mark.subject}-${mark.assessment}-${index}`}><td>{mark.subject}</td><td>{mark.assessment}</td><td>{mark.competencyCode ?? (mark.score === null ? mark.status : mark.score)}</td></tr>)}</tbody></table></div> : <p className="module-help">Run version {run.version ?? "—"}{run.submittedAt ? ` · submitted ${dateLabel(run.submittedAt)}` : ""}{run.approvedAt ? ` · approved ${dateLabel(run.approvedAt)}` : ""}{run.publishedAt ? ` · published ${dateLabel(run.publishedAt)}` : ""}</p>}
+      <div className="result-actions">{["SCHOOL_ADMIN", "PRINCIPAL", "TEACHER"].includes(role) && ["DRAFT", "RETURNED", "REOPENED"].includes(run.status) && <button className="module-primary" type="button" disabled={Boolean(busy)} onClick={() => void act(run.id, "submit")}>{busy === `${run.id}:submit` ? "Submitting…" : "Submit for review"}</button>}{role === "EXAM_OFFICER" && run.status === "SUBMITTED" && <button className="module-secondary" type="button" disabled={Boolean(busy)} onClick={() => void act(run.id, "review")}>{busy === `${run.id}:review` ? "Reviewing…" : "Recommend approval"}</button>}{canFinalize && ["SUBMITTED", "REVIEWED"].includes(run.status) && <button className="module-primary" type="button" disabled={Boolean(busy)} onClick={() => void act(run.id, "approve")}>{busy === `${run.id}:approve` ? "Approving…" : "Approve and lock"}</button>}{canFinalize && run.status === "APPROVED" && <button className="module-primary" type="button" disabled={Boolean(busy)} onClick={() => void act(run.id, "publish")}>{busy === `${run.id}:publish` ? "Publishing…" : "Publish results"}</button>}{((canFinalize && ["APPROVED", "PUBLISHED"].includes(run.status)) || (role === "EXAM_OFFICER" && ["SUBMITTED", "REVIEWED"].includes(run.status))) && <><label className="payment-entry">{canFinalize ? "Reopen reason" : "Correction reason"}<input value={reason} onChange={(event) => setReason(event.target.value)} minLength={5} maxLength={500} /></label>{canFinalize ? <button className="module-secondary" type="button" disabled={Boolean(busy)} onClick={() => void act(run.id, "reopen")}>{busy === `${run.id}:reopen` ? "Reopening…" : "Reopen with reason"}</button> : <button className="module-secondary" type="button" disabled={Boolean(busy)} onClick={() => void act(run.id, "return")}>{busy === `${run.id}:return` ? "Returning…" : "Return for correction"}</button>}</>}</div>
+    </section>)}<ReportIssuancePanel role={role} /></>;
+}
+
+type ReportTemplateRow = { id: string; sectionId: string; name: string; kind: "REPORT_CARD" | "TRANSCRIPT"; language: "en" | "fr"; config: { title: string; showComments: boolean; showMarks: boolean } };
+type ReportPreview = { snapshotVersion: number; language: string; learnerCount: number; learners: { fullName: string; matricule: string; summary: ResultSummary | null }[] };
+type ReportIssuanceRow = { id: string; language: string; snapshotVersion: number; learnerCount: number; createdAt: string; template: { name: string; kind: string }; section: { name: string }; resultRun: { schoolClass: { name: string }; period: { name: string; academicYear: { name: string } } } };
+function ReportIssuancePanel({ role }: { role: string }) {
+  const [sections, setSections] = useState<{ id: string; name: string }[]>([]); const [runs, setRuns] = useState<ResultRunRow[]>([]); const [templates, setTemplates] = useState<ReportTemplateRow[]>([]); const [issuances, setIssuances] = useState<ReportIssuanceRow[]>([]);
+  const [sectionId, setSectionId] = useState(""); const [runId, setRunId] = useState(""); const [templateId, setTemplateId] = useState(""); const [kind, setKind] = useState<"REPORT_CARD" | "TRANSCRIPT">("REPORT_CARD"); const [language, setLanguage] = useState<"en" | "fr">("en"); const [name, setName] = useState(""); const [title, setTitle] = useState(""); const [preview, setPreview] = useState<ReportPreview | null>(null); const [loading, setLoading] = useState(true); const [busy, setBusy] = useState(""); const [error, setError] = useState(""); const [notice, setNotice] = useState("");
+  const canManage = ["SCHOOL_ADMIN", "PRINCIPAL", "EXAM_OFFICER"].includes(role);
+  async function load() { setLoading(true); setError(""); try { const responses = await Promise.all([fetch("/api/school/v1/reports/templates", { cache: "no-store" }), fetch("/api/school/v1/reports/issuances", { cache: "no-store" }), fetch("/api/school/v1/results/options", { cache: "no-store" }), fetch("/api/school/v1/mobile/results?page=1&pageSize=100", { cache: "no-store" })]); const [templateResult, issuanceResult, optionResult, runResult] = await Promise.all(responses.map((response) => response.json())) as [{ data?: ReportTemplateRow[]; message?: string }, { data?: ReportIssuanceRow[]; message?: string }, { data?: { sections: { id: string; name: string }[] }; message?: string }, { data?: ResultRunRow[]; message?: string }]; if (responses.some((response) => !response.ok)) throw new Error(templateResult.message ?? issuanceResult.message ?? optionResult.message ?? runResult.message ?? "Report setup could not be loaded."); setTemplates(templateResult.data ?? []); setIssuances(issuanceResult.data ?? []); setSections(optionResult.data?.sections ?? []); const approved = (runResult.data ?? []).filter((row) => ["APPROVED", "PUBLISHED"].includes(row.status) && row.sectionId); setRuns(approved); setSectionId((current) => current || optionResult.data?.sections[0]?.id || ""); setRunId((current) => approved.some((row) => row.id === current) ? current : approved[0]?.id ?? ""); setTemplateId((current) => (templateResult.data ?? []).some((row) => row.id === current) ? current : templateResult.data?.[0]?.id ?? ""); } catch (caught) { setError(caught instanceof Error ? caught.message : "Report setup could not be loaded."); } finally { setLoading(false); } }
+  useEffect(() => { if (canManage) void load(); }, [canManage]);
+  async function post(path: string, body: unknown, key: string) { setBusy(key); setError(""); setNotice(""); try { const response = await fetch(`/api/school/v1/reports/${path}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }); const result = await response.json() as { data?: ReportPreview | ReportIssuanceRow; message?: string }; if (!response.ok || !result.data) throw new Error(result.message ?? "Report action could not be completed."); if (path === "preview") { setPreview(result.data as ReportPreview); setNotice("Preview loaded from the approved snapshot."); } else if (path === "issue") { setNotice("Report ZIP issued and saved to secure storage."); setPreview(null); await load(); } else { setNotice("Template saved."); await load(); } } catch (caught) { setError(caught instanceof Error ? caught.message : "Report action could not be completed."); } finally { setBusy(""); } }
+  async function download(id: string) { setBusy(id); setError(""); try { const response = await fetch(`/api/school/v1/reports/issuances/${id}/download`, { method: "POST" }); const result = await response.json() as { data?: { url: string }; message?: string }; if (!response.ok || !result.data) throw new Error(result.message ?? "Could not create a download grant."); window.location.assign(result.data.url); } catch (caught) { setError(caught instanceof Error ? caught.message : "Could not download report."); } finally { setBusy(""); } }
+  if (!canManage) return null;
+  return <section className="workspace-surface module-card"><div className="module-list-heading"><div><h2>Report cards and transcripts</h2><p>Preview the approved snapshot, issue a class ZIP, then download it through a short-lived private link.</p></div><button className="module-secondary" type="button" onClick={() => void load()} disabled={loading}>Refresh</button></div>{loading ? <div className="loading-status" role="status"><span className="loading-spinner" aria-hidden="true" /> Loading report templates and issuance history</div> : <><div className="module-columns"><form className="module-form" onSubmit={(event) => { event.preventDefault(); void post("templates", { sectionId, name, title, kind, language, showComments: true, showMarks: true }, "template").then(() => { setName(""); setTitle(""); }); }}><h3>Create a section template</h3><label>Section<select value={sectionId} onChange={(event) => setSectionId(event.target.value)}><option value="">Choose section</option>{sections.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label><label>Template name<input required maxLength={120} value={name} onChange={(event) => setName(event.target.value)} placeholder="Term report card" /></label><label>Title<input required maxLength={160} value={title} onChange={(event) => setTitle(event.target.value)} placeholder="Academic report" /></label><label>Document type<select value={kind} onChange={(event) => setKind(event.target.value as typeof kind)}><option value="REPORT_CARD">Report card</option><option value="TRANSCRIPT">Transcript</option></select></label><label>Language<select value={language} onChange={(event) => setLanguage(event.target.value as typeof language)}><option value="en">English</option><option value="fr">Français</option></select></label><button className="module-primary" disabled={busy === "template" || !sectionId}>{busy === "template" ? "Saving…" : "Save template"}</button></form><div className="module-form"><h3>Preview and issue</h3><label>Approved class result<select value={runId} onChange={(event) => { setRunId(event.target.value); setPreview(null); }}><option value="">Choose approved result</option>{runs.map((row) => <option key={row.id} value={row.id}>{row.schoolClass?.name} · {row.period?.academicYear?.name} · {row.period?.name}</option>)}</select></label><label>Section template<select value={templateId} onChange={(event) => { setTemplateId(event.target.value); setPreview(null); }}><option value="">Choose template</option>{templates.map((item) => <option key={item.id} value={item.id}>{item.name} · {sections.find((section) => section.id === item.sectionId)?.name ?? item.sectionId} · {item.language}</option>)}</select></label><div className="result-actions"><button type="button" className="module-secondary" disabled={!runId || !templateId || Boolean(busy)} onClick={() => void post("preview", { resultRunId: runId, templateId }, "preview")}>{busy === "preview" ? "Preparing…" : "Preview snapshot"}</button><button type="button" className="module-primary" disabled={!runId || !templateId || Boolean(busy)} onClick={() => void post("issue", { resultRunId: runId, templateId }, "issue")}>{busy === "issue" ? "Generating ZIP…" : "Issue class ZIP"}</button></div>{!runs.length && <p className="module-empty">No approved result snapshots are available yet.</p>}{!templates.length && <p className="module-empty">Create a template for the relevant section before previewing.</p>}</div></div>{error && <p className="workspace-error" role="alert">{error}</p>}{notice && <p className="module-help" role="status">{notice}</p>}{preview && <section className="module-card"><h3>Snapshot preview · v{preview.snapshotVersion} · {preview.language.toUpperCase()}</h3><p className="module-help">{preview.learnerCount} learner report(s). Showing the first five below.</p>{preview.learners.slice(0, 5).map((learner) => <p className="module-help" key={learner.matricule}>{learner.fullName} · {learner.matricule} · {learner.summary?.overallPercent ?? "—"}% · {learner.summary?.overallGrade ?? "—"}</p>)}</section>}<section><h3>Issuance history</h3>{issuances.length ? <div className="module-table-wrap"><table className="module-table"><thead><tr><th>Issued</th><th>Section and class</th><th>Document</th><th>Snapshot</th><th>Learners</th><th /></tr></thead><tbody>{issuances.map((item) => <tr key={item.id}><td>{dateLabel(item.createdAt)}</td><td>{item.section.name} · {item.resultRun.schoolClass.name}<small>{item.resultRun.period.academicYear.name} · {item.resultRun.period.name}</small></td><td>{item.template.name} · {item.language.toUpperCase()}</td><td>v{item.snapshotVersion}</td><td>{item.learnerCount}</td><td><button className="row-action" disabled={busy === item.id} onClick={() => void download(item.id)} aria-label={`Download ${item.template.name}`}>{busy === item.id ? "…" : <FileText size={15} />}</button></td></tr>)}</tbody></table></div> : <p className="module-empty">No reports have been issued yet.</p>}</section></>}</section>;
+}
+
+type ReconciliationData = { hasSnapshot: boolean; hasPrevious: boolean; previousVersion?: number; currentVersion?: number; changedMarkCount?: number; changedSummaryCount?: number; changedMarks?: { fullName: string; matricule: string; assessmentId: string; previous: { score: number | null; competencyCode: string | null; status: string } | null; current: { score: number | null; competencyCode: string | null; status: string } }[]; changedSummaries?: { fullName: string; matricule: string; previous: unknown; current: unknown }[] };
+function SnapshotReconciliation({ runId }: { runId: string }) {
+  const [data, setData] = useState<ReconciliationData | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  async function load() { setBusy(true); setError(""); try { const response = await fetch(`/api/school/v1/results/${runId}/reconciliation`, { cache: "no-store" }); const result = await response.json() as { data?: ReconciliationData; message?: string }; if (!response.ok || !result.data) throw new Error(result.message ?? "Could not compare approved snapshots."); setData(result.data); } catch (caught) { setError(caught instanceof Error ? caught.message : "Could not compare approved snapshots."); } finally { setBusy(false); } }
+  return <section className="module-card"><h3>Approved snapshot reconciliation</h3><button className="module-secondary" type="button" disabled={busy} onClick={() => void load()}>{busy ? "Comparing…" : data ? "Refresh comparison" : "Compare with prior approval"}</button>{error && <p className="workspace-error" role="alert">{error}</p>}{data && (!data.hasSnapshot ? <p className="module-empty">No approved snapshot is available.</p> : !data.hasPrevious ? <p className="module-help">Approved snapshot v{data.currentVersion} has no earlier version to compare.</p> : <><p className="module-help">Version {data.previousVersion} → {data.currentVersion}: {data.changedMarkCount} changed mark(s), {data.changedSummaryCount} changed learner summary(s).</p>{data.changedMarks?.slice(0, 20).map((item) => <p className="module-help" key={`${item.matricule}:${item.assessmentId}`}>{item.fullName} · {item.matricule} · {item.previous?.score ?? item.previous?.competencyCode ?? item.previous?.status ?? "new"} → {item.current.score ?? item.current.competencyCode ?? item.current.status}</p>)}</>)}</section>;
+}
+
+function SnapshotClassStatistics({ stats }: { stats: ClassStatistics }) {
+  return <section className="module-card"><h3>Approved class statistics</h3><p className="module-help">{stats.assessedLearnerCount}/{stats.learnerCount} learners assessed · Mean {stats.meanPercent === null ? "—" : `${stats.meanPercent.toFixed(1)}%`} · Median {stats.medianPercent === null ? "—" : `${stats.medianPercent.toFixed(1)}%`} · Range {stats.lowestPercent === null || stats.highestPercent === null ? "—" : `${stats.lowestPercent.toFixed(1)}–${stats.highestPercent.toFixed(1)}%`} · Passed {stats.passedCount} · Promotion eligible {stats.promotionEligibleCount}</p><div className="module-table-wrap"><table className="module-table"><thead><tr><th>Subject</th><th>Assessed</th><th>Mean</th><th>Lowest</th><th>Highest</th></tr></thead><tbody>{stats.subjects.map((subject) => <tr key={subject.code}><td>{subject.name}</td><td>{subject.assessedLearners}</td><td>{subject.meanPercent === null ? "—" : `${subject.meanPercent.toFixed(1)}%`}</td><td>{subject.lowestPercent === null ? "—" : `${subject.lowestPercent.toFixed(1)}%`}</td><td>{subject.highestPercent === null ? "—" : `${subject.highestPercent.toFixed(1)}%`}</td></tr>)}</tbody></table></div><p className="module-help">Grade distribution: {stats.gradeDistribution.map((item) => `${item.grade} ${item.count}`).join(" · ") || "No grade bands"}</p></section>;
+}
+
+function ExaminationMastersheet({ learners }: { learners: NonNullable<ResultRunRow["learnerSummaries"]> }) {
+  const rankedLearners = [...learners].sort((left, right) => (left.rank ?? Number.MAX_SAFE_INTEGER) - (right.rank ?? Number.MAX_SAFE_INTEGER) || left.fullName.localeCompare(right.fullName));
+  const subjects = [...new Map(learners.flatMap((learner) => learner.subjects ?? []).map((subject) => [subject.code, subject])).values()];
+  if (!learners.length) return null;
+  return <section className="module-card"><h3>Approved examination mastersheet</h3><p className="module-help">Snapshot values are fixed to the approved result version. Honour-roll eligibility and selected comments use the policy and comment bank captured at approval.</p><div className="module-table-wrap"><table className="module-table"><thead><tr><th>Learner</th>{subjects.map((subject) => <th key={subject.code}>{subject.name}</th>)}<th>Overall</th><th>Rank</th><th>Grade</th><th>Promotion</th><th>Honour roll</th><th>Comments (EN / FR)</th></tr></thead><tbody>{rankedLearners.map((learner) => <tr key={learner.matricule}><td>{learner.fullName} · {learner.matricule}</td>{subjects.map((subject) => { const score = learner.subjects?.find((item) => item.code === subject.code); return <td key={subject.code}>{score ? `${score.averagePercent.toFixed(1)}%${score.grade ? ` · ${score.grade}` : ""}` : "—"}</td>; })}<td>{learner.overallPercent === null ? "—" : `${learner.overallPercent.toFixed(1)}%`}</td><td>{learner.rank ?? "—"}</td><td>{learner.overallGrade ?? "—"}</td><td>{learner.promotionEligible ? "Eligible" : "Not eligible"}</td><td>{learner.honourRoll ? "Eligible" : "—"}</td><td>{learner.comments?.en ?? "—"}<br />{learner.comments?.fr ?? "—"}</td></tr>)}</tbody></table></div></section>;
 }
 
 function ConfirmationDialog({ confirmation, onCancel, onConfirm }: { confirmation: Confirmation; onCancel: () => void; onConfirm: () => void }) {
@@ -142,42 +821,41 @@ function ConfirmationDialog({ confirmation, onCancel, onConfirm }: { confirmatio
     document.addEventListener("keydown", handleKey);
     return () => { document.removeEventListener("keydown", handleKey); previousFocus?.focus(); };
   }, [onCancel]);
-  return <div className="confirmation-backdrop"><section id="confirmation-dialog" className="confirmation-dialog" role="alertdialog" aria-modal="true" aria-labelledby="confirmation-title" aria-describedby="confirmation-description"><span className="confirmation-icon" aria-hidden="true"><Trash2 size={19} /></span><h2 id="confirmation-title">{confirmation.title}</h2><p id="confirmation-description">{confirmation.description}</p><div className="confirmation-actions"><button type="button" className="confirmation-cancel" onClick={onCancel}>Cancel</button><button id="confirmation-action" type="button" className="confirmation-danger" onClick={onConfirm}>{confirmation.actionLabel}</button></div></section></div>;
+  return <div className="confirmation-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) onCancel(); }}><section id="confirmation-dialog" className="confirmation-dialog" role="alertdialog" aria-modal="true" aria-labelledby="confirmation-title" aria-describedby="confirmation-description"><span className="confirmation-icon" aria-hidden="true"><Trash2 size={19} /></span><h2 id="confirmation-title">{confirmation.title}</h2><p id="confirmation-description">{confirmation.description}</p><div className="confirmation-actions"><button type="button" className="confirmation-cancel" onClick={onCancel}>Cancel</button><button id="confirmation-action" type="button" className="confirmation-danger" onClick={onConfirm}>{confirmation.actionLabel}</button></div></section></div>;
+}
+
+function WorkspaceSessionSkeleton() { return <main className="workspace-session-skeleton" role="status" aria-label="Loading school workspace"><aside><i className="loading-skeleton"/><i className="loading-skeleton"/><i className="loading-skeleton"/><i className="loading-skeleton"/><i className="loading-skeleton"/></aside><section><header><i className="loading-skeleton"/><i className="loading-skeleton"/></header><div className="loading-skeleton-grid">{Array.from({ length: 4 }, (_, index) => <i className="loading-skeleton loading-skeleton-card" key={index}/>)}</div><div className="loading-skeleton-workspace"><i className="loading-skeleton"/><i className="loading-skeleton"/></div></section></main>; }
+
+function WorkspaceDialog({ title, description, onClose, children }: { title: string; description?: string; onClose: () => void; children: ReactNode }) {
+  useEffect(() => { const closeOnEscape = (event: KeyboardEvent) => { if (event.key === "Escape") onClose(); }; document.addEventListener("keydown", closeOnEscape); return () => document.removeEventListener("keydown", closeOnEscape); }, [onClose]);
+  return <div className="workspace-dialog-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}><section className="workspace-dialog" role="dialog" aria-modal="true" aria-label={title}><header><div><h2>{title}</h2>{description && <p>{description}</p>}</div><button type="button" className="workspace-dialog-close" aria-label="Close dialog" onClick={onClose}><X size={18}/></button></header>{children}</section></div>;
+}
+
+function WorkspaceRowActions({ label, children }: { label: string; children: ReactNode }) {
+  const [open, setOpen] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const closeAway = (event: PointerEvent) => { if (event.target instanceof Node && !root.current?.contains(event.target)) setOpen(false); };
+    const closeEscape = (event: KeyboardEvent) => { if (event.key === "Escape") setOpen(false); };
+    document.addEventListener("pointerdown", closeAway); document.addEventListener("keydown", closeEscape);
+    return () => { document.removeEventListener("pointerdown", closeAway); document.removeEventListener("keydown", closeEscape); };
+  }, [open]);
+  return <div className="workspace-row-actions" ref={root}><button type="button" className="workspace-more-button" aria-label={label} aria-expanded={open} aria-haspopup="menu" onClick={() => setOpen((value) => !value)}><MoreHorizontal size={18}/></button>{open && <div className="workspace-actions-menu" role="menu" onClick={() => setOpen(false)}>{children}</div>}</div>;
 }
 
 function Overview({ data, session, school, setView, loading, role }: { data: WorkspaceData; session: Session | null; school: Institution; setView: (view: string) => void; loading: boolean; role: string }) {
-  const paid = Object.values(data.fees).reduce((sum, amount) => sum + amount, 0);
+  const [cards, setCards] = useState<{ key: string; label: string; value: number | null; note: string }[]>([]);
+  const [children, setChildren] = useState<{ id: string; fullName: string; matricule: string; class: string | null; academicYear: string | null }[]>([]);
+  const [error, setError] = useState("");
+  useEffect(() => {
+    let cancelled = false;
+    void fetch("/api/school/v1/mobile/overview", { cache: "no-store" }).then(async (response) => { const result = await response.json() as { data?: { cards: typeof cards }; message?: string }; if (!response.ok || !result.data) throw new Error(result.message ?? "Could not load workspace overview."); if (!cancelled) setCards(result.data.cards); }).catch((caught) => { if (!cancelled) setError(caught instanceof Error ? caught.message : "Could not load workspace overview."); });
+    if (role === "PARENT") void fetch("/api/school/v1/mobile/children", { cache: "no-store" }).then(async (response) => { const result = await response.json() as { data?: typeof children }; if (response.ok && result.data && !cancelled) setChildren(result.data); }).catch(() => undefined);
+    return () => { cancelled = true; };
+  }, [role]);
   const isParent = role === "PARENT";
-  const isTeacher = role === "TEACHER";
-  const isBursar = role === "BURSAR";
-  const children = data.students.filter((student) => ["Aline Manga", "Brice Njoya"].includes(student.name));
-  const visibleClasses = isTeacher ? data.classes.filter((item) => ["Form 1A", "Form 2A"].includes(item.name)) : data.classes;
-  if (isParent) return <>
-    <div className="workspace-heading"><div><h1>Family overview</h1><p>{data.profile.name}</p></div></div>
-    <section className="welcome-banner"><div><h2>Welcome back{session?.data ? `, ${session.data.fullName.split(" ")[0]}` : ""}</h2><p>View your child’s school updates and published results.</p></div><div className="welcome-decoration" aria-hidden="true"><GraduationCap size={38} strokeWidth={1.3} /></div></section>
-    <section className="workspace-surface module-card"><div className="module-list-heading"><div><h2>Children linked to your account</h2><p>Choose a child to view their class and school reports.</p></div></div>{children.length ? children.map((child) => <div className="account-card" key={child.id}><span className="profile-avatar">{child.name.split(/\s+/).map((part) => part[0]).slice(0, 2).join("")}</span><span><strong>{child.name}</strong><small>{child.matricule} · {child.className} · {data.profile.name}</small></span><button className="module-primary" onClick={() => setView("Results")}>View reports <ChevronRight size={16} /></button></div>) : <p className="module-empty">No learners are linked to this family account. Contact the school office to connect your children.</p>}</section>
-  </>;
-  const stats = isBursar ? [
-    <Stat key="students" icon={<UsersRound size={17} />} label="Learner accounts" value={data.students.length} detail="School fee records" />,
-    <Stat key="collected" icon={<CreditCard size={17} />} label="Fees collected" value={`${paid.toLocaleString()} XAF`} detail="Recorded payments" />,
-    <Stat key="balance" icon={<Calculator size={17} />} label="Outstanding" value={`${data.students.reduce((sum, item) => sum + Math.max(0, data.tuition - (data.fees[item.id] ?? 0)), 0).toLocaleString()} XAF`} detail="Across learner accounts" />,
-  ] : isTeacher ? [
-    <Stat key="classes" icon={<BookOpenCheck size={17} />} label="Assigned classes" value={visibleClasses.length} detail="Your teaching groups" />,
-    <Stat key="learners" icon={<UsersRound size={17} />} label="Learners" value={data.students.filter((student) => visibleClasses.some((item) => item.name === student.className)).length} detail="Across assigned classes" />,
-    <Stat key="subjects" icon={<Calculator size={17} />} label="Subjects" value={data.subjects.filter((subject) => visibleClasses.some((item) => item.name === subject.className)).length} detail="Available for marks entry" />,
-  ] : [
-    <Stat key="students" icon={<UsersRound size={17} />} label="Active students" value={data.students.length} detail="Enrolled learners" />,
-    <Stat key="staff" icon={<CircleUserRound size={17} />} label="Staff members" value={data.staff.length} detail="School team" />,
-    <Stat key="classes" icon={<BookOpenCheck size={17} />} label="Classes" value={data.classes.length} detail={`${data.subjects.length} subject offerings`} />,
-    <Stat key="results" icon={<ClipboardCheck size={17} />} label="Results status" value={data.resultsPublished ? "Published" : "In review"} detail="Current school result run" />,
-  ];
-  return <>
-    <div className="workspace-heading"><div><h1>{isTeacher ? "Teaching overview" : isBursar ? "Finance overview" : "School overview"}</h1><p>{data.profile.name}{school.town ? ` · ${data.profile.town} / ${data.profile.region}` : ""}</p></div><span className="workspace-code">{data.profile.code}</span></div>
-    <section className="welcome-banner"><div><h2>Welcome back{session?.data ? `, ${session.data.fullName.split(" ")[0]}` : ""}</h2><p>{isTeacher ? "Your classes, learners and assessment work." : isBursar ? "Learner accounts and school fee activity." : "Your school at a glance."}</p></div><div className="welcome-decoration" aria-hidden="true"><BookOpenCheck size={38} strokeWidth={1.3} /></div></section>
-    <section className="overview-stats" aria-label="Workspace summary">{stats}</section>
-    <div className="overview-grid"><section className="workspace-surface activity-surface"><div className="surface-heading"><div><h2>{isTeacher ? "Your classes" : isBursar ? "Fee accounts" : "Academic activity"}</h2><p>{isBursar ? "Learner payment status" : "Class and subject overview"}</p></div><span className="subtle-tag">{visibleClasses.length} classes</span></div><div className="module-table-wrap"><table className="module-table"><thead><tr><th>Class</th><th>Learners</th>{!isBursar && <th>Subjects</th>}</tr></thead><tbody>{visibleClasses.slice(0, 5).map((item) => <tr key={item.id}><td><strong>{item.name}</strong><small>{item.level}</small></td><td>{data.students.filter((student) => student.className === item.name).length}</td>{!isBursar && <td>{data.subjects.filter((subject) => subject.className === item.name).length}</td>}</tr>)}</tbody></table></div>{isBursar && <button className="module-primary" onClick={() => setView("School fees")}>Open fee accounts <ChevronRight size={16} /></button>}</section>
-    <section className="workspace-surface quick-surface"><div className="surface-heading"><div><h2>{isTeacher ? "Assessment progress" : isBursar ? "Payment activity" : "Recent activity"}</h2><p>Latest updates in your workspace</p></div></div>{loading ? <p>Checking your account…</p> : data.audit.length ? data.audit.slice(0, 4).map((event) => <div className="activity-item" key={event.id}><span className="activity-dot" /><span><strong>{event.action}</strong><small>{event.detail} · {dateLabel(event.time)}</small></span></div>) : <p className="module-empty">No recent updates yet.</p>}{isTeacher && <button className="module-primary" onClick={() => setView("Marks entry")}>Continue marks entry <ChevronRight size={16} /></button>}</section></div>
-  </>;
+  return <><div className="workspace-heading"><div><h1>{isParent ? "Family overview" : role === "TEACHER" ? "Teaching overview" : role === "BURSAR" ? "Finance overview" : "School overview"}</h1><p>{school.name}{school.town ? ` · ${school.town} / ${school.region}` : ""}</p></div><span className="workspace-code">{school.code}</span></div><section className="welcome-banner"><div><h2>Welcome back{session?.data ? `, ${session.data.fullName.split(" ")[0]}` : ""}</h2><p>{isParent ? "View linked children and published school results." : "Your school workspace at a glance."}</p></div><div className="welcome-decoration" aria-hidden="true"><BookOpenCheck size={38} strokeWidth={1.3} /></div></section>{error && <p className="workspace-error" role="alert">{error}</p>}<section className="overview-stats" aria-label="Workspace summary">{loading && !cards.length ? <div className="loading-skeleton-grid" role="status" aria-label="Loading workspace summary" aria-busy="true">{[1, 2, 3, 4].map((item) => <div className="loading-skeleton loading-skeleton-card" key={item}><div className="loading-skeleton loading-skeleton-line"/><div className="loading-skeleton loading-skeleton-line"/></div>)}</div> : cards.map((card) => <Stat key={card.key} icon={card.key.toLowerCase().includes("student") || card.key.toLowerCase().includes("child") ? <UsersRound size={17} /> : card.key.toLowerCase().includes("class") || card.key.toLowerCase().includes("assignment") ? <BookOpenCheck size={17} /> : <ClipboardCheck size={17} />} label={card.label} value={card.value ?? "—"} detail={card.note} />)}</section>{isParent && <section className="workspace-surface module-card"><h2>Children linked to your account</h2>{children.length ? children.map((child) => <div className="account-card" key={child.id}><span className="profile-avatar">{child.fullName.split(/\s+/).map((part) => part[0]).slice(0, 2).join("")}</span><span><strong>{child.fullName}</strong><small>{child.matricule} · {child.class ?? "No active class"} · {child.academicYear ?? "No active year"}</small></span><button className="module-primary" onClick={() => setView("Results")}>View reports <ChevronRight size={16} /></button></div>) : <p className="module-empty">No learners are linked to this family account.</p>}</section>}<section className="workspace-surface module-card"><h2>Quick actions</h2><div className="result-actions">{role === "TEACHER" && <button className="module-primary" onClick={() => setView("Marks entry")}>Continue marks entry</button>}{["SCHOOL_ADMIN", "PRINCIPAL"].includes(role) && <><button className="module-secondary" onClick={() => setView("Students")}>Students</button><button className="module-secondary" onClick={() => setView("Academic setup")}>Academic setup</button><button className="module-secondary" onClick={() => setView("Results")}>Results</button></>}{role === "BURSAR" && <button className="module-primary" onClick={() => setView("School fees")}>Open fee accounts</button>}</div></section></>;
 }
 function Stat({ icon, label, value, detail }: { icon: React.ReactNode; label: string; value: React.ReactNode; detail: string }) { return <article className="overview-stat"><div className="stat-heading"><span>{label}</span><span className="stat-icon">{icon}</span></div><strong>{value}</strong><small>{detail}</small></article>; }
 
@@ -225,7 +903,12 @@ function WorkspaceSection({ view, data, setData, update, log, session, askConfir
   if (view === "School profile") return <>{toolbar}<section className="workspace-surface module-card"><h2>Institution details</h2><form className="profile-form" onSubmit={(event) => { event.preventDefault(); update((current) => ({ ...current, profile }), "School profile updated", profile.name); flash("Profile updated"); }}><label>Institution name<input value={profile.name} onChange={(event) => setProfile({ ...profile, name: event.target.value })} required /></label><label>Institution code<input value={profile.code} onChange={(event) => setProfile({ ...profile, code: event.target.value })} required /></label><label>Town<input value={profile.town} onChange={(event) => setProfile({ ...profile, town: event.target.value })} /></label><label>Region<input value={profile.region} onChange={(event) => setProfile({ ...profile, region: event.target.value })} /></label><button className="module-primary"><Check size={16} />Save changes</button></form></section></>;
   if (view === "Requests") return <>{toolbar}<section className="workspace-surface module-card"><h2>Create request</h2><form className="module-form request-form" onSubmit={addRequest}><label>Request details<input value={requestTitle} onChange={(event) => setRequestTitle(event.target.value)} placeholder="Describe what needs attention" required /></label><button className="module-primary"><Plus size={16} />Create request</button></form></section><section className="workspace-surface module-card"><h2>Requests <span className="count-pill">{data.requests.length}</span></h2><div className="module-records">{data.requests.map((item) => <div className="module-record" key={item.id}><span><strong>{item.title}</strong><small>{dateLabel(item.added)}</small></span><button className={`status-chip ${item.status === "Resolved" ? "pass" : ""}`} onClick={() => { const status = item.status === "Resolved" ? "Open" : "Resolved"; update((current) => ({ ...current, requests: current.requests.map((entry) => entry.id === item.id ? { ...entry, status } : entry) }), "Request status changed", `${item.title} · ${status}`); }}>{item.status}</button></div>)}</div></section></>;
   if (view === "Audit log") return <>{toolbar}<section className="workspace-surface module-card"><h2>Recent changes</h2>{data.audit.length ? <table className="module-table"><thead><tr><th>Action</th><th>Details</th><th>Time</th></tr></thead><tbody>{data.audit.map((event) => <tr key={event.id}><td><strong>{event.action}</strong></td><td>{event.detail}</td><td>{new Date(event.time).toLocaleString()}</td></tr>)}</tbody></table> : <p className="module-empty">Changes made in this workspace will appear here.</p>}</section></>;
-  return <>{toolbar}<section className="workspace-surface module-card profile-overview"><div className="modern-profile-head"><span className="modern-profile-avatar">{(session?.data?.fullName ?? "ST").split(/\s+/).map((part) => part[0]).slice(0, 2).join("")}</span><div><h2>{session?.data?.fullName ?? "School account"}</h2><p>{session?.data?.email}</p><span className="role-pill">{roleLabels[session?.data?.role ?? ""] ?? "School account"}</span></div></div><div className="profile-detail-grid"><div><small>Institution</small><strong>{data.profile.name}</strong></div><div><small>Account status</small><strong>Active</strong></div><div><small>Access role</small><strong>{roleLabels[session?.data?.role ?? ""] ?? "School account"}</strong></div></div><p className="module-help">Your account is managed by {data.profile.name}. Contact the school office for sign-in or access changes.</p></section></>;
+  return <>{toolbar}<section className="workspace-surface module-card profile-overview"><div className="modern-profile-head"><span className="modern-profile-avatar"><img src="/reference/profile-placeholder.webp" alt="" /></span><div><h2>{session?.data?.fullName ?? "School account"}</h2><p>{session?.data?.email}</p><span className="role-pill">{roleLabels[session?.data?.role ?? ""] ?? "School account"}</span></div></div><div className="profile-detail-grid"><div><small>Institution</small><strong>{data.profile.name}</strong></div><div><small>Account status</small><strong>Active</strong></div><div><small>Access role</small><strong>{roleLabels[session?.data?.role ?? ""] ?? "School account"}</strong></div></div><p className="module-help">Your account is managed by {data.profile.name}. Contact the school office for sign-in or access changes.</p></section></>;
+}
+
+function AccountPanel({ session, institution }: { session: Session | null; institution: string }) {
+  const role = session?.data?.role ?? "";
+  return <><div className="module-heading"><div><h1>Account settings</h1><p>Review the identity and access role attached to your school account.</p></div></div><section className="workspace-surface module-card profile-overview"><div className="modern-profile-head"><span className="modern-profile-avatar">{(session?.data?.fullName ?? "ST").split(/\s+/).map((part) => part[0]).slice(0, 2).join("")}</span><div><h2>{session?.data?.fullName ?? "School account"}</h2><p>{session?.data?.email}</p><span className="role-pill">{roleLabels[role] ?? "School account"}</span></div></div><div className="profile-detail-grid"><div><small>Institution</small><strong>{institution}</strong></div><div><small>Account status</small><strong>Active</strong></div><div><small>Access role</small><strong>{roleLabels[role] ?? "School account"}</strong></div></div><p className="module-help">Your account is managed by {institution}. Contact the school office for sign-in or access changes.</p></section></>;
 }
 
 function Pagination({ page, total, setPage }: { page: number; total: number; setPage: (value: number) => void }) { return <div className="module-pagination"><span>Page {page} of {total}</span><div><button disabled={page <= 1} onClick={() => setPage(page - 1)}>Previous</button><button disabled={page >= total} onClick={() => setPage(page + 1)}>Next</button></div></div>; }

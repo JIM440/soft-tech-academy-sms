@@ -7,6 +7,8 @@ export type MarkDraft = {
   actorId: string;
   createdAt: string;
   state: DraftState;
+  attempts: number;
+  lastError?: string | null;
   value: MarkValue;
 };
 
