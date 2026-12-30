@@ -74,5 +74,9 @@ test("MFA setup persists the secret only after a valid authenticator code", asyn
     assert.equal((calls.updates[0]?.mfaRecoveryCodeHashes as string[]).length, 10);
     assert.equal(JSON.stringify(calls.updates[0]?.mfaRecoveryCodeHashes).includes(pending.secret), false);
     assert.equal(calls.audits.length, 1);
+    const recoveryCode = enrollment.recoveryCodes[0]!;
+    const signedIn = await service.signIn({ email: "ops@example.test", password: "secure-test-password", code: recoveryCode });
+    assert.equal(signedIn.accessToken, "access-token");
+    await assert.rejects(service.signIn({ email: "ops@example.test", password: "secure-test-password", code: recoveryCode }), UnauthorizedException);
   } finally { restore(); }
 });

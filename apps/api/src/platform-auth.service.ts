@@ -94,8 +94,21 @@ export class PlatformAuthService {
     return { secret, otpauthUri, account: { email: identity.email, fullName: identity.fullName } };
   }
 
-  async signIn(input: { email: string; password: string; rememberMe?: boolean | undefined }) {
+  async signIn(input: { email: string; password: string; rememberMe?: boolean | undefined; code?: string | undefined }) {
     const identity = await this.verifiedIdentity(input.email, input.password);
+    if (identity.mfaSecretEncrypted) {
+      const code = input.code?.trim();
+      let valid = Boolean(code && validTotp(decryptSecret(identity.mfaSecretEncrypted), code));
+      if (!valid && code && /^\d{6}-\d{6}$/.test(code)) {
+        const recoveryHash = recoveryCodeHash(code);
+        if (identity.mfaRecoveryCodeHashes.includes(recoveryHash)) {
+          const remainingHashes = identity.mfaRecoveryCodeHashes.filter((hash) => hash !== recoveryHash);
+          const consumed = await this.prisma.platformIdentity.updateMany({ where: { id: identity.id, mfaRecoveryCodeHashes: { has: recoveryHash } }, data: { mfaRecoveryCodeHashes: { set: remainingHashes } } });
+          valid = consumed.count === 1;
+        }
+      }
+      if (!valid) throw new UnauthorizedException({ code: code ? "MFA_INVALID" : "MFA_REQUIRED", message: code ? "The authenticator or recovery code could not be verified." : "Enter a code from your authenticator app or a recovery code to continue." });
+    }
     const expiresIn = input.rememberMe ? 30 * 24 * 60 * 60 : 12 * 60 * 60;
     const session = await this.prisma.platformAuthSession.create({ data: { identityId: identity.id, expiresAt: new Date(Date.now() + expiresIn * 1000) } });
     const accessToken = await this.jwt.signAsync({ sub: identity.email, sid: session.id, identityId: identity.id, aud: "platform" }, { expiresIn });
