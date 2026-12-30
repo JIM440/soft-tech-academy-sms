@@ -3,7 +3,7 @@
   "tasks": {
     "build": { "dependsOn": ["^build"], "outputs": [".next/**", "dist/**", "!.next/cache/**"] },
     "dev": { "dependsOn": ["^build"], "cache": false, "persistent": true },
-    "typecheck": { "dependsOn": ["^typecheck"] },
+    "typecheck": { "dependsOn": ["^typecheck", "^build"] },
     "@academy/offline-sync#typecheck": { "dependsOn": ["@academy/contracts#build"] },
     "lint": { "dependsOn": ["^lint"] }
   }
