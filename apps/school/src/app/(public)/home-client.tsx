@@ -149,6 +149,7 @@ export default function HomePage({ initialLocale, previewContent }: { initialLoc
   const mobileMenuTriggerRef = useRef<HTMLButtonElement>(null);
   const offerTriggerRef = useRef<HTMLElement | null>(null);
   const t = copy[locale];
+  const legalLinkLabels = locale === "fr" ? { terms: "Conditions d’utilisation", privacy: "Politique de confidentialité" } : { terms: "Terms of Service", privacy: "Privacy Policy" };
   void publicCopyKeysMatch;
   const adoptionMetrics = [
     { slug: "institutions", value: "10", label: locale === "fr" ? "Établissements" : "Schools" },
@@ -295,7 +296,7 @@ export default function HomePage({ initialLocale, previewContent }: { initialLoc
     <a className="skip-link" lang={locale} href="#main-content">{locale === "fr" ? "Passer au contenu principal" : "Skip to main content"}</a>
     <header id="top" lang={locale} className="wrap header">
       <SiteBrand locale={locale}/>
-      <nav className={`nav${menuOpen ? " is-open" : ""}`} aria-label={t.navigation}>{t.nav.map((item) => <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>{item.label}</a>)}</nav>
+        <nav className={`nav${menuOpen ? " is-open" : ""}`} aria-label={t.navigation}>{t.nav.map((item) => <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>{item.label}</a>)}</nav>
       <div className="actions">
         <label className="header-language"><select aria-label={t.language} value={locale} onChange={(event) => { const next = event.target.value === "fr" ? "fr" : "en"; window.location.assign(`/${next}`); }}><option value="en">English</option><option value="fr">Français</option></select></label>
         <a className="button header-sign-in" href={`${schoolApp}/sign-in`}>{t.signIn}</a>
@@ -305,6 +306,7 @@ export default function HomePage({ initialLocale, previewContent }: { initialLoc
       <aside id="mobile-menu" className={`mobile-drawer${menuOpen ? " is-open" : ""}`} aria-label={t.navigation} aria-hidden={!menuOpen}>
         <div className="mobile-drawer-header"><SiteBrand locale={locale}/><button className="mobile-drawer-close" type="button" aria-label={locale === "fr" ? "Fermer le menu" : "Close menu"} onClick={() => setMenuOpen(false)}><X size={22}/></button></div>
         <nav className="mobile-drawer-links" aria-label={t.navigation}>{t.nav.map((item) => <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>{item.label}</a>)}</nav>
+        <nav className="mobile-drawer-links mobile-drawer-legal" aria-label={locale === "fr" ? "Informations juridiques" : "Legal information"}><a href={`/${locale}/terms`} onClick={() => setMenuOpen(false)}>{legalLinkLabels.terms}</a><a href={`/${locale}/privacy`} onClick={() => setMenuOpen(false)}>{legalLinkLabels.privacy}</a></nav>
         <a className="button mobile-drawer-sign-in" href={`${schoolApp}/sign-in`} onClick={() => setMenuOpen(false)}>{t.signIn}</a>
       </aside>
     </header>
@@ -396,7 +398,7 @@ export default function HomePage({ initialLocale, previewContent }: { initialLoc
         <nav className="footer-nav" aria-label={t.footerExplore}><h2>{t.footerExplore}</h2>{t.nav.map((item) => <a key={item.href} href={item.href}>{item.label}</a>)}</nav>
         <div className="footer-cta"><h2>{t.footerCtaTitle}</h2><p>{t.footerCtaSub}</p><a className="button" href={`/${locale}#contact`}>{t.request}</a></div>
       </div>
-      <div className="wrap footer-bottom"><span>{t.footer}</span><span>{t.footerLocation}</span><div><a href="/en">English</a><a href="/fr">Français</a></div></div>
+      <div className="wrap footer-bottom"><span>{t.footer}</span><span>{t.footerLocation}</span><div><a href={`/${locale}/terms`}>{legalLinkLabels.terms}</a><a href={`/${locale}/privacy`}>{legalLinkLabels.privacy}</a></div></div>
     </footer>
 
     <button className={`back-to-top${showBackToTop ? " is-visible" : ""}`} type="button" aria-label={locale === "fr" ? "Retour en haut" : "Back to top"} onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" })} tabIndex={showBackToTop ? 0 : -1} aria-hidden={!showBackToTop}>

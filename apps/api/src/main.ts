@@ -1,7 +1,7 @@
 import "reflect-metadata";
 import "./load-env.js";
 import { NestFactory } from "@nestjs/core";
-import helmet from "helmet";
+import { default as helmet } from "helmet";
 import type { NestExpressApplication } from "@nestjs/platform-express";
 import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger";
 import { AppModule } from "./app.module.js";
