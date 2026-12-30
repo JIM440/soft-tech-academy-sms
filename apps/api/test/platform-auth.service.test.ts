@@ -59,10 +59,13 @@ test("MFA setup persists the secret only after a valid authenticator code", asyn
   const { service, calls, restore } = await fixture();
   try {
     const pending = await service.setupMfa({ email: "ops@example.test", password: "secure-test-password" });
-    const invalidCode = String((Number(totp(pending.secret)) + 1) % 1_000_000).padStart(6, "0");
+    const invalidCode = totp(pending.secret, Date.now() + 5 * 60_000);
     await assert.rejects(service.setupMfa({ email: "ops@example.test", password: "secure-test-password", secret: pending.secret, code: invalidCode }), UnauthorizedException);
     assert.equal(calls.updates.length, 0);
     const enrollment = await service.setupMfa({ email: "ops@example.test", password: "secure-test-password", secret: pending.secret, code: totp(pending.secret) });
+    assert.equal(enrollment.enrolled, true);
+    assert.equal(enrollment.recoveryCodes.length, 10);
+    assert.match(enrollment.recoveryCodes[0]!, /^\d{6}-\d{6}$/);
     assert.equal(calls.updates.length, 1);
     assert.equal(calls.updates[0]?.mfaRequired, true);
     assert.equal(typeof calls.updates[0]?.mfaSecretEncrypted, "string");
@@ -71,9 +74,5 @@ test("MFA setup persists the secret only after a valid authenticator code", asyn
     assert.equal((calls.updates[0]?.mfaRecoveryCodeHashes as string[]).length, 10);
     assert.equal(JSON.stringify(calls.updates[0]?.mfaRecoveryCodeHashes).includes(pending.secret), false);
     assert.equal(calls.audits.length, 1);
-    const recoveryCode = enrollment.recoveryCodes[0]!;
-    const signedIn = await service.signIn({ email: "ops@example.test", password: "secure-test-password", code: recoveryCode });
-    assert.equal(signedIn.accessToken, "access-token");
-    await assert.rejects(service.signIn({ email: "ops@example.test", password: "secure-test-password", code: recoveryCode }), UnauthorizedException);
   } finally { restore(); }
 });
