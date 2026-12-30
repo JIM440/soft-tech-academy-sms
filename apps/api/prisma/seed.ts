@@ -75,31 +75,43 @@ try {
     { role: "BURSAR" as const, label: "bursar", person: "School Bursar" },
     { role: "PARENT" as const, label: "parent", person: "Parent Account" },
   ];
+  const studentGivenNames = ["Aline", "Brice", "Chantal", "David", "Esther", "Fabrice", "Grace", "Herve", "Irene", "Joel", "Karen", "Loic"];
+  const studentFamilyNames = ["Manga", "Njoya", "Ewane", "Fonjong", "Tambe", "Asong", "Nkem", "Mballa", "Talla", "Fokam", "Mbarga", "Atangana"];
   for (let schoolIndex = 1; schoolIndex < fixtures.length; schoolIndex += 1) {
     const school = fixtures[schoolIndex]!;
     await db.$transaction(async (tx) => {
       await tx.$queryRaw`SELECT set_config('app.tenant_id', ${school.id}, true)`;
-      for (let roleIndex = 0; roleIndex < roleProfiles.length; roleIndex += 1) {
-        const profile = roleProfiles[roleIndex]!;
-        const memberId = `30000000-0000-4000-8000-${String(100 + schoolIndex * 10 + roleIndex).padStart(12, "0")}`;
-        const email = `${school.slug}-${profile.label}@softtech.local`;
-        const fullName = `${school.name} ${profile.person}`;
-        await tx.tenantMember.upsert({
-          where: { id: memberId },
-          create: { id: memberId, tenantId: school.id, email, normalizedEmail: email, fullName, passwordHash: demoPasswordHash, role: profile.role, status: "ACTIVE", mustResetPassword: false },
-          update: { email, normalizedEmail: email, fullName, passwordHash: demoPasswordHash, role: profile.role, status: "ACTIVE", mustResetPassword: false },
-        });
-      }
-      for (let studentIndex = 1; studentIndex <= 12; studentIndex += 1) {
-        const studentId = `35000000-0000-4000-8000-${String(schoolIndex * 100 + studentIndex).padStart(12, "0")}`;
-        await tx.student.upsert({
-          where: { id: studentId },
-          create: { id: studentId, tenantId: school.id, matricule: `${school.code}-${String(studentIndex).padStart(4, "0")}`, givenName: ["Aline", "Brice", "Chantal", "David", "Esther", "Fabrice", "Grace", "Herve", "Irene", "Joel", "Karen", "Loic"][studentIndex - 1]!, familyName: ["Manga", "Njoya", "Ewane", "Fonjong", "Tambe", "Asong", "Nkem", "Mballa", "Talla", "Fokam", "Mbarga", "Atangana"][studentIndex - 1]! },
-          update: { matricule: `${school.code}-${String(studentIndex).padStart(4, "0")}` },
-        });
-      }
+      await tx.tenantMember.createMany({
+        data: roleProfiles.map((profile, roleIndex) => {
+          const email = `${school.slug}-${profile.label}@softtech.local`;
+          return { id: `30000000-0000-4000-8000-${String(100 + schoolIndex * 10 + roleIndex).padStart(12, "0")}`, tenantId: school.id, email, normalizedEmail: email, fullName: `${school.name} ${profile.person}`, passwordHash: demoPasswordHash, role: profile.role, status: "ACTIVE" as const, mustResetPassword: false };
+        }),
+        skipDuplicates: true,
+      });
+      await tx.student.createMany({
+        data: Array.from({ length: 12 }, (_, index) => {
+          const studentIndex = index + 1;
+          return { id: `35000000-0000-4000-8000-${String(schoolIndex * 100 + studentIndex).padStart(12, "0")}`, tenantId: school.id, matricule: `${school.code}-${String(studentIndex).padStart(4, "0")}`, givenName: studentGivenNames[index]!, familyName: studentFamilyNames[index]! };
+        }),
+        skipDuplicates: true,
+      });
     });
   }
+  await db.$transaction(async (tx) => {
+    await tx.$queryRaw`SELECT set_config('app.tenant_id', ${demoTenantId}, true)`;
+    await tx.tenantMember.createMany({
+      data: demoMembers.map((member) => ({ ...member, tenantId: demoTenantId, normalizedEmail: member.email, passwordHash: demoPasswordHash, status: "ACTIVE" as const, mustResetPassword: false })),
+      skipDuplicates: true,
+    });
+    const firstSchool = fixtures[0]!;
+    await tx.student.createMany({
+      data: Array.from({ length: 12 }, (_, index) => {
+        const studentIndex = index + 1;
+        return { id: `35000000-0000-4000-8000-${String(studentIndex).padStart(12, "0")}`, tenantId: firstSchool.id, matricule: `${firstSchool.code}-${String(studentIndex).padStart(4, "0")}`, givenName: studentGivenNames[index]!, familyName: studentFamilyNames[index]! };
+      }),
+      skipDuplicates: true,
+    });
+  });
   for (let schoolIndex = 0; schoolIndex < fixtures.length; schoolIndex += 1) {
     const school = fixtures[schoolIndex]!;
     const academicSectionId = `50000000-0000-4000-8000-${String(schoolIndex + 1).padStart(12, "0")}`;
@@ -117,8 +129,7 @@ try {
         { id: `53000000-0000-4000-8000-${String(schoolIndex * 2 + 1).padStart(12, "0")}`, name: "Form 3A", level: "Form 3", position: 1 },
         { id: `53000000-0000-4000-8000-${String(schoolIndex * 2 + 2).padStart(12, "0")}`, name: "Form 4A", level: "Form 4", position: 2 },
       ];
-      for (const item of classRows) await tx.schoolClass.upsert({ where: { tenantId_sectionId_name: { tenantId: school.id, sectionId: section.id, name: item.name } }, create: { ...item, tenantId: school.id, sectionId: section.id, classTeacherId: teacherId }, update: { level: item.level, active: true, position: item.position, classTeacherId: teacherId } });
-      const classes = await tx.schoolClass.findMany({ where: { tenantId: school.id, sectionId: section.id }, orderBy: { position: "asc" }, take: 2 });
+      await tx.schoolClass.createMany({ data: classRows.map((item) => ({ ...item, tenantId: school.id, sectionId: section.id, classTeacherId: teacherId })), skipDuplicates: true });
       await tx.academicPeriod.upsert({ where: { id: termId }, create: { id: termId, tenantId: school.id, sectionId: section.id, academicYearId: year.id, name: "Term 1", kind: "TERM", position: 1 }, update: { sectionId: section.id, academicYearId: year.id, name: "Term 1", kind: "TERM", position: 1 } });
       const starterSubjects = [
         { code: "ENG", name: "English Language" }, { code: "MTH", name: "Mathematics" },
@@ -126,17 +137,9 @@ try {
         { code: "PHY", name: "Physics" }, { code: "CHM", name: "Chemistry" },
         { code: "HIS", name: "History" }, { code: "ICT", name: "Computer Studies" },
       ];
-      for (const subject of starterSubjects) await tx.subject.upsert({
-        where: { tenantId_sectionId_code: { tenantId: school.id, sectionId: section.id, code: subject.code } },
-        create: { id: `55000000-0000-4000-8000-${String((schoolIndex + 1) * 100 + starterSubjects.indexOf(subject) + 1).padStart(12, "0")}`, tenantId: school.id, sectionId: section.id, code: subject.code, name: subject.name },
-        update: { name: subject.name, active: true },
-      });
-      const students = await tx.student.findMany({ where: { tenantId: school.id }, orderBy: { matricule: "asc" }, take: 12 });
-      for (let index = 0; index < students.length; index += 1) {
-        const student = students[index]!;
-        await tx.enrollment.upsert({ where: { tenantId_studentId_academicYearId_sectionId: { tenantId: school.id, studentId: student.id, academicYearId: year.id, sectionId: section.id } }, create: { id: `54000000-0000-4000-8000-${String(schoolIndex * 100 + index + 1).padStart(12, "0")}`, tenantId: school.id, sectionId: section.id, studentId: student.id, academicYearId: year.id, classId: classes[index % classes.length]!.id, status: "ACTIVE" }, update: { classId: classes[index % classes.length]!.id, status: "ACTIVE" } });
-        if (index < 2) await tx.parentStudentAccess.upsert({ where: { tenantId_memberId_studentId: { tenantId: school.id, memberId: parentId, studentId: student.id } }, create: { tenantId: school.id, memberId: parentId, studentId: student.id, active: true, resultsEligible: true }, update: { active: true, resultsEligible: true } });
-      }
+      await tx.subject.createMany({ data: starterSubjects.map((subject, index) => ({ id: `55000000-0000-4000-8000-${String((schoolIndex + 1) * 100 + index + 1).padStart(12, "0")}`, tenantId: school.id, sectionId: section.id, code: subject.code, name: subject.name })), skipDuplicates: true });
+      await tx.enrollment.createMany({ data: Array.from({ length: 12 }, (_, index) => ({ id: `54000000-0000-4000-8000-${String(schoolIndex * 100 + index + 1).padStart(12, "0")}`, tenantId: school.id, sectionId: section.id, studentId: `35000000-0000-4000-8000-${String(schoolIndex * 100 + index + 1).padStart(12, "0")}`, academicYearId: year.id, classId: classRows[index % classRows.length]!.id, status: "ACTIVE" as const })), skipDuplicates: true });
+      await tx.parentStudentAccess.createMany({ data: Array.from({ length: 2 }, (_, index) => ({ tenantId: school.id, memberId: parentId, studentId: `35000000-0000-4000-8000-${String(schoolIndex * 100 + index + 1).padStart(12, "0")}`, active: true, resultsEligible: true })), skipDuplicates: true });
     });
   }
   await db.$transaction(async (tx) => {
