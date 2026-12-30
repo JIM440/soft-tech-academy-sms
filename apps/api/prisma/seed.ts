@@ -12,7 +12,7 @@ const connectionString = process.env.DIRECT_URL ?? process.env.DATABASE_URL_UNPO
 if (!connectionString) throw new Error("DIRECT_URL or DATABASE_URL_UNPOOLED is required for seeding.");
 
 const db = new PrismaClient({
-  adapter: new PrismaPg({ connectionString, max: 1, connectionTimeoutMillis: 30_000 }),
+  adapter: new PrismaPg({ connectionString, max: 4, connectionTimeoutMillis: 30_000 }),
   transactionOptions: { maxWait: 30_000, timeout: 120_000 },
 });
 const fixtures = [
@@ -38,7 +38,20 @@ const fixtures = [
   { id: "10000000-0000-4000-8000-000000000020", code: "MUE20", slug: "muyuka-bilingual-academy", name: "Muyuka Bilingual Academy", town: "Muyuka", region: "South-West", division: "Fako" },
 ];
 
+const expandOnly = process.env.SEED_EXPAND_ONLY === "true";
+const demoTenantId = fixtures[0]!.id;
+const demoPasswordHash = await argon2.hash("SoftTechDemo2026!");
+const demoMembers = [
+  { id: "30000000-0000-4000-8000-000000000001", email: "administrator@softtech.local", fullName: "Miriam Tchoumi", role: "SCHOOL_ADMIN" as const },
+  { id: "30000000-0000-4000-8000-000000000002", email: "principal@softtech.local", fullName: "Peter Mvondo", role: "PRINCIPAL" as const },
+  { id: "30000000-0000-4000-8000-000000000003", email: "exams@softtech.local", fullName: "Grace Nkem", role: "EXAM_OFFICER" as const },
+  { id: "30000000-0000-4000-8000-000000000004", email: "teacher@softtech.local", fullName: "Samuel Fongang", role: "TEACHER" as const },
+  { id: "30000000-0000-4000-8000-000000000005", email: "bursar@softtech.local", fullName: "Carine Mbarga", role: "BURSAR" as const },
+  { id: "30000000-0000-4000-8000-000000000006", email: "parent@softtech.local", fullName: "Jean Manga", role: "PARENT" as const },
+];
+
 try {
+  if (!expandOnly) {
   for (const fixture of fixtures) {
     await db.$transaction(async (tx) => {
       await tx.$queryRaw`SELECT set_config('app.tenant_id', ${fixture.id}, true)`;
@@ -49,7 +62,6 @@ try {
       });
     });
   }
-  const demoTenantId = fixtures[0]!.id;
   const testimonialFixtures = [
     { slug: "demo-school-leadership", position: 1, payload: { fullName: "Miriam Tchoumi", role: "School administrator", institution: "Mount Horizon College", quote: "School records and daily tasks are easier to follow in one place.", quoteTranslation: { en: "School records and daily tasks are easier to follow in one place.", fr: "Les dossiers scolaires et les tâches quotidiennes sont plus faciles à suivre au même endroit." }, publicationConsent: true, mediaApprovalRecord: "DEMO_FIXTURE_FOR_LAYOUT_PREVIEW", imageUrl: "/reference/testimonial-administrator.png", imageAlt: "Illustrative portrait of a school administrator" } },
     { slug: "demo-teacher-workflow", position: 2, payload: { fullName: "Samuel Fongang", role: "Teacher", institution: "Riverstone Academy", quote: "I can focus on my classes and keep mark entry moving from my phone.", quoteTranslation: { en: "I can focus on my classes and keep mark entry moving from my phone.", fr: "Je peux me concentrer sur mes classes et continuer la saisie des notes depuis mon téléphone." }, publicationConsent: true, mediaApprovalRecord: "DEMO_FIXTURE_FOR_LAYOUT_PREVIEW", imageUrl: "/reference/testimonial-teacher.png", imageAlt: "Illustrative portrait of a teacher" } },
@@ -58,15 +70,6 @@ try {
   for (const item of testimonialFixtures) {
     await db.platformWebsiteContent.upsert({ where: { type_slug: { type: "TESTIMONIAL", slug: item.slug } }, create: { type: "TESTIMONIAL", slug: item.slug, status: "PUBLISHED", position: item.position, payload: item.payload, updatedById: "00000000-0000-0000-0000-000000000000" }, update: { status: "PUBLISHED", position: item.position, payload: item.payload } });
   }
-  const demoPasswordHash = await argon2.hash("SoftTechDemo2026!");
-  const demoMembers = [
-    { id: "30000000-0000-4000-8000-000000000001", email: "administrator@softtech.local", fullName: "Miriam Tchoumi", role: "SCHOOL_ADMIN" as const },
-    { id: "30000000-0000-4000-8000-000000000002", email: "principal@softtech.local", fullName: "Peter Mvondo", role: "PRINCIPAL" as const },
-    { id: "30000000-0000-4000-8000-000000000003", email: "exams@softtech.local", fullName: "Grace Nkem", role: "EXAM_OFFICER" as const },
-    { id: "30000000-0000-4000-8000-000000000004", email: "teacher@softtech.local", fullName: "Samuel Fongang", role: "TEACHER" as const },
-    { id: "30000000-0000-4000-8000-000000000005", email: "bursar@softtech.local", fullName: "Carine Mbarga", role: "BURSAR" as const },
-    { id: "30000000-0000-4000-8000-000000000006", email: "parent@softtech.local", fullName: "Jean Manga", role: "PARENT" as const },
-  ];
   const roleProfiles = [
     { role: "SCHOOL_ADMIN" as const, label: "administrator", person: "School Administrator" },
     { role: "PRINCIPAL" as const, label: "principal", person: "School Principal" },
@@ -239,6 +242,7 @@ try {
       }
     }
   });
+  }
   // Expand every Cameroon demo institution into a realistic, repeatable school workspace.
   // Stable IDs and skipDuplicates make this safe to run again without overwriting school edits.
   const extraGivenNames = ["Nadine", "Félicité", "Armand", "Cédric", "Doris", "Emmanuel", "Flore", "Gisèle", "Hubert", "Inès", "Junior", "Laure", "Mireille", "Norbert", "Odette", "Patrice", "Sandrine", "Thierry", "Valérie", "Yannick", "Abel", "Berthe", "Clovis", "Diane", "Éric", "Françoise", "Guy", "Hélène", "Isidore", "Josiane"];
@@ -270,8 +274,9 @@ try {
     { name: "Term 3", startMonth: "04-13", endMonth: "07-31" },
   ];
   const deterministicId = (prefix: string, n: number) => `${prefix}-0000-4000-8000-${String(n).padStart(12, "0")}`;
-  for (let schoolIndex = 0; schoolIndex < fixtures.length; schoolIndex += 1) {
-    const school = fixtures[schoolIndex]!;
+  for (let batchStart = 0; batchStart < fixtures.length; batchStart += 2) {
+    await Promise.all(fixtures.slice(batchStart, batchStart + 2).map(async (school, batchIndex) => {
+    const schoolIndex = batchStart + batchIndex;
     const sectionId = deterministicId("50000000", schoolIndex + 1);
     const adminId = schoolIndex === 0 ? demoMembers[0]!.id : deterministicId("30000000", 100 + schoolIndex * 10);
     const principalId = schoolIndex === 0 ? demoMembers[1]!.id : deterministicId("30000000", 101 + schoolIndex * 10);
@@ -304,6 +309,7 @@ try {
       await tx.schoolClass.createMany({ data: classData, skipDuplicates: true });
       const classRecords = await tx.schoolClass.findMany({ where: { tenantId: school.id, sectionId, name: { in: academicClasses.map((item) => item.name) } }, select: { id: true, name: true } });
       const classIdByName = new Map(classRecords.map((row) => [row.name, row.id]));
+      const resolvedClassData = classData.map((row) => ({ ...row, id: classIdByName.get(row.name)! }));
       const allStudents = await tx.student.findMany({ where: { tenantId: school.id }, orderBy: { matricule: "asc" }, select: { id: true, matricule: true, givenName: true, familyName: true } });
       const extraSubjects = curriculum.map((item, index) => ({ id: deterministicId("55100000", schoolIndex * 100 + index + 1), tenantId: school.id, sectionId, code: item.code, name: item.name }));
       await tx.subject.createMany({ data: extraSubjects, skipDuplicates: true });
@@ -329,9 +335,10 @@ try {
         enrollmentRows.push({ id: deterministicId("54100000", schoolIndex * 10000 + year.index * 1000 + studentIndex + 1), tenantId: school.id, sectionId, studentId: allStudents[studentIndex]!.id, academicYearId: year.id, classId, status: "ACTIVE" });
       }
       await tx.enrollment.createMany({ data: enrollmentRows, skipDuplicates: true });
+      const persistedEnrollmentRows = await tx.enrollment.findMany({ where: { tenantId: school.id, sectionId, academicYearId: { in: yearRecords.map((year) => year.id) } }, select: { id: true, studentId: true, academicYearId: true, classId: true } });
       await tx.parentStudentAccess.createMany({ data: allStudents.slice(0, 12).map((student) => ({ tenantId: school.id, memberId: parentId, studentId: student.id, active: true, resultsEligible: true })), skipDuplicates: true });
 
-      const offerings = classData.flatMap((classRow, classIndex) => curriculum.map((subject, subjectIndex) => ({ id: deterministicId("56100000", schoolIndex * 1000 + classIndex * curriculum.length + subjectIndex + 1), tenantId: school.id, sectionId, classId: classRow.id, subjectId: subjectIdByCode.get(subject.code)!, teacherId: teacherIds[(classIndex * 3 + subjectIndex) % teacherIds.length]!, coefficient: subject.coefficient, maxMark: 20 })));
+      const offerings = resolvedClassData.flatMap((classRow, classIndex) => curriculum.map((subject, subjectIndex) => ({ id: deterministicId("56100000", schoolIndex * 1000 + classIndex * curriculum.length + subjectIndex + 1), tenantId: school.id, sectionId, classId: classRow.id, subjectId: subjectIdByCode.get(subject.code)!, teacherId: teacherIds[(classIndex * 3 + subjectIndex) % teacherIds.length]!, coefficient: subject.coefficient, maxMark: 20 })));
       await tx.subjectOffering.createMany({ data: offerings, skipDuplicates: true });
 
       let globalPeriod = 0;
@@ -346,10 +353,8 @@ try {
         await tx.academicPeriod.upsert({ where: { id: periodId }, create: { id: periodId, tenantId: school.id, sectionId, academicYearId: year.id, name: term.name, kind: "TERM", position: termIndex + 1, startsOn: new Date(`${startDate}T00:00:00.000Z`), endsOn: new Date(`${endDate}T00:00:00.000Z`) }, update: { sectionId, academicYearId: year.id, name: term.name, kind: "TERM", position: termIndex + 1, startsOn: new Date(`${startDate}T00:00:00.000Z`), endsOn: new Date(`${endDate}T00:00:00.000Z`) } });
         const assessmentRows = offerings.flatMap((offering, offeringIndex) => [1, 2].map((sequence) => ({ id: deterministicId("57100000", schoolIndex * 10000 + termNumber * 1000 + offeringIndex * 2 + sequence), tenantId: school.id, sectionId, periodId, offeringId: offering.id, name: sequence === 1 ? "Class test" : "End of term examination", maxMark: 20, weight: sequence === 1 ? 0.4 : 0.6, position: sequence })));
         await tx.assessment.createMany({ data: assessmentRows, skipDuplicates: true });
-        const assessmentByOffering = new Map<string, typeof assessmentRows>();
-        for (const assessment of assessmentRows) assessmentByOffering.set(assessment.offeringId, [...(assessmentByOffering.get(assessment.offeringId) ?? []), assessment]);
-        const periodEnrollments = enrollmentRows.filter((row) => row.academicYearId === year.id);
-        const marks = assessmentRows.flatMap((assessment, assessmentIndex) => {
+        const periodEnrollments = persistedEnrollmentRows.filter((row) => row.academicYearId === year.id);
+        const marks = termIndex === 0 ? assessmentRows.flatMap((assessment, assessmentIndex) => {
           const offering = offerings.find((item) => item.id === assessment.offeringId)!;
           return periodEnrollments.filter((enrollment) => enrollment.classId === offering.classId).map((enrollment, learnerIndex) => {
             const markNumber = schoolIndex * 1_000_000 + termNumber * 100_000 + assessmentIndex * 100 + learnerIndex + 1;
@@ -357,31 +362,38 @@ try {
             const score = 8 + ((learnerIndex * 7 + assessmentIndex * 3 + termNumber) % 13);
             return { id: deterministicId("58100000", markNumber), tenantId: school.id, sectionId, assessmentId: assessment.id, enrollmentId: enrollment.id, score: absent ? null : score, status: absent ? "ABSENT" as const : "SCORED" as const, updatedBy: offering.teacherId! };
           });
-        });
+        }) : [];
+        await tx.resultRun.updateMany({ where: { tenantId: school.id, periodId, classId: { in: resolvedClassData.map((item) => item.id) }, status: { in: ["SUBMITTED", "REVIEWED", "APPROVED", "PUBLISHED"] } }, data: { status: "DRAFT", approvedAt: null, publishedAt: null, approvedBy: null, version: 1 } });
         await tx.mark.createMany({ data: marks, skipDuplicates: true });
-        const isPublished = year.index < 2 || termIndex === 0;
+        const isPublished = termIndex === 0;
         const status = isPublished ? "PUBLISHED" as const : "DRAFT" as const;
-        for (let classIndex = 0; classIndex < classData.length; classIndex += 1) {
-          const classRow = classData[classIndex]!;
+        const resultRuns: Array<{ id: string; tenantId: string; sectionId: string; periodId: string; classId: string; status: typeof status; version: number; approvedAt: Date | null; publishedAt: Date | null; approvedBy: string | null }> = [];
+        const snapshots: Array<{ id: string; tenantId: string; sectionId: string; resultRunId: string; version: number; createdBy: string; payload: object }> = [];
+        for (let classIndex = 0; classIndex < resolvedClassData.length; classIndex += 1) {
+          const classRow = resolvedClassData[classIndex]!;
           const runId = deterministicId("59100000", schoolIndex * 1000 + termNumber * 10 + classIndex + 1);
           const publishedAt = isPublished ? new Date(`${endDate}T15:00:00.000Z`) : null;
-          const run = await tx.resultRun.upsert({ where: { tenantId_periodId_classId: { tenantId: school.id, periodId, classId: classRow.id } }, create: { id: runId, tenantId: school.id, sectionId, periodId, classId: classRow.id, status, version: isPublished ? 1 : 0, ...(isPublished ? { approvedAt: publishedAt, publishedAt, approvedBy: principalId } : {}) }, update: { sectionId, status, version: isPublished ? 1 : 0, approvedAt: publishedAt, publishedAt, approvedBy: isPublished ? principalId : null } });
+          resultRuns.push({ id: runId, tenantId: school.id, sectionId, periodId, classId: classRow.id, status: "DRAFT", version: 1, approvedAt: null, publishedAt: null, approvedBy: null });
           if (isPublished) {
             const learnersInClass = periodEnrollments.filter((row) => row.classId === classRow.id);
             const classAssessments = assessmentRows.filter((item) => offerings.find((offering) => offering.id === item.offeringId)?.classId === classRow.id);
             const classMarks = marks.filter((item) => classAssessments.some((assessment) => assessment.id === item.assessmentId) && learnersInClass.some((enrollment) => enrollment.id === item.enrollmentId));
             const payload = {
-              resultRunId: run.id, version: 1, periodId, classId: classRow.id, school: school.name, academicYear: year.name,
+              resultRunId: runId, version: 1, periodId, classId: classRow.id, school: school.name, academicYear: year.name,
               assessments: classAssessments.map((assessment) => { const offering = offerings.find((item) => item.id === assessment.offeringId)!; const subject = curriculum.find((item) => subjectIdByCode.get(item.code) === offering.subjectId)!; return { id: assessment.id, name: assessment.name, maxMark: 20, weight: Number(assessment.weight), subject: { code: subject.code, name: subject.name }, coefficient: offering.coefficient }; }),
               learners: learnersInClass.map((enrollment) => { const student = allStudents.find((item) => item.id === enrollment.studentId)!; return { enrollmentId: enrollment.id, studentId: student.id, matricule: student.matricule, fullName: `${student.givenName} ${student.familyName}`, marks: classMarks.filter((mark) => mark.enrollmentId === enrollment.id).map((mark) => ({ assessmentId: mark.assessmentId, score: mark.score, status: mark.status })) }; }),
             };
-            await tx.resultSnapshot.upsert({ where: { tenantId_resultRunId_version: { tenantId: school.id, resultRunId: run.id, version: 1 } }, create: { id: deterministicId("5a100000", schoolIndex * 1000 + termNumber * 10 + classIndex + 1), tenantId: school.id, sectionId, resultRunId: run.id, version: 1, createdBy: examsId, payload }, update: { sectionId, payload } });
+            snapshots.push({ id: deterministicId("5a100000", schoolIndex * 1000 + termNumber * 10 + classIndex + 1), tenantId: school.id, sectionId, resultRunId: runId, version: 1, createdBy: examsId, payload });
           }
         }
+        await tx.resultRun.createMany({ data: resultRuns, skipDuplicates: true });
+        await tx.resultSnapshot.createMany({ data: snapshots, skipDuplicates: true });
+        if (isPublished) await tx.resultRun.updateMany({ where: { tenantId: school.id, id: { in: resultRuns.map((run) => run.id) }, status: "DRAFT" }, data: { status: "PUBLISHED", approvedAt: new Date(`${endDate}T14:00:00.000Z`), publishedAt: new Date(`${endDate}T15:00:00.000Z`), approvedBy: principalId, version: 1 } });
         globalPeriod += 1;
       }
       process.stdout.write(`Loaded ${school.name}: ${extraTeachers.length} extra teachers, ${students.length} extra learners, ${schoolYears.length} years, nine terms, ${offerings.length} offerings.\n`);
-    }, { maxWait: 30_000, timeout: 120_000 });
+    }, { maxWait: 30_000, timeout: 240_000 });
+    }));
   }
   process.stdout.write("Seeded Cameroon school communities with staff, learners, classes, subjects, multiple years and terms, marks, and published report snapshots.\n");
 } finally { await db.$disconnect(); }

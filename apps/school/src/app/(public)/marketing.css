@@ -1682,7 +1682,9 @@ main#main-content .cta h2,main#main-content .data-ownership-section h2 { color:#
 .parent-feature-section .phone-shell { width:min(340px,100%); min-height:500px; max-height:620px; }
 .parent-feature-section .phone-screen { min-height:470px; }
 .mobile-app-section { display:block; min-height:0; padding-block:clamp(54px,7vw,92px); background:var(--academy-lime); }
+.mobile-app-section { background:var(--academy-line) !important; }
 .download-panel { min-height:0; grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr); gap:clamp(32px,6vw,88px); padding:clamp(24px,4vw,48px); border:0; border-radius:0; background:transparent; }
+.mobile-app-section .download-panel { background:var(--academy-line) !important; }
 .android-app-preview { width:min(500px,100%); max-height:min(88svh,900px); justify-self:center; object-fit:contain; }
 #main-content > .hero,#school-gets.integrated-features,#sample-report.section.alt,#cameroon-network.coverage-main,#faq,.teacher-section,.parent-feature-section,.demo-section,.remote-access,.testimonial-section { position:relative; isolation:isolate; }
 #main-content > .hero::before,#school-gets.integrated-features::before,#sample-report.section.alt::before,#cameroon-network.coverage-main::before,#faq::before,.teacher-section::before,.parent-feature-section::before,.demo-section::before,.remote-access::before,.testimonial-section::before { position:absolute; z-index:-1; inset:0 calc((100vw - 100%)/-2); background:inherit; content:""; }
