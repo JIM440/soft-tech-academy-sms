@@ -39,4 +39,6 @@ pnpm dev
 
 See [architecture](docs/architecture.md), [production readiness](docs/production-readiness-checklist.md), [mobile release setup](docs/mobile-release.md), [feature coverage](docs/feature-completion-checklist.md), and [demo accounts](docs/demo-accounts.md). Production domains, credentials, institution policy, and production data still need to be supplied by their operators.
 
+For deploying the school/marketing and platform admin Next.js apps as separate Vercel projects, see [Vercel deployment](docs/vercel-deployment.md). The NestJS API and PostgreSQL database need separate hosted services.
+
 Generate `JWT_ACCESS_SECRET` for a local `.env` with `[Convert]::ToBase64String([System.Security.Cryptography.RandomNumberGenerator]::GetBytes(32))`.
