@@ -1691,6 +1691,12 @@ main#main-content .cta h2,main#main-content .data-ownership-section h2 { color:#
 .testimonial-section { margin:0; border-radius:0; background:var(--academy-line) !important; }
 #sample-report .sample-report-intro h2::before { display:none !important; }
 .parent-feature-section { min-height:600px !important; padding-block:clamp(34px,5vw,68px) !important; background:var(--academy-forest-deep) !important; }
+.integrated-features { background:var(--canvas); color:#17281d; }
+.integrated-features .teacher-section,.integrated-features .parent-feature-section { background:var(--academy-surface) !important; }
+.integrated-features .parent-feature-section { min-height:0 !important; }
+#school-gets.integrated-features { padding-bottom:0; }
+#school-gets.integrated-features > .wrap { padding-bottom:0; }
+#sample-report.section.alt { margin-top:0; }
 .parent-feature-section .parent-phone-placeholder { min-height:500px !important; max-height:660px !important; }
 .parent-feature-section .phone-shell { min-height:500px !important; }
 .parent-feature-section .phone-screen { min-height:470px !important; }
