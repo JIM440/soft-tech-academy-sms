@@ -1,8 +1,8 @@
 import { Body, ConflictException, Controller, ForbiddenException, Get, Inject, NotFoundException, Param, Patch, Post, Query, Req, UseGuards, BadRequestException } from "@nestjs/common";
 import { ApiBearerAuth, ApiOperation, ApiTags } from "@nestjs/swagger";
-import { PrismaService } from "./prisma.service.js";
-import { SchoolJwtGuard, type SchoolRequest } from "./auth.guard.js";
-import type { Prisma } from "./generated/prisma/client.js";
+import { PrismaService } from "../../../prisma.service.js";
+import { SchoolJwtGuard, type SchoolRequest } from "../../auth/auth.guard.js";
+import type { Prisma } from "../../../generated/prisma/client.js";
 import { markValueSchema } from "@academy/contracts";
 import { randomUUID, randomBytes } from "node:crypto";
 import * as argon2 from "argon2";

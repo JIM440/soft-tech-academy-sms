@@ -1,9 +1,9 @@
 import { BadRequestException, Body, Controller, ForbiddenException, Get, Inject, NotFoundException, Param, Post, Req, UseGuards } from "@nestjs/common";
 import { ApiBearerAuth, ApiOperation, ApiTags } from "@nestjs/swagger";
 import { z } from "zod";
-import { PrismaService } from "./prisma.service.js";
-import { ObjectStorageService } from "./object-storage.service.js";
-import { SchoolJwtGuard, type SchoolRequest } from "./auth.guard.js";
+import { PrismaService } from "../../../prisma.service.js";
+import { ObjectStorageService } from "../../../object-storage.service.js";
+import { SchoolJwtGuard, type SchoolRequest } from "../../auth/auth.guard.js";
 
 const managers = ["SCHOOL_ADMIN", "PRINCIPAL", "EXAM_OFFICER"];
 const templateInput = z.object({ sectionId: z.string().uuid(), name: z.string().trim().min(2).max(120), kind: z.enum(["REPORT_CARD", "TRANSCRIPT"]), language: z.enum(["en", "fr"]), title: z.string().trim().min(2).max(160), showComments: z.boolean().default(true), showMarks: z.boolean().default(true) });

@@ -3,7 +3,7 @@ import { Throttle } from "@nestjs/throttler";
 import { createHash, randomInt, timingSafeEqual } from "node:crypto";
 import * as argon2 from "argon2";
 import { z } from "zod";
-import { PrismaService } from "./prisma.service.js";
+import { PrismaService } from "../../prisma.service.js";
 
 const requestSchema = z.object({ tenantSlug: z.string().trim().min(2).max(80), email: z.string().trim().email().max(254) });
 const finishSchema = requestSchema.extend({ code: z.string().regex(/^\d{6}$/), newPassword: z.string().min(12).max(200) });

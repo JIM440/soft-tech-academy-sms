@@ -1,6 +1,6 @@
 import { CanActivate, ExecutionContext, ForbiddenException, Inject, Injectable, UnauthorizedException } from "@nestjs/common";
 import { JwtService } from "@nestjs/jwt";
-import { PrismaService } from "./prisma.service.js";
+import { PrismaService } from "../../prisma.service.js";
 
 export type SchoolPrincipal = { memberId: string; tenantId: string; sessionId: string; role: string; email: string };
 export type SchoolRequest = { headers: Record<string, string | undefined>; url?: string; principal?: SchoolPrincipal };

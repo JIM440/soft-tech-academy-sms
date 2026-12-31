@@ -1,8 +1,8 @@
 import { Body, Controller, Get, Post, Query, BadRequestException, Inject } from "@nestjs/common";
 import { ApiOperation, ApiTags } from "@nestjs/swagger";
 import { introductoryOfferRequestSchema, institutionSearchSchema } from "@academy/contracts";
-import type { Prisma } from "./generated/prisma/client.js";
-import { PrismaService } from "./prisma.service.js";
+import type { Prisma } from "../../generated/prisma/client.js";
+import { PrismaService } from "../../prisma.service.js";
 
 const asRecord = (value: unknown): Record<string, unknown> | null => typeof value === "object" && value !== null && !Array.isArray(value) ? value as Record<string, unknown> : null;
 

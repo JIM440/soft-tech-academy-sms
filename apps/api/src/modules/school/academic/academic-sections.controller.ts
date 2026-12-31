@@ -1,8 +1,8 @@
 import { Body, BadRequestException, ConflictException, Controller, ForbiddenException, Get, Inject, NotFoundException, Param, Patch, Post, Req, UseGuards } from "@nestjs/common";
 import { ApiBearerAuth, ApiOperation, ApiTags } from "@nestjs/swagger";
 import { z } from "zod";
-import { PrismaService } from "./prisma.service.js";
-import { SchoolJwtGuard, type SchoolRequest } from "./auth.guard.js";
+import { PrismaService } from "../../../prisma.service.js";
+import { SchoolJwtGuard, type SchoolRequest } from "../../auth/auth.guard.js";
 
 const createSchema = z.object({
   name: z.string().trim().min(2).max(120),

@@ -1,8 +1,8 @@
 import { BadRequestException, ConflictException, Controller, ForbiddenException, Get, Inject, NotFoundException, Post, Req, UseGuards, Body } from "@nestjs/common";
 import { ApiBearerAuth, ApiOperation, ApiTags } from "@nestjs/swagger";
 import { z } from "zod";
-import { PrismaService } from "./prisma.service.js";
-import { SchoolJwtGuard, type SchoolRequest } from "./auth.guard.js";
+import { PrismaService } from "../../../prisma.service.js";
+import { SchoolJwtGuard, type SchoolRequest } from "../../auth/auth.guard.js";
 
 const previewSchema = z.object({ sectionId: z.string().uuid(), classId: z.string().uuid(), academicYearId: z.string().uuid(), destinationAcademicYearId: z.string().uuid() });
 const decisionSchema = z.object({ enrollmentId: z.string().uuid(), action: z.enum(["PROMOTE", "REPEAT", "TRANSFER", "GRADUATE"]), targetSectionId: z.string().uuid().optional(), targetClassId: z.string().uuid().optional(), targetAcademicYearId: z.string().uuid().optional(), note: z.string().trim().min(3).max(500) });

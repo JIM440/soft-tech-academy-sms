@@ -1,9 +1,9 @@
 import { BadRequestException, ConflictException, Controller, ForbiddenException, Get, Inject, Patch, Body, Req, UseGuards, Query, Post, Param, NotFoundException } from "@nestjs/common";
 import { ApiBearerAuth, ApiOperation, ApiTags } from "@nestjs/swagger";
 import { z } from "zod";
-import { PrismaService } from "./prisma.service.js";
-import { SchoolJwtGuard, type SchoolRequest } from "./auth.guard.js";
-import { ObjectStorageService } from "./object-storage.service.js";
+import { PrismaService } from "../../../prisma.service.js";
+import { SchoolJwtGuard, type SchoolRequest } from "../../auth/auth.guard.js";
+import { ObjectStorageService } from "../../../object-storage.service.js";
 
 const profileSchema = z.object({ name: z.string().trim().min(2).max(180), town: z.string().trim().min(1).max(100), region: z.string().trim().min(1).max(100), division: z.string().trim().min(1).max(100) });
 const feeAccountSchema = z.object({ studentId: z.string().uuid(), academicYearId: z.string().uuid(), amountDue: z.number().positive().max(1_000_000_000) });

@@ -3,10 +3,10 @@ import { ApiBearerAuth, ApiTags } from "@nestjs/swagger";
 import { z } from "zod";
 import { createHash, randomBytes } from "node:crypto";
 import * as argon2 from "argon2";
-import { PrismaService } from "./prisma.service.js";
-import { ObjectStorageService } from "./object-storage.service.js";
-import { PlatformJwtGuard, type PlatformRequest } from "./platform-auth.guard.js";
-import type { Prisma } from "./generated/prisma/client.js";
+import { PrismaService } from "../../prisma.service.js";
+import { ObjectStorageService } from "../../object-storage.service.js";
+import { PlatformJwtGuard, type PlatformRequest } from "../auth/platform-auth.guard.js";
+import type { Prisma } from "../../generated/prisma/client.js";
 
 const offerStatus = z.enum(["NEW", "CONTACTED", "QUALIFIED", "DECLINED", "CONVERTED"]);
 const tenantStatus = z.enum(["PENDING", "ACTIVE", "SUSPENDED", "ARCHIVED"]);

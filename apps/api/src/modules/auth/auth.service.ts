@@ -2,7 +2,7 @@ import { ForbiddenException, Inject, Injectable, UnauthorizedException } from "@
 import { JwtService } from "@nestjs/jwt";
 import { randomBytes } from "node:crypto";
 import * as argon2 from "argon2";
-import { PrismaService } from "./prisma.service.js";
+import { PrismaService } from "../../prisma.service.js";
 
 const ACCESS_SECONDS = 10 * 60;
 const SESSION_DAYS = 20;

@@ -1,8 +1,8 @@
 import { BadRequestException, Controller, ForbiddenException, Get, Inject, NotFoundException, Param, Post, Req, UseGuards } from "@nestjs/common";
 import { ApiBearerAuth, ApiOperation, ApiTags } from "@nestjs/swagger";
-import { PrismaService } from "./prisma.service.js";
-import { ObjectStorageService } from "./object-storage.service.js";
-import { SchoolJwtGuard, type SchoolRequest } from "./auth.guard.js";
+import { PrismaService } from "../../../prisma.service.js";
+import { ObjectStorageService } from "../../../object-storage.service.js";
+import { SchoolJwtGuard, type SchoolRequest } from "../../auth/auth.guard.js";
 
 const managers = ["SCHOOL_ADMIN", "PRINCIPAL"];
 const crcTable = Array.from({ length: 256 }, (_, value) => { let crc = value; for (let bit = 0; bit < 8; bit++) crc = crc & 1 ? 0xedb88320 ^ (crc >>> 1) : crc >>> 1; return crc >>> 0; });

@@ -2,7 +2,7 @@ import { ConflictException, Inject, Injectable, UnauthorizedException } from "@n
 import { JwtService } from "@nestjs/jwt";
 import { createCipheriv, createDecipheriv, createHash, createHmac, randomBytes } from "node:crypto";
 import * as argon2 from "argon2";
-import { PrismaService } from "./prisma.service.js";
+import { PrismaService } from "../../prisma.service.js";
 
 const base32Alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
 

@@ -7,7 +7,7 @@ import * as argon2 from "argon2";
 import { refreshSessionSchema, schoolSignInSchema } from "@academy/contracts";
 import { AuthService } from "./auth.service.js";
 import { SchoolJwtGuard, type SchoolRequest } from "./auth.guard.js";
-import { PrismaService } from "./prisma.service.js";
+import { PrismaService } from "../../prisma.service.js";
 
 @ApiTags("school-auth")
 @Controller("v1/auth/school")
