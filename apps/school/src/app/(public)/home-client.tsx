@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { ArrowRight, ArrowUp, CircleCheck, ChevronLeft, ChevronRight, ClipboardList, FileText, LockKeyhole, Mail, MessageCircle, Phone, ShieldCheck, UsersRound, X, Monitor, Smartphone, WifiOff, RefreshCw } from "lucide-react";
 import { ContactMethod, OfferForm, SiteBrand } from "./components";
 import type { PublicLocale } from "./components";
@@ -28,7 +29,8 @@ function runWhenNearViewport(selector: string, callback: () => void) {
 }
 
 const api = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000/api";
-const schoolApp = process.env.NEXT_PUBLIC_SCHOOL_URL ?? "";
+// This app owns both marketing and school routes. Keep navigation same-origin.
+const schoolApp = "";
 const configuredContactPhone = process.env.NEXT_PUBLIC_CONTACT_PHONE?.trim() ?? "";
 const contactPhone = configuredContactPhone;
 const configuredWhatsAppNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/[^0-9]/g, "") ?? "";
@@ -131,25 +133,24 @@ export default function HomePage({ initialLocale, previewContent }: { initialLoc
   const [offerOpen, setOfferOpen] = useState(false);
   const [offerState, setOfferState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [offerError, setOfferError] = useState("");
-  const [playStoreUrl, setPlayStoreUrl] = useState<string | null>(null);
+  const [distributionVisible, setDistributionVisible] = useState(false);
+  const [storiesVisible, setStoriesVisible] = useState(false);
   const [showBackToTop, setShowBackToTop] = useState(false);
-  const [testimonials, setTestimonials] = useState<PublicTestimonial[]>([
+  const sampleTestimonials: PublicTestimonial[] = [
     { slug: "demo-school-leadership", payload: { fullName: "Miriam Tchoumi", role: "School administrator", institution: "Mount Horizon College", publicationConsent: true, quoteTranslation: { en: "School records and daily tasks are easier to follow in one place.", fr: "Les dossiers scolaires et les tâches quotidiennes sont plus faciles à suivre au même endroit." }, imageUrl: "/reference/testimonial-administrator.png", imageAlt: "Fictional school administrator testimonial portrait" } },
     { slug: "demo-teacher-workflow", payload: { fullName: "Samuel Fongang", role: "Teacher", institution: "Riverstone Academy", publicationConsent: true, quoteTranslation: { en: "I can focus on my classes and keep mark entry moving from my phone.", fr: "Je peux me concentrer sur mes classes et continuer la saisie des notes depuis mon téléphone." }, imageUrl: "/reference/testimonial-teacher.png", imageAlt: "Fictional teacher testimonial portrait" } },
     { slug: "demo-family-updates", payload: { fullName: "Amina Nfor", role: "Parent", institution: "Greenfield Bilingual School", publicationConsent: true, quoteTranslation: { en: "Finding my child’s published results feels simple and clear.", fr: "Consulter les résultats publiés de mon enfant est simple et clair." }, imageUrl: "/reference/testimonial-parent.png", imageAlt: "Fictional parent testimonial portrait" } },
-  ]);
+  ];
   const sampleSchools: PublicListedSchool[] = previewContent?.schools ?? [
     { name: "Mount Horizon College", town: "Buea", section: "Secondary", logoUrl: "/reference/school-logo-placeholder.svg" },
     { name: "Riverstone Academy", town: "Douala", section: "Primary", logoUrl: "/reference/school-logo-placeholder.svg" },
     { name: "Greenfield Bilingual School", town: "Yaoundé", section: "Bilingual", logoUrl: "/reference/school-logo-placeholder.svg" },
   ];
-  const [coverageSchools, setCoverageSchools] = useState<PublicListedSchool[]>(sampleSchools);
-  const [coverageStatus, setCoverageStatus] = useState<"loading" | "ready" | "error">(previewContent ? "ready" : "loading");
   const [storyIndex, setStoryIndex] = useState(0);
   const mobileMenuTriggerRef = useRef<HTMLButtonElement>(null);
   const offerTriggerRef = useRef<HTMLElement | null>(null);
   const t = copy[locale];
-  const legalLinkLabels = locale === "fr" ? { terms: "Conditions d’utilisation", privacy: "Politique de confidentialité" } : { terms: "Terms of Service", privacy: "Privacy Policy" };
+  const legalLinkLabels = locale === "fr" ? { terms: "Conditions d’utilisation", privacy: "Politique de confidentialité", deletion: "Suppression des données" } : { terms: "Terms of Service", privacy: "Privacy Policy", deletion: "Data deletion" };
   void publicCopyKeysMatch;
   const adoptionMetrics = [
     { slug: "institutions", value: "10", label: locale === "fr" ? "Établissements" : "Schools" },
@@ -157,8 +158,54 @@ export default function HomePage({ initialLocale, previewContent }: { initialLoc
     { slug: "staff", value: "30", label: locale === "fr" ? "Membres du personnel" : "Staff" },
     { slug: "reports", value: "1", label: locale === "fr" ? "Bulletin publié" : "Report cards issued" },
   ];
-  const displayedStories = testimonials.slice(0, 12);
+  const distributionQuery = useQuery({
+    queryKey: ["public-app-distribution"],
+    enabled: distributionVisible,
+    queryFn: async () => {
+      const response = await fetch(`${api}/v1/public/app-distribution`, { cache: "no-store" });
+      if (!response.ok) throw new Error("App distribution status unavailable");
+      return await response.json() as { status: string; googlePlayUrl: string | null };
+    },
+    staleTime: 5 * 60_000,
+    retry: 1,
+  });
+  const testimonialsQuery = useQuery({
+    queryKey: ["public-testimonials", locale],
+    enabled: storiesVisible,
+    queryFn: async () => {
+      const response = await fetch(`${api}/v1/public/testimonials`, { cache: "no-store" });
+      if (!response.ok) throw new Error("Public testimonials unavailable");
+      const payload = await response.json() as { data?: PublicTestimonial[] };
+      const approved = (payload.data ?? []).filter((item) => item.payload?.publicationConsent === true && item.payload.fullName && item.payload.role && item.payload.institution && item.payload.quoteTranslation?.en && item.payload.quoteTranslation?.fr);
+      return approved.length ? [...approved, ...sampleTestimonials] : sampleTestimonials;
+    },
+    staleTime: 5 * 60_000,
+    retry: 1,
+  });
+  const offerMutation = useMutation({
+    mutationFn: async (payload: Record<string, string>) => {
+      const response = await fetch(`${api}/v1/public/introductory-offer-requests`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
+      if (!response.ok) throw new Error("Offer request failed");
+    },
+    onSuccess: () => setOfferState("sent"),
+    onError: () => { setOfferState("error"); setOfferError(t.submitErr); },
+  });
+  const displayedStories = (testimonialsQuery.data ?? sampleTestimonials).slice(0, 12);
   const storyPageCount = displayedStories.length;
+  const coverageQuery = useQuery({
+    queryKey: ["public-institutions-preview"],
+    enabled: !previewContent,
+    queryFn: async () => {
+      const response = await fetch(`${api}/v1/public/institutions?page=1&pageSize=6`, { cache: "no-store", signal: AbortSignal.timeout(5000) });
+      if (!response.ok) throw new Error("Public school list unavailable");
+      const payload = await response.json() as { data?: PublicListedSchool[] };
+      return payload.data?.length ? payload.data.slice(0, 3) : sampleSchools;
+    },
+    staleTime: 60_000,
+    retry: 1,
+  });
+  const coverageSchools: PublicListedSchool[] = previewContent?.schools ?? coverageQuery.data ?? sampleSchools;
+  const playStoreUrl = distributionQuery.data?.status === "available" ? distributionQuery.data.googlePlayUrl : null;
 
   useEffect(() => {
     document.documentElement.lang = locale;
@@ -187,44 +234,9 @@ export default function HomePage({ initialLocale, previewContent }: { initialLoc
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
   }, []);
+  useEffect(() => runWhenNearViewport("#school-stories", () => setStoriesVisible(true)), []);
   useEffect(() => {
-    const controller = new AbortController();
-    const stopObserving = runWhenNearViewport("#school-stories", () => {
-      void fetch(`${api}/v1/public/testimonials`, { signal: controller.signal, cache: "no-store" }).then(async (response) => {
-        if (!response.ok) return;
-        const payload = await response.json() as { data?: PublicTestimonial[] };
-        const approved = (payload.data ?? []).filter((item) => item.payload?.publicationConsent === true && item.payload.fullName && item.payload.role && item.payload.institution && item.payload.quoteTranslation?.en && item.payload.quoteTranslation?.fr);
-        if (approved.length) setTestimonials([...approved, ...testimonials.filter((item) => item.slug.startsWith("demo-"))]);
-      }).catch(() => undefined);
-    });
-    return () => { stopObserving(); controller.abort(); };
-  }, []);
-  useEffect(() => {
-    if (previewContent) return;
-    const controller = new AbortController();
-    let timeout: number | undefined;
-    const stopObserving = runWhenNearViewport("#cameroon-network", () => {
-      timeout = window.setTimeout(() => { controller.abort(); setCoverageStatus("error"); }, 5000);
-      void fetch(`${api}/v1/public/institutions?page=1&pageSize=6`, { signal: controller.signal, cache: "no-store" }).then(async (response) => {
-        if (!response.ok) throw new Error("Public school list unavailable");
-        const payload = await response.json() as { data?: PublicListedSchool[]; pagination?: { total?: number } };
-        setCoverageSchools(payload.data?.length ? payload.data.slice(0, 3) : sampleSchools);
-        setCoverageStatus("ready");
-        if (timeout !== undefined) window.clearTimeout(timeout);
-      }).catch(() => { if (!controller.signal.aborted) { if (timeout !== undefined) window.clearTimeout(timeout); setCoverageSchools(sampleSchools); setCoverageStatus("error"); } });
-    });
-    return () => { stopObserving(); if (timeout !== undefined) window.clearTimeout(timeout); controller.abort(); };
-  }, [previewContent]);
-  useEffect(() => {
-    const controller = new AbortController();
-    const stopObserving = runWhenNearViewport("#download", () => {
-      void fetch(`${api}/v1/public/app-distribution`, { signal: controller.signal, cache: "no-store" }).then(async (response) => {
-        if (!response.ok) return;
-        const payload = await response.json() as { status: string; googlePlayUrl: string | null };
-        if (payload.status === "available" && payload.googlePlayUrl) setPlayStoreUrl(payload.googlePlayUrl);
-      }).catch(() => undefined);
-    });
-    return () => { stopObserving(); controller.abort(); };
+    return runWhenNearViewport("#download", () => setDistributionVisible(true));
   }, []);
   useEffect(() => {
     if (!menuOpen) return;
@@ -281,15 +293,7 @@ export default function HomePage({ initialLocale, previewContent }: { initialLoc
       email: String(form.get("email")), phone: String(form.get("phone")), town: String(form.get("town")),
       ...(form.get("studentCountBand") ? { studentCountBand: String(form.get("studentCountBand")) } : {}), locale,
     };
-    try {
-      const response = await fetch(`${api}/v1/public/introductory-offer-requests`, {
-        method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload),
-      });
-      if (!response.ok) throw new Error("Offer request failed");
-      setOfferState("sent");
-    } catch {
-      setOfferState("error"); setOfferError(t.submitErr);
-    }
+    offerMutation.mutate(payload);
   }
 
   return <>
@@ -306,7 +310,7 @@ export default function HomePage({ initialLocale, previewContent }: { initialLoc
       <aside id="mobile-menu" className={`mobile-drawer${menuOpen ? " is-open" : ""}`} aria-label={t.navigation} aria-hidden={!menuOpen}>
         <div className="mobile-drawer-header"><SiteBrand locale={locale}/><button className="mobile-drawer-close" type="button" aria-label={locale === "fr" ? "Fermer le menu" : "Close menu"} onClick={() => setMenuOpen(false)}><X size={22}/></button></div>
         <nav className="mobile-drawer-links" aria-label={t.navigation}>{t.nav.map((item) => <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>{item.label}</a>)}</nav>
-        <nav className="mobile-drawer-links mobile-drawer-legal" aria-label={locale === "fr" ? "Informations juridiques" : "Legal information"}><a href={`/${locale}/terms`} onClick={() => setMenuOpen(false)}>{legalLinkLabels.terms}</a><a href={`/${locale}/privacy`} onClick={() => setMenuOpen(false)}>{legalLinkLabels.privacy}</a></nav>
+        <nav className="mobile-drawer-links mobile-drawer-legal" aria-label={locale === "fr" ? "Informations juridiques" : "Legal information"}><a href={`/${locale}/terms`} onClick={() => setMenuOpen(false)}>{legalLinkLabels.terms}</a><a href={`/${locale}/privacy`} onClick={() => setMenuOpen(false)}>{legalLinkLabels.privacy}</a><a href={`/${locale}/data-deletion`} onClick={() => setMenuOpen(false)}>{legalLinkLabels.deletion}</a></nav>
         <a className="button mobile-drawer-sign-in" href={`${schoolApp}/sign-in`} onClick={() => setMenuOpen(false)}>{t.signIn}</a>
       </aside>
     </header>
@@ -353,7 +357,7 @@ export default function HomePage({ initialLocale, previewContent }: { initialLoc
               {coverageSchools.length > 0 ? <div className="preview-school-list">{coverageSchools.slice(0, 3).map((school) => <article className="preview-school-card" key={school.name}>
                 <img src={school.logoUrl || "/reference/school-logo-placeholder.svg"} width="40" height="40" alt={locale === "fr" ? `Logo de ${school.name}` : `${school.name} logo`} loading="lazy" decoding="async" />
                 <span><strong>{school.name}</strong><small>{[school.town, school.section ?? school.region].filter(Boolean).join(" · ")}</small></span>
-              </article>)}</div> : coverageStatus === "loading" ? <div className="coverage-directory-skeleton" role="status" aria-label={locale === "fr" ? "Chargement des établissements" : "Loading school listings"}>{Array.from({ length: 3 }, (_, index) => <div className="coverage-school-skeleton" key={index}><i/><span><b/><small/></span></div>)}</div> : <p className="coverage-directory-state">{coverageStatus === "error" ? t.publicSchoolLoadError : t.publicSchoolEmpty}</p>}
+              </article>)}</div> : coverageQuery.isLoading ? <div className="coverage-directory-skeleton" role="status" aria-label={locale === "fr" ? "Chargement des établissements" : "Loading school listings"}>{Array.from({ length: 3 }, (_, index) => <div className="coverage-school-skeleton" key={index}><i/><span><b/><small/></span></div>)}</div> : <p className="coverage-directory-state">{coverageQuery.isError ? t.publicSchoolLoadError : t.publicSchoolEmpty}{coverageQuery.isError && <button type="button" onClick={() => void coverageQuery.refetch()}>{locale === "fr" ? "Réessayer" : "Retry"}</button>}</p>}
             </div>
             <div className="preview-metrics" aria-label={locale === "fr" ? "Fonctionnalités de la plateforme" : "Platform capabilities"}>{adoptionMetrics.map((metric) => <div key={metric.slug}><strong>{metric.value}</strong><span>{metric.label}</span></div>)}</div>
           </div>
@@ -398,7 +402,7 @@ export default function HomePage({ initialLocale, previewContent }: { initialLoc
         <nav className="footer-nav" aria-label={t.footerExplore}><h2>{t.footerExplore}</h2>{t.nav.map((item) => <a key={item.href} href={item.href}>{item.label}</a>)}</nav>
         <div className="footer-cta"><h2>{t.footerCtaTitle}</h2><p>{t.footerCtaSub}</p><a className="button" href={`/${locale}#contact`}>{t.request}</a></div>
       </div>
-      <div className="wrap footer-bottom"><span>{t.footer}</span><span>{t.footerLocation}</span><div><a href={`/${locale}/terms`}>{legalLinkLabels.terms}</a><a href={`/${locale}/privacy`}>{legalLinkLabels.privacy}</a></div></div>
+      <div className="wrap footer-bottom"><span>{t.footer}</span><span>{t.footerLocation}</span><div><a href={`/${locale}/terms`}>{legalLinkLabels.terms}</a><a href={`/${locale}/privacy`}>{legalLinkLabels.privacy}</a><a href={`/${locale}/data-deletion`}>{legalLinkLabels.deletion}</a></div></div>
     </footer>
 
     <button className={`back-to-top${showBackToTop ? " is-visible" : ""}`} type="button" aria-label={locale === "fr" ? "Retour en haut" : "Back to top"} onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" })} tabIndex={showBackToTop ? 0 : -1} aria-hidden={!showBackToTop}>

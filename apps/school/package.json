@@ -9,8 +9,9 @@
     "lint": "pnpm typecheck"
   },
   "dependencies": {
-    "@academy/domain-shared": "workspace:*",
     "@academy/design-tokens": "workspace:*",
+    "@academy/domain-shared": "workspace:*",
+    "@tanstack/react-query": "5.108.10",
     "lucide-react": "^0.575.0",
     "next": "catalog:",
     "react": "catalog:",

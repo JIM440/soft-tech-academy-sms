@@ -6,7 +6,8 @@ import { z } from "zod";
 import { PrismaService } from "../../prisma.service.js";
 
 const requestSchema = z.object({ tenantSlug: z.string().trim().min(2).max(80), email: z.string().trim().email().max(254) });
-const finishSchema = requestSchema.extend({ code: z.string().regex(/^\d{6}$/), newPassword: z.string().min(12).max(200) });
+const codeSchema = requestSchema.extend({ code: z.string().regex(/^\d{6}$/) });
+const finishSchema = codeSchema.extend({ newPassword: z.string().min(12).max(200) });
 const genericMessage = "If an active teacher account matches those details, a verification code has been sent.";
 
 @Controller("v1/auth/school/password-reset")
@@ -35,6 +36,29 @@ export class TeacherPasswordResetController {
       if (!response?.ok) throw new ServiceUnavailableException({ code: "EMAIL_DELIVERY_FAILED", message: "The verification email could not be sent. Try again later." });
     }
     return { message: genericMessage };
+  }
+
+  @Post("verify-code")
+  @Throttle({ default: { limit: 5, ttl: 300_000 } })
+  async verifyCode(@Body() body: unknown) {
+    const parsed = codeSchema.safeParse(body);
+    if (!parsed.success) throw new BadRequestException({ code: "INVALID_REQUEST" });
+    const email = parsed.data.email.toLowerCase();
+    const tenant = await this.prisma.tenant.findUnique({ where: { slug: parsed.data.tenantSlug }, select: { id: true, status: true } });
+    const member = tenant?.status === "ACTIVE" ? await this.prisma.withTenant(tenant.id, (tx) => tx.tenantMember.findUnique({ where: { tenantId_normalizedEmail: { tenantId: tenant.id, normalizedEmail: email } }, select: { id: true, role: true, status: true } })) : null;
+    if (!tenant || !member || member.role !== "TEACHER" || member.status !== "ACTIVE") throw new BadRequestException({ code: "RESET_CODE_INVALID", message: "The code is invalid or expired." });
+    const codeHash = createHash("sha256").update(`${tenant.id}:${member.id}:${parsed.data.code}`).digest("hex");
+    const valid = await this.prisma.withTenant(tenant.id, async (tx) => {
+      const challenge = await tx.teacherPasswordResetOtp.findFirst({ where: { tenantId: tenant.id, memberId: member.id, usedAt: null, expiresAt: { gt: new Date() }, attempts: { lt: 5 } }, orderBy: { createdAt: "desc" } });
+      if (!challenge) return false;
+      const supplied = Buffer.from(codeHash, "hex");
+      const stored = Buffer.from(challenge.codeHash, "hex");
+      if (supplied.length === stored.length && timingSafeEqual(supplied, stored)) return true;
+      await tx.teacherPasswordResetOtp.update({ where: { id: challenge.id }, data: { attempts: { increment: 1 } } });
+      return false;
+    });
+    if (!valid) throw new BadRequestException({ code: "RESET_CODE_INVALID", message: "The code is invalid or expired." });
+    return { message: "Verification code accepted." };
   }
 
   @Post("verify")

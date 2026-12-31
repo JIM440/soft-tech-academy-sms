@@ -17,7 +17,19 @@ Assign separate production hostnames, for example `school.example.com` and `admi
 
 ## Deploy the API and database
 
-Deploy `apps/api` as a Node.js service on a host that supports a persistent NestJS process. Set its build command to `pnpm --filter @academy/api build` and its start command to `pnpm --filter @academy/api start`. Configure `DATABASE_URL` with the provider's pooled runtime URL and `DIRECT_URL` with its direct or unpooled URL. Run `pnpm --filter @academy/api db:migrate` as a controlled release step before sending production traffic.
+Deploy `apps/api` as a Node.js service on a host that supports a persistent NestJS process. Keep the service **Root Directory at the repository root**: the API imports `@academy/contracts`, and the API service needs the root workspace manifest, lockfile, and `packages/contracts` source. A service rooted at `apps/api` cannot see that workspace dependency.
+
+Use these commands from the repository root:
+
+```sh
+pnpm install --frozen-lockfile
+pnpm turbo run build --filter=@academy/api...
+pnpm --filter @academy/api start
+```
+
+The Turbo filter includes the API's workspace dependencies, so `@academy/contracts` is built before the API. A direct `pnpm --filter @academy/api build` assumes that dependency's `dist` export already exists and can fail on a clean deployment.
+
+Use Node.js `22.22.2` (also pinned in the root `.node-version` file) and pnpm `9.15.0`, matching the repository's CI toolchain. Configure `DATABASE_URL` with the provider's pooled runtime URL and `DIRECT_URL` with its direct or unpooled URL. Run `pnpm --filter @academy/api db:migrate` as a controlled release step before sending production traffic.
 
 Set the API `WEB_ORIGINS` to the exact comma-separated school and admin origins, with no trailing slash:
 

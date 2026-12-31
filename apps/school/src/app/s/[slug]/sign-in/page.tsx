@@ -6,8 +6,9 @@ export default async function SchoolSignInPage({ params, searchParams }: { param
   const { slug } = await params;
   const search = await searchParams;
   const demoStart = search.demo === "1";
-  const marketingUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "/";
-  const schoolUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "";
+  // Keep navigation within this app's origin; public URLs are for metadata only.
+  const marketingUrl = "/";
+  const schoolUrl = "";
   const api = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000/api";
   let institution: Institution | null = null;
   try {

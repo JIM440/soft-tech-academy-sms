@@ -41,6 +41,9 @@ importers:
       '@academy/design-tokens':
         specifier: workspace:*
         version: link:../../packages/design-tokens
+      '@tanstack/react-query':
+        specifier: 5.108.10
+        version: 5.108.10(@types/react@19.3.4)(react@19.3.0)
       next:
         specifier: 'catalog:'
         version: 16.5.2(@playwright/test@1.65.0)(@types/node@22.20.8)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
@@ -257,6 +260,9 @@ importers:
       '@academy/domain-shared':
         specifier: workspace:*
         version: link:../../packages/domain-shared
+      '@tanstack/react-query':
+        specifier: 5.108.10
+        version: 5.108.10(@types/react@19.3.4)(react@19.3.0)
       lucide-react:
         specifier: ^0.575.0
         version: 0.575.0(react@19.3.0)

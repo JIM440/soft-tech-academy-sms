@@ -1,7 +1,8 @@
 import { SignInEntry } from "./sign-in-entry";
 
 export default function InstitutionSignInPage() {
-  const marketingUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "/";
-  const schoolUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "";
+  // App navigation stays on the current origin in both local and hosted builds.
+  const marketingUrl = "/";
+  const schoolUrl = "";
   return <SignInEntry marketingUrl={marketingUrl} schoolUrl={schoolUrl} />;
 }

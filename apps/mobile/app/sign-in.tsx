@@ -5,6 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { Circle, Path, Svg } from "react-native-svg";
 import { CAMEROON_LOCALITIES, CAMEROON_REGIONS, CAMEROON_SUBDIVISIONS, getCameroonRegionName, getCameroonSubdivisionName } from "@academy/domain-shared";
 import { colors, radius, space, type } from "@academy/design-tokens";
@@ -14,6 +15,7 @@ import { useSession } from "../src/state/session";
 import { BrandMark } from "../src/components/brand-mark";
 import { fontFamily } from "../src/components/fonts";
 import { canUseMobileWorkspace, webWorkspaceMessage } from "../src/mobile-access";
+import { setPasswordResetEmail } from "../src/auth/password-reset-context";
 
 const schema = z.object({ email: z.email().max(254), password: z.string().min(1).max(200) });
 type Form = z.infer<typeof schema>;
@@ -34,24 +36,13 @@ export default function SignInScreen() {
   const [showPassword, setShowPassword] = useState(false);
   const [selectedRole, setSelectedRole] = useState<(typeof signInRoles)[number] | "">("");
   const [roleOpen, setRoleOpen] = useState(false);
-  const [resetOpen, setResetOpen] = useState(false);
-  const [resetEmail, setResetEmail] = useState("");
-  const [resetCode, setResetCode] = useState("");
-  const [resetPassword, setResetPassword] = useState("");
-  const [resetStep, setResetStep] = useState<"request" | "verify">("request");
-  const [resetBusy, setResetBusy] = useState(false);
-  const [resetMessage, setResetMessage] = useState("");
   const [finderOpen, setFinderOpen] = useState(false);
   const [finderQuery, setFinderQuery] = useState("");
   const [finderTown, setFinderTown] = useState("");
   const [finderRegion, setFinderRegion] = useState("");
   const [finderSubdivision, setFinderSubdivision] = useState("");
-  const [institutions, setInstitutions] = useState<Institution[]>([]);
   const [finderPage, setFinderPage] = useState(1);
-  const [finderPages, setFinderPages] = useState(1);
-  const [finderLoading, setFinderLoading] = useState(false);
-  const [finderError, setFinderError] = useState("");
-  const [finderAttempt, setFinderAttempt] = useState(0);
+  const [settledFinderQuery, setSettledFinderQuery] = useState("");
   const [openFilter, setOpenFilter] = useState<"town" | "region" | "subdivision" | null>(null);
   const [languageOpen, setLanguageOpen] = useState(false);
   const { control, handleSubmit, getValues, formState: { isSubmitting, errors: fieldErrors } } = useForm<Form>({ resolver: zodResolver(schema), defaultValues: { email: "", password: "" } });
@@ -61,51 +52,13 @@ export default function SignInScreen() {
   const normalizedTown = finderTown.trim().normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   const townOptions = CAMEROON_LOCALITIES.filter((locality) => (!selectedRegionCode || locality.regionCode === selectedRegionCode) && (!selectedSubdivisionCode || locality.subdivisionCode === selectedSubdivisionCode)).filter((locality) => !normalizedTown || `${locality.en} ${locality.fr}`.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().includes(normalizedTown));
 
-  async function requestPasswordCode() {
-    setResetBusy(true); setResetMessage("");
-    try {
-      const response = await fetch(`${apiBaseUrl}/v1/auth/school/password-reset/request`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ tenantSlug, email: resetEmail }) });
-      const result = await response.json().catch(() => ({})) as { message?: string };
-      if (!response.ok) throw new Error(result.message ?? t("network"));
-      setResetStep("verify");
-      setResetMessage(i18n.language === "fr" ? "Si un compte enseignant actif correspond, un code a été envoyé à cette adresse." : "If an active teacher account matches, a verification code was sent to that address.");
-    } catch (caught) { setResetMessage(caught instanceof Error ? caught.message : t("network")); }
-    finally { setResetBusy(false); }
-  }
-
-  async function finishPasswordReset() {
-    setResetBusy(true); setResetMessage("");
-    try {
-      const response = await fetch(`${apiBaseUrl}/v1/auth/school/password-reset/verify`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ tenantSlug, email: resetEmail, code: resetCode, newPassword: resetPassword }) });
-      const result = await response.json().catch(() => ({})) as { message?: string };
-      if (!response.ok) throw new Error(result.message ?? (i18n.language === "fr" ? "Code invalide ou expiré." : "The code is invalid or expired."));
-      setResetMessage(result.message ?? (i18n.language === "fr" ? "Mot de passe réinitialisé." : "Password reset complete."));
-      setError(result.message ?? (i18n.language === "fr" ? "Mot de passe réinitialisé. Connectez-vous avec le nouveau mot de passe." : "Password reset complete. Sign in with your new password."));
-      setResetOpen(false); setResetStep("request"); setResetCode(""); setResetPassword("");
-    } catch (caught) { setResetMessage(caught instanceof Error ? caught.message : t("network")); }
-    finally { setResetBusy(false); }
-  }
-
-  useEffect(() => {
-    if (!finderOpen) return;
-    let cancelled = false;
-    setFinderLoading(true);
-    const timer = setTimeout(() => {
-      const url = new URL(`${apiBaseUrl}/v1/public/institutions`);
-      if (finderQuery.trim()) url.searchParams.set("query", finderQuery.trim());
-      if (finderTown) url.searchParams.set("town", finderTown);
-      if (finderRegion) url.searchParams.set("region", finderRegion);
-      if (finderSubdivision) url.searchParams.set("division", finderSubdivision);
-      url.searchParams.set("page", String(finderPage));
-      url.searchParams.set("pageSize", "8");
-      void fetch(url).then(async (response) => {
-        if (!response.ok) throw new Error("Institution directory unavailable");
-        return await response.json() as { data: Institution[]; pagination: { totalPages: number } };
-      }).then((result) => { if (!cancelled) { setInstitutions(result.data); setFinderPages(Math.max(1, result.pagination.totalPages)); setFinderError(""); } }).catch(() => { if (!cancelled) setFinderError(t("network")); }).finally(() => { if (!cancelled) setFinderLoading(false); });
-    }, 180);
-    return () => { cancelled = true; clearTimeout(timer); };
-  }, [finderOpen, finderQuery, finderTown, finderRegion, finderSubdivision, finderPage, finderAttempt, t]);
-
+  useEffect(() => { const timer = setTimeout(() => setSettledFinderQuery(finderQuery.trim()), 180); return () => clearTimeout(timer); }, [finderQuery]);
+  const institutionsQuery = useQuery({ queryKey: ["mobile-public-institutions", settledFinderQuery, finderTown, finderRegion, finderSubdivision, finderPage], enabled: finderOpen, queryFn: async () => { const url = new URL(`${apiBaseUrl}/v1/public/institutions`); if (settledFinderQuery) url.searchParams.set("query", settledFinderQuery); if (finderTown) url.searchParams.set("town", finderTown); if (finderRegion) url.searchParams.set("region", finderRegion); if (finderSubdivision) url.searchParams.set("division", finderSubdivision); url.searchParams.set("page", String(finderPage)); url.searchParams.set("pageSize", "8"); const response = await fetch(url); if (!response.ok) throw new Error("Institution directory unavailable"); return await response.json() as { data: Institution[]; pagination: { totalPages: number } }; }, staleTime: 20_000, retry: 1 });
+  const signInMutation = useMutation({ mutationFn: async ({ slug, value }: { slug: string; value: Form }) => { const response = await fetch(`${apiBaseUrl}/v1/auth/school/sign-in`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ tenantSlug: slug, ...value }) }); if (!response.ok) { const result = await response.json().catch(() => null) as { code?: string; message?: string } | null; throw new Error(result?.code === "WEB_ONLY_ACCOUNT" ? webWorkspaceMessage : t("invalid")); } return await response.json() as AuthResponse; } });
+  const institutions = institutionsQuery.data?.data ?? [];
+  const finderPages = institutionsQuery.data?.pagination.totalPages ?? 1;
+  const finderLoading = institutionsQuery.isPending || institutionsQuery.isFetching;
+  const finderError = institutionsQuery.isError ? (institutionsQuery.error instanceof Error ? institutionsQuery.error.message : t("network")) : "";
   function selectInstitution(item: Institution) {
     setTenantSlug(item.slug);
     setInstitutionName(item.name);
@@ -137,12 +90,7 @@ export default function SignInScreen() {
       return;
     }
     try {
-      const response = await fetch(`${apiBaseUrl}/v1/auth/school/sign-in`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ tenantSlug, ...value }) });
-      if (!response.ok) {
-        const result = await response.json().catch(() => null) as { code?: string; message?: string } | null;
-        throw new Error(result?.code === "WEB_ONLY_ACCOUNT" ? webWorkspaceMessage : t("invalid"));
-      }
-      const session = await response.json() as AuthResponse;
+      const session = await signInMutation.mutateAsync({ slug: tenantSlug, value });
       if (session.member.role !== selectedRole) {
         setError(t("roleMismatch", { defaultValue: i18n.language === "fr" ? "Le rôle sélectionné ne correspond pas à ce compte." : "The selected role does not match this account." }));
         return;
@@ -191,10 +139,10 @@ export default function SignInScreen() {
               <Pressable accessibilityRole="button" accessibilityLabel={showPassword ? t("hidePassword") : t("showPassword")} accessibilityState={{ selected: showPassword }} onPress={() => setShowPassword(!showPassword)} style={styles.passwordToggle}><Text style={styles.passwordToggleText}>{showPassword ? t("hide") : t("show")}</Text></Pressable>
             </View>
             {fieldErrors.password && <Text accessibilityRole="alert" style={styles.fieldError}>{t("passwordRequired")}</Text>}
-            <Pressable style={styles.forgotLink} onPress={() => { setResetEmail(getValues("email")); setResetMessage(""); setResetStep("request"); setResetOpen(true); }}><Text style={styles.forgotText}>{i18n.language === "fr" ? "Mot de passe oublié ?" : "Forgot password?"}</Text></Pressable>
+            <Pressable style={styles.forgotLink} onPress={() => { if (!tenantSlug.trim()) { setError(i18n.language === "fr" ? "Veuillez d’abord sélectionner votre établissement." : "Choose your institution before resetting your password."); return; } setPasswordResetEmail(getValues("email")); router.push({ pathname: "/forgot-password" as never, params: { tenantSlug, institutionName } }); }}><Text style={styles.forgotText}>{i18n.language === "fr" ? "Mot de passe oublié ?" : "Forgot password?"}</Text></Pressable>
           </View>
-          <Pressable accessibilityRole="button" accessibilityState={{ busy: isSubmitting }} onPress={() => { setError(""); if (!tenantSlug.trim()) { setError(i18n.language === "fr" ? "Veuillez d’abord sélectionner votre établissement." : "Please select your school before signing in."); return; } if (!selectedRole) { setError(i18n.language === "fr" ? "Veuillez sélectionner votre rôle." : "Please select your role."); return; } const current = getValues(); if (!current.email.trim()) { setError(t("emailInvalid")); return; } if (!current.password) { setError(t("passwordRequired")); return; } void handleSubmit(submit)(); }} style={({ pressed }) => [styles.button, pressed && !isSubmitting && styles.pressed]}>
-            {isSubmitting ? <ActivityIndicator color="white" /> : <Text style={styles.buttonText}>{t("signIn")}</Text>}
+          <Pressable accessibilityRole="button" accessibilityState={{ busy: isSubmitting || signInMutation.isPending }} onPress={() => { setError(""); if (!tenantSlug.trim()) { setError(i18n.language === "fr" ? "Veuillez d’abord sélectionner votre établissement." : "Please select your school before signing in."); return; } if (!selectedRole) { setError(i18n.language === "fr" ? "Veuillez sélectionner votre rôle." : "Please select your role."); return; } const current = getValues(); if (!current.email.trim()) { setError(t("emailInvalid")); return; } if (!current.password) { setError(t("passwordRequired")); return; } void handleSubmit(submit)(); }} style={({ pressed }) => [styles.button, pressed && !(isSubmitting || signInMutation.isPending) && styles.pressed]}>
+            {isSubmitting || signInMutation.isPending ? <ActivityIndicator color="white" /> : <Text style={styles.buttonText}>{t("signIn")}</Text>}
           </Pressable>
           <View style={styles.accountHelp}><Text style={styles.accountHelpText}>{i18n.language === "fr" ? "Pas encore de compte ? " : "Don’t have an account? "}</Text><Pressable accessibilityRole="link" onPress={() => { const site = process.env.EXPO_PUBLIC_SITE_URL; if (site) void Linking.openURL(`${site.replace(/\/$/, "")}/#contact`); }}><Text style={styles.accountHelpLink}>{i18n.language === "fr" ? "Demander une offre de lancement" : "Request introductory offer"}</Text></Pressable></View>
 
@@ -209,19 +157,9 @@ export default function SignInScreen() {
             <View style={styles.filterWrap}><Text style={styles.filterLabel}>{i18n.language === "fr" ? "Département" : "Subdivision"}</Text><Pressable accessibilityRole="button" accessibilityLabel={i18n.language === "fr" ? "Département" : "Subdivision"} accessibilityState={{ expanded: openFilter === "subdivision" }} onPress={() => setOpenFilter(openFilter === "subdivision" ? null : "subdivision")} style={styles.filterSelect}><Text numberOfLines={1} style={finderSubdivision ? styles.filterValue : styles.filterPlaceholder}>{finderSubdivision ? (i18n.language === "fr" ? CAMEROON_SUBDIVISIONS.find((subdivision) => subdivision.en === finderSubdivision)?.fr : finderSubdivision) : (i18n.language === "fr" ? "Tous les départements" : "All subdivisions")}</Text><Svg width={18} height={18} viewBox="0 0 24 24"><Path d="m6 9 6 6 6-6" fill="none" stroke={colors.muted} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></Svg></Pressable>{openFilter === "subdivision" && <View style={styles.filterMenu}><ScrollView nestedScrollEnabled keyboardShouldPersistTaps="handled"><Pressable accessibilityRole="button" onPress={() => selectFinderSubdivision(null)} style={styles.filterOption}><Text style={styles.filterOptionText}>{i18n.language === "fr" ? "Tous les départements" : "All subdivisions"}</Text></Pressable>{subdivisionOptions.map((subdivision) => <Pressable key={subdivision.code} accessibilityRole="button" onPress={() => selectFinderSubdivision(subdivision)} style={styles.filterOption}><Text style={styles.filterOptionText}>{i18n.language === "fr" ? subdivision.fr : subdivision.en}</Text></Pressable>)}</ScrollView></View>}</View>
             <View style={[styles.filterWrap, styles.filterTownGroup]}><Text style={styles.filterLabel}>{t("town")}</Text><View style={styles.filterTownInput}><TextInput value={finderTown} onFocus={() => setOpenFilter("town")} onChangeText={(value) => { setFinderTown(value); setFinderPage(1); setOpenFilter("town"); }} placeholder={t("town")} placeholderTextColor={colors.muted} style={styles.filterTownTextInput} accessibilityLabel={t("town")} accessibilityHint={i18n.language === "fr" ? "Saisissez ou choisissez une ville." : "Type or choose a town."} returnKeyType="search"/><Pressable accessibilityRole="button" accessibilityLabel={i18n.language === "fr" ? "Afficher les villes" : "Show towns"} accessibilityState={{ expanded: openFilter === "town" }} onPress={() => setOpenFilter(openFilter === "town" ? null : "town")} style={styles.filterTownToggle}><Svg width={18} height={18} viewBox="0 0 24 24"><Path d="m6 9 6 6 6-6" fill="none" stroke={colors.muted} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></Svg></Pressable></View>{openFilter === "town" && townOptions.length > 0 && <View style={styles.filterMenu}><ScrollView nestedScrollEnabled keyboardShouldPersistTaps="handled">{townOptions.map((locality) => <Pressable key={`${locality.regionCode}-${locality.en}`} accessibilityRole="button" onPress={() => selectFinderTown(locality)} style={styles.filterOption}><View style={styles.townOptionCopy}><Text style={styles.filterOptionText}>{i18n.language === "fr" ? locality.fr : locality.en}</Text><Text style={styles.townOptionRegion}>{i18n.language === "fr" ? getCameroonSubdivisionName(locality.subdivisionCode, "fr") : getCameroonSubdivisionName(locality.subdivisionCode, "en")}</Text></View></Pressable>)}</ScrollView></View>}</View>
           </View>
-          <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.finderResults}>{finderLoading ? <View style={styles.finderSkeletonList} accessibilityRole="progressbar" accessibilityLabel={i18n.language === "fr" ? "Chargement des établissements" : "Loading institutions"}>{[0, 1, 2].map((row) => <View key={row} style={styles.finderSkeletonRow}><View style={styles.finderSkeletonIcon}/><View style={styles.finderSkeletonCopy}><View style={styles.finderSkeletonTitle}/><View style={styles.finderSkeletonMeta}/></View></View>)}</View> : null}{finderError ? <View style={styles.finderErrorRow}><Text accessibilityRole="alert" style={styles.error}>{finderError}</Text><Pressable accessibilityRole="button" onPress={() => setFinderAttempt((value) => value + 1)} style={styles.finderRetry}><Text style={styles.pageButtonText}>{t("retry")}</Text></Pressable></View> : null}{!finderLoading && !finderError && institutions.length === 0 ? <Text style={styles.institutionEmpty}>{t("empty")}</Text> : null}{institutions.map((item) => <Pressable key={item.id} accessibilityRole="button" onPress={() => selectInstitution(item)} style={styles.institutionOption}><View style={styles.institutionCrest}><BrandMark size={30} /></View><View style={styles.institutionCopy}><Text style={styles.institutionName}>{item.name}</Text><Text style={styles.institutionMeta}>{item.town} · {item.region} · {item.code}</Text></View><Text style={styles.finderCloseText}>›</Text></Pressable>)}</ScrollView>
+          <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.finderResults}>{finderLoading ? <View style={styles.finderSkeletonList} accessibilityRole="progressbar" accessibilityLabel={i18n.language === "fr" ? "Chargement des établissements" : "Loading institutions"}>{[0, 1, 2].map((row) => <View key={row} style={styles.finderSkeletonRow}><View style={styles.finderSkeletonIcon}/><View style={styles.finderSkeletonCopy}><View style={styles.finderSkeletonTitle}/><View style={styles.finderSkeletonMeta}/></View></View>)}</View> : null}{finderError ? <View style={styles.finderErrorRow}><Text accessibilityRole="alert" style={styles.error}>{finderError}</Text><Pressable accessibilityRole="button" onPress={() => void institutionsQuery.refetch()} style={styles.finderRetry}><Text style={styles.pageButtonText}>{t("retry")}</Text></Pressable></View> : null}{!finderLoading && !finderError && institutions.length === 0 ? <Text style={styles.institutionEmpty}>{t("empty")}</Text> : null}{institutions.map((item) => <Pressable key={item.id} accessibilityRole="button" onPress={() => selectInstitution(item)} style={styles.institutionOption}><View style={styles.institutionCrest}><BrandMark size={30} /></View><View style={styles.institutionCopy}><Text style={styles.institutionName}>{item.name}</Text><Text style={styles.institutionMeta}>{item.town} · {item.region} · {item.code}</Text></View><Text style={styles.finderCloseText}>›</Text></Pressable>)}</ScrollView>
           <View style={styles.finderPagination}><Pressable disabled={finderPage <= 1} accessibilityRole="button" accessibilityLabel={t("previousPage")} onPress={() => setFinderPage((value) => value - 1)} style={styles.pageButton}><Text style={styles.pageButtonText}>‹ {t("previous")}</Text></Pressable><Text style={styles.pageLabel}>{t("pageCount", { page: finderPage, total: finderPages })}</Text><Pressable disabled={finderPage >= finderPages} accessibilityRole="button" accessibilityLabel={t("nextPage")} onPress={() => setFinderPage((value) => value + 1)} style={styles.pageButton}><Text style={styles.pageButtonText}>{t("next")} ›</Text></Pressable></View>
         </Pressable></Pressable>
-      </Modal>
-      <Modal visible={resetOpen} transparent animationType="fade" presentationStyle="overFullScreen" onRequestClose={() => setResetOpen(false)}>
-        <View style={styles.finderBackdrop}><View style={styles.resetDialog}>
-          <View style={styles.finderHeader}><View><Text style={styles.finderTitle}>{i18n.language === "fr" ? "Réinitialiser le mot de passe" : "Reset your password"}</Text><Text style={styles.finderHint}>{i18n.language === "fr" ? "Un code sera envoyé à l’adresse de votre compte enseignant." : "We’ll send a code to your teacher account email."}</Text></View><Pressable accessibilityRole="button" accessibilityLabel={i18n.language === "fr" ? "Fermer" : "Close"} onPress={() => setResetOpen(false)} style={styles.finderClose}><Text style={styles.finderCloseText}>×</Text></Pressable></View>
-          <Text style={styles.label}>{i18n.language === "fr" ? "Adresse e-mail de l’enseignant" : "Teacher email address"}</Text><TextInput value={resetEmail} onChangeText={setResetEmail} placeholder={i18n.language === "fr" ? "nom@établissement.cm" : "name@school.org"} placeholderTextColor={colors.muted} autoCapitalize="none" keyboardType="email-address" autoComplete="email" style={styles.input} />
-          {resetStep === "verify" && <><Text style={styles.label}>{i18n.language === "fr" ? "Code à 6 chiffres" : "6 digit code"}</Text><TextInput value={resetCode} onChangeText={(value) => setResetCode(value.replace(/\D/g, "").slice(0, 6))} placeholder="000000" placeholderTextColor={colors.muted} keyboardType="number-pad" maxLength={6} style={styles.input} /><Text style={styles.label}>{i18n.language === "fr" ? "Nouveau mot de passe" : "New password"}</Text><TextInput value={resetPassword} onChangeText={setResetPassword} placeholder={i18n.language === "fr" ? "12 caractères minimum" : "At least 12 characters"} placeholderTextColor={colors.muted} secureTextEntry style={styles.input} /></>}
-          {resetMessage ? <Text accessibilityRole="alert" style={styles.resetMessage}>{resetMessage}</Text> : null}
-          <Pressable accessibilityRole="button" disabled={resetBusy || !tenantSlug || !resetEmail.includes("@") || (resetStep === "verify" && (resetCode.length !== 6 || resetPassword.length < 12))} onPress={() => { void (resetStep === "request" ? requestPasswordCode() : finishPasswordReset()); }} style={[styles.button, (resetBusy || !tenantSlug || (resetStep === "verify" && (resetCode.length !== 6 || resetPassword.length < 12))) && styles.resetButtonDisabled]}>{resetBusy ? <ActivityIndicator color="white" /> : <Text style={styles.buttonText}>{resetStep === "request" ? (i18n.language === "fr" ? "Envoyer le code" : "Send verification code") : (i18n.language === "fr" ? "Vérifier et réinitialiser" : "Verify and reset password")}</Text>}</Pressable>
-          {resetStep === "verify" && <Pressable accessibilityRole="button" disabled={resetBusy} onPress={() => void requestPasswordCode()} style={styles.resendButton}><Text style={styles.accountHelpLink}>{i18n.language === "fr" ? "Renvoyer le code" : "Resend code"}</Text></Pressable>}
-        </View></View>
       </Modal>
     </KeyboardAvoidingView>
   );
@@ -231,7 +169,7 @@ const styles = StyleSheet.create({
   canvas: { flex: 1, backgroundColor: colors.canvas },
   scrollContent: { flexGrow: 1, width: "100%", maxWidth: 560, alignSelf: "center", padding: space.md },
   scrollContentTablet: { maxWidth: 600, minHeight: "100%", justifyContent: "center", padding: space.xl },
-  formPane: { flex: 1, paddingTop: space.sm, gap: space.md },
+  formPane: { flex: 1, paddingTop: space.xs, gap: space.sm },
   formPaneTablet: { width: "100%", maxWidth: 520, alignSelf: "center" },
   tabletLanguage: { minHeight: 44, alignSelf: "flex-end", flexDirection: "row", alignItems: "center", gap: 5, paddingHorizontal: 0 },
   mobileTop: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12 },
@@ -243,14 +181,13 @@ const styles = StyleSheet.create({
 
   langText: { fontFamily: fontFamily.medium, color: "#344b3e", fontWeight: "600", fontSize: 13 },
   heading: { fontFamily: fontFamily.display, marginTop: space.xl, marginBottom: 4, color: colors.ink, fontSize: type.pageTitle, fontWeight: "700" },
-  fieldGroup: { gap: 8 }, forgotLink: { alignSelf: "flex-end", paddingVertical: 3 },
-  selectedChoice: { gap: space.md, marginTop: space.md, marginBottom: space.md, padding: space.md, borderWidth: 1, borderColor: colors.line, borderRadius: radius.md, backgroundColor: colors.surface },
+  fieldGroup: { gap: 6 }, forgotLink: { alignSelf: "flex-end", paddingVertical: 2 },
+  selectedChoice: { gap: space.sm, marginTop: space.sm, marginBottom: space.sm, padding: space.sm, borderWidth: 1, borderColor: colors.line, borderRadius: radius.md, backgroundColor: colors.surface },
   institutionIdentity: { flexDirection: "row", alignItems: "center", gap: 10 },
   changeInstitution: { minHeight: 54, flexDirection: "row", alignItems: "center", gap: 11, paddingHorizontal: 14, borderWidth: 1, borderColor: "#cfddd4", borderRadius: 10, backgroundColor: colors.surface },
   findInstitutionText: { flex: 1, fontFamily: fontFamily.medium, color: colors.muted, fontSize: 14 },
   finderBackdrop: { flex: 1, alignItems: "center", justifyContent: "center", padding: 20, backgroundColor: "rgba(15,36,28,.58)" },
   finderBackdropMobile: { alignItems: "stretch", justifyContent: "flex-end", padding: 0 },
-  resetDialog: { width: "100%", maxWidth: 480, padding: space.lg, borderRadius: radius.lg, backgroundColor: colors.surface, elevation: 16 }, resetMessage: { fontFamily: fontFamily.regular, marginTop: space.sm, color: colors.muted, fontSize: 13 }, resetButtonDisabled: { opacity: 0.55 }, resendButton: { minHeight: 44, alignItems: "center", justifyContent: "center", marginTop: 4 },
   finderSearch: { minHeight: 48, flexDirection: "row", alignItems: "center", gap: 10, marginBottom: 16, paddingHorizontal: 12, borderWidth: 1, borderColor: colors.line, borderRadius: radius.sm, backgroundColor: colors.surface }, finderSearchInput: { flex: 1, minWidth: 0, minHeight: 46, paddingVertical: 8, color: colors.ink, fontFamily: fontFamily.regular, fontSize: 14 },
   filterLabel: { fontFamily: fontFamily.bold, marginBottom: 8, color: colors.ink, fontSize: 12, fontWeight: "700" }, filterInput: { minHeight: 48, paddingHorizontal: 12, borderWidth: 1, borderColor: colors.line, borderRadius: radius.sm, backgroundColor: colors.surface, color: colors.ink, fontFamily: fontFamily.regular, fontSize: 14 },  filterTownInput: { minHeight: 48, borderWidth: 1, borderColor: colors.line, borderRadius: radius.sm, backgroundColor: colors.surface, flexDirection: "row", alignItems: "center" }, filterTownTextInput: { flex: 1, minWidth: 0, minHeight: 46, paddingHorizontal: 12, color: colors.ink, fontFamily: fontFamily.regular, fontSize: 14 }, filterTownToggle: { width: 42, height: 46, alignItems: "center", justifyContent: "center" }, townOptionCopy: { gap: 2 }, townOptionRegion: { fontFamily: fontFamily.regular, color: colors.muted, fontSize: 11 },
   finderSkeletonList: { gap: 8, paddingVertical: space.md }, finderSkeletonRow: { minHeight: 68, padding: 10, borderWidth: 1, borderColor: colors.line, borderRadius: radius.md, backgroundColor: colors.surface, flexDirection: "row", alignItems: "center", gap: 12 }, finderSkeletonIcon: { width: 42, height: 42, borderRadius: 9, backgroundColor: "#e7eee8" }, finderSkeletonCopy: { flex: 1, gap: 8 }, finderSkeletonTitle: { width: "62%", height: 11, borderRadius: 6, backgroundColor: "#dfe8e0" }, finderSkeletonMeta: { width: "42%", height: 9, borderRadius: 6, backgroundColor: "#e9efea" },

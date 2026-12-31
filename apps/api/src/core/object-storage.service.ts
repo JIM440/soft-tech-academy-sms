@@ -1,7 +1,7 @@
 import { Inject, Injectable, ServiceUnavailableException } from "@nestjs/common";
 import { v2 as cloudinary } from "cloudinary";
 import { createHash, randomUUID } from "node:crypto";
-import { PrismaService } from "./prisma.service.js";
+import { PrismaService } from "../prisma.service.js";
 
 type ResourceType = "image" | "video" | "raw";
 const maxBytes = 20 * 1024 * 1024;

@@ -8,6 +8,7 @@ import { apiBaseUrl, authenticatedFetch } from "../src/api";
 import { useSession } from "../src/state/session";
 import { BrandMark } from "../src/components/brand-mark";
 import { fontFamily } from "../src/components/fonts";
+import { useQuery } from "@tanstack/react-query";
 
 type Institution = { id: string; code: string; slug: string; name: string; town: string; region: string };
 type DirectoryResponse = { data: Institution[]; pagination: { page: number; totalPages: number; total: number } };
@@ -20,37 +21,32 @@ export default function InstitutionFinder() {
   const compact = width <= 360;
   const tablet = width >= 760;
   const [query, setQuery] = useState("");
-  const [items, setItems] = useState<Institution[]>([]);
   const [page, setPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
-  const [total, setTotal] = useState(0);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
+  const [settledQuery, setSettledQuery] = useState("");
   const setSession = useSession((state) => state.setSession);
 
-  async function search(value = query, requestedPage = 1) {
-    setLoading(true);
-    setError("");
-    try {
+  useEffect(() => {
+    const timer = setTimeout(() => { setSettledQuery(query.trim()); setPage(1); }, 320);
+    return () => clearTimeout(timer);
+  }, [query]);
+
+  const directoryQuery = useQuery({
+    queryKey: ["mobile-institution-directory", settledQuery, page],
+    queryFn: async () => {
       const url = new URL(`${apiBaseUrl}/v1/public/institutions`);
-      if (value.trim()) url.searchParams.set("query", value.trim());
-      url.searchParams.set("page", String(requestedPage));
+      if (settledQuery) url.searchParams.set("query", settledQuery);
+      url.searchParams.set("page", String(page));
       url.searchParams.set("pageSize", String(PAGE_SIZE));
       const response = await fetch(url.toString());
       if (!response.ok) throw new Error("Directory unavailable");
-      const result = await response.json() as DirectoryResponse;
-      setItems(result.data);
-      setPage(result.pagination.page);
-      setTotalPages(Math.max(result.pagination.totalPages, 1));
-      setTotal(result.pagination.total);
-    } catch {
-      setError(t("network"));
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  useEffect(() => { void search(""); }, []);
+      return await response.json() as DirectoryResponse;
+    },
+    staleTime: 20_000,
+    retry: 1,
+  });
+  const items = directoryQuery.data?.data ?? [];
+  const totalPages = Math.max(directoryQuery.data?.pagination.totalPages ?? 1, 1);
+  const total = directoryQuery.data?.pagination.total ?? 0;
   useEffect(() => {
     void readSession().then(async (saved) => {
       if (!saved) { router.replace("/sign-in"); return; }
@@ -90,24 +86,24 @@ export default function InstitutionFinder() {
           <TextInput
             value={query}
             onChangeText={setQuery}
-            onSubmitEditing={() => void search(query, 1)}
+            onSubmitEditing={() => { setSettledQuery(query.trim()); setPage(1); }}
             placeholder={t("searchLabel")}
             placeholderTextColor={colors.muted}
             returnKeyType="search"
             style={styles.input}
             accessibilityLabel={t("searchLabel")}
           />
-          <Pressable accessibilityRole="button" onPress={() => void search(query, 1)} style={[styles.searchButton, compact && styles.searchButtonCompact]}>
+          <Pressable accessibilityRole="button" onPress={() => { setSettledQuery(query.trim()); setPage(1); }} style={[styles.searchButton, compact && styles.searchButtonCompact]}>
             <Text style={styles.searchText}>{t("search")}</Text>
           </Pressable>
         </View>
 
-        {loading ? (
+        {directoryQuery.isPending ? (
           <View style={styles.state}><ActivityIndicator color={colors.forest} /><Text style={styles.stateText}>{t("search")}…</Text></View>
-        ) : error ? (
+        ) : directoryQuery.isError ? (
           <View style={styles.errorBox}>
-            <Text accessibilityRole="alert" style={styles.errorText}>{error}</Text>
-            <Pressable accessibilityRole="button" onPress={() => void search(query, page)} style={styles.retry}><Text style={styles.retryText}>{t("retry")}</Text></Pressable>
+            <Text accessibilityRole="alert" style={styles.errorText}>{t("network")}</Text>
+            <Pressable accessibilityRole="button" onPress={() => void directoryQuery.refetch()} style={styles.retry}><Text style={styles.retryText}>{t("retry")}</Text></Pressable>
           </View>
         ) : items.length === 0 ? (
           <Text style={styles.stateText}>{t("empty")}</Text>
@@ -138,10 +134,10 @@ export default function InstitutionFinder() {
               <View style={[styles.pager, tablet && styles.pagerTablet]}>
                 <Text style={styles.pageLabel}>{t("resultsCount", { count: total })} · {t("pageCount", { page, total: totalPages })}</Text>
                 <View style={styles.pageActions}>
-                  <Pressable accessibilityRole="button" accessibilityLabel={t("previousPage")} accessibilityState={{ disabled: page <= 1 }} disabled={page <= 1 || loading} onPress={() => void search(query, page - 1)} style={[styles.pageButton, (page <= 1 || loading) && styles.pageButtonDisabled]}>
+                  <Pressable accessibilityRole="button" accessibilityLabel={t("previousPage")} accessibilityState={{ disabled: page <= 1 }} disabled={page <= 1 || directoryQuery.isFetching} onPress={() => setPage((value) => Math.max(1, value - 1))} style={[styles.pageButton, (page <= 1 || directoryQuery.isFetching) && styles.pageButtonDisabled]}>
                     <Text style={styles.pageButtonText}>‹</Text>
                   </Pressable>
-                  <Pressable accessibilityRole="button" accessibilityLabel={t("nextPage")} accessibilityState={{ disabled: page >= totalPages }} disabled={page >= totalPages || loading} onPress={() => void search(query, page + 1)} style={[styles.pageButton, (page >= totalPages || loading) && styles.pageButtonDisabled]}>
+                  <Pressable accessibilityRole="button" accessibilityLabel={t("nextPage")} accessibilityState={{ disabled: page >= totalPages }} disabled={page >= totalPages || directoryQuery.isFetching} onPress={() => setPage((value) => value + 1)} style={[styles.pageButton, (page >= totalPages || directoryQuery.isFetching) && styles.pageButtonDisabled]}>
                     <Text style={styles.pageButtonText}>›</Text>
                   </Pressable>
                 </View>
