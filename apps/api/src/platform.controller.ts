@@ -30,6 +30,30 @@ function createAgreementPdf(lines: string[]) {
 export class PlatformController {
   constructor(@Inject(PrismaService) private readonly prisma: PrismaService, @Inject(ObjectStorageService) private readonly storage: ObjectStorageService) {}
 
+  private async withActivityNames<T extends { targetType: string; targetId: string | null; metadata: Prisma.JsonValue | null }>(events: T[]) {
+    const metadataFor = (event: T) => event.metadata && typeof event.metadata === "object" && !Array.isArray(event.metadata) ? event.metadata as Record<string, Prisma.JsonValue> : {};
+    const tenantIds = [...new Set(events.flatMap((event) => { const metadata = metadataFor(event); const tenantId = metadata.tenantId; return [...(event.targetType === "Tenant" && event.targetId ? [event.targetId] : []), ...(typeof tenantId === "string" ? [tenantId] : [])]; }))];
+    const identityIds = [...new Set(events.flatMap((event) => event.targetType === "PlatformIdentity" && event.targetId ? [event.targetId] : []))];
+    const [tenants, identities] = await Promise.all([
+      tenantIds.length ? this.prisma.tenant.findMany({ where: { id: { in: tenantIds } }, select: { id: true, name: true } }) : Promise.resolve([]),
+      identityIds.length ? this.prisma.platformIdentity.findMany({ where: { id: { in: identityIds } }, select: { id: true, fullName: true } }) : Promise.resolve([]),
+    ]);
+    const tenantNames = new Map(tenants.map(({ id, name }) => [id, name]));
+    const identityNames = new Map(identities.map(({ id, fullName }) => [id, fullName]));
+    const metadataNameKeys = ["institutionName", "fullName", "name", "title", "planName", "partnerName", "category", "backupReference", "slug", "reference", "matricule"];
+    return events.map((event) => {
+      const metadata = metadataFor(event);
+      const tenantId = metadata.tenantId;
+      const tenantName = typeof tenantId === "string" ? tenantNames.get(tenantId) : undefined;
+      const metadataName = metadataNameKeys.map((key) => metadata[key]).find((value): value is string => typeof value === "string" && value.trim().length > 0);
+      const typeName = event.targetType.replace(/^Platform/, "").replace(/([a-z])([A-Z])/g, "$1 $2");
+      const targetName = event.targetType === "Tenant" && event.targetId ? tenantNames.get(event.targetId)
+        : event.targetType === "PlatformIdentity" && event.targetId ? identityNames.get(event.targetId)
+        : metadataName ?? tenantName ?? typeName;
+      return { ...event, targetName };
+    });
+  }
+
   private allow(request: PlatformRequest, roles: string[]) {
     if (!request.principal || !roles.includes(request.principal.role)) throw new ForbiddenException({ code: "PLATFORM_ROLE_REQUIRED" });
     return request.principal;
@@ -178,7 +202,7 @@ export class PlatformController {
       this.prisma.platformSubscription.count({ where: { status: "ACTIVE", endsAt: { lte: now } } }),
       this.prisma.platformAuditEvent.findMany({ orderBy: { createdAt: "desc" }, take: 6, include: { actor: { select: { fullName: true, email: true } } } }),
     ]);
-    return { data: { institutions, activeInstitutions, pendingInstitutions, openOffers, totalOffers, activeEnrollments, activeTeachers, pendingPayments, expiringSubscriptions, overdueSubscriptions, recentActivity, growth } };
+    return { data: { institutions, activeInstitutions, pendingInstitutions, openOffers, totalOffers, activeEnrollments, activeTeachers, pendingPayments, expiringSubscriptions, overdueSubscriptions, recentActivity: await this.withActivityNames(recentActivity), growth } };
   }
 
   @Get("resource-usage")
@@ -997,13 +1021,13 @@ export class PlatformController {
 
   @Get("activity")
   async activity(@Req() request: PlatformRequest, @Query("page") pageInput?: string, @Query("pageSize") pageSizeInput?: string) {
-    this.allow(request, ["SUPER_ADMIN"]);
+    this.allow(request, ["SUPER_ADMIN", "COMMERCIAL_SUPPORT", "FINANCE_APPROVER"]);
     const page = parsePage(pageInput, 1, 100_000); const pageSize = parsePage(pageSizeInput, 20, 50);
     const [items, total] = await Promise.all([
       this.prisma.platformAuditEvent.findMany({ orderBy: { createdAt: "desc" }, skip: (page - 1) * pageSize, take: pageSize, include: { actor: { select: { fullName: true, email: true } } } }),
       this.prisma.platformAuditEvent.count(),
     ]);
-    return { data: items, page, pageSize, total, totalPages: Math.max(1, Math.ceil(total / pageSize)) };
+    return { data: await this.withActivityNames(items), page, pageSize, total, totalPages: Math.max(1, Math.ceil(total / pageSize)) };
   }
 
   @Get("health")
