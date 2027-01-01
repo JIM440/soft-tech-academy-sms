@@ -1,6 +1,6 @@
 # SoftTech Academy database simplification proposal
 
-**Status: Phase 1 review only.** This document proposes changes and delivery slices. It does not change the Prisma schema, application code, migrations, or database.
+**Status: Implementation in progress — database Slice 1.** The Phase 1 review outcome below records the original read-only assessment. Slice 1 schema/client/migration artifacts are built and validated in parallel with the current runtime; database replay remains gated on credentials and confirmation of the isolated target. No database has been connected to or reset.
 
 The later **Decision revision** section is authoritative wherever an earlier tentative note or slice differs.
 
@@ -9,7 +9,7 @@ The later **Decision revision** section is authoritative wherever an earlier ten
 - No school is using production data; current records are demo data.
 - Academic years are school-wide. Periods belong to a section.
 - Start with a clean schema. There is no legacy data backfill or production data migration.
-- After approval, reset development databases and offline caches as part of the cutover. Never use `prisma db push --accept-data-loss`.
+- Use a new empty local `softtech_sms_v2` target for the V2 migration. Keep existing local `softtech_sms` and remote `neondb` untouched. Connect only after credentials are rotated. Sync pending drafts before the later versioned cache cutover. Never use `prisma db push --accept-data-loss`.
 - Keep Quote separate from SchoolLead; each lead has several quotes and every quote belongs to a lead.
 - Keep PlatformAuditLog separate from AuditLog. Keep PlatformAdminInvite, SchoolAdminInvite and PasswordReset separate.
 - Use FinanceSnapshot because platform finance records are calculations, not bank settlements.
@@ -107,12 +107,12 @@ Joballa is a useful naming and workflow reference: its schema consistently maps 
 3. **SubscriptionPayment (payment + refund approval):** separate event direction and original-payment reference are essential. A refund must never be indistinguishable from money received. A single event table is viable only with `kind`, required original payment for refunds, constraints, and preserved review transitions.
 4. **AuditLog (school + platform):** a shared table must not expose platform audit rows through school RLS or school rows to platform-only endpoints unintentionally. Use explicit scope and policy/role tests; two tables may be safer and clearer.
 5. **Settlement:** current `PlatformFinanceSnapshot` is a snapshot. `Settlement` implies cash/processor reconciliation; retain `FinanceSnapshot` unless real settlement execution is modeled.
-6. **Removed fee ledger:** simple status cannot reproduce money received, payer, payment method/reference or reversals. Since demo data can be reset, there is no migration loss, but this is still deliberate product-data loss after the new system goes live. Keep fee state changes in AuditLog with actor/time/reason. Clarify whether results are withheld for any unpaid enrollment or only selected report outputs.
+6. **Removed fee ledger:** simple status cannot reproduce money received, payer, payment method/reference or reversals. Since demo data can be reset, there is no migration loss, but this is still deliberate product-data loss after the new system goes live. Keep fee state changes in AuditLog with actor/time/reason. The authoritative decision below denies result and report access to unpaid students and GuardianAccess users while staff retain access.
 7. **Removed CMS/recovery/backfill:** CMS removal eliminates admin editing, revision/restore and published dynamic content; recovery drill removal eliminates stored drill evidence; backfill removal is safe for a new schema. Specify replacement/retirement for the first two.
 8. **Guardian:** existing `ParentStudentAccess` links a school user account to student, it is not itself a guardian identity/profile. If guardian contacts need independent login or multiple guardians per student, a real Guardian entity plus access relation is needed.
 9. **SchoolUser role:** preserve explicit school administrator role. Platform admin stays a separate principal and session. Avoid calling both simply “admin” in API/UI contracts.
 10. **Dates and year selection:** year is explicit school-wide scope; section-specific period points to year and section. Never infer year/section from dates. `startsOn < endsOn` and year-name uniqueness should be database checked/scoped.
-11. **Marks scale:** default maximum 20 is appropriate, but choose one source of truth. Prefer Assessment.maxMark inherited/defaulted from ClassSubject.maxMark or a school grading policy. Keep numeric maximum for each assessment; avoid a second incompatible maximum in policy. Preserve competency status only if it remains a product requirement—the current `Mark` and grading code support competency data.
+11. **Marks scale:** the authoritative Grading decision revision below resolves this: use one school-wide academic-year policy, numeric input, derived A–E grades where selected, and no competency fields or per-subject/per-assessment maximum.
 
 ## Proposed relationship design
 
@@ -200,25 +200,58 @@ model Classroom {
 
 This sketch leaves out required relation back-fields and composite keys for brevity; the implementation slice must validate the complete Prisma schema and generated SQL before any reset. Add database checks for date ordering, status/field consistency and exactly-one-owner token rules where applicable. RLS policies must cover all school-scoped tables and use a transaction-local school setting.
 
-## Implementation slices (approval required before Slice 1)
+## Implementation slices (Slice 0 decisions accepted; database connection gate remains)
 
 Each slice ends in a reviewable checkpoint. The future implementation should update API, admin web, school web, mobile, offline sync, generated clients, seeds, documentation and tests together where that slice changes a contract.
 
 ### Slice 0 — Decisions and reset boundary
 
-- Confirm unresolved rules below and freeze target naming.
-- Inventory environment database URLs and cache locations without resetting them; identify local/dev/staging only and confirm no production school data.
-- Record baseline schema/migration status and capture a disposable backup/export of demo data if it is useful. Agree explicit reset targets.
-- Define offline protocol/cache version and user-visible cache reset behavior.
-- **Gate:** approve the new schema and exact environments/caches eligible for reset.
+- [x] Verify the baseline at 52 Prisma models and 36 migration directories; record current use of `app.tenant_id` for school RLS.
+- [x] Inventory configured database names and locality without connecting or resetting: remote `neondb` and local `softtech_sms`. The remote environment is not identified as disposable from repository evidence.
+- [x] Inventory offline stores: school web IndexedDB `academy-web-offline-v1` (`mark-drafts`, `offline-reads`) and tenant session localStorage; mobile encrypted SQLite `academy-local-encrypted-v1.db`, SecureStore key, mobile session, and protocol version 1. The older plaintext `academy-local.db` is a migration source and is deleted after encrypted-store migration.
+- [x] Freeze the revised proposal decisions as implementation defaults under the user's instruction to proceed.
+- [x] Set the only new database target to an empty local demo database named `softtech_sms_v2`; leave existing local `softtech_sms` and remote `neondb` untouched. No existing DB reset or backup is part of Slice 1.
+- [x] Set offline cutover policy: sync pending mark drafts first and stop if any remain unsynced. Use protocol/cache version 2 and require sign-out/re-auth after cutover. Actual cache invalidation remains in Slice 8.
+- **Gate (schema work): closed by the user's instruction to proceed. Gate (database connection/reset): open until credentials are rotated; only the new empty local target may be created, and existing database targets remain excluded.**
+
+#### Slice 0 approval matrix
+
+These defaults govern implementation under the user's instruction to proceed. Existing configured databases and offline stores remain unchanged until their later cutover steps.
+
+| Decision | Proposed default | Slice 0 status |
+|---|---|---|
+| Academic-year dates | Non-overlapping half-open `[startsOn, endsOn)` ranges; no current year during a gap. | Accepted default |
+| Placement and student lifecycle | Mid-year classroom moves close/open placements transactionally; old marks stay with their original placement. Lifecycle labels are `TRANSFERRED`, `LEFT`, and `GRADUATED`; none creates a next-year enrollment. | Accepted default |
+| Promotion/repeat destination | Any classroom in the same school and destination year. | Accepted default |
+| New enrollment and result access | New enrollment defaults to UNPAID; students and GuardianAccess users cannot read results/reports until paid, while staff retain access. | Accepted default |
+| Deliberate product removals | Remove fee payment amounts/references/reversals, editable CMS/revisions, stored recovery-drill evidence, and competency marks as specified by the revised proposal. | Accepted default |
+| Refund model | Keep a separate refund model unless a typed payment-event model can enforce direction, original-payment FK, review lifecycle, and audit semantics. | Accepted default |
+| Initial database target | Create a new empty local demo database named `softtech_sms_v2`; leave both currently configured databases untouched. Connect only after credential rotation. | Accepted default |
+| Offline cutover | Sync all pending mark drafts before invalidating web/mobile offline stores; stop cutover if any draft remains unsynced. Use version 2 and require sign-out/re-auth. | Accepted default |
 
 ### Slice 1 — New schema foundation and names
 
-- Build a new initial Prisma schema with model/field names and explicit plural snake_case `@@map`/`@map`.
-- Set School/SchoolUser/PlatformAdmin identities, sessions, token ownership decision, school-wide AcademicYear, Section, periods, RLS and foundational composite keys.
-- Generate a fresh initial SQL migration from an empty database, then add/inspect hand-written SQL for checks, composite constraints and RLS. Do not edit old migration history into a fake clean baseline.
-- Update Prisma generation and all seed fixtures to the new client names.
+- [x] Add a parallel V2 Prisma schema with natural model names, explicit plural snake_case mappings, separate school/platform principals and sessions, three purpose-specific token tables, school-wide academic years and sections, periods, and both audit models.
+- [x] Add same-school composite relations for school users, academic years, sections, and periods; add date-range checks and transaction-local `app.tenant_id` RLS policies to the generated empty-datamodel SQL migration.
+- [x] Preserve current auth and audit semantics in the foundation: refresh-token hash and last-used session fields, password-reset code hash/attempt count, complete invite lifecycle and inviter/role/name, platform MFA/recovery fields, and audit target, reason, metadata, request ID, and timestamp fields.
+- [x] Force RLS on school-scoped foundation tables so the tenant policy also applies to the table owner; retain active-directory reads for schools, scope school writes by tenant context, and permit School-row operations only in a transaction with an active PlatformAdmin context.
+- [x] Keep AcademicYear school-wide and derive a default current year from its half-open date range; no persisted `active` flag can claim a year is current during a gap.
+- [x] Preserve Section education level, curriculum subsystem, lifecycle, document language, and setup-review state; preserve ordered hierarchical Periods with parent relations constrained to the same school, year, and section.
+- [x] Retain the current lookup/order index shapes for password-reset attempts and platform audit activity in the V2 schema.
+- [x] Preserve the school public-directory index and constrain school verification attribution to a platform admin, clearing attribution if that admin is deleted.
+- [x] Add V2 Prisma generation and a migration config that rejects non-local hosts and database names other than `softtech_sms_v2`.
+- [x] Document hand-maintained PostgreSQL constraints/RLS and the required review after regenerating the V2 migration.
+- [x] Add idempotent V2 bootstrap fixtures for one school admin and one platform super admin. Both seed and migration entry points require explicit V2 configuration and reject non-local hosts or any database name other than `softtech_sms_v2`.
+- [x] Add an isolated Nest V2 persistence module with school-scoped, platform-admin-scoped, and serializable transaction helpers that set the RLS context, a `withNewSchool` helper that assigns context before school-row inserts, and `withTenant` compatibility aliases for existing call patterns. It is not registered in the active app module, so the existing runtime continues using its current client during the staged migration.
+- [x] Inventory the active API persistence boundary and keep the V2 client isolated from the running app until its model coverage exists; this prevents startup from requiring V2 credentials and avoids switching incompatible generated model names.
+- [ ] Migrate each application adapter to the V2 client alongside the owning model/API slice (Slices 2–10), preserving current API contracts, authorization, tenant scope, transactions, and audit behavior. Do not switch the whole API provider in Slice 1.
+- [ ] Replay the migration into a verified new empty local `softtech_sms_v2` database and inspect RLS and cross-school constraint behavior. This stays blocked until credentials are rotated and the isolated target is confirmed. Do not connect to either existing database.
+- V2 commands, from `apps/api`: `pnpm db:generate:v2`, `pnpm db:migrate:v2`, and `pnpm db:seed:v2`. Migration and seed require `DATABASE_URL_V2` targeting local `softtech_sms_v2`. Seeding additionally requires `SEED_V2=true`, `V2_SCHOOL_ID`, `V2_SCHOOL_CODE`, `V2_SCHOOL_SLUG`, `V2_SCHOOL_NAME`, `V2_SCHOOL_TOWN`, `V2_SCHOOL_REGION`, `V2_SCHOOL_DIVISION`, `V2_SCHOOL_ADMIN_EMAIL`, `V2_SCHOOL_ADMIN_NAME`, `V2_SCHOOL_ADMIN_PASSWORD`, `V2_PLATFORM_ADMIN_EMAIL`, `V2_PLATFORM_ADMIN_NAME`, and `V2_PLATFORM_ADMIN_PASSWORD`; passwords must be at least 12 characters. Values are supplied in the controlled local shell and must not be committed.
 - **Checks:** Prisma validation/generation, empty DB migration replay, RLS isolation tests and constraints rejecting cross-school references.
+
+### Latest completed work
+
+- **Database Slice 1 — V2 client and adapter boundary verified:** confirmed the active API remains on `PrismaService`, the isolated V2 module is not imported by `AppModule`, and existing API services depend on current generated model types. Kept the application running against its current configured database and documented that adapter migration belongs with each model/API slice rather than a premature global provider swap. `pnpm db:generate:v2`, `pnpm exec prisma validate --schema prisma/schema.v2.prisma`, and `pnpm typecheck` passed in `apps/api`. No DB connection or schema mutation was performed.
 
 ### Slice 2 — Academic catalogue and yearly classrooms
 
@@ -231,7 +264,7 @@ Each slice ends in a reviewable checkpoint. The future implementation should upd
 
 - Implement GradingPolicy, Assessment, Mark, ResultSheet, ResultVersion, ResultComment, ReportTemplate and ReportExport with explicit year/section/class constraints.
 - Keep approved versions immutable and reports/council bound to an exact approved version.
-- Decide whether competency marks remain. Model maximum mark once, default 20, with no CA/exam/exam split.
+- Use the numeric scales and derived A–E policy in the authoritative Grading decision revision below; remove competency marks and per-assessment maximum fields.
 - **Checks:** assessment period matches its section and classroom year; mark enrollment and assessment share classroom; result snapshot approval/staleness and report export remain covered.
 
 ### Slice 4 — Class council and year-end rollover
@@ -333,27 +366,33 @@ For year non-overlap, use a PostgreSQL exclusion constraint over schoolId and a 
 
 ### Buildable slice gates (revised)
 
-Every slice leaves the monorepo compiling and deployable against a disposable database created from that slice's migrations. Do not merge a slice with generated Prisma imports broken or a UI/client still calling a removed API shape. During the refactor, compatibility is handled in typed API adapters and DTOs at the boundary, not by leaving dead Prisma models in the schema indefinitely. Each slice includes schema, generated client, changed API services/controllers, web/admin/mobile/offline-sync consumers, seeds, and focused tests for its behavior. Required checkpoint commands are Prisma validate/generate, API and package type-checks, school/admin web and mobile build/type-checks, and focused tests. These are future implementation gates; none were run in this Phase 1 proposal-only review.
+Every slice leaves the monorepo compiling and deployable against the new local V2 database after the database connection gate is cleared. Do not merge a slice with generated Prisma imports broken or a UI/client still calling a removed API shape. During the refactor, compatibility is handled in typed API adapters and DTOs at the boundary, not by leaving dead Prisma models in the schema indefinitely. Each slice updates schema, generated client, changed API services/controllers, web/admin/mobile/offline-sync consumers, and seeds where applicable. The active instruction for this implementation is to run relevant typechecks and `git diff --check`; do not add or run tests unless the user asks.
 
 1. **Slice 0 — Decision and reset boundary:** confirm date interval `[startsOn, endsOn)`, exit/student status labels, mid-year placement behavior and named demo database/cache reset targets. Inspect URLs without resetting. Produce an approved reset inventory and disposable backup/restore path. No code changes.
 2. **Slice 1 — Foundation and identities:** land clean initial schema for School, school/platform principals and sessions, three separate token-purpose tables, Section, school-wide AcademicYear, Period, both audit tables, RLS and snake_case mappings. Keep all current app contracts compiling through a temporary adapter module and seed the minimum auth/platform fixtures. Gate: blank DB migration + RLS isolation + complete workspace builds.
 3. **Slice 2 — Academic and placement:** add Student, Subject, Classroom, Enrollment, EnrollmentPlacement, GuardianAccess and ClassSubject. Adapt APIs/apps and offline payloads in the same slice; include class-change transaction service. Gate: one enrollment/year, one active placement, no overlapping placement dates, prior marks still query through their original placement.
-4. **Slice 3 — Assessment/results:** add GradingPolicy, Assessment, Mark, ResultSheet, ResultVersion, ResultComment, ReportTemplate and ReportExport. Keep competence and numeric scoring; enforce period/class/year/section and placement/class constraints. Gate: grade domain, approved snapshot immutability, stale-version rejection and report tests.
+4. **Slice 3 — Assessment/results:** add GradingPolicy, Assessment, Mark, ResultSheet, ResultVersion, ResultComment, ReportTemplate and ReportExport. Use numeric scoring with the derived A–E policy; competency grading is removed. Enforce period/class/year/section and placement/class constraints. Gate: grade domain, approved snapshot immutability, stale-version rejection and report tests.
 5. **Slice 4 — Council:** add saved cutoff and exact approved source version. Add explicit no-average decision requirement; promote/repeat destinations can be any section in the same school. TRANSFER/LEFT/GRADUATE update lifecycle with no new enrollment. Gate: atomic, idempotent council commit and all decision cases tested.
 6. **Slice 5 — Fee status/access:** add enrollment fee state, status timestamp and optional audit note fields; replace fee APIs/UI in school web/mobile and enforce unpaid result/report denial for student/GuardianAccess while staff remain allowed. Gate: role matrix tests at API and UI state tests; no payment amount/ledger remains.
 7. **Slice 6 — Platform business:** add SchoolLead + required-lead Quote, PlanPrice, Subscription, SubscriptionPayment, SchoolAgreement, Partnership, FinanceSnapshot, PartnerPayout, PlatformExpense, SupportAccess and SchoolRequest. Keep separate typed refund semantics inside SubscriptionPayment only where constraints are sound. Add missing FKs and platform audit records. Gate: platform role isolation, lifecycle/state checks and transaction reference integrity.
 8. **Slice 7 — Files/sync/export and removals:** add StoredFile and finalize SyncOperation. Make school departure export restore all school-scoped academic, access, audit, report-version and file data. Remove CMS/recovery/backfill DB/controllers; move source content and recovery evidence to source control/runbook. Gate: clean restore into isolated DB, RLS tests, idempotent replay, public pages build.
 9. **Slice 8 — clean cutover:** update any remaining clients, caches, auth claims and docs; generate the final initial migration; apply it only to named approved demo environments; seed demo data and reset only approved offline caches. Gate: full monorepo build/test, migration replay, RLS, demo sign-in, offline cache version invalidation and deployment smoke check. Roll back by restoring the matching old app+demo DB revision, never by pointing old code at the new schema.
 
-### Remaining questions
+### Resolved defaults (Slice 0)
 
-1. For a mid-year classroom move, should assessments after the effective date use the new placement while older marks keep their original placement? The proposal assumes yes.
-2. Should Student lifecycle values be exactly `TRANSFERRED`, `LEFT` and `GRADUATED`? The proposal assumes yes.
-3. Should promotion/repeat destinations be any section in the same school only? The proposal assumes cross-school movement is represented only by TRANSFER.
-4. Should a new enrollment default to UNPAID and set feeStatusAt at creation? The proposal assumes yes.
-5. Should `[startsOn, endsOn)` be the chosen date convention? It allows adjacent years and assigns a date equal to an old end to the next year.
+The placement, lifecycle, enrollment/payment, academic-year, product-removal, refund, offline cutover, and database-target defaults in the Slice 0 approval matrix govern implementation. No existing database or offline cache is an approved reset target.
 
 All earlier open questions asking whether to remove the CMS, retain recovery evidence, combine quotes/tokens/audits, allow unpaid parent access, or keep competency grading are closed by the decisions above.
+
+## Phase 1 review outcome
+
+The repository baseline matched the proposal's stated size at review time: 52 Prisma models and 36 migration directories. The Phase 1 review itself did not change application code, schema, migrations, or databases. Its illustrative snippets were not ready to apply; Slice 1 is now replacing them with a validated parallel schema, generated client, and initial migration artifact. Older fee-access and competency-grading notes were aligned with their authoritative revised decisions.
+
+The original configured databases remain excluded: remote `neondb` and local `softtech_sms`. The new target is local `softtech_sms_v2`; migration and seed commands enforce that host/database boundary. Do not connect until credentials are rotated. Do not print or copy connection credentials into review notes.
+
+The offline stores that a cutover affects are identifiable in code: the school web uses IndexedDB `academy-web-offline-v1` with `mark-drafts` and `offline-reads` stores, plus a tenant-scoped localStorage session; mobile uses encrypted SQLite `academy-local-encrypted-v1.db`, a SecureStore encryption key, and a separately stored session. The accepted cutover policy is to synchronize pending mark drafts, stop if any remain unsynced, then use protocol/cache version 2 and sign-out/re-auth in Slice 8.
+
+No Slice 0 approval items remain open. The separate database connection gate remains open until credential rotation; this does not block offline schema and migration-artifact work.
 
 ## Grading decision revision (supersedes all earlier grading notes)
 

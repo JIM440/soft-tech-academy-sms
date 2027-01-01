@@ -10,10 +10,13 @@
     "test": "tsx --test test/*.test.ts",
     "test:integration": "tsx --test test/database.integration.test.ts",
     "db:generate": "prisma generate",
+    "db:generate:v2": "prisma generate --schema prisma/schema.v2.prisma",
     "db:migrate": "prisma migrate deploy",
+    "db:migrate:v2": "prisma migrate deploy --config prisma.v2.config.ts",
     "db:migrate:dev": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
     "db:seed": "tsx prisma/seed.ts",
+    "db:seed:v2": "tsx --tsconfig tsconfig.json prisma/seed.v2.ts",
     "admin:bootstrap": "tsx prisma/bootstrap-admin.ts"
   },
   "dependencies": {

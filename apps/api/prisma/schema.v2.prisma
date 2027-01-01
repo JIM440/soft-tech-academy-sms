@@ -1,0 +1,323 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma-v2"
+  moduleFormat = "esm"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum SchoolStatus {
+  PENDING
+  ACTIVE
+  SUSPENDED
+  ARCHIVED
+
+  @@map("school_status")
+}
+
+enum SchoolUserRole {
+  SCHOOL_ADMIN
+  PRINCIPAL
+  EXAM_OFFICER
+  TEACHER
+  BURSAR
+  PARENT
+
+  @@map("school_user_role")
+}
+
+enum UserStatus {
+  ACTIVE
+  INACTIVE
+
+  @@map("user_status")
+}
+
+enum PlatformAdminRole {
+  SUPER_ADMIN
+  COMMERCIAL_SUPPORT
+  FINANCE_APPROVER
+
+  @@map("platform_admin_role")
+}
+
+enum PeriodKind {
+  SEQUENCE
+  TERM
+  SEMESTER
+  ANNUAL
+  CUSTOM
+
+  @@map("period_kind")
+}
+
+enum EducationLevel {
+  PRIMARY
+  SECONDARY
+
+  @@map("education_level")
+}
+
+enum CurriculumSubsystem {
+  ANGLOPHONE
+  FRANCOPHONE
+
+  @@map("curriculum_subsystem")
+}
+
+enum SectionStatus {
+  ACTIVE
+  ARCHIVED
+
+  @@map("section_status")
+}
+
+model School {
+  id                          String       @id @default(uuid()) @db.Uuid
+  code                        String       @unique @db.VarChar(32)
+  slug                        String       @unique @db.VarChar(80)
+  name                        String       @db.VarChar(180)
+  town                        String       @db.VarChar(100)
+  region                      String       @db.VarChar(100)
+  division                    String       @db.VarChar(100)
+  status                      SchoolStatus @default(PENDING)
+  listedPublicly              Boolean      @default(false) @map("listed_publicly")
+  verifiedAt                  DateTime?    @db.Timestamptz(3) @map("verified_at")
+  verifiedById                String?      @db.Uuid @map("verified_by_id")
+  verificationNote            String?      @db.VarChar(500) @map("verification_note")
+  logoAssetId                 String?      @db.Uuid @map("logo_asset_id")
+  coverAssetId                String?      @db.Uuid @map("cover_asset_id")
+  academicSetupReviewRequired Boolean      @default(true) @map("academic_setup_review_required")
+  createdAt                   DateTime     @default(now()) @db.Timestamptz(3) @map("created_at")
+  updatedAt                   DateTime     @updatedAt @db.Timestamptz(3) @map("updated_at")
+
+  users        SchoolUser[]
+  academicYears AcademicYear[]
+  sections     Section[]
+  periods      Period[]
+  auditEvents  AuditEvent[]
+  adminInvites SchoolAdminInvite[]
+  verifiedBy   PlatformAdmin? @relation("SchoolVerifier", fields: [verifiedById], references: [id], onDelete: SetNull)
+
+  @@index([listedPublicly, town, name])
+  @@map("schools")
+}
+
+model SchoolUser {
+  id                 String          @id @default(uuid()) @db.Uuid
+  schoolId           String          @db.Uuid @map("school_id")
+  email              String          @db.VarChar(254)
+  normalizedEmail    String          @db.VarChar(254) @map("normalized_email")
+  fullName           String          @db.VarChar(160) @map("full_name")
+  passwordHash       String          @db.VarChar(255) @map("password_hash")
+  role               SchoolUserRole
+  status             UserStatus      @default(ACTIVE)
+  mustResetPassword  Boolean         @default(true) @map("must_reset_password")
+  version            Int             @default(0)
+  createdAt          DateTime        @default(now()) @db.Timestamptz(3) @map("created_at")
+  updatedAt          DateTime        @updatedAt @db.Timestamptz(3) @map("updated_at")
+  school             School          @relation(fields: [schoolId], references: [id], onDelete: Restrict)
+  sessions           SchoolSession[]
+  passwordResets     PasswordReset[]
+
+  @@unique([schoolId, normalizedEmail])
+  @@unique([schoolId, id])
+  @@index([schoolId, role, status])
+  @@map("school_users")
+}
+
+model PlatformAdmin {
+  id          String            @id @default(uuid()) @db.Uuid
+  email       String            @unique @db.VarChar(254)
+  fullName    String            @db.VarChar(160) @map("full_name")
+  passwordHash String           @db.VarChar(255) @map("password_hash")
+  avatarUrl   String?           @db.VarChar(500) @map("avatar_url")
+  role        PlatformAdminRole
+  mfaRequired Boolean           @default(true) @map("mfa_required")
+  mfaSecretEncrypted String?    @db.VarChar(512) @map("mfa_secret_encrypted")
+  mfaRecoveryCodeHashes String[] @default([]) @map("mfa_recovery_code_hashes")
+  active      Boolean           @default(true)
+  createdAt   DateTime          @default(now()) @db.Timestamptz(3) @map("created_at")
+  updatedAt   DateTime          @updatedAt @db.Timestamptz(3) @map("updated_at")
+  sessions    PlatformSession[]
+  platformInvitesCreated PlatformAdminInvite[] @relation("PlatformInviteCreator")
+  schoolInvitesCreated   SchoolAdminInvite[]   @relation("SchoolInviteCreator")
+  verifiedSchools        School[]              @relation("SchoolVerifier")
+  auditEvents PlatformAuditEvent[]
+
+  @@map("platform_admins")
+}
+
+model SchoolSession {
+  id               String    @id @default(uuid()) @db.Uuid
+  schoolId         String    @db.Uuid @map("school_id")
+  schoolUserId     String    @db.Uuid @map("school_user_id")
+  refreshTokenHash String    @db.VarChar(255) @map("refresh_token_hash")
+  expiresAt        DateTime  @db.Timestamptz(3) @map("expires_at")
+  revokedAt        DateTime? @db.Timestamptz(3) @map("revoked_at")
+  createdAt        DateTime  @default(now()) @db.Timestamptz(3) @map("created_at")
+  lastUsedAt       DateTime  @default(now()) @db.Timestamptz(3) @map("last_used_at")
+  user             SchoolUser @relation(fields: [schoolId, schoolUserId], references: [schoolId, id], onDelete: Cascade)
+
+  @@index([schoolId, schoolUserId, revokedAt])
+  @@index([expiresAt])
+  @@map("school_sessions")
+}
+
+model PlatformSession {
+  id              String        @id @default(uuid()) @db.Uuid
+  platformAdminId String        @db.Uuid @map("platform_admin_id")
+  expiresAt       DateTime      @db.Timestamptz(3) @map("expires_at")
+  revokedAt       DateTime?     @db.Timestamptz(3) @map("revoked_at")
+  createdAt       DateTime      @default(now()) @db.Timestamptz(3) @map("created_at")
+  lastUsedAt      DateTime      @default(now()) @db.Timestamptz(3) @map("last_used_at")
+  admin           PlatformAdmin @relation(fields: [platformAdminId], references: [id], onDelete: Cascade)
+
+  @@index([platformAdminId, revokedAt, expiresAt])
+  @@map("platform_sessions")
+}
+
+model PlatformAdminInvite {
+  id          String            @id @default(uuid()) @db.Uuid
+  email       String            @db.VarChar(254)
+  fullName    String            @db.VarChar(160) @map("full_name")
+  role        PlatformAdminRole
+  tokenHash   String            @unique @db.VarChar(64) @map("token_hash")
+  invitedById String            @db.Uuid @map("invited_by_id")
+  expiresAt   DateTime          @db.Timestamptz(3) @map("expires_at")
+  acceptedAt  DateTime?         @db.Timestamptz(3) @map("accepted_at")
+  revokedAt   DateTime?         @db.Timestamptz(3) @map("revoked_at")
+  createdAt   DateTime          @default(now()) @db.Timestamptz(3) @map("created_at")
+  inviter     PlatformAdmin     @relation("PlatformInviteCreator", fields: [invitedById], references: [id], onDelete: Restrict)
+
+  @@index([email, createdAt])
+  @@index([expiresAt, acceptedAt, revokedAt])
+  @@map("platform_admin_invites")
+}
+
+model SchoolAdminInvite {
+  id          String        @id @default(uuid()) @db.Uuid
+  schoolId    String        @db.Uuid @map("school_id")
+  email       String        @db.VarChar(254)
+  fullName    String        @db.VarChar(160) @map("full_name")
+  tokenHash   String        @unique @db.VarChar(64) @map("token_hash")
+  invitedById String        @db.Uuid @map("invited_by_id")
+  expiresAt   DateTime      @db.Timestamptz(3) @map("expires_at")
+  acceptedAt  DateTime?     @db.Timestamptz(3) @map("accepted_at")
+  revokedAt   DateTime?     @db.Timestamptz(3) @map("revoked_at")
+  createdAt   DateTime      @default(now()) @db.Timestamptz(3) @map("created_at")
+  school      School        @relation(fields: [schoolId], references: [id], onDelete: Restrict)
+  inviter     PlatformAdmin @relation("SchoolInviteCreator", fields: [invitedById], references: [id], onDelete: Restrict)
+
+  @@index([schoolId, email, createdAt])
+  @@index([expiresAt, acceptedAt, revokedAt])
+  @@map("school_admin_invites")
+}
+
+model PasswordReset {
+  id           String     @id @default(uuid()) @db.Uuid
+  schoolId     String     @db.Uuid @map("school_id")
+  schoolUserId String     @db.Uuid @map("school_user_id")
+  codeHash     String     @db.VarChar(64) @map("code_hash")
+  attempts     Int        @default(0)
+  expiresAt    DateTime   @db.Timestamptz(3) @map("expires_at")
+  consumedAt   DateTime?  @db.Timestamptz(3) @map("consumed_at")
+  createdAt    DateTime   @default(now()) @db.Timestamptz(3) @map("created_at")
+  user         SchoolUser @relation(fields: [schoolId, schoolUserId], references: [schoolId, id], onDelete: Cascade)
+
+  @@index([schoolId, schoolUserId, createdAt])
+  @@map("password_resets")
+}
+
+model AcademicYear {
+  id        String   @id @default(uuid()) @db.Uuid
+  schoolId  String   @db.Uuid @map("school_id")
+  name      String   @db.VarChar(80)
+  startsOn  DateTime @db.Date @map("starts_on")
+  endsOn    DateTime @db.Date @map("ends_on")
+  school    School   @relation(fields: [schoolId], references: [id], onDelete: Restrict)
+  periods   Period[]
+
+  @@unique([schoolId, name])
+  @@unique([schoolId, id])
+  @@map("academic_years")
+}
+
+model Section {
+  id                      String             @id @default(uuid()) @db.Uuid
+  schoolId                String             @db.Uuid @map("school_id")
+  name                    String             @db.VarChar(120)
+  educationLevel          EducationLevel     @map("education_level")
+  subsystem               CurriculumSubsystem
+  state                   SectionStatus      @default(ACTIVE)
+  defaultDocumentLanguage String             @default("en") @db.VarChar(2) @map("default_document_language")
+  configurationReviewed   Boolean            @default(false) @map("configuration_reviewed")
+  createdAt               DateTime           @default(now()) @db.Timestamptz(3) @map("created_at")
+  updatedAt               DateTime           @updatedAt @db.Timestamptz(3) @map("updated_at")
+  school                  School             @relation(fields: [schoolId], references: [id], onDelete: Restrict)
+  periods                 Period[]
+
+  @@unique([schoolId, name])
+  @@unique([schoolId, id])
+  @@index([schoolId, state, educationLevel])
+  @@map("sections")
+}
+
+model Period {
+  id             String     @id @default(uuid()) @db.Uuid
+  schoolId       String     @db.Uuid @map("school_id")
+  academicYearId String     @db.Uuid @map("academic_year_id")
+  sectionId      String     @db.Uuid @map("section_id")
+  parentId       String?    @db.Uuid @map("parent_id")
+  name           String     @db.VarChar(80)
+  kind           PeriodKind
+  position       Int        @default(0)
+  startsOn       DateTime?  @db.Date @map("starts_on")
+  endsOn         DateTime?  @db.Date @map("ends_on")
+  school         School      @relation(fields: [schoolId], references: [id], onDelete: Restrict)
+  year           AcademicYear @relation(fields: [schoolId, academicYearId], references: [schoolId, id], onDelete: Restrict)
+  section        Section     @relation(fields: [schoolId, sectionId], references: [schoolId, id], onDelete: Restrict)
+  parent         Period?    @relation("PeriodTree", fields: [schoolId, academicYearId, sectionId, parentId], references: [schoolId, academicYearId, sectionId, id], onDelete: Restrict)
+  children       Period[]   @relation("PeriodTree")
+
+  @@unique([schoolId, academicYearId, sectionId, name])
+  @@unique([schoolId, academicYearId, sectionId, id])
+  @@index([schoolId, academicYearId, parentId, position])
+  @@map("periods")
+}
+
+model AuditEvent {
+  id         String   @id @default(uuid()) @db.Uuid
+  schoolId   String   @db.Uuid @map("school_id")
+  actorId    String?  @db.Uuid @map("actor_id")
+  action     String   @db.VarChar(100)
+  targetType String   @db.VarChar(80) @map("target_type")
+  targetId   String?  @db.Uuid @map("target_id")
+  reason     String?  @db.VarChar(500)
+  metadata   Json?    @db.JsonB
+  requestId  String   @db.VarChar(80) @map("request_id")
+  createdAt  DateTime @default(now()) @db.Timestamptz(3) @map("created_at")
+  school     School   @relation(fields: [schoolId], references: [id], onDelete: Restrict)
+
+  @@index([schoolId, createdAt])
+  @@index([schoolId, targetType, targetId])
+  @@map("audit_events")
+}
+
+model PlatformAuditEvent {
+  id              String        @id @default(uuid()) @db.Uuid
+  platformAdminId String?       @db.Uuid @map("platform_admin_id")
+  action          String        @db.VarChar(100)
+  targetType      String        @db.VarChar(80) @map("target_type")
+  targetId        String?       @db.VarChar(120) @map("target_id")
+  metadata        Json?         @db.JsonB
+  createdAt       DateTime      @default(now()) @db.Timestamptz(3) @map("created_at")
+  admin           PlatformAdmin? @relation(fields: [platformAdminId], references: [id], onDelete: SetNull)
+
+  @@index([platformAdminId, createdAt])
+  @@index([createdAt])
+  @@index([targetType, targetId])
+  @@map("platform_audit_events")
+}

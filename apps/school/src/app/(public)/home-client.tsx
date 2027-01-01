@@ -270,6 +270,8 @@ export default function HomePage({ initialLocale, previewContent }: { initialLoc
   }, [offerOpen]);
   useEffect(() => {
     if (!offerOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") { setOfferOpen(false); return; }
       if (event.key !== "Tab") return;
@@ -282,7 +284,10 @@ export default function HomePage({ initialLocale, previewContent }: { initialLoc
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
     }
     document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
   }, [offerOpen]);
   async function submitOffer(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

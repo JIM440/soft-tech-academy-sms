@@ -119,8 +119,77 @@ Checklists below track independently reviewable work. `[x]` means the plan alrea
 - [x] Forward one shared cancellation signal to all three platform customer-operations bundle reads.
 - [x] Forward cancellation to on-demand platform support metadata reads keyed by the selected access grant.
 - [x] Forward cancellation to platform recovery-drill history reads.
-- [ ] Review compact phone, tablet, and desktop layouts in a browser.
-- [ ] Complete the broader form-control, spacing, status, loading/empty, and call-to-action consistency pass.
+- [x] Forward cancellation to the shared tenant-scoped school profile query used by the dashboard and profile panel.
+- [x] Forward cancellation through mobile list and published-result update reads to authenticated fetch.
+- [x] Forward cancellation to both mobile linked-child query reads.
+- [x] Forward cancellation to the mobile assessment roster query on assessment changes.
+- [x] Forward cancellation through mobile result filter and results workflow academic-options reads.
+- [x] Forward cancellation through both mobile student setup option reads.
+- [x] Forward cancellation to the mobile academic-sections setup read.
+- [x] Review the school workspace student list/dialog, public school site, and platform admin sign-in at narrow mobile, tablet, and desktop widths; use Slice 8's source-reviewed admin list controls for its protected routes, and record the browser's 480 px CSS minimum.
+- [x] Query the platform student institution lookup by debounced search with React Query, request cancellation, and loading/error/retry feedback; admin typecheck and `git diff --check` pass.
+- [x] Query platform students by selected tenant, search, lifecycle filter, and page; preserve the 320 ms debounce, cancellation, refresh, retry, and empty states. Admin typecheck and `git diff --check` pass.
+- [x] Migrate platform student lifecycle updates to a React Query mutation with pending/error feedback and invalidation of the selected institution's filtered student query; preserve the existing tenant ID and request payload. Admin typecheck and `git diff --check` pass.
+- [x] Complete the broader form-control, spacing, status, loading/empty, and call-to-action consistency pass against the completed surface checklists in Slices 1 and 3–9; no additional changes were needed in this cross-check.
+
+#### 3. Mobile navigation by role and task frequency
+
+- [x] Keep the highest-frequency destinations in bottom tabs for teacher, school administrator, principal, exam officer, bursar, and parent roles.
+- [x] Keep other role-allowed destinations discoverable through the More sheet, with selected-state feedback for destinations opened from More.
+- [x] Confirm role navigation maps retain the existing role-specific destinations and no new route permissions.
+
+#### 4. Mobile refresh, loading, empty, and retry states
+
+- [x] Restrict pull-to-refresh to active data queries for the selected mobile view; keep it disabled throughout Marks entry.
+- [x] Derive refresh invalidation and spinner state from the same selected-view query-key map.
+- [x] Preserve mark-entry inputs and encrypted offline drafts across roster fetch failures and display a retryable last-loaded-roster state.
+- [x] Keep prior list results visible when a background refresh fails and provide a retry action; show clear first-load, empty, and retry states.
+- [x] Distinguish fee-account load failures from a genuinely empty fee ledger and retain fee form state during refresh.
+- [x] Run mobile typecheck and `git diff --check` after the refresh/state changes.
+
+#### 5. Mobile filters and search
+
+- [x] Keep primary list search visible and debounce remote search by 320 ms.
+- [x] Stage section, academic-year, and class filters in a focused sheet with clear, cancel, and apply actions.
+- [x] Include applied search, role, and filters in query keys, restart pagination on changes, and cancel obsolete list requests.
+- [x] Hide prior results while the visible search input is waiting for its debounced query key, then show only results for the settled input.
+
+#### 6. Mobile row actions and confirmations
+
+- [x] Keep consequential row actions grouped behind clear action controls and preserve role-specific action availability.
+- [x] Confirm sign-out, staff access changes, student lifecycle and transfer changes, and result workflow transitions with the shared branded sheet.
+- [x] Confirm fee payment recording and removal of unresolved mark drafts; explain the action and retain queued drafts when dismissing unresolved drafts.
+- [x] Keep confirmation actions usable at 48 dp minimum height, support Android back and backdrop dismissal, and respect the safe area.
+- [x] Run mobile typecheck and `git diff --check` after the row-action and confirmation changes.
+
+#### 7. Web school workspace responsive lists and dialogs
+
+- [x] Keep routed data tables inside responsive wrappers with header-derived labels on narrow screens.
+- [x] Keep workspace dialogs centered on desktop and sheet-like on narrow screens, with bounded scroll areas.
+- [x] Move focus into dialogs, trap keyboard navigation, close on Escape and backdrop click, and restore focus on close.
+- [x] Lock background scrolling while workspace and confirmation dialogs are open, then restore the previous setting.
+- [x] Use shared confirmation UI for consequential visible workspace actions, including document deletion, institution export creation, agreement responses, sign-out, and result reopening.
+- [x] Review routed workspace lists and dialogs at the narrowest mobile width supported by the browser (480×800 CSS px), tablet (768×1024), and desktop (1440×900); the browser clamps narrower requests to 480 CSS px.
+- [x] Audit for native browser confirmation calls and note any unreferenced legacy workspace sections.
+- [x] Run school typecheck and `git diff --check` after dialog changes.
+
+#### 9. Public web consistency
+
+- [x] Verify public navigation, offer sheet, feature/report cards, bilingual links, institution preview, and public content states remain responsive and consistent with the school site.
+- [x] Review compact phone and default desktop layouts in the browser; verify the offer sheet opens, focuses its first field, closes with Escape, and restores trigger focus.
+- [x] Lock background page scrolling while the offer sheet is open and restore the prior scroll behavior when it closes.
+- [x] Review the public page at an intermediate tablet viewport in the browser.
+- [x] Run school typecheck and `git diff --check` after public consistency changes.
+
+#### 8. Platform admin consistency
+
+- [x] Keep platform navigation role-filtered and visually concise while leaving all authorized destinations discoverable.
+- [x] Link overview status counts to the corresponding actionable platform queues, applying pending and subscription queue filters where supported.
+- [x] Use a shared 320 ms search cadence, reset paging on search/filter changes, and hide stale rows while a new search is settling.
+- [x] Keep list layout controls usable on narrow screens and provide header-derived labels in card mode.
+- [x] Provide consistent initial loading, empty, request failure/retry, refresh, and mutation feedback across platform pages.
+- [x] Keep form drafts until the corresponding save succeeds; preserve role gates and existing platform API request contracts.
+- [x] Run the admin typecheck and `git diff --check` after the consistency pass.
 
 #### 10. API module organization
 
@@ -145,14 +214,14 @@ Checklists below track independently reviewable work. `[x]` means the plan alrea
 | Slice | Status | Evidence and remaining work |
 | --- | --- | --- |
 | 1. Sign-in density and form rhythm | Complete | School web, platform admin, and mobile sign-in spacing is tighter; teacher recovery has separate email, code-verification, and new-password pages on web and mobile. A throttled tenant-scoped endpoint validates codes before navigation, while the existing password-update contract remains unchanged. Institution finder popups dismiss on backdrop click/tap. Input targets remain at least 46 px on web and 48 dp on mobile. API, school, and mobile typechecks pass; compact web/mobile-web recovery pages were reviewed. Native APK screenshot review was unavailable, but Android `adjustResize`, keyboard-aware scroll containers, and 320×320 mobile-web scroll reachability confirm the keyboard behavior setup. |
-| 2. React Query request and state foundation | Partial | All three apps now have a QueryClient provider. Mobile has query-backed workspace, lists, linked children, academic options, fees, staff/student/result actions, assessment roster reads, per-mark saves, batch draft sync, and both public institution finders; sign-in and password-reset request/verification use mutations. Admin primary page reads and recovery-drill history/recording use query/mutation state; school workspace profile, paginated audit log, requests, documents, agreements, institution export history, report issuance setup/history, result setup/run lists, on-demand snapshot reconciliation, class council history/transfer options, academic section/structure reads, student roster/setup options, parent-link/student-option lists, staff directory, searched fee accounts, fee setup options, and overview/linked-child reads use tenant-scoped queries. School request create/status, document upload/delete, institution archive creation, agreement responses, result run create/transitions, report template/preview/issue actions, class council preview/decision commit, academic setup saves, student create/lifecycle/import actions, parent-access issue/update/reset actions, staff invite/status actions, fee account creation, payment recording, and payment reversal use mutations; secure or file download grants remain imperative commands. Session persistence remains in its security flow. Other school dashboard requests and remaining admin mutations/reads are still manual; migration is not complete across all apps. |
+| 2. React Query request and state foundation | Complete | All three apps have QueryClient providers. Mobile workspace, lists, linked children, academic options, fees, staff/student/result actions, assessment roster, mark writes/draft sync, and public institution finders use query/mutation state; sign-in and password reset remain in the security flow. School workspace profile, audit, requests, documents, agreements, exports, reports, results, council, academic setup, students, parent links, staff, fees, overview, and linked-child reads/writes use scoped queries and mutations. Platform primary page and specialized website, customer operations, support metadata, recovery drill, and student institution/list/lifecycle flows use React Query. Filters debounce and key/cancel applicable queries; mutations invalidate affected data. Secure/session and file/download grants remain imperative. Source review found older manual school academic/workspace panels are unreferenced by the routed dashboard. Responsive and consistency evidence is recorded in Slices 1 and 3–9. School, admin, and mobile typechecks and `git diff --check` pass; no tests were run. |
 | 3. Mobile navigation by role and task frequency | Complete | The role tab order follows the agreed frequency priorities for teachers, school administrators, principals, exam officers, bursars, and parents. Less frequent destinations are in the More sheet. No product usage telemetry is available; future staff feedback can refine the established order. |
-| 4. Mobile refresh, loading, empty, and retry states | Partial | Pull-to-refresh invalidates active mobile queries and is disabled on Marks to avoid interrupting mark entry; local offline drafts are not query state and remain untouched. List, academic setup, fee, and mutation loading/error/retry feedback is present. Stale/offline messaging and remaining local/device workflows still need a systematic pass. |
-| 5. Mobile filters and search | Complete | Remote list search is debounced at 320 ms. Section, academic year, and class filters are staged in a focused bottom sheet and applied together. Search and applied filters are part of the infinite-query key, which restarts paging at page one and keeps results scoped to the current input state. |
-| 6. Mobile row actions and confirmations | Partial | Result actions collapse under More actions; role More navigation uses a bottom sheet. Sign-out, staff activation, student transfer/lifecycle, and result workflow transitions now use a shared branded confirmation sheet with horizontal actions, destructive styling where appropriate, Android back dismissal, and safe-area spacing. Other consequential actions and broader dialog consistency still need review. |
-| 7. Web school workspace responsive lists and dialogs | Partial | Responsive dialog sizing and shared row action menus exist. Workspace dialogs now receive initial focus, trap Tab navigation, close on Escape, and restore focus when dismissed. Document deletion, institution export creation, and institution agreement decisions use the shared confirmation dialog instead of browser confirmation. Tables inside module wrappers now show header-derived labels as stacked cards on narrow screens. The routed dashboard’s live data tables are inside those wrappers; direct table markup found by the audit is in the older unreferenced `WorkspaceSection`. Remaining dialog flows still need review. |
-| 8. Platform admin consistency | Partial | Platform admin search is debounced, overflow actions exist, and card layout now derives cell labels from table headers. React Query drives the primary page loader and recovery-drill history/recording, with keyed filters, retry, refresh, and mutation invalidation. Offer and service request updates, quote creation/status, pricing proposal/approval/rejection, subscription creation/status changes, payment submission/approval/rejection/reversal, refund submission/approval/rejection, institution create/update/admin-invite/subscription actions, operator creation/deactivation, support grant request/approval/rejection/revocation, website content create/save/publish/hide/revision restore, and customer operations actions now use mutations and invalidate their page queries. Support metadata, website content/media/revision lists, and customer operations reads are query-backed. Other request flows, page-wide responsive/status treatment, and remaining interaction consistency still need review. |
-| 9. Public web consistency | Partial | The public site already has a responsive mobile navigation drawer, compact mobile offer sheet, responsive feature and report cards, and bilingual navigation. Android distribution status, public institution preview, and consent-filtered testimonials load through React Query; the offer form submits through a mutation. Responsive browser review across compact phones, tablets, and desktop remains open, along with a broader visual consistency pass. |
+| 4. Mobile refresh, loading, empty, and retry states | Complete | Pull-to-refresh refetches only active queries for the selected view and is disabled during Marks entry. Assessment roster inputs and encrypted local drafts survive fetch errors; the last loaded roster and draft status remain visible with retry. Lists retain prior results after background refresh errors, and fee loading failures are distinct from an empty ledger. Mobile typecheck and `git diff --check` pass. |
+| 5. Mobile filters and search | Complete | Remote list search is debounced at 320 ms, and prior results are hidden during the debounce interval so they cannot appear to match newly typed text. Section, academic year, and class filters are staged in a focused bottom sheet and applied together. Search and applied filters are part of the infinite-query key, which restarts paging at page one and cancels obsolete requests. |
+| 6. Mobile row actions and confirmations | Complete | Result actions collapse under More actions; role More navigation uses a bottom sheet. Sign-out, staff activation, student transfer/lifecycle, result workflow transitions, cash payment recording, and removal of unresolved mark drafts use the shared branded confirmation sheet. Destructive actions are styled distinctly; confirmations support Android back and backdrop dismissal, horizontal 48 dp actions, and safe-area spacing. Mobile typecheck and `git diff --check` pass. |
+| 7. Web school workspace responsive lists and dialogs | Complete | Routed live tables use responsive wrappers with header-derived card labels; the older direct-table `WorkspaceSection` has no call site. Workspace and confirmation dialogs have bounded layouts, focus trapping/restoration, Escape and backdrop dismissal, and now lock background scrolling. Visible destructive and workflow actions use shared confirmation UI, and the source audit found no native browser confirm calls. Browser review covered the narrowest available mobile viewport (480×800 CSS px), tablet (768×1024), and desktop (1440×900); list and dialog bounds fit without horizontal overflow. The browser clamps viewport requests below 480 CSS px. Student records were subscription-gated, so review covered the routed list shell and its loading/error/empty states. School typecheck and `git diff --check` pass. |
+| 8. Platform admin consistency | Complete | Authorized navigation groups stay role-filtered and collapsed until selected; the active destination expands automatically. Overview counts link to permitted queues, including pending institution/payment and expiring/overdue subscription filters. The searchable platform lists share a 320 ms settled query, reset paging on search/filter changes, and show a loading skeleton while search settles. Table/card controls are 40 px high, list pages use narrow-screen labeled cards, and cell labels come from table headers. Main page reads and specialized website, customer operations, and recovery drill queries expose loading, empty, retry, refresh, and error feedback; mutations report success/failure and invalidate their page data. Form drafts clear only after successful saves. Existing role gates and request payloads are preserved. Admin typecheck and `git diff --check` pass; no tests were run. |
+| 9. Public web consistency | Complete | The public site has a responsive mobile navigation drawer, compact mobile offer sheet, responsive feature and report cards, bilingual navigation, query-backed Android distribution and institution preview, consent-filtered testimonials, and mutation-backed offer submission. The offer sheet traps focus, dismisses on Escape/backdrop, restores focus, and locks background scrolling while open. Browser review covered 360 px phone, 768×1024 tablet, and the default desktop viewport; inspected sections fit their viewport without horizontal overflow. School typecheck and `git diff --check` pass. |
 | 10. API module organization | Complete | Shared Prisma and object storage providers use CoreModule, with storage in `src/core/`. Controllers and services are organized under public, auth, school mobile/academic/results/workspace, and platform feature modules. Public, workspace, academic, result workflow/report, and platform business operations use dedicated services. Final boundary review confirmed platform and result controllers no longer own Prisma or storage access; feature providers are registered and modules are imported by AppModule. API typecheck and `git diff --check` pass. Prisma schema/migrations, API contracts, and mobile client request behavior were not changed. |
 
 ## Monorepo deployment comparison
@@ -170,6 +239,67 @@ Checklists below track independently reviewable work. `[x]` means the plan alrea
 3. Until that gate is met, do not start database simplification, schema changes, or migrations. API organization work must preserve the current Prisma schema and migration history.
 
 ### Latest completed work
+
+- Slice 8 platform admin consistency: role-filtered navigation starts concise and expands the active group; overview status cards open accessible, authorized operational queues. Searchable platform lists share the 320 ms cadence and hide stale rows during settling; narrow-screen card layouts retain table-header labels and usable layout controls. A shared page refresh/error/retry treatment and specialized query states cover loading, empty, and failed requests. Form drafts now clear after successful mutation completion. Pending payments and institution and subscription overview links carry the corresponding queue filters. Admin typecheck and `git diff --check` pass; no tests were run.
+
+- Slice 2 platform student institution lookup: replaced the debounced institutions search effect and manual loading/error flags with a query keyed by settled search text. The request signal is forwarded for cancellation, prior institution choices remain visible while a new search loads, and loading/error/retry feedback comes from query state. Admin typecheck and `git diff --check` pass; student-list reads and lifecycle updates remain open.
+
+- Slice 2 platform student list: replaced the selected-institution student fetch effect and local load/data/error flags with a query keyed by tenant, settled search, lifecycle filter, page, and explicit refresh generation. The request signal is forwarded, stale rows remain hidden while input settles or a request is active, and query loading/error/retry/empty states drive the UI. Admin typecheck and `git diff --check` pass; the lifecycle update still uses a manual request and is the next item.
+
+- Slice 2 platform student lifecycle update: moved the existing tenant-scoped PATCH into a React Query mutation. Pending state disables status controls and announces the save; errors remain visible, and success invalidates the selected institution’s student queries. The endpoint, payload, and tenant scoping are unchanged. Admin typecheck and `git diff --check` pass.
+
+- Slice 2 closeout: cross-checked form and status feedback evidence across completed Slices 1 and 3–9, audited remaining direct requests, and confirmed the routed web surfaces use query/mutation state. Remaining imperative calls are session/security or file/download commands; the old direct-fetch school panels have no routed call sites. Narrow-mobile, tablet, and desktop browser/source evidence is recorded in the relevant slice entries. School, admin, and mobile typechecks and `git diff --check` pass; no tests were run. Slice 2 is complete.
+
+- Database Slice 0: verified the 52-model/36-migration baseline, identified configured remote and local database names without recording credentials, and mapped web/mobile offline stores and protocol version. Added checkable inventory/approval items and implementation defaults to the database proposal and aligned obsolete fee-access and competency-grading notes with the authoritative revisions. Slice 0 is complete for schema planning; connection/reset remains gated until credentials are rotated and the isolated new local target is confirmed.
+
+- Database Slice 1 (foundation, in progress): added parallel `schema.v2.prisma` with current school profile fields, school/platform identities, separate principal sessions and invite/reset token models, school-wide academic years and sections, section/year periods, audit models, explicit snake_case mappings, and composite same-school relations. Compared auth and audit fields with current services, preserving refresh-token rotation/last-use timestamps, password-reset code attempts, complete invite lifecycle/inviter/role/name, platform MFA/recovery fields, and audit target/reason/metadata/request ID fields. Retained lookup/order indexes for password-reset attempts and platform audit activity, the public-directory index, and a platform-admin FK for school verification attribution. Removed the persisted AcademicYear active flag so current-year defaults derive from half-open date ranges and allow gaps. Regenerated the initial migration offline and retained date-range/attempt-count checks plus forced transaction-local `app.tenant_id` RLS policies. Added V2 generation and migration commands guarded to local `softtech_sms_v2`, idempotent school-admin/platform-super-admin bootstrap fixtures, and an isolated Nest V2 persistence module with school-scoped/serializable helpers plus `withTenant` compatibility aliases. The module is not registered in the active runtime. Prisma V2 validation/generation and API typecheck pass; active application adapters and empty-database replay/RLS behavior remain open. No database connection was made.
+
+- Database Slice 1 proposal alignment: replaced stale Phase 1-only/reset-approval language with the accepted Slice 0 target and offline-cutover decisions. Clarified that existing DBs remain excluded, connection waits for credential rotation, and tests are not added/run unless requested. API typecheck and `git diff --check` pass.
+
+- Database Slice 1 RLS/seed alignment: added forced School-row RLS with the existing active-directory read and tenant-scoped write policy shape. Updated the V2 seed to set the school context before its upsert, use an explicit stable fixture ID, and reject a slug already associated with a different ID. API typecheck and `git diff --check` pass; no database connection was made.
+
+- Database Slice 1 onboarding adapter: added `withNewSchool` to allocate the school UUID before starting a transaction, set the RLS context, then pass the ID into the school-creation callback. This supports the forced School-row policy without weakening tenant isolation. API typecheck and `git diff --check` pass.
+
+- Database Slice 1 platform adapter: added platform-admin-scoped transaction helpers and a School RLS policy that requires the context ID to resolve to an active PlatformAdmin. Existing role checks remain the responsibility of API guards/services. API typecheck and `git diff --check` pass; no database connection was made.
+
+- Database Slice 1 run instructions: documented the V2 generation/migration/seed commands, strict local target variable, and required seed variable names without adding values to repository files. `git diff --check` passes.
+
+- Database Slice 1 academic foundation: restored Section education level, curriculum subsystem, state, document-language, and configuration-review fields. Period now preserves optional date bounds, order, and a hierarchical parent FK constrained to the same school, year, and section. The generated migration includes the matching nullable date-range check. Prisma validation/generation, API typecheck, and `git diff --check` pass; no database connection was made.
+
+- Database Slice 1 migration maintenance: added `apps/api/prisma/MIGRATIONS_V2.md` to identify the PostgreSQL RLS/check SQL that Prisma schema generation cannot represent and require its restoration/review after regenerating migration SQL. `git diff --check` passes.
+
+
+- Slice 7 responsive browser review: the student list shell and Add student dialog were checked at 480×800 CSS px (the browser’s minimum), 768×1024, and 1440×900. The document had no horizontal overflow at those sizes; the dialog stayed within the viewport at 480 px (440 px wide) and at tablet/desktop (680 px wide). Escape dismissed the dialog and restored focus to Add student; earlier desktop review verified backdrop dismissal. Student records were blocked by the institution’s subscription coverage, so the review covered the routed list shell and its loading/error/empty states without submitting mutations. The browser applies a 0.5 device scale factor and clamps requests below 480 CSS px. No auth gates, credentials, schema, or migrations were changed.
+
+- Slice 7 dialog consistency pass: workspace dialogs and confirmation dialogs now lock background page scrolling while open and restore the previous overflow value when closed. Existing focus handling, close paths, role checks, and mutation behavior remain unchanged. Source review found no native browser confirmation calls; direct table markup is limited to the unreferenced legacy `WorkspaceSection`. School typecheck and `git diff --check` pass; routed workspace viewport review remains open.
+
+- Slice 9 public-site review: the offer sheet now locks background page scrolling while open and restores the prior overflow setting on close. Browser review at 360 px confirmed stacked hero actions, mobile navigation, and an in-viewport hero image; the offer sheet focused its first field, closed with Escape, and returned focus to its trigger. At 768×1024, the hero, feature sections, report preview, institution directory, and contact form fit the viewport with no horizontal overflow. The default desktop viewport rendered the two-column hero and desktop navigation. Slice 9 is complete. School typecheck and `git diff --check` pass.
+
+- Slice 6 mobile action review: fee payment recording now captures the selected account, amount, and payer in a confirmation sheet before submitting the existing mutation. Dismissing unresolved mark drafts also requires confirmation, is scoped to the selected assessment, and leaves queued drafts untouched. Existing sign-out, staff, student, and result workflow confirmations were verified. Role gates and request payloads are unchanged. Mobile typecheck and `git diff --check` pass.
+
+- Mobile academic-sections setup now forwards its React Query cancellation signal through authenticated fetch. Its tenant key, freshness, retry, and response behavior remain unchanged. Mobile typecheck and `git diff --check` pass.
+
+- Audited Slices 3–5 against the mobile source: each supported role has bottom-tab destinations and a More list; pull-to-refresh spinner and invalidation share the selected-view query-key map and exclude Marks; mark inputs and offline drafts remain available through roster refresh errors. Filter staging, role/filter query keys, pagination reset, and list cancellation are present. Search now hides prior results during its 320 ms debounce interval. Fee query caching is tenant- and role-scoped. No staff usage telemetry is present, so Slice 3 ordering remains based on agreed role-frequency assumptions. Mobile typecheck and git diff check pass.
+
+- Mobile result workflow setup options now pass their cancellation signal through authenticated fetch as well as the result-filter options query. Mobile typecheck and git diff check pass.
+
+- The two mobile student setup academic-options queries now pass their cancellation signals through authenticated fetch. Their existing cache keys, response contracts, and mutation-driven invalidation remain unchanged. Mobile typecheck and git diff check pass.
+
+- Slice 3 review: teacher, administrator, principal, exam-officer, bursar, and parent tab orders follow the documented frequency assumptions; the role More sheet retains other allowed destinations and selected-state feedback. No route permission changes were made.
+
+- Slice 4 mobile refresh and query-state pass: refresh is limited to active query families for the selected view and remains disabled during Marks entry. Existing mark inputs and encrypted local drafts remain intact through roster refresh failures; lists preserve previously loaded data and offer retry; fee errors remain distinct from empty results. Mobile typecheck and `git diff --check` pass.
+
+- Slice 5 review: visible search remains debounced at 320 ms and prior results are hidden until the settled query matches current input; the staged section/year/class sheet applies filters together; tenant/role/search/filter keys restart paging and obsolete list requests receive cancellation signals. No endpoint contracts changed.
+
+- Mobile result-filter academic options now pass the tenant/role-scoped query cancellation signal through authenticated fetch. Existing retry and freshness settings are unchanged. Mobile typecheck and git diff check pass.
+
+- Mobile assessment roster reads now pass their query cancellation signal through authenticated fetch, so switching the selected assessment can abort an obsolete roster request. Mobile typecheck and git diff check pass.
+
+- Mobile Family Home and parent linked-child queries now forward their React Query abort signals through authenticated fetch, allowing requests to cancel on view/role changes. Mobile typecheck and git diff check pass.
+
+- Mobile infinite-list and published-result update queries now pass their React Query abort signals through `loadMobilePage` and authenticated fetch. Obsolete role, tab, search, and filter reads can be cancelled; pagination, query keys, and request routes remain unchanged. Mobile typecheck and git diff check pass.
+
+- The shared school profile query now forwards React Query cancellation to its fetch request, allowing it to abort when the tenant dashboard query is replaced or unmounted. School typecheck and git diff check pass.
 
 - Platform recovery-drill history now forwards React Query cancellation through `getJson`, allowing its request to abort when the recovery page query is replaced or unmounted. Admin typecheck and git diff check pass.
 
