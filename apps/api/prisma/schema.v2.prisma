@@ -23,7 +23,6 @@ enum SchoolUserRole {
   EXAM_OFFICER
   TEACHER
   BURSAR
-  PARENT
 
   @@map("school_user_role")
 }
@@ -74,6 +73,24 @@ enum SectionStatus {
   @@map("section_status")
 }
 
+enum StudentLifecycleStatus {
+  ACTIVE
+  ARCHIVED
+  GRADUATED
+  TRANSFERRED_OUT
+  LEFT
+
+  @@map("student_lifecycle_status")
+}
+
+enum EnrollmentStatus {
+  ACTIVE
+  COMPLETED
+  WITHDRAWN
+
+  @@map("enrollment_status")
+}
+
 model School {
   id                          String       @id @default(uuid()) @db.Uuid
   code                        String       @unique @db.VarChar(32)
@@ -95,10 +112,16 @@ model School {
 
   users        SchoolUser[]
   academicYears AcademicYear[]
-  sections     Section[]
-  periods      Period[]
-  auditEvents  AuditEvent[]
-  adminInvites SchoolAdminInvite[]
+  sections      Section[]
+  periods       Period[]
+  students      Student[]
+  subjects      Subject[]
+  classrooms    Classroom[]
+  classSubjects ClassSubject[]
+  enrollments   Enrollment[]
+  placements    EnrollmentPlacement[]
+  auditEvents   AuditEvent[]
+  adminInvites  SchoolAdminInvite[]
   verifiedBy   PlatformAdmin? @relation("SchoolVerifier", fields: [verifiedById], references: [id], onDelete: SetNull)
 
   @@index([listedPublicly, town, name])
@@ -121,6 +144,9 @@ model SchoolUser {
   school             School          @relation(fields: [schoolId], references: [id], onDelete: Restrict)
   sessions           SchoolSession[]
   passwordResets     PasswordReset[]
+  classroomsTeaching Classroom[] @relation("ClassroomTeacher")
+  classSubjectsTeaching ClassSubject[] @relation("ClassSubjectTeacher")
+  placementsCreated EnrollmentPlacement[] @relation("PlacementActor")
 
   @@unique([schoolId, normalizedEmail])
   @@unique([schoolId, id])
@@ -239,6 +265,8 @@ model AcademicYear {
   endsOn    DateTime @db.Date @map("ends_on")
   school    School   @relation(fields: [schoolId], references: [id], onDelete: Restrict)
   periods   Period[]
+  classrooms Classroom[]
+  enrollments Enrollment[]
 
   @@unique([schoolId, name])
   @@unique([schoolId, id])
@@ -258,6 +286,7 @@ model Section {
   updatedAt               DateTime           @updatedAt @db.Timestamptz(3) @map("updated_at")
   school                  School             @relation(fields: [schoolId], references: [id], onDelete: Restrict)
   periods                 Period[]
+  classrooms              Classroom[]
 
   @@unique([schoolId, name])
   @@unique([schoolId, id])
@@ -286,6 +315,140 @@ model Period {
   @@unique([schoolId, academicYearId, sectionId, id])
   @@index([schoolId, academicYearId, parentId, position])
   @@map("periods")
+}
+
+model Student {
+  id              String                @id @default(uuid()) @db.Uuid
+  schoolId        String                @db.Uuid @map("school_id")
+  matricule       String                @db.VarChar(50)
+  givenName       String                @db.VarChar(100) @map("given_name")
+  familyName      String                @db.VarChar(100) @map("family_name")
+  lifecycleStatus StudentLifecycleStatus @default(ACTIVE) @map("lifecycle_status")
+  gender          String?               @db.VarChar(20)
+  guardianName    String?               @db.VarChar(160) @map("guardian_name")
+  guardianRelationship String?          @db.VarChar(80) @map("guardian_relationship")
+  guardianPhone   String?               @db.VarChar(40) @map("guardian_phone")
+  guardianEmail   String?               @db.VarChar(254) @map("guardian_email")
+  customFields    Json?                 @db.JsonB @map("custom_fields")
+  portraitAssetId String?               @db.Uuid @map("portrait_asset_id")
+  createdAt       DateTime              @default(now()) @db.Timestamptz(3) @map("created_at")
+  updatedAt       DateTime              @updatedAt @db.Timestamptz(3) @map("updated_at")
+  school          School                @relation(fields: [schoolId], references: [id], onDelete: Restrict)
+  enrollments     Enrollment[]
+
+  @@unique([schoolId, matricule])
+  @@unique([schoolId, id])
+  @@index([schoolId, familyName, givenName])
+  @@map("students")
+}
+
+model Subject {
+  id        String        @id @default(uuid()) @db.Uuid
+  schoolId  String        @db.Uuid @map("school_id")
+  code      String        @db.VarChar(32)
+  name      String        @db.VarChar(120)
+  active    Boolean       @default(true)
+  createdAt DateTime      @default(now()) @db.Timestamptz(3) @map("created_at")
+  updatedAt DateTime      @updatedAt @db.Timestamptz(3) @map("updated_at")
+  school    School        @relation(fields: [schoolId], references: [id], onDelete: Restrict)
+  classes   ClassSubject[]
+
+  @@unique([schoolId, code])
+  @@unique([schoolId, id])
+  @@index([schoolId, active, name])
+  @@map("subjects")
+}
+
+model Classroom {
+  id             String        @id @default(uuid()) @db.Uuid
+  schoolId       String        @db.Uuid @map("school_id")
+  sectionId      String        @db.Uuid @map("section_id")
+  academicYearId String        @db.Uuid @map("academic_year_id")
+  name           String        @db.VarChar(80)
+  level          String        @db.VarChar(32)
+  active         Boolean       @default(true)
+  position       Int           @default(0)
+  classTeacherId String?       @db.Uuid @map("class_teacher_id")
+  createdAt      DateTime      @default(now()) @db.Timestamptz(3) @map("created_at")
+  updatedAt      DateTime      @updatedAt @db.Timestamptz(3) @map("updated_at")
+  school         School        @relation(fields: [schoolId], references: [id], onDelete: Restrict)
+  year           AcademicYear  @relation(fields: [schoolId, academicYearId], references: [schoolId, id], onDelete: Restrict)
+  section        Section       @relation(fields: [schoolId, sectionId], references: [schoolId, id], onDelete: Restrict)
+  classTeacher   SchoolUser?   @relation("ClassroomTeacher", fields: [schoolId, classTeacherId], references: [schoolId, id], onDelete: Restrict)
+  subjects       ClassSubject[]
+  enrollments    Enrollment[]
+  placements     EnrollmentPlacement[]
+
+  @@unique([schoolId, academicYearId, sectionId, name])
+  @@unique([schoolId, academicYearId, id])
+  @@unique([schoolId, academicYearId, sectionId, id])
+  @@index([schoolId, academicYearId, sectionId, active, position])
+  @@map("classrooms")
+}
+
+model ClassSubject {
+  id             String       @id @default(uuid()) @db.Uuid
+  schoolId       String       @db.Uuid @map("school_id")
+  academicYearId String       @db.Uuid @map("academic_year_id")
+  classroomId    String       @db.Uuid @map("classroom_id")
+  subjectId      String       @db.Uuid @map("subject_id")
+  teacherId      String?      @db.Uuid @map("teacher_id")
+  coefficient    Decimal      @db.Decimal(6, 2)
+  active         Boolean      @default(true)
+  createdAt      DateTime     @default(now()) @db.Timestamptz(3) @map("created_at")
+  updatedAt      DateTime     @updatedAt @db.Timestamptz(3) @map("updated_at")
+  school         School       @relation(fields: [schoolId], references: [id], onDelete: Restrict)
+  classroom      Classroom    @relation(fields: [schoolId, academicYearId, classroomId], references: [schoolId, academicYearId, id], onDelete: Restrict)
+  subject        Subject      @relation(fields: [schoolId, subjectId], references: [schoolId, id], onDelete: Restrict)
+  teacher        SchoolUser?  @relation("ClassSubjectTeacher", fields: [schoolId, teacherId], references: [schoolId, id], onDelete: Restrict)
+
+  @@unique([schoolId, academicYearId, classroomId, subjectId])
+  @@unique([schoolId, academicYearId, classroomId, id])
+  @@index([schoolId, academicYearId, teacherId, active])
+  @@map("class_subjects")
+}
+
+model Enrollment {
+  id             String          @id @default(uuid()) @db.Uuid
+  schoolId       String          @db.Uuid @map("school_id")
+  studentId      String          @db.Uuid @map("student_id")
+  academicYearId String          @db.Uuid @map("academic_year_id")
+  classroomId    String          @db.Uuid @map("classroom_id")
+  status         EnrollmentStatus @default(ACTIVE)
+  version        Int             @default(0)
+  createdAt      DateTime        @default(now()) @db.Timestamptz(3) @map("created_at")
+  updatedAt      DateTime        @updatedAt @db.Timestamptz(3) @map("updated_at")
+  school         School          @relation(fields: [schoolId], references: [id], onDelete: Restrict)
+  student        Student         @relation(fields: [schoolId, studentId], references: [schoolId, id], onDelete: Restrict)
+  year           AcademicYear    @relation(fields: [schoolId, academicYearId], references: [schoolId, id], onDelete: Restrict)
+  classroom      Classroom       @relation(fields: [schoolId, academicYearId, classroomId], references: [schoolId, academicYearId, id], onDelete: Restrict)
+  placements     EnrollmentPlacement[]
+
+  @@unique([schoolId, studentId, academicYearId])
+  @@unique([schoolId, academicYearId, id])
+  @@index([schoolId, academicYearId, classroomId, status])
+  @@map("enrollments")
+}
+
+model EnrollmentPlacement {
+  id             String      @id @default(uuid()) @db.Uuid
+  schoolId       String      @db.Uuid @map("school_id")
+  enrollmentId   String      @db.Uuid @map("enrollment_id")
+  academicYearId String      @db.Uuid @map("academic_year_id")
+  classroomId    String      @db.Uuid @map("classroom_id")
+  placedById     String?     @db.Uuid @map("placed_by_id")
+  effectiveFrom  DateTime    @db.Timestamptz(3) @map("effective_from")
+  effectiveTo    DateTime?   @db.Timestamptz(3) @map("effective_to")
+  reason         String?     @db.VarChar(500)
+  createdAt      DateTime    @default(now()) @db.Timestamptz(3) @map("created_at")
+  school         School      @relation(fields: [schoolId], references: [id], onDelete: Restrict)
+  enrollment     Enrollment  @relation(fields: [schoolId, academicYearId, enrollmentId], references: [schoolId, academicYearId, id], onDelete: Restrict)
+  classroom      Classroom   @relation(fields: [schoolId, academicYearId, classroomId], references: [schoolId, academicYearId, id], onDelete: Restrict)
+  placedBy       SchoolUser? @relation("PlacementActor", fields: [schoolId, placedById], references: [schoolId, id], onDelete: Restrict)
+
+  @@index([schoolId, academicYearId, enrollmentId, effectiveFrom])
+  @@index([schoolId, academicYearId, classroomId, effectiveFrom])
+  @@map("enrollment_placements")
 }
 
 model AuditEvent {

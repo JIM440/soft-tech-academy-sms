@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { playSuccessSound, playSuccessSoundBeforeNavigation } from "../../../lib/success-sound";
 
 const api = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000/api";
 
@@ -29,6 +30,7 @@ export function PasswordRecoveryForm({ tenantSlug, step, initialLanguage = "en" 
       const response = await fetch(`${api}/v1/auth/school/password-reset/request`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ tenantSlug, email: email.trim() }) });
       const result = await response.json().catch(() => ({})) as { message?: string };
       if (!response.ok) throw new Error(result.message ?? (language === "fr" ? "Impossible d’envoyer le code. Réessayez." : "Could not send the code. Try again."));
+      await playSuccessSoundBeforeNavigation();
       try { window.sessionStorage.setItem(`softtech-password-reset:${tenantSlug}`, email.trim()); } catch { /* The reset page lets the user re-enter the address. */ }
       window.location.assign(verifyUrl);
     } catch (caught) { setError(caught instanceof Error ? caught.message : (language === "fr" ? "Vérifiez votre connexion et réessayez." : "Check your connection and try again.")); }
@@ -41,6 +43,7 @@ export function PasswordRecoveryForm({ tenantSlug, step, initialLanguage = "en" 
       const response = await fetch(`${api}/v1/auth/school/password-reset/verify-code`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ tenantSlug, email: email.trim(), code: code.trim() }) });
       const result = await response.json().catch(() => ({})) as { message?: string };
       if (!response.ok) throw new Error(result.message ?? (language === "fr" ? "Code invalide ou expiré." : "The code is invalid or expired."));
+      await playSuccessSoundBeforeNavigation();
       try { window.sessionStorage.setItem(`softtech-password-reset-code:${tenantSlug}`, code.trim()); } catch { /* The final page lets the user restart verification if needed. */ }
       window.location.assign(resetUrl);
     } catch (caught) { setError(caught instanceof Error ? caught.message : (language === "fr" ? "Vérifiez votre connexion et réessayez." : "Check your connection and try again.")); }
@@ -53,6 +56,7 @@ export function PasswordRecoveryForm({ tenantSlug, step, initialLanguage = "en" 
       const response = await fetch(`${api}/v1/auth/school/password-reset/verify`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ tenantSlug, email: email.trim(), code: code.trim(), newPassword: password }) });
       const result = await response.json().catch(() => ({})) as { message?: string };
       if (!response.ok) throw new Error(result.message ?? (language === "fr" ? "Code invalide ou expiré." : "The code is invalid or expired."));
+      playSuccessSound();
       try { window.sessionStorage.removeItem(`softtech-password-reset:${tenantSlug}`); window.sessionStorage.removeItem(`softtech-password-reset-code:${tenantSlug}`); } catch { /* No saved recovery details to clear. */ }
       setNotice(result.message ?? (language === "fr" ? "Mot de passe réinitialisé. Connectez-vous avec le nouveau mot de passe." : "Password reset complete. Sign in with your new password."));
       setCode(""); setPassword("");

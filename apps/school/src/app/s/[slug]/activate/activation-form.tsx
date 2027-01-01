@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { playSuccessSound } from "../../../../lib/success-sound";
 
 export function ActivationForm({ tenantSlug, token }: { tenantSlug: string; token: string }) {
   const router = useRouter();
@@ -18,6 +19,7 @@ export function ActivationForm({ tenantSlug, token }: { tenantSlug: string; toke
       const response = await fetch("/api/invite/accept", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ tenantSlug, token, password }), cache: "no-store" });
       const result = await response.json().catch(() => ({})) as { message?: string };
       if (!response.ok) throw new Error(result.message ?? "This invitation could not be accepted.");
+      playSuccessSound();
       router.replace(`/s/${encodeURIComponent(tenantSlug)}/sign-in?activated=1`);
     } catch (caught) { setError(caught instanceof Error ? caught.message : "This invitation could not be accepted."); }
     finally { setBusy(false); }

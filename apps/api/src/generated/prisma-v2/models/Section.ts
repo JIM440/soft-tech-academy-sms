@@ -224,6 +224,7 @@ export type SectionWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Section"> | Date | string
   school?: Prisma.XOR<Prisma.SchoolScalarRelationFilter, Prisma.SchoolWhereInput>
   periods?: Prisma.PeriodListRelationFilter
+  classrooms?: Prisma.ClassroomListRelationFilter
 }
 
 export type SectionOrderByWithRelationInput = {
@@ -239,6 +240,7 @@ export type SectionOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   school?: Prisma.SchoolOrderByWithRelationInput
   periods?: Prisma.PeriodOrderByRelationAggregateInput
+  classrooms?: Prisma.ClassroomOrderByRelationAggregateInput
 }
 
 export type SectionWhereUniqueInput = Prisma.AtLeast<{
@@ -259,6 +261,7 @@ export type SectionWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"Section"> | Date | string
   school?: Prisma.XOR<Prisma.SchoolScalarRelationFilter, Prisma.SchoolWhereInput>
   periods?: Prisma.PeriodListRelationFilter
+  classrooms?: Prisma.ClassroomListRelationFilter
 }, "id" | "schoolId_name" | "schoolId_id">
 
 export type SectionOrderByWithAggregationInput = {
@@ -305,6 +308,7 @@ export type SectionCreateInput = {
   updatedAt?: Date | string
   school: Prisma.SchoolCreateNestedOneWithoutSectionsInput
   periods?: Prisma.PeriodCreateNestedManyWithoutSectionInput
+  classrooms?: Prisma.ClassroomCreateNestedManyWithoutSectionInput
 }
 
 export type SectionUncheckedCreateInput = {
@@ -319,6 +323,7 @@ export type SectionUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   periods?: Prisma.PeriodUncheckedCreateNestedManyWithoutSectionInput
+  classrooms?: Prisma.ClassroomUncheckedCreateNestedManyWithoutSectionInput
 }
 
 export type SectionUpdateInput = {
@@ -333,6 +338,7 @@ export type SectionUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   school?: Prisma.SchoolUpdateOneRequiredWithoutSectionsNestedInput
   periods?: Prisma.PeriodUpdateManyWithoutSectionNestedInput
+  classrooms?: Prisma.ClassroomUpdateManyWithoutSectionNestedInput
 }
 
 export type SectionUncheckedUpdateInput = {
@@ -347,6 +353,7 @@ export type SectionUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   periods?: Prisma.PeriodUncheckedUpdateManyWithoutSectionNestedInput
+  classrooms?: Prisma.ClassroomUncheckedUpdateManyWithoutSectionNestedInput
 }
 
 export type SectionCreateManyInput = {
@@ -519,6 +526,20 @@ export type SectionUpdateOneRequiredWithoutPeriodsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.SectionUpdateToOneWithWhereWithoutPeriodsInput, Prisma.SectionUpdateWithoutPeriodsInput>, Prisma.SectionUncheckedUpdateWithoutPeriodsInput>
 }
 
+export type SectionCreateNestedOneWithoutClassroomsInput = {
+  create?: Prisma.XOR<Prisma.SectionCreateWithoutClassroomsInput, Prisma.SectionUncheckedCreateWithoutClassroomsInput>
+  connectOrCreate?: Prisma.SectionCreateOrConnectWithoutClassroomsInput
+  connect?: Prisma.SectionWhereUniqueInput
+}
+
+export type SectionUpdateOneRequiredWithoutClassroomsNestedInput = {
+  create?: Prisma.XOR<Prisma.SectionCreateWithoutClassroomsInput, Prisma.SectionUncheckedCreateWithoutClassroomsInput>
+  connectOrCreate?: Prisma.SectionCreateOrConnectWithoutClassroomsInput
+  upsert?: Prisma.SectionUpsertWithoutClassroomsInput
+  connect?: Prisma.SectionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SectionUpdateToOneWithWhereWithoutClassroomsInput, Prisma.SectionUpdateWithoutClassroomsInput>, Prisma.SectionUncheckedUpdateWithoutClassroomsInput>
+}
+
 export type SectionCreateWithoutSchoolInput = {
   id?: string
   name: string
@@ -530,6 +551,7 @@ export type SectionCreateWithoutSchoolInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   periods?: Prisma.PeriodCreateNestedManyWithoutSectionInput
+  classrooms?: Prisma.ClassroomCreateNestedManyWithoutSectionInput
 }
 
 export type SectionUncheckedCreateWithoutSchoolInput = {
@@ -543,6 +565,7 @@ export type SectionUncheckedCreateWithoutSchoolInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   periods?: Prisma.PeriodUncheckedCreateNestedManyWithoutSectionInput
+  classrooms?: Prisma.ClassroomUncheckedCreateNestedManyWithoutSectionInput
 }
 
 export type SectionCreateOrConnectWithoutSchoolInput = {
@@ -598,6 +621,7 @@ export type SectionCreateWithoutPeriodsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   school: Prisma.SchoolCreateNestedOneWithoutSectionsInput
+  classrooms?: Prisma.ClassroomCreateNestedManyWithoutSectionInput
 }
 
 export type SectionUncheckedCreateWithoutPeriodsInput = {
@@ -611,6 +635,7 @@ export type SectionUncheckedCreateWithoutPeriodsInput = {
   configurationReviewed?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  classrooms?: Prisma.ClassroomUncheckedCreateNestedManyWithoutSectionInput
 }
 
 export type SectionCreateOrConnectWithoutPeriodsInput = {
@@ -640,6 +665,7 @@ export type SectionUpdateWithoutPeriodsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   school?: Prisma.SchoolUpdateOneRequiredWithoutSectionsNestedInput
+  classrooms?: Prisma.ClassroomUpdateManyWithoutSectionNestedInput
 }
 
 export type SectionUncheckedUpdateWithoutPeriodsInput = {
@@ -653,6 +679,79 @@ export type SectionUncheckedUpdateWithoutPeriodsInput = {
   configurationReviewed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  classrooms?: Prisma.ClassroomUncheckedUpdateManyWithoutSectionNestedInput
+}
+
+export type SectionCreateWithoutClassroomsInput = {
+  id?: string
+  name: string
+  educationLevel: $Enums.EducationLevel
+  subsystem: $Enums.CurriculumSubsystem
+  state?: $Enums.SectionStatus
+  defaultDocumentLanguage?: string
+  configurationReviewed?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  school: Prisma.SchoolCreateNestedOneWithoutSectionsInput
+  periods?: Prisma.PeriodCreateNestedManyWithoutSectionInput
+}
+
+export type SectionUncheckedCreateWithoutClassroomsInput = {
+  id?: string
+  schoolId: string
+  name: string
+  educationLevel: $Enums.EducationLevel
+  subsystem: $Enums.CurriculumSubsystem
+  state?: $Enums.SectionStatus
+  defaultDocumentLanguage?: string
+  configurationReviewed?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  periods?: Prisma.PeriodUncheckedCreateNestedManyWithoutSectionInput
+}
+
+export type SectionCreateOrConnectWithoutClassroomsInput = {
+  where: Prisma.SectionWhereUniqueInput
+  create: Prisma.XOR<Prisma.SectionCreateWithoutClassroomsInput, Prisma.SectionUncheckedCreateWithoutClassroomsInput>
+}
+
+export type SectionUpsertWithoutClassroomsInput = {
+  update: Prisma.XOR<Prisma.SectionUpdateWithoutClassroomsInput, Prisma.SectionUncheckedUpdateWithoutClassroomsInput>
+  create: Prisma.XOR<Prisma.SectionCreateWithoutClassroomsInput, Prisma.SectionUncheckedCreateWithoutClassroomsInput>
+  where?: Prisma.SectionWhereInput
+}
+
+export type SectionUpdateToOneWithWhereWithoutClassroomsInput = {
+  where?: Prisma.SectionWhereInput
+  data: Prisma.XOR<Prisma.SectionUpdateWithoutClassroomsInput, Prisma.SectionUncheckedUpdateWithoutClassroomsInput>
+}
+
+export type SectionUpdateWithoutClassroomsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  educationLevel?: Prisma.EnumEducationLevelFieldUpdateOperationsInput | $Enums.EducationLevel
+  subsystem?: Prisma.EnumCurriculumSubsystemFieldUpdateOperationsInput | $Enums.CurriculumSubsystem
+  state?: Prisma.EnumSectionStatusFieldUpdateOperationsInput | $Enums.SectionStatus
+  defaultDocumentLanguage?: Prisma.StringFieldUpdateOperationsInput | string
+  configurationReviewed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  school?: Prisma.SchoolUpdateOneRequiredWithoutSectionsNestedInput
+  periods?: Prisma.PeriodUpdateManyWithoutSectionNestedInput
+}
+
+export type SectionUncheckedUpdateWithoutClassroomsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  educationLevel?: Prisma.EnumEducationLevelFieldUpdateOperationsInput | $Enums.EducationLevel
+  subsystem?: Prisma.EnumCurriculumSubsystemFieldUpdateOperationsInput | $Enums.CurriculumSubsystem
+  state?: Prisma.EnumSectionStatusFieldUpdateOperationsInput | $Enums.SectionStatus
+  defaultDocumentLanguage?: Prisma.StringFieldUpdateOperationsInput | string
+  configurationReviewed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  periods?: Prisma.PeriodUncheckedUpdateManyWithoutSectionNestedInput
 }
 
 export type SectionCreateManySchoolInput = {
@@ -678,6 +777,7 @@ export type SectionUpdateWithoutSchoolInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   periods?: Prisma.PeriodUpdateManyWithoutSectionNestedInput
+  classrooms?: Prisma.ClassroomUpdateManyWithoutSectionNestedInput
 }
 
 export type SectionUncheckedUpdateWithoutSchoolInput = {
@@ -691,6 +791,7 @@ export type SectionUncheckedUpdateWithoutSchoolInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   periods?: Prisma.PeriodUncheckedUpdateManyWithoutSectionNestedInput
+  classrooms?: Prisma.ClassroomUncheckedUpdateManyWithoutSectionNestedInput
 }
 
 export type SectionUncheckedUpdateManyWithoutSchoolInput = {
@@ -712,10 +813,12 @@ export type SectionUncheckedUpdateManyWithoutSchoolInput = {
 
 export type SectionCountOutputType = {
   periods: number
+  classrooms: number
 }
 
 export type SectionCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   periods?: boolean | SectionCountOutputTypeCountPeriodsArgs
+  classrooms?: boolean | SectionCountOutputTypeCountClassroomsArgs
 }
 
 /**
@@ -735,6 +838,13 @@ export type SectionCountOutputTypeCountPeriodsArgs<ExtArgs extends runtime.Types
   where?: Prisma.PeriodWhereInput
 }
 
+/**
+ * SectionCountOutputType without action
+ */
+export type SectionCountOutputTypeCountClassroomsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ClassroomWhereInput
+}
+
 
 export type SectionSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -749,6 +859,7 @@ export type SectionSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   updatedAt?: boolean
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
   periods?: boolean | Prisma.Section$periodsArgs<ExtArgs>
+  classrooms?: boolean | Prisma.Section$classroomsArgs<ExtArgs>
   _count?: boolean | Prisma.SectionCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["section"]>
 
@@ -797,6 +908,7 @@ export type SectionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
 export type SectionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
   periods?: boolean | Prisma.Section$periodsArgs<ExtArgs>
+  classrooms?: boolean | Prisma.Section$classroomsArgs<ExtArgs>
   _count?: boolean | Prisma.SectionCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type SectionIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -811,6 +923,7 @@ export type $SectionPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   objects: {
     school: Prisma.$SchoolPayload<ExtArgs>
     periods: Prisma.$PeriodPayload<ExtArgs>[]
+    classrooms: Prisma.$ClassroomPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1219,6 +1332,7 @@ export interface Prisma__SectionClient<T, Null = never, ExtArgs extends runtime.
   readonly [Symbol.toStringTag]: "PrismaPromise"
   school<T extends Prisma.SchoolDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SchoolDefaultArgs<ExtArgs>>): Prisma.Prisma__SchoolClient<runtime.Types.Result.GetResult<Prisma.$SchoolPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   periods<T extends Prisma.Section$periodsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Section$periodsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PeriodPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  classrooms<T extends Prisma.Section$classroomsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Section$classroomsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClassroomPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1680,6 +1794,30 @@ export type Section$periodsArgs<ExtArgs extends runtime.Types.Extensions.Interna
   take?: number
   skip?: number
   distinct?: Prisma.PeriodScalarFieldEnum | Prisma.PeriodScalarFieldEnum[]
+}
+
+/**
+ * Section.classrooms
+ */
+export type Section$classroomsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Classroom
+   */
+  select?: Prisma.ClassroomSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Classroom
+   */
+  omit?: Prisma.ClassroomOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ClassroomInclude<ExtArgs> | null
+  where?: Prisma.ClassroomWhereInput
+  orderBy?: Prisma.ClassroomOrderByWithRelationInput | Prisma.ClassroomOrderByWithRelationInput[]
+  cursor?: Prisma.ClassroomWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ClassroomScalarFieldEnum | Prisma.ClassroomScalarFieldEnum[]
 }
 
 /**

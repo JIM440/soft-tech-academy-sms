@@ -5,13 +5,20 @@ import { PrismaClient } from "../generated/prisma-v2/client.js";
 import type { Prisma } from "../generated/prisma-v2/client.js";
 
 function v2ConnectionString() {
-  const connectionString = process.env.DATABASE_URL_V2;
-  if (!connectionString) throw new Error("DATABASE_URL_V2 must target the new local softtech_sms_v2 database.");
+  const allowRemoteApi = process.env.V2_API_REMOTE === "true";
+  const connectionString = process.env.DATABASE_URL_V2
+    ?? (allowRemoteApi ? process.env.DATABASE_URL_UNPOOLED ?? process.env.DATABASE_URL : undefined);
+  if (!connectionString) throw new Error("Set DATABASE_URL_V2 for local softtech_sms_v2, or enable V2_API_REMOTE=true for the configured Neon neondb target.");
 
   const url = new URL(connectionString);
   const isLocalHost = ["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname);
-  if (!isLocalHost || decodeURIComponent(url.pathname.slice(1)) !== "softtech_sms_v2") {
-    throw new Error("V2 API connections are restricted to the local softtech_sms_v2 database.");
+  const databaseName = decodeURIComponent(url.pathname.slice(1));
+  const isLocalV2Target = isLocalHost && databaseName === "softtech_sms_v2";
+  const poolerHost = "ep-solitary-union-bogeghjl-pooler.c-11.us-east-2.aws.neon.tech";
+  const directHost = poolerHost.replace("-pooler.", ".");
+  const isExplicitRemoteTarget = allowRemoteApi && [poolerHost, directHost].includes(url.hostname) && databaseName === "neondb";
+  if (!isLocalV2Target && !isExplicitRemoteTarget) {
+    throw new Error("V2 API connections are restricted to local softtech_sms_v2; remote runtime access requires V2_API_REMOTE=true and the configured Neon neondb target.");
   }
   return connectionString;
 }

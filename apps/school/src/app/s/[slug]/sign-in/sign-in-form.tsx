@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { playSuccessSound } from "../../../../lib/success-sound";
 import { ArrowRight, ChevronDown, ChevronLeft, ChevronLeft as PreviousIcon, ChevronRight, Eye, EyeOff, Search, X } from "lucide-react";
 import { CAMEROON_LOCALITIES, CAMEROON_REGIONS, CAMEROON_SUBDIVISIONS, getCameroonRegionName, getCameroonSubdivisionName } from "@academy/domain-shared";
 
@@ -114,6 +115,7 @@ export function SignInForm({ tenantSlug, marketingUrl, schoolUrl, institution, d
         await fetch("/api/session", { method: "DELETE" }).catch(() => undefined);
         throw new Error(locale === "fr" ? "Le rôle sélectionné ne correspond pas à ce compte." : "The selected role does not match this account.");
       }
+      playSuccessSound();
       router.push(`/s/${encodeURIComponent(targetTenantSlug)}/dashboard`);
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "Unable to sign in. Check your connection and try again.");

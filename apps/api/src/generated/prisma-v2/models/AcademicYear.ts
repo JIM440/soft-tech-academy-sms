@@ -184,6 +184,8 @@ export type AcademicYearWhereInput = {
   endsOn?: Prisma.DateTimeFilter<"AcademicYear"> | Date | string
   school?: Prisma.XOR<Prisma.SchoolScalarRelationFilter, Prisma.SchoolWhereInput>
   periods?: Prisma.PeriodListRelationFilter
+  classrooms?: Prisma.ClassroomListRelationFilter
+  enrollments?: Prisma.EnrollmentListRelationFilter
 }
 
 export type AcademicYearOrderByWithRelationInput = {
@@ -194,6 +196,8 @@ export type AcademicYearOrderByWithRelationInput = {
   endsOn?: Prisma.SortOrder
   school?: Prisma.SchoolOrderByWithRelationInput
   periods?: Prisma.PeriodOrderByRelationAggregateInput
+  classrooms?: Prisma.ClassroomOrderByRelationAggregateInput
+  enrollments?: Prisma.EnrollmentOrderByRelationAggregateInput
 }
 
 export type AcademicYearWhereUniqueInput = Prisma.AtLeast<{
@@ -209,6 +213,8 @@ export type AcademicYearWhereUniqueInput = Prisma.AtLeast<{
   endsOn?: Prisma.DateTimeFilter<"AcademicYear"> | Date | string
   school?: Prisma.XOR<Prisma.SchoolScalarRelationFilter, Prisma.SchoolWhereInput>
   periods?: Prisma.PeriodListRelationFilter
+  classrooms?: Prisma.ClassroomListRelationFilter
+  enrollments?: Prisma.EnrollmentListRelationFilter
 }, "id" | "schoolId_name" | "schoolId_id">
 
 export type AcademicYearOrderByWithAggregationInput = {
@@ -240,6 +246,8 @@ export type AcademicYearCreateInput = {
   endsOn: Date | string
   school: Prisma.SchoolCreateNestedOneWithoutAcademicYearsInput
   periods?: Prisma.PeriodCreateNestedManyWithoutYearInput
+  classrooms?: Prisma.ClassroomCreateNestedManyWithoutYearInput
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutYearInput
 }
 
 export type AcademicYearUncheckedCreateInput = {
@@ -249,6 +257,8 @@ export type AcademicYearUncheckedCreateInput = {
   startsOn: Date | string
   endsOn: Date | string
   periods?: Prisma.PeriodUncheckedCreateNestedManyWithoutYearInput
+  classrooms?: Prisma.ClassroomUncheckedCreateNestedManyWithoutYearInput
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutYearInput
 }
 
 export type AcademicYearUpdateInput = {
@@ -258,6 +268,8 @@ export type AcademicYearUpdateInput = {
   endsOn?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   school?: Prisma.SchoolUpdateOneRequiredWithoutAcademicYearsNestedInput
   periods?: Prisma.PeriodUpdateManyWithoutYearNestedInput
+  classrooms?: Prisma.ClassroomUpdateManyWithoutYearNestedInput
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutYearNestedInput
 }
 
 export type AcademicYearUncheckedUpdateInput = {
@@ -267,6 +279,8 @@ export type AcademicYearUncheckedUpdateInput = {
   startsOn?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endsOn?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   periods?: Prisma.PeriodUncheckedUpdateManyWithoutYearNestedInput
+  classrooms?: Prisma.ClassroomUncheckedUpdateManyWithoutYearNestedInput
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutYearNestedInput
 }
 
 export type AcademicYearCreateManyInput = {
@@ -397,12 +411,42 @@ export type AcademicYearUpdateOneRequiredWithoutPeriodsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.AcademicYearUpdateToOneWithWhereWithoutPeriodsInput, Prisma.AcademicYearUpdateWithoutPeriodsInput>, Prisma.AcademicYearUncheckedUpdateWithoutPeriodsInput>
 }
 
+export type AcademicYearCreateNestedOneWithoutClassroomsInput = {
+  create?: Prisma.XOR<Prisma.AcademicYearCreateWithoutClassroomsInput, Prisma.AcademicYearUncheckedCreateWithoutClassroomsInput>
+  connectOrCreate?: Prisma.AcademicYearCreateOrConnectWithoutClassroomsInput
+  connect?: Prisma.AcademicYearWhereUniqueInput
+}
+
+export type AcademicYearUpdateOneRequiredWithoutClassroomsNestedInput = {
+  create?: Prisma.XOR<Prisma.AcademicYearCreateWithoutClassroomsInput, Prisma.AcademicYearUncheckedCreateWithoutClassroomsInput>
+  connectOrCreate?: Prisma.AcademicYearCreateOrConnectWithoutClassroomsInput
+  upsert?: Prisma.AcademicYearUpsertWithoutClassroomsInput
+  connect?: Prisma.AcademicYearWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AcademicYearUpdateToOneWithWhereWithoutClassroomsInput, Prisma.AcademicYearUpdateWithoutClassroomsInput>, Prisma.AcademicYearUncheckedUpdateWithoutClassroomsInput>
+}
+
+export type AcademicYearCreateNestedOneWithoutEnrollmentsInput = {
+  create?: Prisma.XOR<Prisma.AcademicYearCreateWithoutEnrollmentsInput, Prisma.AcademicYearUncheckedCreateWithoutEnrollmentsInput>
+  connectOrCreate?: Prisma.AcademicYearCreateOrConnectWithoutEnrollmentsInput
+  connect?: Prisma.AcademicYearWhereUniqueInput
+}
+
+export type AcademicYearUpdateOneRequiredWithoutEnrollmentsNestedInput = {
+  create?: Prisma.XOR<Prisma.AcademicYearCreateWithoutEnrollmentsInput, Prisma.AcademicYearUncheckedCreateWithoutEnrollmentsInput>
+  connectOrCreate?: Prisma.AcademicYearCreateOrConnectWithoutEnrollmentsInput
+  upsert?: Prisma.AcademicYearUpsertWithoutEnrollmentsInput
+  connect?: Prisma.AcademicYearWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AcademicYearUpdateToOneWithWhereWithoutEnrollmentsInput, Prisma.AcademicYearUpdateWithoutEnrollmentsInput>, Prisma.AcademicYearUncheckedUpdateWithoutEnrollmentsInput>
+}
+
 export type AcademicYearCreateWithoutSchoolInput = {
   id?: string
   name: string
   startsOn: Date | string
   endsOn: Date | string
   periods?: Prisma.PeriodCreateNestedManyWithoutYearInput
+  classrooms?: Prisma.ClassroomCreateNestedManyWithoutYearInput
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutYearInput
 }
 
 export type AcademicYearUncheckedCreateWithoutSchoolInput = {
@@ -411,6 +455,8 @@ export type AcademicYearUncheckedCreateWithoutSchoolInput = {
   startsOn: Date | string
   endsOn: Date | string
   periods?: Prisma.PeriodUncheckedCreateNestedManyWithoutYearInput
+  classrooms?: Prisma.ClassroomUncheckedCreateNestedManyWithoutYearInput
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutYearInput
 }
 
 export type AcademicYearCreateOrConnectWithoutSchoolInput = {
@@ -456,6 +502,8 @@ export type AcademicYearCreateWithoutPeriodsInput = {
   startsOn: Date | string
   endsOn: Date | string
   school: Prisma.SchoolCreateNestedOneWithoutAcademicYearsInput
+  classrooms?: Prisma.ClassroomCreateNestedManyWithoutYearInput
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutYearInput
 }
 
 export type AcademicYearUncheckedCreateWithoutPeriodsInput = {
@@ -464,6 +512,8 @@ export type AcademicYearUncheckedCreateWithoutPeriodsInput = {
   name: string
   startsOn: Date | string
   endsOn: Date | string
+  classrooms?: Prisma.ClassroomUncheckedCreateNestedManyWithoutYearInput
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutYearInput
 }
 
 export type AcademicYearCreateOrConnectWithoutPeriodsInput = {
@@ -488,6 +538,8 @@ export type AcademicYearUpdateWithoutPeriodsInput = {
   startsOn?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endsOn?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   school?: Prisma.SchoolUpdateOneRequiredWithoutAcademicYearsNestedInput
+  classrooms?: Prisma.ClassroomUpdateManyWithoutYearNestedInput
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutYearNestedInput
 }
 
 export type AcademicYearUncheckedUpdateWithoutPeriodsInput = {
@@ -496,6 +548,120 @@ export type AcademicYearUncheckedUpdateWithoutPeriodsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   startsOn?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endsOn?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  classrooms?: Prisma.ClassroomUncheckedUpdateManyWithoutYearNestedInput
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutYearNestedInput
+}
+
+export type AcademicYearCreateWithoutClassroomsInput = {
+  id?: string
+  name: string
+  startsOn: Date | string
+  endsOn: Date | string
+  school: Prisma.SchoolCreateNestedOneWithoutAcademicYearsInput
+  periods?: Prisma.PeriodCreateNestedManyWithoutYearInput
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutYearInput
+}
+
+export type AcademicYearUncheckedCreateWithoutClassroomsInput = {
+  id?: string
+  schoolId: string
+  name: string
+  startsOn: Date | string
+  endsOn: Date | string
+  periods?: Prisma.PeriodUncheckedCreateNestedManyWithoutYearInput
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutYearInput
+}
+
+export type AcademicYearCreateOrConnectWithoutClassroomsInput = {
+  where: Prisma.AcademicYearWhereUniqueInput
+  create: Prisma.XOR<Prisma.AcademicYearCreateWithoutClassroomsInput, Prisma.AcademicYearUncheckedCreateWithoutClassroomsInput>
+}
+
+export type AcademicYearUpsertWithoutClassroomsInput = {
+  update: Prisma.XOR<Prisma.AcademicYearUpdateWithoutClassroomsInput, Prisma.AcademicYearUncheckedUpdateWithoutClassroomsInput>
+  create: Prisma.XOR<Prisma.AcademicYearCreateWithoutClassroomsInput, Prisma.AcademicYearUncheckedCreateWithoutClassroomsInput>
+  where?: Prisma.AcademicYearWhereInput
+}
+
+export type AcademicYearUpdateToOneWithWhereWithoutClassroomsInput = {
+  where?: Prisma.AcademicYearWhereInput
+  data: Prisma.XOR<Prisma.AcademicYearUpdateWithoutClassroomsInput, Prisma.AcademicYearUncheckedUpdateWithoutClassroomsInput>
+}
+
+export type AcademicYearUpdateWithoutClassroomsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  startsOn?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endsOn?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  school?: Prisma.SchoolUpdateOneRequiredWithoutAcademicYearsNestedInput
+  periods?: Prisma.PeriodUpdateManyWithoutYearNestedInput
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutYearNestedInput
+}
+
+export type AcademicYearUncheckedUpdateWithoutClassroomsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  startsOn?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endsOn?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  periods?: Prisma.PeriodUncheckedUpdateManyWithoutYearNestedInput
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutYearNestedInput
+}
+
+export type AcademicYearCreateWithoutEnrollmentsInput = {
+  id?: string
+  name: string
+  startsOn: Date | string
+  endsOn: Date | string
+  school: Prisma.SchoolCreateNestedOneWithoutAcademicYearsInput
+  periods?: Prisma.PeriodCreateNestedManyWithoutYearInput
+  classrooms?: Prisma.ClassroomCreateNestedManyWithoutYearInput
+}
+
+export type AcademicYearUncheckedCreateWithoutEnrollmentsInput = {
+  id?: string
+  schoolId: string
+  name: string
+  startsOn: Date | string
+  endsOn: Date | string
+  periods?: Prisma.PeriodUncheckedCreateNestedManyWithoutYearInput
+  classrooms?: Prisma.ClassroomUncheckedCreateNestedManyWithoutYearInput
+}
+
+export type AcademicYearCreateOrConnectWithoutEnrollmentsInput = {
+  where: Prisma.AcademicYearWhereUniqueInput
+  create: Prisma.XOR<Prisma.AcademicYearCreateWithoutEnrollmentsInput, Prisma.AcademicYearUncheckedCreateWithoutEnrollmentsInput>
+}
+
+export type AcademicYearUpsertWithoutEnrollmentsInput = {
+  update: Prisma.XOR<Prisma.AcademicYearUpdateWithoutEnrollmentsInput, Prisma.AcademicYearUncheckedUpdateWithoutEnrollmentsInput>
+  create: Prisma.XOR<Prisma.AcademicYearCreateWithoutEnrollmentsInput, Prisma.AcademicYearUncheckedCreateWithoutEnrollmentsInput>
+  where?: Prisma.AcademicYearWhereInput
+}
+
+export type AcademicYearUpdateToOneWithWhereWithoutEnrollmentsInput = {
+  where?: Prisma.AcademicYearWhereInput
+  data: Prisma.XOR<Prisma.AcademicYearUpdateWithoutEnrollmentsInput, Prisma.AcademicYearUncheckedUpdateWithoutEnrollmentsInput>
+}
+
+export type AcademicYearUpdateWithoutEnrollmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  startsOn?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endsOn?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  school?: Prisma.SchoolUpdateOneRequiredWithoutAcademicYearsNestedInput
+  periods?: Prisma.PeriodUpdateManyWithoutYearNestedInput
+  classrooms?: Prisma.ClassroomUpdateManyWithoutYearNestedInput
+}
+
+export type AcademicYearUncheckedUpdateWithoutEnrollmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  startsOn?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endsOn?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  periods?: Prisma.PeriodUncheckedUpdateManyWithoutYearNestedInput
+  classrooms?: Prisma.ClassroomUncheckedUpdateManyWithoutYearNestedInput
 }
 
 export type AcademicYearCreateManySchoolInput = {
@@ -511,6 +677,8 @@ export type AcademicYearUpdateWithoutSchoolInput = {
   startsOn?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endsOn?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   periods?: Prisma.PeriodUpdateManyWithoutYearNestedInput
+  classrooms?: Prisma.ClassroomUpdateManyWithoutYearNestedInput
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutYearNestedInput
 }
 
 export type AcademicYearUncheckedUpdateWithoutSchoolInput = {
@@ -519,6 +687,8 @@ export type AcademicYearUncheckedUpdateWithoutSchoolInput = {
   startsOn?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endsOn?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   periods?: Prisma.PeriodUncheckedUpdateManyWithoutYearNestedInput
+  classrooms?: Prisma.ClassroomUncheckedUpdateManyWithoutYearNestedInput
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutYearNestedInput
 }
 
 export type AcademicYearUncheckedUpdateManyWithoutSchoolInput = {
@@ -535,10 +705,14 @@ export type AcademicYearUncheckedUpdateManyWithoutSchoolInput = {
 
 export type AcademicYearCountOutputType = {
   periods: number
+  classrooms: number
+  enrollments: number
 }
 
 export type AcademicYearCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   periods?: boolean | AcademicYearCountOutputTypeCountPeriodsArgs
+  classrooms?: boolean | AcademicYearCountOutputTypeCountClassroomsArgs
+  enrollments?: boolean | AcademicYearCountOutputTypeCountEnrollmentsArgs
 }
 
 /**
@@ -558,6 +732,20 @@ export type AcademicYearCountOutputTypeCountPeriodsArgs<ExtArgs extends runtime.
   where?: Prisma.PeriodWhereInput
 }
 
+/**
+ * AcademicYearCountOutputType without action
+ */
+export type AcademicYearCountOutputTypeCountClassroomsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ClassroomWhereInput
+}
+
+/**
+ * AcademicYearCountOutputType without action
+ */
+export type AcademicYearCountOutputTypeCountEnrollmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.EnrollmentWhereInput
+}
+
 
 export type AcademicYearSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -567,6 +755,8 @@ export type AcademicYearSelect<ExtArgs extends runtime.Types.Extensions.Internal
   endsOn?: boolean
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
   periods?: boolean | Prisma.AcademicYear$periodsArgs<ExtArgs>
+  classrooms?: boolean | Prisma.AcademicYear$classroomsArgs<ExtArgs>
+  enrollments?: boolean | Prisma.AcademicYear$enrollmentsArgs<ExtArgs>
   _count?: boolean | Prisma.AcademicYearCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["academicYear"]>
 
@@ -600,6 +790,8 @@ export type AcademicYearOmit<ExtArgs extends runtime.Types.Extensions.InternalAr
 export type AcademicYearInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
   periods?: boolean | Prisma.AcademicYear$periodsArgs<ExtArgs>
+  classrooms?: boolean | Prisma.AcademicYear$classroomsArgs<ExtArgs>
+  enrollments?: boolean | Prisma.AcademicYear$enrollmentsArgs<ExtArgs>
   _count?: boolean | Prisma.AcademicYearCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type AcademicYearIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -614,6 +806,8 @@ export type $AcademicYearPayload<ExtArgs extends runtime.Types.Extensions.Intern
   objects: {
     school: Prisma.$SchoolPayload<ExtArgs>
     periods: Prisma.$PeriodPayload<ExtArgs>[]
+    classrooms: Prisma.$ClassroomPayload<ExtArgs>[]
+    enrollments: Prisma.$EnrollmentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1017,6 +1211,8 @@ export interface Prisma__AcademicYearClient<T, Null = never, ExtArgs extends run
   readonly [Symbol.toStringTag]: "PrismaPromise"
   school<T extends Prisma.SchoolDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SchoolDefaultArgs<ExtArgs>>): Prisma.Prisma__SchoolClient<runtime.Types.Result.GetResult<Prisma.$SchoolPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   periods<T extends Prisma.AcademicYear$periodsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AcademicYear$periodsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PeriodPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  classrooms<T extends Prisma.AcademicYear$classroomsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AcademicYear$classroomsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClassroomPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  enrollments<T extends Prisma.AcademicYear$enrollmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AcademicYear$enrollmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EnrollmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1473,6 +1669,54 @@ export type AcademicYear$periodsArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.PeriodScalarFieldEnum | Prisma.PeriodScalarFieldEnum[]
+}
+
+/**
+ * AcademicYear.classrooms
+ */
+export type AcademicYear$classroomsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Classroom
+   */
+  select?: Prisma.ClassroomSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Classroom
+   */
+  omit?: Prisma.ClassroomOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ClassroomInclude<ExtArgs> | null
+  where?: Prisma.ClassroomWhereInput
+  orderBy?: Prisma.ClassroomOrderByWithRelationInput | Prisma.ClassroomOrderByWithRelationInput[]
+  cursor?: Prisma.ClassroomWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ClassroomScalarFieldEnum | Prisma.ClassroomScalarFieldEnum[]
+}
+
+/**
+ * AcademicYear.enrollments
+ */
+export type AcademicYear$enrollmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Enrollment
+   */
+  select?: Prisma.EnrollmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Enrollment
+   */
+  omit?: Prisma.EnrollmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EnrollmentInclude<ExtArgs> | null
+  where?: Prisma.EnrollmentWhereInput
+  orderBy?: Prisma.EnrollmentOrderByWithRelationInput | Prisma.EnrollmentOrderByWithRelationInput[]
+  cursor?: Prisma.EnrollmentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.EnrollmentScalarFieldEnum | Prisma.EnrollmentScalarFieldEnum[]
 }
 
 /**

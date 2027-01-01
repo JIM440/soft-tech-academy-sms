@@ -62,6 +62,12 @@ export const ModelName = {
   AcademicYear: 'AcademicYear',
   Section: 'Section',
   Period: 'Period',
+  Student: 'Student',
+  Subject: 'Subject',
+  Classroom: 'Classroom',
+  ClassSubject: 'ClassSubject',
+  Enrollment: 'Enrollment',
+  EnrollmentPlacement: 'EnrollmentPlacement',
   AuditEvent: 'AuditEvent',
   PlatformAuditEvent: 'PlatformAuditEvent'
 } as const
@@ -254,6 +260,104 @@ export const PeriodScalarFieldEnum = {
 } as const
 
 export type PeriodScalarFieldEnum = (typeof PeriodScalarFieldEnum)[keyof typeof PeriodScalarFieldEnum]
+
+
+export const StudentScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  matricule: 'matricule',
+  givenName: 'givenName',
+  familyName: 'familyName',
+  lifecycleStatus: 'lifecycleStatus',
+  gender: 'gender',
+  guardianName: 'guardianName',
+  guardianRelationship: 'guardianRelationship',
+  guardianPhone: 'guardianPhone',
+  guardianEmail: 'guardianEmail',
+  customFields: 'customFields',
+  portraitAssetId: 'portraitAssetId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type StudentScalarFieldEnum = (typeof StudentScalarFieldEnum)[keyof typeof StudentScalarFieldEnum]
+
+
+export const SubjectScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  code: 'code',
+  name: 'name',
+  active: 'active',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SubjectScalarFieldEnum = (typeof SubjectScalarFieldEnum)[keyof typeof SubjectScalarFieldEnum]
+
+
+export const ClassroomScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  sectionId: 'sectionId',
+  academicYearId: 'academicYearId',
+  name: 'name',
+  level: 'level',
+  active: 'active',
+  position: 'position',
+  classTeacherId: 'classTeacherId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ClassroomScalarFieldEnum = (typeof ClassroomScalarFieldEnum)[keyof typeof ClassroomScalarFieldEnum]
+
+
+export const ClassSubjectScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  academicYearId: 'academicYearId',
+  classroomId: 'classroomId',
+  subjectId: 'subjectId',
+  teacherId: 'teacherId',
+  coefficient: 'coefficient',
+  active: 'active',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ClassSubjectScalarFieldEnum = (typeof ClassSubjectScalarFieldEnum)[keyof typeof ClassSubjectScalarFieldEnum]
+
+
+export const EnrollmentScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  studentId: 'studentId',
+  academicYearId: 'academicYearId',
+  classroomId: 'classroomId',
+  status: 'status',
+  version: 'version',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type EnrollmentScalarFieldEnum = (typeof EnrollmentScalarFieldEnum)[keyof typeof EnrollmentScalarFieldEnum]
+
+
+export const EnrollmentPlacementScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  enrollmentId: 'enrollmentId',
+  academicYearId: 'academicYearId',
+  classroomId: 'classroomId',
+  placedById: 'placedById',
+  effectiveFrom: 'effectiveFrom',
+  effectiveTo: 'effectiveTo',
+  reason: 'reason',
+  createdAt: 'createdAt'
+} as const
+
+export type EnrollmentPlacementScalarFieldEnum = (typeof EnrollmentPlacementScalarFieldEnum)[keyof typeof EnrollmentPlacementScalarFieldEnum]
 
 
 export const AuditEventScalarFieldEnum = {

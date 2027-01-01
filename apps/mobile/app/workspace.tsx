@@ -156,6 +156,17 @@ export default function WorkspaceScreen() {
     retry: 1,
     staleTime: 30_000,
   });
+  const signOutMutation = useMutation({
+    mutationFn: async () => {
+      const session = await readSession();
+      if (session) await revokeSession(session);
+      else await clearSession();
+    },
+    onSuccess: () => {
+      clear();
+      router.replace("/");
+    },
+  });
 
   const member = workspaceQuery.data?.member ?? null;
   const overview = workspaceQuery.data?.overview ?? [];
@@ -163,13 +174,7 @@ export default function WorkspaceScreen() {
   useEffect(() => { if (workspaceQuery.isError && (workspaceQuery.error instanceof Error && workspaceQuery.error.message.includes("session has ended"))) router.replace("/"); }, [router, workspaceQuery.error, workspaceQuery.isError]);
   useEffect(() => { if (status === "ready" && !tenantSlug) router.replace("/"); }, [router, status, tenantSlug]);
 
-  async function signOut() {
-    const session = await readSession();
-    if (session) await revokeSession(session);
-    else await clearSession();
-    clear();
-    router.replace("/");
-  }
+  function signOut() { signOutMutation.mutate(); }
   const refreshWorkspace = useCallback(() => {
     if (selected === "marks") return Promise.resolve();
     const keys = refreshQueryKeys[selected] ?? [];
@@ -471,7 +476,14 @@ function StudentCreator({ onCreated }: { onCreated: () => void }) {
   const [needsTransport, setNeedsTransport] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [error, setError] = useState("");
-  useEffect(() => { if (!classId && options.classes.length) setClassId(options.classes[0]?.id ?? ""); if (!academicYearId && options.academicYears.length) setAcademicYearId(options.academicYears.find((item) => item.active)?.id ?? options.academicYears[0]?.id ?? ""); }, [options, classId, academicYearId]);
+  const selectedClass = options.classes.find((item) => item.id === classId);
+  const availableYears = options.academicYears.filter((item) => item.sectionId === selectedClass?.sectionId);
+  useEffect(() => {
+    if (!classId && options.classes.length) setClassId(options.classes[0]?.id ?? "");
+    if (!availableYears.some((item) => item.id === academicYearId)) {
+      setAcademicYearId(availableYears.find((item) => item.active)?.id ?? availableYears[0]?.id ?? "");
+    }
+  }, [options, classId, academicYearId, availableYears]);
   const createMutation = useMutation({ mutationFn: async () => {
     if (!givenName.trim() || !familyName.trim() || !classId || !academicYearId) throw new Error("Enter the learner’s name and choose a class and academic year.");
     const session = await readSession(); if (!session) throw new Error("Sign in again to continue.");
@@ -481,7 +493,7 @@ function StudentCreator({ onCreated }: { onCreated: () => void }) {
     const result = await response.json().catch(() => null) as { data?: { matricule: string }; message?: string } | null;
     if (!response.ok || !result?.data) throw new Error(result?.message ?? "Could not create the student record."); return result.data;
   }, onSuccess: (data) => { setGivenName(""); setFamilyName(""); setMatricule(""); setExpanded(false); setError(""); Alert.alert("Student added", "Matricule: " + data.matricule); onCreated(); void queryClient.invalidateQueries({ queryKey: ["mobile-student-options"] }); }, onError: (caught) => setError(caught instanceof Error ? caught.message : "Could not create the student record.") });
-  return <View style={styles.profileCard}><Pressable accessibilityRole="button" accessibilityState={{ expanded }} onPress={() => setExpanded((value) => !value)} style={styles.secondaryButton}><Text style={styles.secondaryButtonText}>{expanded ? "Close student form" : "Add student"}</Text></Pressable>{expanded && <View style={{ gap: 9 }}><TextInput value={givenName} onChangeText={setGivenName} placeholder="Given name" accessibilityLabel="Student given name" style={styles.searchInput} /><TextInput value={familyName} onChangeText={setFamilyName} placeholder="Family name" accessibilityLabel="Student family name" style={styles.searchInput} /><TextInput value={matricule} onChangeText={setMatricule} placeholder="Matricule (leave blank to generate)" accessibilityLabel="Optional student matricule" autoCapitalize="characters" style={styles.searchInput} /><TextInput value={previousSchool} onChangeText={setPreviousSchool} placeholder="Previous school (optional)" accessibilityLabel="Previous school" style={styles.searchInput} /><TextInput value={birthDate} onChangeText={setBirthDate} placeholder="Birth date YYYY-MM-DD" accessibilityLabel="Birth date" style={styles.searchInput} /><Pressable accessibilityRole="checkbox" accessibilityState={{ checked: needsTransport }} onPress={() => setNeedsTransport((value) => !value)} style={styles.secondaryButton}><Text style={styles.secondaryButtonText}>{needsTransport ? "✓ Transport needed" : "Transport needed? No"}</Text></Pressable><Text style={styles.familyPickerLabel}>Class</Text><ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.childChips}>{options.classes.map((item) => <Pressable key={item.id} accessibilityRole="button" accessibilityState={{ selected: classId === item.id }} onPress={() => setClassId(item.id)} style={[styles.childChip, classId === item.id && styles.childChipActive]}><Text style={[styles.childChipText, classId === item.id && styles.childChipTextActive]}>{item.name}</Text></Pressable>)}</ScrollView><Text style={styles.familyPickerLabel}>Academic year</Text><ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.childChips}>{options.academicYears.map((item) => <Pressable key={item.id} accessibilityRole="button" accessibilityState={{ selected: academicYearId === item.id }} onPress={() => setAcademicYearId(item.id)} style={[styles.childChip, classId === item.id && styles.childChipActive]}><Text style={[styles.childChipText, academicYearId === item.id && styles.childChipTextActive]}>{item.name}{item.active ? " · Active" : ""}</Text></Pressable>)}</ScrollView><Pressable accessibilityRole="button" accessibilityState={{ disabled: createMutation.isPending, busy: createMutation.isPending }} disabled={createMutation.isPending || optionsQuery.isPending || options.classes.length === 0} onPress={() => { setError(""); void createMutation.mutateAsync(); }} style={styles.markSaveButton}><Text style={styles.markSaveText}>{createMutation.isPending ? "Saving…" : "Save student"}</Text></Pressable>{(error || optionsQuery.isError) ? <Text accessibilityRole="alert" style={styles.errorText}>{error || "Class options could not be loaded. Reopen this form to retry."}</Text> : null}</View>}</View>;
+  return <View style={styles.profileCard}><Pressable accessibilityRole="button" accessibilityState={{ expanded }} onPress={() => setExpanded((value) => !value)} style={styles.secondaryButton}><Text style={styles.secondaryButtonText}>{expanded ? "Close student form" : "Add student"}</Text></Pressable>{expanded && <View style={{ gap: 9 }}><TextInput value={givenName} onChangeText={setGivenName} placeholder="Given name" accessibilityLabel="Student given name" style={styles.searchInput} /><TextInput value={familyName} onChangeText={setFamilyName} placeholder="Family name" accessibilityLabel="Student family name" style={styles.searchInput} /><TextInput value={matricule} onChangeText={setMatricule} placeholder="Matricule (leave blank to generate)" accessibilityLabel="Optional student matricule" autoCapitalize="characters" style={styles.searchInput} /><TextInput value={previousSchool} onChangeText={setPreviousSchool} placeholder="Previous school (optional)" accessibilityLabel="Previous school" style={styles.searchInput} /><TextInput value={birthDate} onChangeText={setBirthDate} placeholder="Birth date YYYY-MM-DD" accessibilityLabel="Birth date" style={styles.searchInput} /><Pressable accessibilityRole="checkbox" accessibilityState={{ checked: needsTransport }} onPress={() => setNeedsTransport((value) => !value)} style={styles.secondaryButton}><Text style={styles.secondaryButtonText}>{needsTransport ? "✓ Transport needed" : "Transport needed? No"}</Text></Pressable><Text style={styles.familyPickerLabel}>Class</Text><ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.childChips}>{options.classes.map((item) => <Pressable key={item.id} accessibilityRole="button" accessibilityState={{ selected: classId === item.id }} onPress={() => setClassId(item.id)} style={[styles.childChip, classId === item.id && styles.childChipActive]}><Text style={[styles.childChipText, classId === item.id && styles.childChipTextActive]}>{item.name}</Text></Pressable>)}</ScrollView><Text style={styles.familyPickerLabel}>Academic year</Text><ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.childChips}>{availableYears.map((item) => <Pressable key={item.id} accessibilityRole="button" accessibilityState={{ selected: academicYearId === item.id }} onPress={() => setAcademicYearId(item.id)} style={[styles.childChip, academicYearId === item.id && styles.childChipActive]}><Text style={[styles.childChipText, academicYearId === item.id && styles.childChipTextActive]}>{item.name}{item.active ? " · Active" : ""}</Text></Pressable>)}</ScrollView><Pressable accessibilityRole="button" accessibilityState={{ disabled: createMutation.isPending, busy: createMutation.isPending }} disabled={createMutation.isPending || optionsQuery.isPending || options.classes.length === 0 || availableYears.length === 0} onPress={() => { setError(""); void createMutation.mutateAsync(); }} style={styles.markSaveButton}><Text style={styles.markSaveText}>{createMutation.isPending ? "Saving…" : "Save student"}</Text></Pressable>{(error || optionsQuery.isError) ? <Text accessibilityRole="alert" style={styles.errorText}>{error || "Class options could not be loaded. Reopen this form to retry."}</Text> : null}</View>}</View>;
 }
 
 function StaffCreator({ onCreated }: { onCreated: () => void }) {

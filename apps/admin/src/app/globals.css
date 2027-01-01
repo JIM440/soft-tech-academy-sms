@@ -129,12 +129,19 @@ a { color: inherit; }
 .platform-nav-item:hover { color: white; background: rgba(255,255,255,.07); }
 .platform-nav-item.active { color: white; background: rgba(66,179,139,.19); box-shadow: inset 3px 0 #60d1a6; }
 .platform-nav-item.active svg { color: #8ae0be; }
-.platform-user { display: flex; align-items: center; gap: 10px; margin-top: auto; border-top: 1px solid rgba(255,255,255,.12); padding: 20px 5px 15px; }
+.sidebar-account-wrap { position:relative; margin-top:auto; border-top:1px solid rgba(255,255,255,.12); padding-top:12px; }
+.platform-user { display: flex; align-items: center; gap: 10px; width:100%; min-height:54px; margin:0; border:0; border-radius:9px; padding:8px 5px; color:white; background:transparent; text-align:left; font:inherit; cursor:pointer; }
+.platform-user:hover,.platform-user[aria-expanded="true"] { background:rgba(255,255,255,.08); }
 .user-avatar, .topbar-initials { display: grid; flex: 0 0 auto; place-items: center; width: 36px; height: 36px; border-radius: 50%; color: #114737; background: #d9f0e4; font-size: 12px; font-weight: 800; }
 .user-avatar img { width:100%; height:100%; border-radius:inherit; object-fit:cover; }
 .platform-user > span:nth-child(2) { display: grid; min-width: 0; flex: 1; gap: 2px; }
 .platform-user strong { overflow: hidden; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
 .platform-user small { color: rgba(255,255,255,.6); font-size: 10px; }
+.platform-user > svg { flex:none; margin-left:auto; color:rgba(255,255,255,.62); }
+.sidebar-account-menu { position:fixed; z-index:50; display:grid; width:210px; gap:3px; border:1px solid var(--line); border-radius:12px; padding:7px; background:white; box-shadow:0 16px 44px rgba(18,44,29,.18); }
+.sidebar-account-menu > button { display:flex; align-items:center; gap:9px; width:100%; min-height:42px; border:0; border-radius:8px; padding:0 11px; color:#344b3b; background:transparent; text-align:left; font:inherit; font-size:13px; font-weight:650; cursor:pointer; }
+.sidebar-account-menu > button:hover,.sidebar-account-menu > button:focus-visible { color:#114737; background:#f1f7f2; }
+.sidebar-account-menu > button:focus-visible { outline:2px solid #73c6a6; outline-offset:1px; }
 .quiet-icon { display: grid; place-items: center; width: 38px; height: 38px; border: 0; border-radius: 8px; color: rgba(255,255,255,.7); background: transparent; }
 .quiet-icon:hover { color: white; background: rgba(255,255,255,.08); }
 .sidebar-signout { display: flex; align-items: center; gap: 10px; min-height: 42px; border: 0; border-radius: 9px; padding: 0 11px; color: rgba(255,255,255,.72); background: transparent; text-align: left; font-size: 13px; }
@@ -310,6 +317,9 @@ a { color: inherit; }
 .account-panel dt { color: var(--muted); }
 .account-panel dd { margin: 0; color: var(--ink); font-weight: 650; text-align: right; }
 .account-panel .account-help { margin-top: 15px; border-radius: 9px; padding: 11px; background: #f6f8f4; font-size: 12px; }
+.settings-panel { max-width:720px; padding:22px; }
+.settings-language-control { display:grid; width:min(100%,380px); gap:7px; margin-top:20px; color:#526257; font-size:12px; font-weight:700; }
+.settings-language-control select { min-height:44px; border:1px solid var(--line); border-radius:8px; padding:0 11px; color:var(--ink); background:white; font:inherit; font-size:14px; }
 .platform-footer { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid #e5ebe4; margin-top: 27px; padding: 15px 0 7px; color: #8a958c; font-size: 10px; }
 .platform-scrim { display: none; }
 .dialog-backdrop { position: fixed; z-index: 90; inset: 0; display: grid; place-items: center; padding: 20px; background: rgba(10,25,18,.43); }

@@ -1,0 +1,1 @@
+ALTER TYPE "student_lifecycle_status" RENAME VALUE 'TRANSFERRED' TO 'TRANSFERRED_OUT';

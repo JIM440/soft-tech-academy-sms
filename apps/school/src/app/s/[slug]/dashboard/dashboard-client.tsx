@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
+import { playSuccessSound } from "../../../../lib/success-sound";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { Activity, BookOpenCheck, Building2, Calculator, Check, ChevronDown, ChevronRight, CircleUserRound, ClipboardCheck, CreditCard, FileText, GraduationCap, LayoutDashboard, LogOut, Menu, MoreHorizontal, Plus, Search, ShieldCheck, Trash2, UsersRound, X } from "lucide-react";
@@ -94,7 +95,7 @@ export function DashboardClient({ slug, marketingUrl }: { slug: string; marketin
     setData((current) => next(current));
     log(action, detail);
   }
-  async function signOut() { await fetch("/api/session", { method: "DELETE" }).catch(() => undefined); try { localStorage.removeItem(`academy-offline-session:${slug}`); } catch { /* Storage may be disabled. */ } router.replace(`/s/${encodeURIComponent(slug)}/sign-in`); }
+  async function signOut() { const response = await fetch("/api/session", { method: "DELETE" }).catch(() => null); if (response?.ok) playSuccessSound(); try { localStorage.removeItem(`academy-offline-session:${slug}`); } catch { /* Storage may be disabled. */ } router.replace(`/s/${encodeURIComponent(slug)}/sign-in`); }
   const initials = (session?.data?.fullName ?? "ST").split(/\s+/).map((part) => part[0]).slice(0, 2).join("").toUpperCase();
   const roleLabel = roleLabels[session?.data?.role ?? ""] ?? "School account";
   const allowedViews = roleNavigation[session?.data?.role ?? ""] ?? roleNavigation.SCHOOL_ADMIN!;

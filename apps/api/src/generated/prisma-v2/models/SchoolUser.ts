@@ -275,6 +275,9 @@ export type SchoolUserWhereInput = {
   school?: Prisma.XOR<Prisma.SchoolScalarRelationFilter, Prisma.SchoolWhereInput>
   sessions?: Prisma.SchoolSessionListRelationFilter
   passwordResets?: Prisma.PasswordResetListRelationFilter
+  classroomsTeaching?: Prisma.ClassroomListRelationFilter
+  classSubjectsTeaching?: Prisma.ClassSubjectListRelationFilter
+  placementsCreated?: Prisma.EnrollmentPlacementListRelationFilter
 }
 
 export type SchoolUserOrderByWithRelationInput = {
@@ -293,6 +296,9 @@ export type SchoolUserOrderByWithRelationInput = {
   school?: Prisma.SchoolOrderByWithRelationInput
   sessions?: Prisma.SchoolSessionOrderByRelationAggregateInput
   passwordResets?: Prisma.PasswordResetOrderByRelationAggregateInput
+  classroomsTeaching?: Prisma.ClassroomOrderByRelationAggregateInput
+  classSubjectsTeaching?: Prisma.ClassSubjectOrderByRelationAggregateInput
+  placementsCreated?: Prisma.EnrollmentPlacementOrderByRelationAggregateInput
 }
 
 export type SchoolUserWhereUniqueInput = Prisma.AtLeast<{
@@ -316,6 +322,9 @@ export type SchoolUserWhereUniqueInput = Prisma.AtLeast<{
   school?: Prisma.XOR<Prisma.SchoolScalarRelationFilter, Prisma.SchoolWhereInput>
   sessions?: Prisma.SchoolSessionListRelationFilter
   passwordResets?: Prisma.PasswordResetListRelationFilter
+  classroomsTeaching?: Prisma.ClassroomListRelationFilter
+  classSubjectsTeaching?: Prisma.ClassSubjectListRelationFilter
+  placementsCreated?: Prisma.EnrollmentPlacementListRelationFilter
 }, "id" | "schoolId_normalizedEmail" | "schoolId_id">
 
 export type SchoolUserOrderByWithAggregationInput = {
@@ -371,6 +380,9 @@ export type SchoolUserCreateInput = {
   school: Prisma.SchoolCreateNestedOneWithoutUsersInput
   sessions?: Prisma.SchoolSessionCreateNestedManyWithoutUserInput
   passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
+  classroomsTeaching?: Prisma.ClassroomCreateNestedManyWithoutClassTeacherInput
+  classSubjectsTeaching?: Prisma.ClassSubjectCreateNestedManyWithoutTeacherInput
+  placementsCreated?: Prisma.EnrollmentPlacementCreateNestedManyWithoutPlacedByInput
 }
 
 export type SchoolUserUncheckedCreateInput = {
@@ -388,6 +400,9 @@ export type SchoolUserUncheckedCreateInput = {
   updatedAt?: Date | string
   sessions?: Prisma.SchoolSessionUncheckedCreateNestedManyWithoutUserInput
   passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
+  classroomsTeaching?: Prisma.ClassroomUncheckedCreateNestedManyWithoutClassTeacherInput
+  classSubjectsTeaching?: Prisma.ClassSubjectUncheckedCreateNestedManyWithoutTeacherInput
+  placementsCreated?: Prisma.EnrollmentPlacementUncheckedCreateNestedManyWithoutPlacedByInput
 }
 
 export type SchoolUserUpdateInput = {
@@ -405,6 +420,9 @@ export type SchoolUserUpdateInput = {
   school?: Prisma.SchoolUpdateOneRequiredWithoutUsersNestedInput
   sessions?: Prisma.SchoolSessionUpdateManyWithoutUserNestedInput
   passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
+  classroomsTeaching?: Prisma.ClassroomUpdateManyWithoutClassTeacherNestedInput
+  classSubjectsTeaching?: Prisma.ClassSubjectUpdateManyWithoutTeacherNestedInput
+  placementsCreated?: Prisma.EnrollmentPlacementUpdateManyWithoutPlacedByNestedInput
 }
 
 export type SchoolUserUncheckedUpdateInput = {
@@ -422,6 +440,9 @@ export type SchoolUserUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SchoolSessionUncheckedUpdateManyWithoutUserNestedInput
   passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
+  classroomsTeaching?: Prisma.ClassroomUncheckedUpdateManyWithoutClassTeacherNestedInput
+  classSubjectsTeaching?: Prisma.ClassSubjectUncheckedUpdateManyWithoutTeacherNestedInput
+  placementsCreated?: Prisma.EnrollmentPlacementUncheckedUpdateManyWithoutPlacedByNestedInput
 }
 
 export type SchoolUserCreateManyInput = {
@@ -546,6 +567,11 @@ export type SchoolUserScalarRelationFilter = {
   isNot?: Prisma.SchoolUserWhereInput
 }
 
+export type SchoolUserNullableScalarRelationFilter = {
+  is?: Prisma.SchoolUserWhereInput | null
+  isNot?: Prisma.SchoolUserWhereInput | null
+}
+
 export type SchoolUserCreateNestedManyWithoutSchoolInput = {
   create?: Prisma.XOR<Prisma.SchoolUserCreateWithoutSchoolInput, Prisma.SchoolUserUncheckedCreateWithoutSchoolInput> | Prisma.SchoolUserCreateWithoutSchoolInput[] | Prisma.SchoolUserUncheckedCreateWithoutSchoolInput[]
   connectOrCreate?: Prisma.SchoolUserCreateOrConnectWithoutSchoolInput | Prisma.SchoolUserCreateOrConnectWithoutSchoolInput[]
@@ -632,6 +658,54 @@ export type SchoolUserUpdateOneRequiredWithoutPasswordResetsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.SchoolUserUpdateToOneWithWhereWithoutPasswordResetsInput, Prisma.SchoolUserUpdateWithoutPasswordResetsInput>, Prisma.SchoolUserUncheckedUpdateWithoutPasswordResetsInput>
 }
 
+export type SchoolUserCreateNestedOneWithoutClassroomsTeachingInput = {
+  create?: Prisma.XOR<Prisma.SchoolUserCreateWithoutClassroomsTeachingInput, Prisma.SchoolUserUncheckedCreateWithoutClassroomsTeachingInput>
+  connectOrCreate?: Prisma.SchoolUserCreateOrConnectWithoutClassroomsTeachingInput
+  connect?: Prisma.SchoolUserWhereUniqueInput
+}
+
+export type SchoolUserUpdateOneWithoutClassroomsTeachingNestedInput = {
+  create?: Prisma.XOR<Prisma.SchoolUserCreateWithoutClassroomsTeachingInput, Prisma.SchoolUserUncheckedCreateWithoutClassroomsTeachingInput>
+  connectOrCreate?: Prisma.SchoolUserCreateOrConnectWithoutClassroomsTeachingInput
+  upsert?: Prisma.SchoolUserUpsertWithoutClassroomsTeachingInput
+  disconnect?: Prisma.SchoolUserWhereInput | boolean
+  delete?: Prisma.SchoolUserWhereInput | boolean
+  connect?: Prisma.SchoolUserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SchoolUserUpdateToOneWithWhereWithoutClassroomsTeachingInput, Prisma.SchoolUserUpdateWithoutClassroomsTeachingInput>, Prisma.SchoolUserUncheckedUpdateWithoutClassroomsTeachingInput>
+}
+
+export type SchoolUserCreateNestedOneWithoutClassSubjectsTeachingInput = {
+  create?: Prisma.XOR<Prisma.SchoolUserCreateWithoutClassSubjectsTeachingInput, Prisma.SchoolUserUncheckedCreateWithoutClassSubjectsTeachingInput>
+  connectOrCreate?: Prisma.SchoolUserCreateOrConnectWithoutClassSubjectsTeachingInput
+  connect?: Prisma.SchoolUserWhereUniqueInput
+}
+
+export type SchoolUserUpdateOneWithoutClassSubjectsTeachingNestedInput = {
+  create?: Prisma.XOR<Prisma.SchoolUserCreateWithoutClassSubjectsTeachingInput, Prisma.SchoolUserUncheckedCreateWithoutClassSubjectsTeachingInput>
+  connectOrCreate?: Prisma.SchoolUserCreateOrConnectWithoutClassSubjectsTeachingInput
+  upsert?: Prisma.SchoolUserUpsertWithoutClassSubjectsTeachingInput
+  disconnect?: Prisma.SchoolUserWhereInput | boolean
+  delete?: Prisma.SchoolUserWhereInput | boolean
+  connect?: Prisma.SchoolUserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SchoolUserUpdateToOneWithWhereWithoutClassSubjectsTeachingInput, Prisma.SchoolUserUpdateWithoutClassSubjectsTeachingInput>, Prisma.SchoolUserUncheckedUpdateWithoutClassSubjectsTeachingInput>
+}
+
+export type SchoolUserCreateNestedOneWithoutPlacementsCreatedInput = {
+  create?: Prisma.XOR<Prisma.SchoolUserCreateWithoutPlacementsCreatedInput, Prisma.SchoolUserUncheckedCreateWithoutPlacementsCreatedInput>
+  connectOrCreate?: Prisma.SchoolUserCreateOrConnectWithoutPlacementsCreatedInput
+  connect?: Prisma.SchoolUserWhereUniqueInput
+}
+
+export type SchoolUserUpdateOneWithoutPlacementsCreatedNestedInput = {
+  create?: Prisma.XOR<Prisma.SchoolUserCreateWithoutPlacementsCreatedInput, Prisma.SchoolUserUncheckedCreateWithoutPlacementsCreatedInput>
+  connectOrCreate?: Prisma.SchoolUserCreateOrConnectWithoutPlacementsCreatedInput
+  upsert?: Prisma.SchoolUserUpsertWithoutPlacementsCreatedInput
+  disconnect?: Prisma.SchoolUserWhereInput | boolean
+  delete?: Prisma.SchoolUserWhereInput | boolean
+  connect?: Prisma.SchoolUserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SchoolUserUpdateToOneWithWhereWithoutPlacementsCreatedInput, Prisma.SchoolUserUpdateWithoutPlacementsCreatedInput>, Prisma.SchoolUserUncheckedUpdateWithoutPlacementsCreatedInput>
+}
+
 export type SchoolUserCreateWithoutSchoolInput = {
   id?: string
   email: string
@@ -646,6 +720,9 @@ export type SchoolUserCreateWithoutSchoolInput = {
   updatedAt?: Date | string
   sessions?: Prisma.SchoolSessionCreateNestedManyWithoutUserInput
   passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
+  classroomsTeaching?: Prisma.ClassroomCreateNestedManyWithoutClassTeacherInput
+  classSubjectsTeaching?: Prisma.ClassSubjectCreateNestedManyWithoutTeacherInput
+  placementsCreated?: Prisma.EnrollmentPlacementCreateNestedManyWithoutPlacedByInput
 }
 
 export type SchoolUserUncheckedCreateWithoutSchoolInput = {
@@ -662,6 +739,9 @@ export type SchoolUserUncheckedCreateWithoutSchoolInput = {
   updatedAt?: Date | string
   sessions?: Prisma.SchoolSessionUncheckedCreateNestedManyWithoutUserInput
   passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
+  classroomsTeaching?: Prisma.ClassroomUncheckedCreateNestedManyWithoutClassTeacherInput
+  classSubjectsTeaching?: Prisma.ClassSubjectUncheckedCreateNestedManyWithoutTeacherInput
+  placementsCreated?: Prisma.EnrollmentPlacementUncheckedCreateNestedManyWithoutPlacedByInput
 }
 
 export type SchoolUserCreateOrConnectWithoutSchoolInput = {
@@ -722,6 +802,9 @@ export type SchoolUserCreateWithoutSessionsInput = {
   updatedAt?: Date | string
   school: Prisma.SchoolCreateNestedOneWithoutUsersInput
   passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
+  classroomsTeaching?: Prisma.ClassroomCreateNestedManyWithoutClassTeacherInput
+  classSubjectsTeaching?: Prisma.ClassSubjectCreateNestedManyWithoutTeacherInput
+  placementsCreated?: Prisma.EnrollmentPlacementCreateNestedManyWithoutPlacedByInput
 }
 
 export type SchoolUserUncheckedCreateWithoutSessionsInput = {
@@ -738,6 +821,9 @@ export type SchoolUserUncheckedCreateWithoutSessionsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
+  classroomsTeaching?: Prisma.ClassroomUncheckedCreateNestedManyWithoutClassTeacherInput
+  classSubjectsTeaching?: Prisma.ClassSubjectUncheckedCreateNestedManyWithoutTeacherInput
+  placementsCreated?: Prisma.EnrollmentPlacementUncheckedCreateNestedManyWithoutPlacedByInput
 }
 
 export type SchoolUserCreateOrConnectWithoutSessionsInput = {
@@ -770,6 +856,9 @@ export type SchoolUserUpdateWithoutSessionsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   school?: Prisma.SchoolUpdateOneRequiredWithoutUsersNestedInput
   passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
+  classroomsTeaching?: Prisma.ClassroomUpdateManyWithoutClassTeacherNestedInput
+  classSubjectsTeaching?: Prisma.ClassSubjectUpdateManyWithoutTeacherNestedInput
+  placementsCreated?: Prisma.EnrollmentPlacementUpdateManyWithoutPlacedByNestedInput
 }
 
 export type SchoolUserUncheckedUpdateWithoutSessionsInput = {
@@ -786,6 +875,9 @@ export type SchoolUserUncheckedUpdateWithoutSessionsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
+  classroomsTeaching?: Prisma.ClassroomUncheckedUpdateManyWithoutClassTeacherNestedInput
+  classSubjectsTeaching?: Prisma.ClassSubjectUncheckedUpdateManyWithoutTeacherNestedInput
+  placementsCreated?: Prisma.EnrollmentPlacementUncheckedUpdateManyWithoutPlacedByNestedInput
 }
 
 export type SchoolUserCreateWithoutPasswordResetsInput = {
@@ -802,6 +894,9 @@ export type SchoolUserCreateWithoutPasswordResetsInput = {
   updatedAt?: Date | string
   school: Prisma.SchoolCreateNestedOneWithoutUsersInput
   sessions?: Prisma.SchoolSessionCreateNestedManyWithoutUserInput
+  classroomsTeaching?: Prisma.ClassroomCreateNestedManyWithoutClassTeacherInput
+  classSubjectsTeaching?: Prisma.ClassSubjectCreateNestedManyWithoutTeacherInput
+  placementsCreated?: Prisma.EnrollmentPlacementCreateNestedManyWithoutPlacedByInput
 }
 
 export type SchoolUserUncheckedCreateWithoutPasswordResetsInput = {
@@ -818,6 +913,9 @@ export type SchoolUserUncheckedCreateWithoutPasswordResetsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SchoolSessionUncheckedCreateNestedManyWithoutUserInput
+  classroomsTeaching?: Prisma.ClassroomUncheckedCreateNestedManyWithoutClassTeacherInput
+  classSubjectsTeaching?: Prisma.ClassSubjectUncheckedCreateNestedManyWithoutTeacherInput
+  placementsCreated?: Prisma.EnrollmentPlacementUncheckedCreateNestedManyWithoutPlacedByInput
 }
 
 export type SchoolUserCreateOrConnectWithoutPasswordResetsInput = {
@@ -850,6 +948,9 @@ export type SchoolUserUpdateWithoutPasswordResetsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   school?: Prisma.SchoolUpdateOneRequiredWithoutUsersNestedInput
   sessions?: Prisma.SchoolSessionUpdateManyWithoutUserNestedInput
+  classroomsTeaching?: Prisma.ClassroomUpdateManyWithoutClassTeacherNestedInput
+  classSubjectsTeaching?: Prisma.ClassSubjectUpdateManyWithoutTeacherNestedInput
+  placementsCreated?: Prisma.EnrollmentPlacementUpdateManyWithoutPlacedByNestedInput
 }
 
 export type SchoolUserUncheckedUpdateWithoutPasswordResetsInput = {
@@ -866,6 +967,285 @@ export type SchoolUserUncheckedUpdateWithoutPasswordResetsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SchoolSessionUncheckedUpdateManyWithoutUserNestedInput
+  classroomsTeaching?: Prisma.ClassroomUncheckedUpdateManyWithoutClassTeacherNestedInput
+  classSubjectsTeaching?: Prisma.ClassSubjectUncheckedUpdateManyWithoutTeacherNestedInput
+  placementsCreated?: Prisma.EnrollmentPlacementUncheckedUpdateManyWithoutPlacedByNestedInput
+}
+
+export type SchoolUserCreateWithoutClassroomsTeachingInput = {
+  id?: string
+  email: string
+  normalizedEmail: string
+  fullName: string
+  passwordHash: string
+  role: $Enums.SchoolUserRole
+  status?: $Enums.UserStatus
+  mustResetPassword?: boolean
+  version?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  school: Prisma.SchoolCreateNestedOneWithoutUsersInput
+  sessions?: Prisma.SchoolSessionCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
+  classSubjectsTeaching?: Prisma.ClassSubjectCreateNestedManyWithoutTeacherInput
+  placementsCreated?: Prisma.EnrollmentPlacementCreateNestedManyWithoutPlacedByInput
+}
+
+export type SchoolUserUncheckedCreateWithoutClassroomsTeachingInput = {
+  id?: string
+  schoolId: string
+  email: string
+  normalizedEmail: string
+  fullName: string
+  passwordHash: string
+  role: $Enums.SchoolUserRole
+  status?: $Enums.UserStatus
+  mustResetPassword?: boolean
+  version?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SchoolSessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
+  classSubjectsTeaching?: Prisma.ClassSubjectUncheckedCreateNestedManyWithoutTeacherInput
+  placementsCreated?: Prisma.EnrollmentPlacementUncheckedCreateNestedManyWithoutPlacedByInput
+}
+
+export type SchoolUserCreateOrConnectWithoutClassroomsTeachingInput = {
+  where: Prisma.SchoolUserWhereUniqueInput
+  create: Prisma.XOR<Prisma.SchoolUserCreateWithoutClassroomsTeachingInput, Prisma.SchoolUserUncheckedCreateWithoutClassroomsTeachingInput>
+}
+
+export type SchoolUserUpsertWithoutClassroomsTeachingInput = {
+  update: Prisma.XOR<Prisma.SchoolUserUpdateWithoutClassroomsTeachingInput, Prisma.SchoolUserUncheckedUpdateWithoutClassroomsTeachingInput>
+  create: Prisma.XOR<Prisma.SchoolUserCreateWithoutClassroomsTeachingInput, Prisma.SchoolUserUncheckedCreateWithoutClassroomsTeachingInput>
+  where?: Prisma.SchoolUserWhereInput
+}
+
+export type SchoolUserUpdateToOneWithWhereWithoutClassroomsTeachingInput = {
+  where?: Prisma.SchoolUserWhereInput
+  data: Prisma.XOR<Prisma.SchoolUserUpdateWithoutClassroomsTeachingInput, Prisma.SchoolUserUncheckedUpdateWithoutClassroomsTeachingInput>
+}
+
+export type SchoolUserUpdateWithoutClassroomsTeachingInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  normalizedEmail?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumSchoolUserRoleFieldUpdateOperationsInput | $Enums.SchoolUserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  mustResetPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  school?: Prisma.SchoolUpdateOneRequiredWithoutUsersNestedInput
+  sessions?: Prisma.SchoolSessionUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
+  classSubjectsTeaching?: Prisma.ClassSubjectUpdateManyWithoutTeacherNestedInput
+  placementsCreated?: Prisma.EnrollmentPlacementUpdateManyWithoutPlacedByNestedInput
+}
+
+export type SchoolUserUncheckedUpdateWithoutClassroomsTeachingInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  normalizedEmail?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumSchoolUserRoleFieldUpdateOperationsInput | $Enums.SchoolUserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  mustResetPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SchoolSessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
+  classSubjectsTeaching?: Prisma.ClassSubjectUncheckedUpdateManyWithoutTeacherNestedInput
+  placementsCreated?: Prisma.EnrollmentPlacementUncheckedUpdateManyWithoutPlacedByNestedInput
+}
+
+export type SchoolUserCreateWithoutClassSubjectsTeachingInput = {
+  id?: string
+  email: string
+  normalizedEmail: string
+  fullName: string
+  passwordHash: string
+  role: $Enums.SchoolUserRole
+  status?: $Enums.UserStatus
+  mustResetPassword?: boolean
+  version?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  school: Prisma.SchoolCreateNestedOneWithoutUsersInput
+  sessions?: Prisma.SchoolSessionCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
+  classroomsTeaching?: Prisma.ClassroomCreateNestedManyWithoutClassTeacherInput
+  placementsCreated?: Prisma.EnrollmentPlacementCreateNestedManyWithoutPlacedByInput
+}
+
+export type SchoolUserUncheckedCreateWithoutClassSubjectsTeachingInput = {
+  id?: string
+  schoolId: string
+  email: string
+  normalizedEmail: string
+  fullName: string
+  passwordHash: string
+  role: $Enums.SchoolUserRole
+  status?: $Enums.UserStatus
+  mustResetPassword?: boolean
+  version?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SchoolSessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
+  classroomsTeaching?: Prisma.ClassroomUncheckedCreateNestedManyWithoutClassTeacherInput
+  placementsCreated?: Prisma.EnrollmentPlacementUncheckedCreateNestedManyWithoutPlacedByInput
+}
+
+export type SchoolUserCreateOrConnectWithoutClassSubjectsTeachingInput = {
+  where: Prisma.SchoolUserWhereUniqueInput
+  create: Prisma.XOR<Prisma.SchoolUserCreateWithoutClassSubjectsTeachingInput, Prisma.SchoolUserUncheckedCreateWithoutClassSubjectsTeachingInput>
+}
+
+export type SchoolUserUpsertWithoutClassSubjectsTeachingInput = {
+  update: Prisma.XOR<Prisma.SchoolUserUpdateWithoutClassSubjectsTeachingInput, Prisma.SchoolUserUncheckedUpdateWithoutClassSubjectsTeachingInput>
+  create: Prisma.XOR<Prisma.SchoolUserCreateWithoutClassSubjectsTeachingInput, Prisma.SchoolUserUncheckedCreateWithoutClassSubjectsTeachingInput>
+  where?: Prisma.SchoolUserWhereInput
+}
+
+export type SchoolUserUpdateToOneWithWhereWithoutClassSubjectsTeachingInput = {
+  where?: Prisma.SchoolUserWhereInput
+  data: Prisma.XOR<Prisma.SchoolUserUpdateWithoutClassSubjectsTeachingInput, Prisma.SchoolUserUncheckedUpdateWithoutClassSubjectsTeachingInput>
+}
+
+export type SchoolUserUpdateWithoutClassSubjectsTeachingInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  normalizedEmail?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumSchoolUserRoleFieldUpdateOperationsInput | $Enums.SchoolUserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  mustResetPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  school?: Prisma.SchoolUpdateOneRequiredWithoutUsersNestedInput
+  sessions?: Prisma.SchoolSessionUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
+  classroomsTeaching?: Prisma.ClassroomUpdateManyWithoutClassTeacherNestedInput
+  placementsCreated?: Prisma.EnrollmentPlacementUpdateManyWithoutPlacedByNestedInput
+}
+
+export type SchoolUserUncheckedUpdateWithoutClassSubjectsTeachingInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  normalizedEmail?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumSchoolUserRoleFieldUpdateOperationsInput | $Enums.SchoolUserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  mustResetPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SchoolSessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
+  classroomsTeaching?: Prisma.ClassroomUncheckedUpdateManyWithoutClassTeacherNestedInput
+  placementsCreated?: Prisma.EnrollmentPlacementUncheckedUpdateManyWithoutPlacedByNestedInput
+}
+
+export type SchoolUserCreateWithoutPlacementsCreatedInput = {
+  id?: string
+  email: string
+  normalizedEmail: string
+  fullName: string
+  passwordHash: string
+  role: $Enums.SchoolUserRole
+  status?: $Enums.UserStatus
+  mustResetPassword?: boolean
+  version?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  school: Prisma.SchoolCreateNestedOneWithoutUsersInput
+  sessions?: Prisma.SchoolSessionCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
+  classroomsTeaching?: Prisma.ClassroomCreateNestedManyWithoutClassTeacherInput
+  classSubjectsTeaching?: Prisma.ClassSubjectCreateNestedManyWithoutTeacherInput
+}
+
+export type SchoolUserUncheckedCreateWithoutPlacementsCreatedInput = {
+  id?: string
+  schoolId: string
+  email: string
+  normalizedEmail: string
+  fullName: string
+  passwordHash: string
+  role: $Enums.SchoolUserRole
+  status?: $Enums.UserStatus
+  mustResetPassword?: boolean
+  version?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SchoolSessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
+  classroomsTeaching?: Prisma.ClassroomUncheckedCreateNestedManyWithoutClassTeacherInput
+  classSubjectsTeaching?: Prisma.ClassSubjectUncheckedCreateNestedManyWithoutTeacherInput
+}
+
+export type SchoolUserCreateOrConnectWithoutPlacementsCreatedInput = {
+  where: Prisma.SchoolUserWhereUniqueInput
+  create: Prisma.XOR<Prisma.SchoolUserCreateWithoutPlacementsCreatedInput, Prisma.SchoolUserUncheckedCreateWithoutPlacementsCreatedInput>
+}
+
+export type SchoolUserUpsertWithoutPlacementsCreatedInput = {
+  update: Prisma.XOR<Prisma.SchoolUserUpdateWithoutPlacementsCreatedInput, Prisma.SchoolUserUncheckedUpdateWithoutPlacementsCreatedInput>
+  create: Prisma.XOR<Prisma.SchoolUserCreateWithoutPlacementsCreatedInput, Prisma.SchoolUserUncheckedCreateWithoutPlacementsCreatedInput>
+  where?: Prisma.SchoolUserWhereInput
+}
+
+export type SchoolUserUpdateToOneWithWhereWithoutPlacementsCreatedInput = {
+  where?: Prisma.SchoolUserWhereInput
+  data: Prisma.XOR<Prisma.SchoolUserUpdateWithoutPlacementsCreatedInput, Prisma.SchoolUserUncheckedUpdateWithoutPlacementsCreatedInput>
+}
+
+export type SchoolUserUpdateWithoutPlacementsCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  normalizedEmail?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumSchoolUserRoleFieldUpdateOperationsInput | $Enums.SchoolUserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  mustResetPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  school?: Prisma.SchoolUpdateOneRequiredWithoutUsersNestedInput
+  sessions?: Prisma.SchoolSessionUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
+  classroomsTeaching?: Prisma.ClassroomUpdateManyWithoutClassTeacherNestedInput
+  classSubjectsTeaching?: Prisma.ClassSubjectUpdateManyWithoutTeacherNestedInput
+}
+
+export type SchoolUserUncheckedUpdateWithoutPlacementsCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  normalizedEmail?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumSchoolUserRoleFieldUpdateOperationsInput | $Enums.SchoolUserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  mustResetPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SchoolSessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
+  classroomsTeaching?: Prisma.ClassroomUncheckedUpdateManyWithoutClassTeacherNestedInput
+  classSubjectsTeaching?: Prisma.ClassSubjectUncheckedUpdateManyWithoutTeacherNestedInput
 }
 
 export type SchoolUserCreateManySchoolInput = {
@@ -896,6 +1276,9 @@ export type SchoolUserUpdateWithoutSchoolInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SchoolSessionUpdateManyWithoutUserNestedInput
   passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
+  classroomsTeaching?: Prisma.ClassroomUpdateManyWithoutClassTeacherNestedInput
+  classSubjectsTeaching?: Prisma.ClassSubjectUpdateManyWithoutTeacherNestedInput
+  placementsCreated?: Prisma.EnrollmentPlacementUpdateManyWithoutPlacedByNestedInput
 }
 
 export type SchoolUserUncheckedUpdateWithoutSchoolInput = {
@@ -912,6 +1295,9 @@ export type SchoolUserUncheckedUpdateWithoutSchoolInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SchoolSessionUncheckedUpdateManyWithoutUserNestedInput
   passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
+  classroomsTeaching?: Prisma.ClassroomUncheckedUpdateManyWithoutClassTeacherNestedInput
+  classSubjectsTeaching?: Prisma.ClassSubjectUncheckedUpdateManyWithoutTeacherNestedInput
+  placementsCreated?: Prisma.EnrollmentPlacementUncheckedUpdateManyWithoutPlacedByNestedInput
 }
 
 export type SchoolUserUncheckedUpdateManyWithoutSchoolInput = {
@@ -936,11 +1322,17 @@ export type SchoolUserUncheckedUpdateManyWithoutSchoolInput = {
 export type SchoolUserCountOutputType = {
   sessions: number
   passwordResets: number
+  classroomsTeaching: number
+  classSubjectsTeaching: number
+  placementsCreated: number
 }
 
 export type SchoolUserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   sessions?: boolean | SchoolUserCountOutputTypeCountSessionsArgs
   passwordResets?: boolean | SchoolUserCountOutputTypeCountPasswordResetsArgs
+  classroomsTeaching?: boolean | SchoolUserCountOutputTypeCountClassroomsTeachingArgs
+  classSubjectsTeaching?: boolean | SchoolUserCountOutputTypeCountClassSubjectsTeachingArgs
+  placementsCreated?: boolean | SchoolUserCountOutputTypeCountPlacementsCreatedArgs
 }
 
 /**
@@ -967,6 +1359,27 @@ export type SchoolUserCountOutputTypeCountPasswordResetsArgs<ExtArgs extends run
   where?: Prisma.PasswordResetWhereInput
 }
 
+/**
+ * SchoolUserCountOutputType without action
+ */
+export type SchoolUserCountOutputTypeCountClassroomsTeachingArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ClassroomWhereInput
+}
+
+/**
+ * SchoolUserCountOutputType without action
+ */
+export type SchoolUserCountOutputTypeCountClassSubjectsTeachingArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ClassSubjectWhereInput
+}
+
+/**
+ * SchoolUserCountOutputType without action
+ */
+export type SchoolUserCountOutputTypeCountPlacementsCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.EnrollmentPlacementWhereInput
+}
+
 
 export type SchoolUserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -984,6 +1397,9 @@ export type SchoolUserSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
   sessions?: boolean | Prisma.SchoolUser$sessionsArgs<ExtArgs>
   passwordResets?: boolean | Prisma.SchoolUser$passwordResetsArgs<ExtArgs>
+  classroomsTeaching?: boolean | Prisma.SchoolUser$classroomsTeachingArgs<ExtArgs>
+  classSubjectsTeaching?: boolean | Prisma.SchoolUser$classSubjectsTeachingArgs<ExtArgs>
+  placementsCreated?: boolean | Prisma.SchoolUser$placementsCreatedArgs<ExtArgs>
   _count?: boolean | Prisma.SchoolUserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["schoolUser"]>
 
@@ -1039,6 +1455,9 @@ export type SchoolUserInclude<ExtArgs extends runtime.Types.Extensions.InternalA
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
   sessions?: boolean | Prisma.SchoolUser$sessionsArgs<ExtArgs>
   passwordResets?: boolean | Prisma.SchoolUser$passwordResetsArgs<ExtArgs>
+  classroomsTeaching?: boolean | Prisma.SchoolUser$classroomsTeachingArgs<ExtArgs>
+  classSubjectsTeaching?: boolean | Prisma.SchoolUser$classSubjectsTeachingArgs<ExtArgs>
+  placementsCreated?: boolean | Prisma.SchoolUser$placementsCreatedArgs<ExtArgs>
   _count?: boolean | Prisma.SchoolUserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type SchoolUserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1054,6 +1473,9 @@ export type $SchoolUserPayload<ExtArgs extends runtime.Types.Extensions.Internal
     school: Prisma.$SchoolPayload<ExtArgs>
     sessions: Prisma.$SchoolSessionPayload<ExtArgs>[]
     passwordResets: Prisma.$PasswordResetPayload<ExtArgs>[]
+    classroomsTeaching: Prisma.$ClassroomPayload<ExtArgs>[]
+    classSubjectsTeaching: Prisma.$ClassSubjectPayload<ExtArgs>[]
+    placementsCreated: Prisma.$EnrollmentPlacementPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1465,6 +1887,9 @@ export interface Prisma__SchoolUserClient<T, Null = never, ExtArgs extends runti
   school<T extends Prisma.SchoolDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SchoolDefaultArgs<ExtArgs>>): Prisma.Prisma__SchoolClient<runtime.Types.Result.GetResult<Prisma.$SchoolPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   sessions<T extends Prisma.SchoolUser$sessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SchoolUser$sessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SchoolSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   passwordResets<T extends Prisma.SchoolUser$passwordResetsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SchoolUser$passwordResetsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PasswordResetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  classroomsTeaching<T extends Prisma.SchoolUser$classroomsTeachingArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SchoolUser$classroomsTeachingArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClassroomPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  classSubjectsTeaching<T extends Prisma.SchoolUser$classSubjectsTeachingArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SchoolUser$classSubjectsTeachingArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClassSubjectPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  placementsCreated<T extends Prisma.SchoolUser$placementsCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SchoolUser$placementsCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EnrollmentPlacementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1952,6 +2377,78 @@ export type SchoolUser$passwordResetsArgs<ExtArgs extends runtime.Types.Extensio
   take?: number
   skip?: number
   distinct?: Prisma.PasswordResetScalarFieldEnum | Prisma.PasswordResetScalarFieldEnum[]
+}
+
+/**
+ * SchoolUser.classroomsTeaching
+ */
+export type SchoolUser$classroomsTeachingArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Classroom
+   */
+  select?: Prisma.ClassroomSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Classroom
+   */
+  omit?: Prisma.ClassroomOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ClassroomInclude<ExtArgs> | null
+  where?: Prisma.ClassroomWhereInput
+  orderBy?: Prisma.ClassroomOrderByWithRelationInput | Prisma.ClassroomOrderByWithRelationInput[]
+  cursor?: Prisma.ClassroomWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ClassroomScalarFieldEnum | Prisma.ClassroomScalarFieldEnum[]
+}
+
+/**
+ * SchoolUser.classSubjectsTeaching
+ */
+export type SchoolUser$classSubjectsTeachingArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ClassSubject
+   */
+  select?: Prisma.ClassSubjectSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ClassSubject
+   */
+  omit?: Prisma.ClassSubjectOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ClassSubjectInclude<ExtArgs> | null
+  where?: Prisma.ClassSubjectWhereInput
+  orderBy?: Prisma.ClassSubjectOrderByWithRelationInput | Prisma.ClassSubjectOrderByWithRelationInput[]
+  cursor?: Prisma.ClassSubjectWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ClassSubjectScalarFieldEnum | Prisma.ClassSubjectScalarFieldEnum[]
+}
+
+/**
+ * SchoolUser.placementsCreated
+ */
+export type SchoolUser$placementsCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the EnrollmentPlacement
+   */
+  select?: Prisma.EnrollmentPlacementSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the EnrollmentPlacement
+   */
+  omit?: Prisma.EnrollmentPlacementOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EnrollmentPlacementInclude<ExtArgs> | null
+  where?: Prisma.EnrollmentPlacementWhereInput
+  orderBy?: Prisma.EnrollmentPlacementOrderByWithRelationInput | Prisma.EnrollmentPlacementOrderByWithRelationInput[]
+  cursor?: Prisma.EnrollmentPlacementWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.EnrollmentPlacementScalarFieldEnum | Prisma.EnrollmentPlacementScalarFieldEnum[]
 }
 
 /**

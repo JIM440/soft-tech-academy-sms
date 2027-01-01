@@ -24,8 +24,7 @@ export const SchoolUserRole = {
   PRINCIPAL: 'PRINCIPAL',
   EXAM_OFFICER: 'EXAM_OFFICER',
   TEACHER: 'TEACHER',
-  BURSAR: 'BURSAR',
-  PARENT: 'PARENT'
+  BURSAR: 'BURSAR'
 } as const
 
 export type SchoolUserRole = (typeof SchoolUserRole)[keyof typeof SchoolUserRole]
@@ -81,3 +80,23 @@ export const SectionStatus = {
 } as const
 
 export type SectionStatus = (typeof SectionStatus)[keyof typeof SectionStatus]
+
+
+export const StudentLifecycleStatus = {
+  ACTIVE: 'ACTIVE',
+  ARCHIVED: 'ARCHIVED',
+  GRADUATED: 'GRADUATED',
+  TRANSFERRED_OUT: 'TRANSFERRED_OUT',
+  LEFT: 'LEFT'
+} as const
+
+export type StudentLifecycleStatus = (typeof StudentLifecycleStatus)[keyof typeof StudentLifecycleStatus]
+
+
+export const EnrollmentStatus = {
+  ACTIVE: 'ACTIVE',
+  COMPLETED: 'COMPLETED',
+  WITHDRAWN: 'WITHDRAWN'
+} as const
+
+export type EnrollmentStatus = (typeof EnrollmentStatus)[keyof typeof EnrollmentStatus]

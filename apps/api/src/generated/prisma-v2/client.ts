@@ -97,6 +97,36 @@ export type Section = Prisma.SectionModel
  */
 export type Period = Prisma.PeriodModel
 /**
+ * Model Student
+ *
+ */
+export type Student = Prisma.StudentModel
+/**
+ * Model Subject
+ *
+ */
+export type Subject = Prisma.SubjectModel
+/**
+ * Model Classroom
+ *
+ */
+export type Classroom = Prisma.ClassroomModel
+/**
+ * Model ClassSubject
+ *
+ */
+export type ClassSubject = Prisma.ClassSubjectModel
+/**
+ * Model Enrollment
+ *
+ */
+export type Enrollment = Prisma.EnrollmentModel
+/**
+ * Model EnrollmentPlacement
+ *
+ */
+export type EnrollmentPlacement = Prisma.EnrollmentPlacementModel
+/**
  * Model AuditEvent
  *
  */

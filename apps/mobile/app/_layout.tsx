@@ -1,10 +1,11 @@
 import "../src/i18n";
 import { Stack } from "expo-router";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { MutationCache, QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { ActivityIndicator, Platform, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useFonts } from "expo-font";
+import { useAudioPlayer } from "expo-audio";
 import { Figtree_400Regular, Figtree_500Medium, Figtree_600SemiBold, Figtree_700Bold, Figtree_800ExtraBold } from "@expo-google-fonts/figtree";
 import { BricolageGrotesque_600SemiBold, BricolageGrotesque_700Bold, BricolageGrotesque_800ExtraBold } from "@expo-google-fonts/bricolage-grotesque";
 import { initializeDatabase } from "../src/storage/database";
@@ -12,7 +13,14 @@ import { colors } from "@academy/design-tokens";
 import { BrandMark } from "../src/components/brand-mark";
 
 export default function RootLayout() {
-  const [queryClient] = useState(() => new QueryClient({ defaultOptions: { queries: { staleTime: 30_000, retry: 1 } } }));
+  const successPlayer = useAudioPlayer(require("../assets/task-success.wav"));
+  const [queryClient] = useState(() => new QueryClient({
+    mutationCache: new MutationCache({ onSuccess: () => {
+      successPlayer.volume = 0.35;
+      void successPlayer.seekTo(0).then(() => successPlayer.play()).catch(() => undefined);
+    } }),
+    defaultOptions: { queries: { staleTime: 30_000, retry: 1 } },
+  }));
   const [fontsLoaded] = useFonts({ Figtree_400Regular, Figtree_500Medium, Figtree_600SemiBold, Figtree_700Bold, Figtree_800ExtraBold, BricolageGrotesque_600SemiBold, BricolageGrotesque_700Bold, BricolageGrotesque_800ExtraBold });
   useEffect(() => {
     // Expo SQLite's web worker is single-writer per origin; the native app owns the offline store.

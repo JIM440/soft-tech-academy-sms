@@ -282,6 +282,12 @@ export type SchoolWhereInput = {
   academicYears?: Prisma.AcademicYearListRelationFilter
   sections?: Prisma.SectionListRelationFilter
   periods?: Prisma.PeriodListRelationFilter
+  students?: Prisma.StudentListRelationFilter
+  subjects?: Prisma.SubjectListRelationFilter
+  classrooms?: Prisma.ClassroomListRelationFilter
+  classSubjects?: Prisma.ClassSubjectListRelationFilter
+  enrollments?: Prisma.EnrollmentListRelationFilter
+  placements?: Prisma.EnrollmentPlacementListRelationFilter
   auditEvents?: Prisma.AuditEventListRelationFilter
   adminInvites?: Prisma.SchoolAdminInviteListRelationFilter
   verifiedBy?: Prisma.XOR<Prisma.PlatformAdminNullableScalarRelationFilter, Prisma.PlatformAdminWhereInput> | null
@@ -309,6 +315,12 @@ export type SchoolOrderByWithRelationInput = {
   academicYears?: Prisma.AcademicYearOrderByRelationAggregateInput
   sections?: Prisma.SectionOrderByRelationAggregateInput
   periods?: Prisma.PeriodOrderByRelationAggregateInput
+  students?: Prisma.StudentOrderByRelationAggregateInput
+  subjects?: Prisma.SubjectOrderByRelationAggregateInput
+  classrooms?: Prisma.ClassroomOrderByRelationAggregateInput
+  classSubjects?: Prisma.ClassSubjectOrderByRelationAggregateInput
+  enrollments?: Prisma.EnrollmentOrderByRelationAggregateInput
+  placements?: Prisma.EnrollmentPlacementOrderByRelationAggregateInput
   auditEvents?: Prisma.AuditEventOrderByRelationAggregateInput
   adminInvites?: Prisma.SchoolAdminInviteOrderByRelationAggregateInput
   verifiedBy?: Prisma.PlatformAdminOrderByWithRelationInput
@@ -339,6 +351,12 @@ export type SchoolWhereUniqueInput = Prisma.AtLeast<{
   academicYears?: Prisma.AcademicYearListRelationFilter
   sections?: Prisma.SectionListRelationFilter
   periods?: Prisma.PeriodListRelationFilter
+  students?: Prisma.StudentListRelationFilter
+  subjects?: Prisma.SubjectListRelationFilter
+  classrooms?: Prisma.ClassroomListRelationFilter
+  classSubjects?: Prisma.ClassSubjectListRelationFilter
+  enrollments?: Prisma.EnrollmentListRelationFilter
+  placements?: Prisma.EnrollmentPlacementListRelationFilter
   auditEvents?: Prisma.AuditEventListRelationFilter
   adminInvites?: Prisma.SchoolAdminInviteListRelationFilter
   verifiedBy?: Prisma.XOR<Prisma.PlatformAdminNullableScalarRelationFilter, Prisma.PlatformAdminWhereInput> | null
@@ -411,6 +429,12 @@ export type SchoolCreateInput = {
   academicYears?: Prisma.AcademicYearCreateNestedManyWithoutSchoolInput
   sections?: Prisma.SectionCreateNestedManyWithoutSchoolInput
   periods?: Prisma.PeriodCreateNestedManyWithoutSchoolInput
+  students?: Prisma.StudentCreateNestedManyWithoutSchoolInput
+  subjects?: Prisma.SubjectCreateNestedManyWithoutSchoolInput
+  classrooms?: Prisma.ClassroomCreateNestedManyWithoutSchoolInput
+  classSubjects?: Prisma.ClassSubjectCreateNestedManyWithoutSchoolInput
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutSchoolInput
+  placements?: Prisma.EnrollmentPlacementCreateNestedManyWithoutSchoolInput
   auditEvents?: Prisma.AuditEventCreateNestedManyWithoutSchoolInput
   adminInvites?: Prisma.SchoolAdminInviteCreateNestedManyWithoutSchoolInput
   verifiedBy?: Prisma.PlatformAdminCreateNestedOneWithoutVerifiedSchoolsInput
@@ -438,6 +462,12 @@ export type SchoolUncheckedCreateInput = {
   academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutSchoolInput
   sections?: Prisma.SectionUncheckedCreateNestedManyWithoutSchoolInput
   periods?: Prisma.PeriodUncheckedCreateNestedManyWithoutSchoolInput
+  students?: Prisma.StudentUncheckedCreateNestedManyWithoutSchoolInput
+  subjects?: Prisma.SubjectUncheckedCreateNestedManyWithoutSchoolInput
+  classrooms?: Prisma.ClassroomUncheckedCreateNestedManyWithoutSchoolInput
+  classSubjects?: Prisma.ClassSubjectUncheckedCreateNestedManyWithoutSchoolInput
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutSchoolInput
+  placements?: Prisma.EnrollmentPlacementUncheckedCreateNestedManyWithoutSchoolInput
   auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutSchoolInput
   adminInvites?: Prisma.SchoolAdminInviteUncheckedCreateNestedManyWithoutSchoolInput
 }
@@ -463,6 +493,12 @@ export type SchoolUpdateInput = {
   academicYears?: Prisma.AcademicYearUpdateManyWithoutSchoolNestedInput
   sections?: Prisma.SectionUpdateManyWithoutSchoolNestedInput
   periods?: Prisma.PeriodUpdateManyWithoutSchoolNestedInput
+  students?: Prisma.StudentUpdateManyWithoutSchoolNestedInput
+  subjects?: Prisma.SubjectUpdateManyWithoutSchoolNestedInput
+  classrooms?: Prisma.ClassroomUpdateManyWithoutSchoolNestedInput
+  classSubjects?: Prisma.ClassSubjectUpdateManyWithoutSchoolNestedInput
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutSchoolNestedInput
+  placements?: Prisma.EnrollmentPlacementUpdateManyWithoutSchoolNestedInput
   auditEvents?: Prisma.AuditEventUpdateManyWithoutSchoolNestedInput
   adminInvites?: Prisma.SchoolAdminInviteUpdateManyWithoutSchoolNestedInput
   verifiedBy?: Prisma.PlatformAdminUpdateOneWithoutVerifiedSchoolsNestedInput
@@ -490,6 +526,12 @@ export type SchoolUncheckedUpdateInput = {
   academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutSchoolNestedInput
   sections?: Prisma.SectionUncheckedUpdateManyWithoutSchoolNestedInput
   periods?: Prisma.PeriodUncheckedUpdateManyWithoutSchoolNestedInput
+  students?: Prisma.StudentUncheckedUpdateManyWithoutSchoolNestedInput
+  subjects?: Prisma.SubjectUncheckedUpdateManyWithoutSchoolNestedInput
+  classrooms?: Prisma.ClassroomUncheckedUpdateManyWithoutSchoolNestedInput
+  classSubjects?: Prisma.ClassSubjectUncheckedUpdateManyWithoutSchoolNestedInput
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutSchoolNestedInput
+  placements?: Prisma.EnrollmentPlacementUncheckedUpdateManyWithoutSchoolNestedInput
   auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutSchoolNestedInput
   adminInvites?: Prisma.SchoolAdminInviteUncheckedUpdateManyWithoutSchoolNestedInput
 }
@@ -764,6 +806,90 @@ export type SchoolUpdateOneRequiredWithoutPeriodsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.SchoolUpdateToOneWithWhereWithoutPeriodsInput, Prisma.SchoolUpdateWithoutPeriodsInput>, Prisma.SchoolUncheckedUpdateWithoutPeriodsInput>
 }
 
+export type SchoolCreateNestedOneWithoutStudentsInput = {
+  create?: Prisma.XOR<Prisma.SchoolCreateWithoutStudentsInput, Prisma.SchoolUncheckedCreateWithoutStudentsInput>
+  connectOrCreate?: Prisma.SchoolCreateOrConnectWithoutStudentsInput
+  connect?: Prisma.SchoolWhereUniqueInput
+}
+
+export type SchoolUpdateOneRequiredWithoutStudentsNestedInput = {
+  create?: Prisma.XOR<Prisma.SchoolCreateWithoutStudentsInput, Prisma.SchoolUncheckedCreateWithoutStudentsInput>
+  connectOrCreate?: Prisma.SchoolCreateOrConnectWithoutStudentsInput
+  upsert?: Prisma.SchoolUpsertWithoutStudentsInput
+  connect?: Prisma.SchoolWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SchoolUpdateToOneWithWhereWithoutStudentsInput, Prisma.SchoolUpdateWithoutStudentsInput>, Prisma.SchoolUncheckedUpdateWithoutStudentsInput>
+}
+
+export type SchoolCreateNestedOneWithoutSubjectsInput = {
+  create?: Prisma.XOR<Prisma.SchoolCreateWithoutSubjectsInput, Prisma.SchoolUncheckedCreateWithoutSubjectsInput>
+  connectOrCreate?: Prisma.SchoolCreateOrConnectWithoutSubjectsInput
+  connect?: Prisma.SchoolWhereUniqueInput
+}
+
+export type SchoolUpdateOneRequiredWithoutSubjectsNestedInput = {
+  create?: Prisma.XOR<Prisma.SchoolCreateWithoutSubjectsInput, Prisma.SchoolUncheckedCreateWithoutSubjectsInput>
+  connectOrCreate?: Prisma.SchoolCreateOrConnectWithoutSubjectsInput
+  upsert?: Prisma.SchoolUpsertWithoutSubjectsInput
+  connect?: Prisma.SchoolWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SchoolUpdateToOneWithWhereWithoutSubjectsInput, Prisma.SchoolUpdateWithoutSubjectsInput>, Prisma.SchoolUncheckedUpdateWithoutSubjectsInput>
+}
+
+export type SchoolCreateNestedOneWithoutClassroomsInput = {
+  create?: Prisma.XOR<Prisma.SchoolCreateWithoutClassroomsInput, Prisma.SchoolUncheckedCreateWithoutClassroomsInput>
+  connectOrCreate?: Prisma.SchoolCreateOrConnectWithoutClassroomsInput
+  connect?: Prisma.SchoolWhereUniqueInput
+}
+
+export type SchoolUpdateOneRequiredWithoutClassroomsNestedInput = {
+  create?: Prisma.XOR<Prisma.SchoolCreateWithoutClassroomsInput, Prisma.SchoolUncheckedCreateWithoutClassroomsInput>
+  connectOrCreate?: Prisma.SchoolCreateOrConnectWithoutClassroomsInput
+  upsert?: Prisma.SchoolUpsertWithoutClassroomsInput
+  connect?: Prisma.SchoolWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SchoolUpdateToOneWithWhereWithoutClassroomsInput, Prisma.SchoolUpdateWithoutClassroomsInput>, Prisma.SchoolUncheckedUpdateWithoutClassroomsInput>
+}
+
+export type SchoolCreateNestedOneWithoutClassSubjectsInput = {
+  create?: Prisma.XOR<Prisma.SchoolCreateWithoutClassSubjectsInput, Prisma.SchoolUncheckedCreateWithoutClassSubjectsInput>
+  connectOrCreate?: Prisma.SchoolCreateOrConnectWithoutClassSubjectsInput
+  connect?: Prisma.SchoolWhereUniqueInput
+}
+
+export type SchoolUpdateOneRequiredWithoutClassSubjectsNestedInput = {
+  create?: Prisma.XOR<Prisma.SchoolCreateWithoutClassSubjectsInput, Prisma.SchoolUncheckedCreateWithoutClassSubjectsInput>
+  connectOrCreate?: Prisma.SchoolCreateOrConnectWithoutClassSubjectsInput
+  upsert?: Prisma.SchoolUpsertWithoutClassSubjectsInput
+  connect?: Prisma.SchoolWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SchoolUpdateToOneWithWhereWithoutClassSubjectsInput, Prisma.SchoolUpdateWithoutClassSubjectsInput>, Prisma.SchoolUncheckedUpdateWithoutClassSubjectsInput>
+}
+
+export type SchoolCreateNestedOneWithoutEnrollmentsInput = {
+  create?: Prisma.XOR<Prisma.SchoolCreateWithoutEnrollmentsInput, Prisma.SchoolUncheckedCreateWithoutEnrollmentsInput>
+  connectOrCreate?: Prisma.SchoolCreateOrConnectWithoutEnrollmentsInput
+  connect?: Prisma.SchoolWhereUniqueInput
+}
+
+export type SchoolUpdateOneRequiredWithoutEnrollmentsNestedInput = {
+  create?: Prisma.XOR<Prisma.SchoolCreateWithoutEnrollmentsInput, Prisma.SchoolUncheckedCreateWithoutEnrollmentsInput>
+  connectOrCreate?: Prisma.SchoolCreateOrConnectWithoutEnrollmentsInput
+  upsert?: Prisma.SchoolUpsertWithoutEnrollmentsInput
+  connect?: Prisma.SchoolWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SchoolUpdateToOneWithWhereWithoutEnrollmentsInput, Prisma.SchoolUpdateWithoutEnrollmentsInput>, Prisma.SchoolUncheckedUpdateWithoutEnrollmentsInput>
+}
+
+export type SchoolCreateNestedOneWithoutPlacementsInput = {
+  create?: Prisma.XOR<Prisma.SchoolCreateWithoutPlacementsInput, Prisma.SchoolUncheckedCreateWithoutPlacementsInput>
+  connectOrCreate?: Prisma.SchoolCreateOrConnectWithoutPlacementsInput
+  connect?: Prisma.SchoolWhereUniqueInput
+}
+
+export type SchoolUpdateOneRequiredWithoutPlacementsNestedInput = {
+  create?: Prisma.XOR<Prisma.SchoolCreateWithoutPlacementsInput, Prisma.SchoolUncheckedCreateWithoutPlacementsInput>
+  connectOrCreate?: Prisma.SchoolCreateOrConnectWithoutPlacementsInput
+  upsert?: Prisma.SchoolUpsertWithoutPlacementsInput
+  connect?: Prisma.SchoolWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SchoolUpdateToOneWithWhereWithoutPlacementsInput, Prisma.SchoolUpdateWithoutPlacementsInput>, Prisma.SchoolUncheckedUpdateWithoutPlacementsInput>
+}
+
 export type SchoolCreateNestedOneWithoutAuditEventsInput = {
   create?: Prisma.XOR<Prisma.SchoolCreateWithoutAuditEventsInput, Prisma.SchoolUncheckedCreateWithoutAuditEventsInput>
   connectOrCreate?: Prisma.SchoolCreateOrConnectWithoutAuditEventsInput
@@ -798,6 +924,12 @@ export type SchoolCreateWithoutUsersInput = {
   academicYears?: Prisma.AcademicYearCreateNestedManyWithoutSchoolInput
   sections?: Prisma.SectionCreateNestedManyWithoutSchoolInput
   periods?: Prisma.PeriodCreateNestedManyWithoutSchoolInput
+  students?: Prisma.StudentCreateNestedManyWithoutSchoolInput
+  subjects?: Prisma.SubjectCreateNestedManyWithoutSchoolInput
+  classrooms?: Prisma.ClassroomCreateNestedManyWithoutSchoolInput
+  classSubjects?: Prisma.ClassSubjectCreateNestedManyWithoutSchoolInput
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutSchoolInput
+  placements?: Prisma.EnrollmentPlacementCreateNestedManyWithoutSchoolInput
   auditEvents?: Prisma.AuditEventCreateNestedManyWithoutSchoolInput
   adminInvites?: Prisma.SchoolAdminInviteCreateNestedManyWithoutSchoolInput
   verifiedBy?: Prisma.PlatformAdminCreateNestedOneWithoutVerifiedSchoolsInput
@@ -824,6 +956,12 @@ export type SchoolUncheckedCreateWithoutUsersInput = {
   academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutSchoolInput
   sections?: Prisma.SectionUncheckedCreateNestedManyWithoutSchoolInput
   periods?: Prisma.PeriodUncheckedCreateNestedManyWithoutSchoolInput
+  students?: Prisma.StudentUncheckedCreateNestedManyWithoutSchoolInput
+  subjects?: Prisma.SubjectUncheckedCreateNestedManyWithoutSchoolInput
+  classrooms?: Prisma.ClassroomUncheckedCreateNestedManyWithoutSchoolInput
+  classSubjects?: Prisma.ClassSubjectUncheckedCreateNestedManyWithoutSchoolInput
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutSchoolInput
+  placements?: Prisma.EnrollmentPlacementUncheckedCreateNestedManyWithoutSchoolInput
   auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutSchoolInput
   adminInvites?: Prisma.SchoolAdminInviteUncheckedCreateNestedManyWithoutSchoolInput
 }
@@ -864,6 +1002,12 @@ export type SchoolUpdateWithoutUsersInput = {
   academicYears?: Prisma.AcademicYearUpdateManyWithoutSchoolNestedInput
   sections?: Prisma.SectionUpdateManyWithoutSchoolNestedInput
   periods?: Prisma.PeriodUpdateManyWithoutSchoolNestedInput
+  students?: Prisma.StudentUpdateManyWithoutSchoolNestedInput
+  subjects?: Prisma.SubjectUpdateManyWithoutSchoolNestedInput
+  classrooms?: Prisma.ClassroomUpdateManyWithoutSchoolNestedInput
+  classSubjects?: Prisma.ClassSubjectUpdateManyWithoutSchoolNestedInput
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutSchoolNestedInput
+  placements?: Prisma.EnrollmentPlacementUpdateManyWithoutSchoolNestedInput
   auditEvents?: Prisma.AuditEventUpdateManyWithoutSchoolNestedInput
   adminInvites?: Prisma.SchoolAdminInviteUpdateManyWithoutSchoolNestedInput
   verifiedBy?: Prisma.PlatformAdminUpdateOneWithoutVerifiedSchoolsNestedInput
@@ -890,6 +1034,12 @@ export type SchoolUncheckedUpdateWithoutUsersInput = {
   academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutSchoolNestedInput
   sections?: Prisma.SectionUncheckedUpdateManyWithoutSchoolNestedInput
   periods?: Prisma.PeriodUncheckedUpdateManyWithoutSchoolNestedInput
+  students?: Prisma.StudentUncheckedUpdateManyWithoutSchoolNestedInput
+  subjects?: Prisma.SubjectUncheckedUpdateManyWithoutSchoolNestedInput
+  classrooms?: Prisma.ClassroomUncheckedUpdateManyWithoutSchoolNestedInput
+  classSubjects?: Prisma.ClassSubjectUncheckedUpdateManyWithoutSchoolNestedInput
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutSchoolNestedInput
+  placements?: Prisma.EnrollmentPlacementUncheckedUpdateManyWithoutSchoolNestedInput
   auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutSchoolNestedInput
   adminInvites?: Prisma.SchoolAdminInviteUncheckedUpdateManyWithoutSchoolNestedInput
 }
@@ -915,6 +1065,12 @@ export type SchoolCreateWithoutVerifiedByInput = {
   academicYears?: Prisma.AcademicYearCreateNestedManyWithoutSchoolInput
   sections?: Prisma.SectionCreateNestedManyWithoutSchoolInput
   periods?: Prisma.PeriodCreateNestedManyWithoutSchoolInput
+  students?: Prisma.StudentCreateNestedManyWithoutSchoolInput
+  subjects?: Prisma.SubjectCreateNestedManyWithoutSchoolInput
+  classrooms?: Prisma.ClassroomCreateNestedManyWithoutSchoolInput
+  classSubjects?: Prisma.ClassSubjectCreateNestedManyWithoutSchoolInput
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutSchoolInput
+  placements?: Prisma.EnrollmentPlacementCreateNestedManyWithoutSchoolInput
   auditEvents?: Prisma.AuditEventCreateNestedManyWithoutSchoolInput
   adminInvites?: Prisma.SchoolAdminInviteCreateNestedManyWithoutSchoolInput
 }
@@ -940,6 +1096,12 @@ export type SchoolUncheckedCreateWithoutVerifiedByInput = {
   academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutSchoolInput
   sections?: Prisma.SectionUncheckedCreateNestedManyWithoutSchoolInput
   periods?: Prisma.PeriodUncheckedCreateNestedManyWithoutSchoolInput
+  students?: Prisma.StudentUncheckedCreateNestedManyWithoutSchoolInput
+  subjects?: Prisma.SubjectUncheckedCreateNestedManyWithoutSchoolInput
+  classrooms?: Prisma.ClassroomUncheckedCreateNestedManyWithoutSchoolInput
+  classSubjects?: Prisma.ClassSubjectUncheckedCreateNestedManyWithoutSchoolInput
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutSchoolInput
+  placements?: Prisma.EnrollmentPlacementUncheckedCreateNestedManyWithoutSchoolInput
   auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutSchoolInput
   adminInvites?: Prisma.SchoolAdminInviteUncheckedCreateNestedManyWithoutSchoolInput
 }
@@ -1014,6 +1176,12 @@ export type SchoolCreateWithoutAdminInvitesInput = {
   academicYears?: Prisma.AcademicYearCreateNestedManyWithoutSchoolInput
   sections?: Prisma.SectionCreateNestedManyWithoutSchoolInput
   periods?: Prisma.PeriodCreateNestedManyWithoutSchoolInput
+  students?: Prisma.StudentCreateNestedManyWithoutSchoolInput
+  subjects?: Prisma.SubjectCreateNestedManyWithoutSchoolInput
+  classrooms?: Prisma.ClassroomCreateNestedManyWithoutSchoolInput
+  classSubjects?: Prisma.ClassSubjectCreateNestedManyWithoutSchoolInput
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutSchoolInput
+  placements?: Prisma.EnrollmentPlacementCreateNestedManyWithoutSchoolInput
   auditEvents?: Prisma.AuditEventCreateNestedManyWithoutSchoolInput
   verifiedBy?: Prisma.PlatformAdminCreateNestedOneWithoutVerifiedSchoolsInput
 }
@@ -1040,6 +1208,12 @@ export type SchoolUncheckedCreateWithoutAdminInvitesInput = {
   academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutSchoolInput
   sections?: Prisma.SectionUncheckedCreateNestedManyWithoutSchoolInput
   periods?: Prisma.PeriodUncheckedCreateNestedManyWithoutSchoolInput
+  students?: Prisma.StudentUncheckedCreateNestedManyWithoutSchoolInput
+  subjects?: Prisma.SubjectUncheckedCreateNestedManyWithoutSchoolInput
+  classrooms?: Prisma.ClassroomUncheckedCreateNestedManyWithoutSchoolInput
+  classSubjects?: Prisma.ClassSubjectUncheckedCreateNestedManyWithoutSchoolInput
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutSchoolInput
+  placements?: Prisma.EnrollmentPlacementUncheckedCreateNestedManyWithoutSchoolInput
   auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutSchoolInput
 }
 
@@ -1080,6 +1254,12 @@ export type SchoolUpdateWithoutAdminInvitesInput = {
   academicYears?: Prisma.AcademicYearUpdateManyWithoutSchoolNestedInput
   sections?: Prisma.SectionUpdateManyWithoutSchoolNestedInput
   periods?: Prisma.PeriodUpdateManyWithoutSchoolNestedInput
+  students?: Prisma.StudentUpdateManyWithoutSchoolNestedInput
+  subjects?: Prisma.SubjectUpdateManyWithoutSchoolNestedInput
+  classrooms?: Prisma.ClassroomUpdateManyWithoutSchoolNestedInput
+  classSubjects?: Prisma.ClassSubjectUpdateManyWithoutSchoolNestedInput
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutSchoolNestedInput
+  placements?: Prisma.EnrollmentPlacementUpdateManyWithoutSchoolNestedInput
   auditEvents?: Prisma.AuditEventUpdateManyWithoutSchoolNestedInput
   verifiedBy?: Prisma.PlatformAdminUpdateOneWithoutVerifiedSchoolsNestedInput
 }
@@ -1106,6 +1286,12 @@ export type SchoolUncheckedUpdateWithoutAdminInvitesInput = {
   academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutSchoolNestedInput
   sections?: Prisma.SectionUncheckedUpdateManyWithoutSchoolNestedInput
   periods?: Prisma.PeriodUncheckedUpdateManyWithoutSchoolNestedInput
+  students?: Prisma.StudentUncheckedUpdateManyWithoutSchoolNestedInput
+  subjects?: Prisma.SubjectUncheckedUpdateManyWithoutSchoolNestedInput
+  classrooms?: Prisma.ClassroomUncheckedUpdateManyWithoutSchoolNestedInput
+  classSubjects?: Prisma.ClassSubjectUncheckedUpdateManyWithoutSchoolNestedInput
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutSchoolNestedInput
+  placements?: Prisma.EnrollmentPlacementUncheckedUpdateManyWithoutSchoolNestedInput
   auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
@@ -1129,6 +1315,12 @@ export type SchoolCreateWithoutAcademicYearsInput = {
   users?: Prisma.SchoolUserCreateNestedManyWithoutSchoolInput
   sections?: Prisma.SectionCreateNestedManyWithoutSchoolInput
   periods?: Prisma.PeriodCreateNestedManyWithoutSchoolInput
+  students?: Prisma.StudentCreateNestedManyWithoutSchoolInput
+  subjects?: Prisma.SubjectCreateNestedManyWithoutSchoolInput
+  classrooms?: Prisma.ClassroomCreateNestedManyWithoutSchoolInput
+  classSubjects?: Prisma.ClassSubjectCreateNestedManyWithoutSchoolInput
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutSchoolInput
+  placements?: Prisma.EnrollmentPlacementCreateNestedManyWithoutSchoolInput
   auditEvents?: Prisma.AuditEventCreateNestedManyWithoutSchoolInput
   adminInvites?: Prisma.SchoolAdminInviteCreateNestedManyWithoutSchoolInput
   verifiedBy?: Prisma.PlatformAdminCreateNestedOneWithoutVerifiedSchoolsInput
@@ -1155,6 +1347,12 @@ export type SchoolUncheckedCreateWithoutAcademicYearsInput = {
   users?: Prisma.SchoolUserUncheckedCreateNestedManyWithoutSchoolInput
   sections?: Prisma.SectionUncheckedCreateNestedManyWithoutSchoolInput
   periods?: Prisma.PeriodUncheckedCreateNestedManyWithoutSchoolInput
+  students?: Prisma.StudentUncheckedCreateNestedManyWithoutSchoolInput
+  subjects?: Prisma.SubjectUncheckedCreateNestedManyWithoutSchoolInput
+  classrooms?: Prisma.ClassroomUncheckedCreateNestedManyWithoutSchoolInput
+  classSubjects?: Prisma.ClassSubjectUncheckedCreateNestedManyWithoutSchoolInput
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutSchoolInput
+  placements?: Prisma.EnrollmentPlacementUncheckedCreateNestedManyWithoutSchoolInput
   auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutSchoolInput
   adminInvites?: Prisma.SchoolAdminInviteUncheckedCreateNestedManyWithoutSchoolInput
 }
@@ -1195,6 +1393,12 @@ export type SchoolUpdateWithoutAcademicYearsInput = {
   users?: Prisma.SchoolUserUpdateManyWithoutSchoolNestedInput
   sections?: Prisma.SectionUpdateManyWithoutSchoolNestedInput
   periods?: Prisma.PeriodUpdateManyWithoutSchoolNestedInput
+  students?: Prisma.StudentUpdateManyWithoutSchoolNestedInput
+  subjects?: Prisma.SubjectUpdateManyWithoutSchoolNestedInput
+  classrooms?: Prisma.ClassroomUpdateManyWithoutSchoolNestedInput
+  classSubjects?: Prisma.ClassSubjectUpdateManyWithoutSchoolNestedInput
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutSchoolNestedInput
+  placements?: Prisma.EnrollmentPlacementUpdateManyWithoutSchoolNestedInput
   auditEvents?: Prisma.AuditEventUpdateManyWithoutSchoolNestedInput
   adminInvites?: Prisma.SchoolAdminInviteUpdateManyWithoutSchoolNestedInput
   verifiedBy?: Prisma.PlatformAdminUpdateOneWithoutVerifiedSchoolsNestedInput
@@ -1221,6 +1425,12 @@ export type SchoolUncheckedUpdateWithoutAcademicYearsInput = {
   users?: Prisma.SchoolUserUncheckedUpdateManyWithoutSchoolNestedInput
   sections?: Prisma.SectionUncheckedUpdateManyWithoutSchoolNestedInput
   periods?: Prisma.PeriodUncheckedUpdateManyWithoutSchoolNestedInput
+  students?: Prisma.StudentUncheckedUpdateManyWithoutSchoolNestedInput
+  subjects?: Prisma.SubjectUncheckedUpdateManyWithoutSchoolNestedInput
+  classrooms?: Prisma.ClassroomUncheckedUpdateManyWithoutSchoolNestedInput
+  classSubjects?: Prisma.ClassSubjectUncheckedUpdateManyWithoutSchoolNestedInput
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutSchoolNestedInput
+  placements?: Prisma.EnrollmentPlacementUncheckedUpdateManyWithoutSchoolNestedInput
   auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutSchoolNestedInput
   adminInvites?: Prisma.SchoolAdminInviteUncheckedUpdateManyWithoutSchoolNestedInput
 }
@@ -1245,6 +1455,12 @@ export type SchoolCreateWithoutSectionsInput = {
   users?: Prisma.SchoolUserCreateNestedManyWithoutSchoolInput
   academicYears?: Prisma.AcademicYearCreateNestedManyWithoutSchoolInput
   periods?: Prisma.PeriodCreateNestedManyWithoutSchoolInput
+  students?: Prisma.StudentCreateNestedManyWithoutSchoolInput
+  subjects?: Prisma.SubjectCreateNestedManyWithoutSchoolInput
+  classrooms?: Prisma.ClassroomCreateNestedManyWithoutSchoolInput
+  classSubjects?: Prisma.ClassSubjectCreateNestedManyWithoutSchoolInput
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutSchoolInput
+  placements?: Prisma.EnrollmentPlacementCreateNestedManyWithoutSchoolInput
   auditEvents?: Prisma.AuditEventCreateNestedManyWithoutSchoolInput
   adminInvites?: Prisma.SchoolAdminInviteCreateNestedManyWithoutSchoolInput
   verifiedBy?: Prisma.PlatformAdminCreateNestedOneWithoutVerifiedSchoolsInput
@@ -1271,6 +1487,12 @@ export type SchoolUncheckedCreateWithoutSectionsInput = {
   users?: Prisma.SchoolUserUncheckedCreateNestedManyWithoutSchoolInput
   academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutSchoolInput
   periods?: Prisma.PeriodUncheckedCreateNestedManyWithoutSchoolInput
+  students?: Prisma.StudentUncheckedCreateNestedManyWithoutSchoolInput
+  subjects?: Prisma.SubjectUncheckedCreateNestedManyWithoutSchoolInput
+  classrooms?: Prisma.ClassroomUncheckedCreateNestedManyWithoutSchoolInput
+  classSubjects?: Prisma.ClassSubjectUncheckedCreateNestedManyWithoutSchoolInput
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutSchoolInput
+  placements?: Prisma.EnrollmentPlacementUncheckedCreateNestedManyWithoutSchoolInput
   auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutSchoolInput
   adminInvites?: Prisma.SchoolAdminInviteUncheckedCreateNestedManyWithoutSchoolInput
 }
@@ -1311,6 +1533,12 @@ export type SchoolUpdateWithoutSectionsInput = {
   users?: Prisma.SchoolUserUpdateManyWithoutSchoolNestedInput
   academicYears?: Prisma.AcademicYearUpdateManyWithoutSchoolNestedInput
   periods?: Prisma.PeriodUpdateManyWithoutSchoolNestedInput
+  students?: Prisma.StudentUpdateManyWithoutSchoolNestedInput
+  subjects?: Prisma.SubjectUpdateManyWithoutSchoolNestedInput
+  classrooms?: Prisma.ClassroomUpdateManyWithoutSchoolNestedInput
+  classSubjects?: Prisma.ClassSubjectUpdateManyWithoutSchoolNestedInput
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutSchoolNestedInput
+  placements?: Prisma.EnrollmentPlacementUpdateManyWithoutSchoolNestedInput
   auditEvents?: Prisma.AuditEventUpdateManyWithoutSchoolNestedInput
   adminInvites?: Prisma.SchoolAdminInviteUpdateManyWithoutSchoolNestedInput
   verifiedBy?: Prisma.PlatformAdminUpdateOneWithoutVerifiedSchoolsNestedInput
@@ -1337,6 +1565,12 @@ export type SchoolUncheckedUpdateWithoutSectionsInput = {
   users?: Prisma.SchoolUserUncheckedUpdateManyWithoutSchoolNestedInput
   academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutSchoolNestedInput
   periods?: Prisma.PeriodUncheckedUpdateManyWithoutSchoolNestedInput
+  students?: Prisma.StudentUncheckedUpdateManyWithoutSchoolNestedInput
+  subjects?: Prisma.SubjectUncheckedUpdateManyWithoutSchoolNestedInput
+  classrooms?: Prisma.ClassroomUncheckedUpdateManyWithoutSchoolNestedInput
+  classSubjects?: Prisma.ClassSubjectUncheckedUpdateManyWithoutSchoolNestedInput
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutSchoolNestedInput
+  placements?: Prisma.EnrollmentPlacementUncheckedUpdateManyWithoutSchoolNestedInput
   auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutSchoolNestedInput
   adminInvites?: Prisma.SchoolAdminInviteUncheckedUpdateManyWithoutSchoolNestedInput
 }
@@ -1361,6 +1595,12 @@ export type SchoolCreateWithoutPeriodsInput = {
   users?: Prisma.SchoolUserCreateNestedManyWithoutSchoolInput
   academicYears?: Prisma.AcademicYearCreateNestedManyWithoutSchoolInput
   sections?: Prisma.SectionCreateNestedManyWithoutSchoolInput
+  students?: Prisma.StudentCreateNestedManyWithoutSchoolInput
+  subjects?: Prisma.SubjectCreateNestedManyWithoutSchoolInput
+  classrooms?: Prisma.ClassroomCreateNestedManyWithoutSchoolInput
+  classSubjects?: Prisma.ClassSubjectCreateNestedManyWithoutSchoolInput
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutSchoolInput
+  placements?: Prisma.EnrollmentPlacementCreateNestedManyWithoutSchoolInput
   auditEvents?: Prisma.AuditEventCreateNestedManyWithoutSchoolInput
   adminInvites?: Prisma.SchoolAdminInviteCreateNestedManyWithoutSchoolInput
   verifiedBy?: Prisma.PlatformAdminCreateNestedOneWithoutVerifiedSchoolsInput
@@ -1387,6 +1627,12 @@ export type SchoolUncheckedCreateWithoutPeriodsInput = {
   users?: Prisma.SchoolUserUncheckedCreateNestedManyWithoutSchoolInput
   academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutSchoolInput
   sections?: Prisma.SectionUncheckedCreateNestedManyWithoutSchoolInput
+  students?: Prisma.StudentUncheckedCreateNestedManyWithoutSchoolInput
+  subjects?: Prisma.SubjectUncheckedCreateNestedManyWithoutSchoolInput
+  classrooms?: Prisma.ClassroomUncheckedCreateNestedManyWithoutSchoolInput
+  classSubjects?: Prisma.ClassSubjectUncheckedCreateNestedManyWithoutSchoolInput
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutSchoolInput
+  placements?: Prisma.EnrollmentPlacementUncheckedCreateNestedManyWithoutSchoolInput
   auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutSchoolInput
   adminInvites?: Prisma.SchoolAdminInviteUncheckedCreateNestedManyWithoutSchoolInput
 }
@@ -1427,6 +1673,12 @@ export type SchoolUpdateWithoutPeriodsInput = {
   users?: Prisma.SchoolUserUpdateManyWithoutSchoolNestedInput
   academicYears?: Prisma.AcademicYearUpdateManyWithoutSchoolNestedInput
   sections?: Prisma.SectionUpdateManyWithoutSchoolNestedInput
+  students?: Prisma.StudentUpdateManyWithoutSchoolNestedInput
+  subjects?: Prisma.SubjectUpdateManyWithoutSchoolNestedInput
+  classrooms?: Prisma.ClassroomUpdateManyWithoutSchoolNestedInput
+  classSubjects?: Prisma.ClassSubjectUpdateManyWithoutSchoolNestedInput
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutSchoolNestedInput
+  placements?: Prisma.EnrollmentPlacementUpdateManyWithoutSchoolNestedInput
   auditEvents?: Prisma.AuditEventUpdateManyWithoutSchoolNestedInput
   adminInvites?: Prisma.SchoolAdminInviteUpdateManyWithoutSchoolNestedInput
   verifiedBy?: Prisma.PlatformAdminUpdateOneWithoutVerifiedSchoolsNestedInput
@@ -1453,6 +1705,852 @@ export type SchoolUncheckedUpdateWithoutPeriodsInput = {
   users?: Prisma.SchoolUserUncheckedUpdateManyWithoutSchoolNestedInput
   academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutSchoolNestedInput
   sections?: Prisma.SectionUncheckedUpdateManyWithoutSchoolNestedInput
+  students?: Prisma.StudentUncheckedUpdateManyWithoutSchoolNestedInput
+  subjects?: Prisma.SubjectUncheckedUpdateManyWithoutSchoolNestedInput
+  classrooms?: Prisma.ClassroomUncheckedUpdateManyWithoutSchoolNestedInput
+  classSubjects?: Prisma.ClassSubjectUncheckedUpdateManyWithoutSchoolNestedInput
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutSchoolNestedInput
+  placements?: Prisma.EnrollmentPlacementUncheckedUpdateManyWithoutSchoolNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutSchoolNestedInput
+  adminInvites?: Prisma.SchoolAdminInviteUncheckedUpdateManyWithoutSchoolNestedInput
+}
+
+export type SchoolCreateWithoutStudentsInput = {
+  id?: string
+  code: string
+  slug: string
+  name: string
+  town: string
+  region: string
+  division: string
+  status?: $Enums.SchoolStatus
+  listedPublicly?: boolean
+  verifiedAt?: Date | string | null
+  verificationNote?: string | null
+  logoAssetId?: string | null
+  coverAssetId?: string | null
+  academicSetupReviewRequired?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  users?: Prisma.SchoolUserCreateNestedManyWithoutSchoolInput
+  academicYears?: Prisma.AcademicYearCreateNestedManyWithoutSchoolInput
+  sections?: Prisma.SectionCreateNestedManyWithoutSchoolInput
+  periods?: Prisma.PeriodCreateNestedManyWithoutSchoolInput
+  subjects?: Prisma.SubjectCreateNestedManyWithoutSchoolInput
+  classrooms?: Prisma.ClassroomCreateNestedManyWithoutSchoolInput
+  classSubjects?: Prisma.ClassSubjectCreateNestedManyWithoutSchoolInput
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutSchoolInput
+  placements?: Prisma.EnrollmentPlacementCreateNestedManyWithoutSchoolInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutSchoolInput
+  adminInvites?: Prisma.SchoolAdminInviteCreateNestedManyWithoutSchoolInput
+  verifiedBy?: Prisma.PlatformAdminCreateNestedOneWithoutVerifiedSchoolsInput
+}
+
+export type SchoolUncheckedCreateWithoutStudentsInput = {
+  id?: string
+  code: string
+  slug: string
+  name: string
+  town: string
+  region: string
+  division: string
+  status?: $Enums.SchoolStatus
+  listedPublicly?: boolean
+  verifiedAt?: Date | string | null
+  verifiedById?: string | null
+  verificationNote?: string | null
+  logoAssetId?: string | null
+  coverAssetId?: string | null
+  academicSetupReviewRequired?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  users?: Prisma.SchoolUserUncheckedCreateNestedManyWithoutSchoolInput
+  academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutSchoolInput
+  sections?: Prisma.SectionUncheckedCreateNestedManyWithoutSchoolInput
+  periods?: Prisma.PeriodUncheckedCreateNestedManyWithoutSchoolInput
+  subjects?: Prisma.SubjectUncheckedCreateNestedManyWithoutSchoolInput
+  classrooms?: Prisma.ClassroomUncheckedCreateNestedManyWithoutSchoolInput
+  classSubjects?: Prisma.ClassSubjectUncheckedCreateNestedManyWithoutSchoolInput
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutSchoolInput
+  placements?: Prisma.EnrollmentPlacementUncheckedCreateNestedManyWithoutSchoolInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutSchoolInput
+  adminInvites?: Prisma.SchoolAdminInviteUncheckedCreateNestedManyWithoutSchoolInput
+}
+
+export type SchoolCreateOrConnectWithoutStudentsInput = {
+  where: Prisma.SchoolWhereUniqueInput
+  create: Prisma.XOR<Prisma.SchoolCreateWithoutStudentsInput, Prisma.SchoolUncheckedCreateWithoutStudentsInput>
+}
+
+export type SchoolUpsertWithoutStudentsInput = {
+  update: Prisma.XOR<Prisma.SchoolUpdateWithoutStudentsInput, Prisma.SchoolUncheckedUpdateWithoutStudentsInput>
+  create: Prisma.XOR<Prisma.SchoolCreateWithoutStudentsInput, Prisma.SchoolUncheckedCreateWithoutStudentsInput>
+  where?: Prisma.SchoolWhereInput
+}
+
+export type SchoolUpdateToOneWithWhereWithoutStudentsInput = {
+  where?: Prisma.SchoolWhereInput
+  data: Prisma.XOR<Prisma.SchoolUpdateWithoutStudentsInput, Prisma.SchoolUncheckedUpdateWithoutStudentsInput>
+}
+
+export type SchoolUpdateWithoutStudentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  town?: Prisma.StringFieldUpdateOperationsInput | string
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSchoolStatusFieldUpdateOperationsInput | $Enums.SchoolStatus
+  listedPublicly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verificationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  academicSetupReviewRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  users?: Prisma.SchoolUserUpdateManyWithoutSchoolNestedInput
+  academicYears?: Prisma.AcademicYearUpdateManyWithoutSchoolNestedInput
+  sections?: Prisma.SectionUpdateManyWithoutSchoolNestedInput
+  periods?: Prisma.PeriodUpdateManyWithoutSchoolNestedInput
+  subjects?: Prisma.SubjectUpdateManyWithoutSchoolNestedInput
+  classrooms?: Prisma.ClassroomUpdateManyWithoutSchoolNestedInput
+  classSubjects?: Prisma.ClassSubjectUpdateManyWithoutSchoolNestedInput
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutSchoolNestedInput
+  placements?: Prisma.EnrollmentPlacementUpdateManyWithoutSchoolNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutSchoolNestedInput
+  adminInvites?: Prisma.SchoolAdminInviteUpdateManyWithoutSchoolNestedInput
+  verifiedBy?: Prisma.PlatformAdminUpdateOneWithoutVerifiedSchoolsNestedInput
+}
+
+export type SchoolUncheckedUpdateWithoutStudentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  town?: Prisma.StringFieldUpdateOperationsInput | string
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSchoolStatusFieldUpdateOperationsInput | $Enums.SchoolStatus
+  listedPublicly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  academicSetupReviewRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  users?: Prisma.SchoolUserUncheckedUpdateManyWithoutSchoolNestedInput
+  academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutSchoolNestedInput
+  sections?: Prisma.SectionUncheckedUpdateManyWithoutSchoolNestedInput
+  periods?: Prisma.PeriodUncheckedUpdateManyWithoutSchoolNestedInput
+  subjects?: Prisma.SubjectUncheckedUpdateManyWithoutSchoolNestedInput
+  classrooms?: Prisma.ClassroomUncheckedUpdateManyWithoutSchoolNestedInput
+  classSubjects?: Prisma.ClassSubjectUncheckedUpdateManyWithoutSchoolNestedInput
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutSchoolNestedInput
+  placements?: Prisma.EnrollmentPlacementUncheckedUpdateManyWithoutSchoolNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutSchoolNestedInput
+  adminInvites?: Prisma.SchoolAdminInviteUncheckedUpdateManyWithoutSchoolNestedInput
+}
+
+export type SchoolCreateWithoutSubjectsInput = {
+  id?: string
+  code: string
+  slug: string
+  name: string
+  town: string
+  region: string
+  division: string
+  status?: $Enums.SchoolStatus
+  listedPublicly?: boolean
+  verifiedAt?: Date | string | null
+  verificationNote?: string | null
+  logoAssetId?: string | null
+  coverAssetId?: string | null
+  academicSetupReviewRequired?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  users?: Prisma.SchoolUserCreateNestedManyWithoutSchoolInput
+  academicYears?: Prisma.AcademicYearCreateNestedManyWithoutSchoolInput
+  sections?: Prisma.SectionCreateNestedManyWithoutSchoolInput
+  periods?: Prisma.PeriodCreateNestedManyWithoutSchoolInput
+  students?: Prisma.StudentCreateNestedManyWithoutSchoolInput
+  classrooms?: Prisma.ClassroomCreateNestedManyWithoutSchoolInput
+  classSubjects?: Prisma.ClassSubjectCreateNestedManyWithoutSchoolInput
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutSchoolInput
+  placements?: Prisma.EnrollmentPlacementCreateNestedManyWithoutSchoolInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutSchoolInput
+  adminInvites?: Prisma.SchoolAdminInviteCreateNestedManyWithoutSchoolInput
+  verifiedBy?: Prisma.PlatformAdminCreateNestedOneWithoutVerifiedSchoolsInput
+}
+
+export type SchoolUncheckedCreateWithoutSubjectsInput = {
+  id?: string
+  code: string
+  slug: string
+  name: string
+  town: string
+  region: string
+  division: string
+  status?: $Enums.SchoolStatus
+  listedPublicly?: boolean
+  verifiedAt?: Date | string | null
+  verifiedById?: string | null
+  verificationNote?: string | null
+  logoAssetId?: string | null
+  coverAssetId?: string | null
+  academicSetupReviewRequired?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  users?: Prisma.SchoolUserUncheckedCreateNestedManyWithoutSchoolInput
+  academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutSchoolInput
+  sections?: Prisma.SectionUncheckedCreateNestedManyWithoutSchoolInput
+  periods?: Prisma.PeriodUncheckedCreateNestedManyWithoutSchoolInput
+  students?: Prisma.StudentUncheckedCreateNestedManyWithoutSchoolInput
+  classrooms?: Prisma.ClassroomUncheckedCreateNestedManyWithoutSchoolInput
+  classSubjects?: Prisma.ClassSubjectUncheckedCreateNestedManyWithoutSchoolInput
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutSchoolInput
+  placements?: Prisma.EnrollmentPlacementUncheckedCreateNestedManyWithoutSchoolInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutSchoolInput
+  adminInvites?: Prisma.SchoolAdminInviteUncheckedCreateNestedManyWithoutSchoolInput
+}
+
+export type SchoolCreateOrConnectWithoutSubjectsInput = {
+  where: Prisma.SchoolWhereUniqueInput
+  create: Prisma.XOR<Prisma.SchoolCreateWithoutSubjectsInput, Prisma.SchoolUncheckedCreateWithoutSubjectsInput>
+}
+
+export type SchoolUpsertWithoutSubjectsInput = {
+  update: Prisma.XOR<Prisma.SchoolUpdateWithoutSubjectsInput, Prisma.SchoolUncheckedUpdateWithoutSubjectsInput>
+  create: Prisma.XOR<Prisma.SchoolCreateWithoutSubjectsInput, Prisma.SchoolUncheckedCreateWithoutSubjectsInput>
+  where?: Prisma.SchoolWhereInput
+}
+
+export type SchoolUpdateToOneWithWhereWithoutSubjectsInput = {
+  where?: Prisma.SchoolWhereInput
+  data: Prisma.XOR<Prisma.SchoolUpdateWithoutSubjectsInput, Prisma.SchoolUncheckedUpdateWithoutSubjectsInput>
+}
+
+export type SchoolUpdateWithoutSubjectsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  town?: Prisma.StringFieldUpdateOperationsInput | string
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSchoolStatusFieldUpdateOperationsInput | $Enums.SchoolStatus
+  listedPublicly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verificationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  academicSetupReviewRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  users?: Prisma.SchoolUserUpdateManyWithoutSchoolNestedInput
+  academicYears?: Prisma.AcademicYearUpdateManyWithoutSchoolNestedInput
+  sections?: Prisma.SectionUpdateManyWithoutSchoolNestedInput
+  periods?: Prisma.PeriodUpdateManyWithoutSchoolNestedInput
+  students?: Prisma.StudentUpdateManyWithoutSchoolNestedInput
+  classrooms?: Prisma.ClassroomUpdateManyWithoutSchoolNestedInput
+  classSubjects?: Prisma.ClassSubjectUpdateManyWithoutSchoolNestedInput
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutSchoolNestedInput
+  placements?: Prisma.EnrollmentPlacementUpdateManyWithoutSchoolNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutSchoolNestedInput
+  adminInvites?: Prisma.SchoolAdminInviteUpdateManyWithoutSchoolNestedInput
+  verifiedBy?: Prisma.PlatformAdminUpdateOneWithoutVerifiedSchoolsNestedInput
+}
+
+export type SchoolUncheckedUpdateWithoutSubjectsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  town?: Prisma.StringFieldUpdateOperationsInput | string
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSchoolStatusFieldUpdateOperationsInput | $Enums.SchoolStatus
+  listedPublicly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  academicSetupReviewRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  users?: Prisma.SchoolUserUncheckedUpdateManyWithoutSchoolNestedInput
+  academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutSchoolNestedInput
+  sections?: Prisma.SectionUncheckedUpdateManyWithoutSchoolNestedInput
+  periods?: Prisma.PeriodUncheckedUpdateManyWithoutSchoolNestedInput
+  students?: Prisma.StudentUncheckedUpdateManyWithoutSchoolNestedInput
+  classrooms?: Prisma.ClassroomUncheckedUpdateManyWithoutSchoolNestedInput
+  classSubjects?: Prisma.ClassSubjectUncheckedUpdateManyWithoutSchoolNestedInput
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutSchoolNestedInput
+  placements?: Prisma.EnrollmentPlacementUncheckedUpdateManyWithoutSchoolNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutSchoolNestedInput
+  adminInvites?: Prisma.SchoolAdminInviteUncheckedUpdateManyWithoutSchoolNestedInput
+}
+
+export type SchoolCreateWithoutClassroomsInput = {
+  id?: string
+  code: string
+  slug: string
+  name: string
+  town: string
+  region: string
+  division: string
+  status?: $Enums.SchoolStatus
+  listedPublicly?: boolean
+  verifiedAt?: Date | string | null
+  verificationNote?: string | null
+  logoAssetId?: string | null
+  coverAssetId?: string | null
+  academicSetupReviewRequired?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  users?: Prisma.SchoolUserCreateNestedManyWithoutSchoolInput
+  academicYears?: Prisma.AcademicYearCreateNestedManyWithoutSchoolInput
+  sections?: Prisma.SectionCreateNestedManyWithoutSchoolInput
+  periods?: Prisma.PeriodCreateNestedManyWithoutSchoolInput
+  students?: Prisma.StudentCreateNestedManyWithoutSchoolInput
+  subjects?: Prisma.SubjectCreateNestedManyWithoutSchoolInput
+  classSubjects?: Prisma.ClassSubjectCreateNestedManyWithoutSchoolInput
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutSchoolInput
+  placements?: Prisma.EnrollmentPlacementCreateNestedManyWithoutSchoolInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutSchoolInput
+  adminInvites?: Prisma.SchoolAdminInviteCreateNestedManyWithoutSchoolInput
+  verifiedBy?: Prisma.PlatformAdminCreateNestedOneWithoutVerifiedSchoolsInput
+}
+
+export type SchoolUncheckedCreateWithoutClassroomsInput = {
+  id?: string
+  code: string
+  slug: string
+  name: string
+  town: string
+  region: string
+  division: string
+  status?: $Enums.SchoolStatus
+  listedPublicly?: boolean
+  verifiedAt?: Date | string | null
+  verifiedById?: string | null
+  verificationNote?: string | null
+  logoAssetId?: string | null
+  coverAssetId?: string | null
+  academicSetupReviewRequired?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  users?: Prisma.SchoolUserUncheckedCreateNestedManyWithoutSchoolInput
+  academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutSchoolInput
+  sections?: Prisma.SectionUncheckedCreateNestedManyWithoutSchoolInput
+  periods?: Prisma.PeriodUncheckedCreateNestedManyWithoutSchoolInput
+  students?: Prisma.StudentUncheckedCreateNestedManyWithoutSchoolInput
+  subjects?: Prisma.SubjectUncheckedCreateNestedManyWithoutSchoolInput
+  classSubjects?: Prisma.ClassSubjectUncheckedCreateNestedManyWithoutSchoolInput
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutSchoolInput
+  placements?: Prisma.EnrollmentPlacementUncheckedCreateNestedManyWithoutSchoolInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutSchoolInput
+  adminInvites?: Prisma.SchoolAdminInviteUncheckedCreateNestedManyWithoutSchoolInput
+}
+
+export type SchoolCreateOrConnectWithoutClassroomsInput = {
+  where: Prisma.SchoolWhereUniqueInput
+  create: Prisma.XOR<Prisma.SchoolCreateWithoutClassroomsInput, Prisma.SchoolUncheckedCreateWithoutClassroomsInput>
+}
+
+export type SchoolUpsertWithoutClassroomsInput = {
+  update: Prisma.XOR<Prisma.SchoolUpdateWithoutClassroomsInput, Prisma.SchoolUncheckedUpdateWithoutClassroomsInput>
+  create: Prisma.XOR<Prisma.SchoolCreateWithoutClassroomsInput, Prisma.SchoolUncheckedCreateWithoutClassroomsInput>
+  where?: Prisma.SchoolWhereInput
+}
+
+export type SchoolUpdateToOneWithWhereWithoutClassroomsInput = {
+  where?: Prisma.SchoolWhereInput
+  data: Prisma.XOR<Prisma.SchoolUpdateWithoutClassroomsInput, Prisma.SchoolUncheckedUpdateWithoutClassroomsInput>
+}
+
+export type SchoolUpdateWithoutClassroomsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  town?: Prisma.StringFieldUpdateOperationsInput | string
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSchoolStatusFieldUpdateOperationsInput | $Enums.SchoolStatus
+  listedPublicly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verificationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  academicSetupReviewRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  users?: Prisma.SchoolUserUpdateManyWithoutSchoolNestedInput
+  academicYears?: Prisma.AcademicYearUpdateManyWithoutSchoolNestedInput
+  sections?: Prisma.SectionUpdateManyWithoutSchoolNestedInput
+  periods?: Prisma.PeriodUpdateManyWithoutSchoolNestedInput
+  students?: Prisma.StudentUpdateManyWithoutSchoolNestedInput
+  subjects?: Prisma.SubjectUpdateManyWithoutSchoolNestedInput
+  classSubjects?: Prisma.ClassSubjectUpdateManyWithoutSchoolNestedInput
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutSchoolNestedInput
+  placements?: Prisma.EnrollmentPlacementUpdateManyWithoutSchoolNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutSchoolNestedInput
+  adminInvites?: Prisma.SchoolAdminInviteUpdateManyWithoutSchoolNestedInput
+  verifiedBy?: Prisma.PlatformAdminUpdateOneWithoutVerifiedSchoolsNestedInput
+}
+
+export type SchoolUncheckedUpdateWithoutClassroomsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  town?: Prisma.StringFieldUpdateOperationsInput | string
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSchoolStatusFieldUpdateOperationsInput | $Enums.SchoolStatus
+  listedPublicly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  academicSetupReviewRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  users?: Prisma.SchoolUserUncheckedUpdateManyWithoutSchoolNestedInput
+  academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutSchoolNestedInput
+  sections?: Prisma.SectionUncheckedUpdateManyWithoutSchoolNestedInput
+  periods?: Prisma.PeriodUncheckedUpdateManyWithoutSchoolNestedInput
+  students?: Prisma.StudentUncheckedUpdateManyWithoutSchoolNestedInput
+  subjects?: Prisma.SubjectUncheckedUpdateManyWithoutSchoolNestedInput
+  classSubjects?: Prisma.ClassSubjectUncheckedUpdateManyWithoutSchoolNestedInput
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutSchoolNestedInput
+  placements?: Prisma.EnrollmentPlacementUncheckedUpdateManyWithoutSchoolNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutSchoolNestedInput
+  adminInvites?: Prisma.SchoolAdminInviteUncheckedUpdateManyWithoutSchoolNestedInput
+}
+
+export type SchoolCreateWithoutClassSubjectsInput = {
+  id?: string
+  code: string
+  slug: string
+  name: string
+  town: string
+  region: string
+  division: string
+  status?: $Enums.SchoolStatus
+  listedPublicly?: boolean
+  verifiedAt?: Date | string | null
+  verificationNote?: string | null
+  logoAssetId?: string | null
+  coverAssetId?: string | null
+  academicSetupReviewRequired?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  users?: Prisma.SchoolUserCreateNestedManyWithoutSchoolInput
+  academicYears?: Prisma.AcademicYearCreateNestedManyWithoutSchoolInput
+  sections?: Prisma.SectionCreateNestedManyWithoutSchoolInput
+  periods?: Prisma.PeriodCreateNestedManyWithoutSchoolInput
+  students?: Prisma.StudentCreateNestedManyWithoutSchoolInput
+  subjects?: Prisma.SubjectCreateNestedManyWithoutSchoolInput
+  classrooms?: Prisma.ClassroomCreateNestedManyWithoutSchoolInput
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutSchoolInput
+  placements?: Prisma.EnrollmentPlacementCreateNestedManyWithoutSchoolInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutSchoolInput
+  adminInvites?: Prisma.SchoolAdminInviteCreateNestedManyWithoutSchoolInput
+  verifiedBy?: Prisma.PlatformAdminCreateNestedOneWithoutVerifiedSchoolsInput
+}
+
+export type SchoolUncheckedCreateWithoutClassSubjectsInput = {
+  id?: string
+  code: string
+  slug: string
+  name: string
+  town: string
+  region: string
+  division: string
+  status?: $Enums.SchoolStatus
+  listedPublicly?: boolean
+  verifiedAt?: Date | string | null
+  verifiedById?: string | null
+  verificationNote?: string | null
+  logoAssetId?: string | null
+  coverAssetId?: string | null
+  academicSetupReviewRequired?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  users?: Prisma.SchoolUserUncheckedCreateNestedManyWithoutSchoolInput
+  academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutSchoolInput
+  sections?: Prisma.SectionUncheckedCreateNestedManyWithoutSchoolInput
+  periods?: Prisma.PeriodUncheckedCreateNestedManyWithoutSchoolInput
+  students?: Prisma.StudentUncheckedCreateNestedManyWithoutSchoolInput
+  subjects?: Prisma.SubjectUncheckedCreateNestedManyWithoutSchoolInput
+  classrooms?: Prisma.ClassroomUncheckedCreateNestedManyWithoutSchoolInput
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutSchoolInput
+  placements?: Prisma.EnrollmentPlacementUncheckedCreateNestedManyWithoutSchoolInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutSchoolInput
+  adminInvites?: Prisma.SchoolAdminInviteUncheckedCreateNestedManyWithoutSchoolInput
+}
+
+export type SchoolCreateOrConnectWithoutClassSubjectsInput = {
+  where: Prisma.SchoolWhereUniqueInput
+  create: Prisma.XOR<Prisma.SchoolCreateWithoutClassSubjectsInput, Prisma.SchoolUncheckedCreateWithoutClassSubjectsInput>
+}
+
+export type SchoolUpsertWithoutClassSubjectsInput = {
+  update: Prisma.XOR<Prisma.SchoolUpdateWithoutClassSubjectsInput, Prisma.SchoolUncheckedUpdateWithoutClassSubjectsInput>
+  create: Prisma.XOR<Prisma.SchoolCreateWithoutClassSubjectsInput, Prisma.SchoolUncheckedCreateWithoutClassSubjectsInput>
+  where?: Prisma.SchoolWhereInput
+}
+
+export type SchoolUpdateToOneWithWhereWithoutClassSubjectsInput = {
+  where?: Prisma.SchoolWhereInput
+  data: Prisma.XOR<Prisma.SchoolUpdateWithoutClassSubjectsInput, Prisma.SchoolUncheckedUpdateWithoutClassSubjectsInput>
+}
+
+export type SchoolUpdateWithoutClassSubjectsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  town?: Prisma.StringFieldUpdateOperationsInput | string
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSchoolStatusFieldUpdateOperationsInput | $Enums.SchoolStatus
+  listedPublicly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verificationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  academicSetupReviewRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  users?: Prisma.SchoolUserUpdateManyWithoutSchoolNestedInput
+  academicYears?: Prisma.AcademicYearUpdateManyWithoutSchoolNestedInput
+  sections?: Prisma.SectionUpdateManyWithoutSchoolNestedInput
+  periods?: Prisma.PeriodUpdateManyWithoutSchoolNestedInput
+  students?: Prisma.StudentUpdateManyWithoutSchoolNestedInput
+  subjects?: Prisma.SubjectUpdateManyWithoutSchoolNestedInput
+  classrooms?: Prisma.ClassroomUpdateManyWithoutSchoolNestedInput
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutSchoolNestedInput
+  placements?: Prisma.EnrollmentPlacementUpdateManyWithoutSchoolNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutSchoolNestedInput
+  adminInvites?: Prisma.SchoolAdminInviteUpdateManyWithoutSchoolNestedInput
+  verifiedBy?: Prisma.PlatformAdminUpdateOneWithoutVerifiedSchoolsNestedInput
+}
+
+export type SchoolUncheckedUpdateWithoutClassSubjectsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  town?: Prisma.StringFieldUpdateOperationsInput | string
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSchoolStatusFieldUpdateOperationsInput | $Enums.SchoolStatus
+  listedPublicly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  academicSetupReviewRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  users?: Prisma.SchoolUserUncheckedUpdateManyWithoutSchoolNestedInput
+  academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutSchoolNestedInput
+  sections?: Prisma.SectionUncheckedUpdateManyWithoutSchoolNestedInput
+  periods?: Prisma.PeriodUncheckedUpdateManyWithoutSchoolNestedInput
+  students?: Prisma.StudentUncheckedUpdateManyWithoutSchoolNestedInput
+  subjects?: Prisma.SubjectUncheckedUpdateManyWithoutSchoolNestedInput
+  classrooms?: Prisma.ClassroomUncheckedUpdateManyWithoutSchoolNestedInput
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutSchoolNestedInput
+  placements?: Prisma.EnrollmentPlacementUncheckedUpdateManyWithoutSchoolNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutSchoolNestedInput
+  adminInvites?: Prisma.SchoolAdminInviteUncheckedUpdateManyWithoutSchoolNestedInput
+}
+
+export type SchoolCreateWithoutEnrollmentsInput = {
+  id?: string
+  code: string
+  slug: string
+  name: string
+  town: string
+  region: string
+  division: string
+  status?: $Enums.SchoolStatus
+  listedPublicly?: boolean
+  verifiedAt?: Date | string | null
+  verificationNote?: string | null
+  logoAssetId?: string | null
+  coverAssetId?: string | null
+  academicSetupReviewRequired?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  users?: Prisma.SchoolUserCreateNestedManyWithoutSchoolInput
+  academicYears?: Prisma.AcademicYearCreateNestedManyWithoutSchoolInput
+  sections?: Prisma.SectionCreateNestedManyWithoutSchoolInput
+  periods?: Prisma.PeriodCreateNestedManyWithoutSchoolInput
+  students?: Prisma.StudentCreateNestedManyWithoutSchoolInput
+  subjects?: Prisma.SubjectCreateNestedManyWithoutSchoolInput
+  classrooms?: Prisma.ClassroomCreateNestedManyWithoutSchoolInput
+  classSubjects?: Prisma.ClassSubjectCreateNestedManyWithoutSchoolInput
+  placements?: Prisma.EnrollmentPlacementCreateNestedManyWithoutSchoolInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutSchoolInput
+  adminInvites?: Prisma.SchoolAdminInviteCreateNestedManyWithoutSchoolInput
+  verifiedBy?: Prisma.PlatformAdminCreateNestedOneWithoutVerifiedSchoolsInput
+}
+
+export type SchoolUncheckedCreateWithoutEnrollmentsInput = {
+  id?: string
+  code: string
+  slug: string
+  name: string
+  town: string
+  region: string
+  division: string
+  status?: $Enums.SchoolStatus
+  listedPublicly?: boolean
+  verifiedAt?: Date | string | null
+  verifiedById?: string | null
+  verificationNote?: string | null
+  logoAssetId?: string | null
+  coverAssetId?: string | null
+  academicSetupReviewRequired?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  users?: Prisma.SchoolUserUncheckedCreateNestedManyWithoutSchoolInput
+  academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutSchoolInput
+  sections?: Prisma.SectionUncheckedCreateNestedManyWithoutSchoolInput
+  periods?: Prisma.PeriodUncheckedCreateNestedManyWithoutSchoolInput
+  students?: Prisma.StudentUncheckedCreateNestedManyWithoutSchoolInput
+  subjects?: Prisma.SubjectUncheckedCreateNestedManyWithoutSchoolInput
+  classrooms?: Prisma.ClassroomUncheckedCreateNestedManyWithoutSchoolInput
+  classSubjects?: Prisma.ClassSubjectUncheckedCreateNestedManyWithoutSchoolInput
+  placements?: Prisma.EnrollmentPlacementUncheckedCreateNestedManyWithoutSchoolInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutSchoolInput
+  adminInvites?: Prisma.SchoolAdminInviteUncheckedCreateNestedManyWithoutSchoolInput
+}
+
+export type SchoolCreateOrConnectWithoutEnrollmentsInput = {
+  where: Prisma.SchoolWhereUniqueInput
+  create: Prisma.XOR<Prisma.SchoolCreateWithoutEnrollmentsInput, Prisma.SchoolUncheckedCreateWithoutEnrollmentsInput>
+}
+
+export type SchoolUpsertWithoutEnrollmentsInput = {
+  update: Prisma.XOR<Prisma.SchoolUpdateWithoutEnrollmentsInput, Prisma.SchoolUncheckedUpdateWithoutEnrollmentsInput>
+  create: Prisma.XOR<Prisma.SchoolCreateWithoutEnrollmentsInput, Prisma.SchoolUncheckedCreateWithoutEnrollmentsInput>
+  where?: Prisma.SchoolWhereInput
+}
+
+export type SchoolUpdateToOneWithWhereWithoutEnrollmentsInput = {
+  where?: Prisma.SchoolWhereInput
+  data: Prisma.XOR<Prisma.SchoolUpdateWithoutEnrollmentsInput, Prisma.SchoolUncheckedUpdateWithoutEnrollmentsInput>
+}
+
+export type SchoolUpdateWithoutEnrollmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  town?: Prisma.StringFieldUpdateOperationsInput | string
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSchoolStatusFieldUpdateOperationsInput | $Enums.SchoolStatus
+  listedPublicly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verificationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  academicSetupReviewRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  users?: Prisma.SchoolUserUpdateManyWithoutSchoolNestedInput
+  academicYears?: Prisma.AcademicYearUpdateManyWithoutSchoolNestedInput
+  sections?: Prisma.SectionUpdateManyWithoutSchoolNestedInput
+  periods?: Prisma.PeriodUpdateManyWithoutSchoolNestedInput
+  students?: Prisma.StudentUpdateManyWithoutSchoolNestedInput
+  subjects?: Prisma.SubjectUpdateManyWithoutSchoolNestedInput
+  classrooms?: Prisma.ClassroomUpdateManyWithoutSchoolNestedInput
+  classSubjects?: Prisma.ClassSubjectUpdateManyWithoutSchoolNestedInput
+  placements?: Prisma.EnrollmentPlacementUpdateManyWithoutSchoolNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutSchoolNestedInput
+  adminInvites?: Prisma.SchoolAdminInviteUpdateManyWithoutSchoolNestedInput
+  verifiedBy?: Prisma.PlatformAdminUpdateOneWithoutVerifiedSchoolsNestedInput
+}
+
+export type SchoolUncheckedUpdateWithoutEnrollmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  town?: Prisma.StringFieldUpdateOperationsInput | string
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSchoolStatusFieldUpdateOperationsInput | $Enums.SchoolStatus
+  listedPublicly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  academicSetupReviewRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  users?: Prisma.SchoolUserUncheckedUpdateManyWithoutSchoolNestedInput
+  academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutSchoolNestedInput
+  sections?: Prisma.SectionUncheckedUpdateManyWithoutSchoolNestedInput
+  periods?: Prisma.PeriodUncheckedUpdateManyWithoutSchoolNestedInput
+  students?: Prisma.StudentUncheckedUpdateManyWithoutSchoolNestedInput
+  subjects?: Prisma.SubjectUncheckedUpdateManyWithoutSchoolNestedInput
+  classrooms?: Prisma.ClassroomUncheckedUpdateManyWithoutSchoolNestedInput
+  classSubjects?: Prisma.ClassSubjectUncheckedUpdateManyWithoutSchoolNestedInput
+  placements?: Prisma.EnrollmentPlacementUncheckedUpdateManyWithoutSchoolNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutSchoolNestedInput
+  adminInvites?: Prisma.SchoolAdminInviteUncheckedUpdateManyWithoutSchoolNestedInput
+}
+
+export type SchoolCreateWithoutPlacementsInput = {
+  id?: string
+  code: string
+  slug: string
+  name: string
+  town: string
+  region: string
+  division: string
+  status?: $Enums.SchoolStatus
+  listedPublicly?: boolean
+  verifiedAt?: Date | string | null
+  verificationNote?: string | null
+  logoAssetId?: string | null
+  coverAssetId?: string | null
+  academicSetupReviewRequired?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  users?: Prisma.SchoolUserCreateNestedManyWithoutSchoolInput
+  academicYears?: Prisma.AcademicYearCreateNestedManyWithoutSchoolInput
+  sections?: Prisma.SectionCreateNestedManyWithoutSchoolInput
+  periods?: Prisma.PeriodCreateNestedManyWithoutSchoolInput
+  students?: Prisma.StudentCreateNestedManyWithoutSchoolInput
+  subjects?: Prisma.SubjectCreateNestedManyWithoutSchoolInput
+  classrooms?: Prisma.ClassroomCreateNestedManyWithoutSchoolInput
+  classSubjects?: Prisma.ClassSubjectCreateNestedManyWithoutSchoolInput
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutSchoolInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutSchoolInput
+  adminInvites?: Prisma.SchoolAdminInviteCreateNestedManyWithoutSchoolInput
+  verifiedBy?: Prisma.PlatformAdminCreateNestedOneWithoutVerifiedSchoolsInput
+}
+
+export type SchoolUncheckedCreateWithoutPlacementsInput = {
+  id?: string
+  code: string
+  slug: string
+  name: string
+  town: string
+  region: string
+  division: string
+  status?: $Enums.SchoolStatus
+  listedPublicly?: boolean
+  verifiedAt?: Date | string | null
+  verifiedById?: string | null
+  verificationNote?: string | null
+  logoAssetId?: string | null
+  coverAssetId?: string | null
+  academicSetupReviewRequired?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  users?: Prisma.SchoolUserUncheckedCreateNestedManyWithoutSchoolInput
+  academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutSchoolInput
+  sections?: Prisma.SectionUncheckedCreateNestedManyWithoutSchoolInput
+  periods?: Prisma.PeriodUncheckedCreateNestedManyWithoutSchoolInput
+  students?: Prisma.StudentUncheckedCreateNestedManyWithoutSchoolInput
+  subjects?: Prisma.SubjectUncheckedCreateNestedManyWithoutSchoolInput
+  classrooms?: Prisma.ClassroomUncheckedCreateNestedManyWithoutSchoolInput
+  classSubjects?: Prisma.ClassSubjectUncheckedCreateNestedManyWithoutSchoolInput
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutSchoolInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutSchoolInput
+  adminInvites?: Prisma.SchoolAdminInviteUncheckedCreateNestedManyWithoutSchoolInput
+}
+
+export type SchoolCreateOrConnectWithoutPlacementsInput = {
+  where: Prisma.SchoolWhereUniqueInput
+  create: Prisma.XOR<Prisma.SchoolCreateWithoutPlacementsInput, Prisma.SchoolUncheckedCreateWithoutPlacementsInput>
+}
+
+export type SchoolUpsertWithoutPlacementsInput = {
+  update: Prisma.XOR<Prisma.SchoolUpdateWithoutPlacementsInput, Prisma.SchoolUncheckedUpdateWithoutPlacementsInput>
+  create: Prisma.XOR<Prisma.SchoolCreateWithoutPlacementsInput, Prisma.SchoolUncheckedCreateWithoutPlacementsInput>
+  where?: Prisma.SchoolWhereInput
+}
+
+export type SchoolUpdateToOneWithWhereWithoutPlacementsInput = {
+  where?: Prisma.SchoolWhereInput
+  data: Prisma.XOR<Prisma.SchoolUpdateWithoutPlacementsInput, Prisma.SchoolUncheckedUpdateWithoutPlacementsInput>
+}
+
+export type SchoolUpdateWithoutPlacementsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  town?: Prisma.StringFieldUpdateOperationsInput | string
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSchoolStatusFieldUpdateOperationsInput | $Enums.SchoolStatus
+  listedPublicly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verificationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  academicSetupReviewRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  users?: Prisma.SchoolUserUpdateManyWithoutSchoolNestedInput
+  academicYears?: Prisma.AcademicYearUpdateManyWithoutSchoolNestedInput
+  sections?: Prisma.SectionUpdateManyWithoutSchoolNestedInput
+  periods?: Prisma.PeriodUpdateManyWithoutSchoolNestedInput
+  students?: Prisma.StudentUpdateManyWithoutSchoolNestedInput
+  subjects?: Prisma.SubjectUpdateManyWithoutSchoolNestedInput
+  classrooms?: Prisma.ClassroomUpdateManyWithoutSchoolNestedInput
+  classSubjects?: Prisma.ClassSubjectUpdateManyWithoutSchoolNestedInput
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutSchoolNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutSchoolNestedInput
+  adminInvites?: Prisma.SchoolAdminInviteUpdateManyWithoutSchoolNestedInput
+  verifiedBy?: Prisma.PlatformAdminUpdateOneWithoutVerifiedSchoolsNestedInput
+}
+
+export type SchoolUncheckedUpdateWithoutPlacementsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  town?: Prisma.StringFieldUpdateOperationsInput | string
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSchoolStatusFieldUpdateOperationsInput | $Enums.SchoolStatus
+  listedPublicly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  academicSetupReviewRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  users?: Prisma.SchoolUserUncheckedUpdateManyWithoutSchoolNestedInput
+  academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutSchoolNestedInput
+  sections?: Prisma.SectionUncheckedUpdateManyWithoutSchoolNestedInput
+  periods?: Prisma.PeriodUncheckedUpdateManyWithoutSchoolNestedInput
+  students?: Prisma.StudentUncheckedUpdateManyWithoutSchoolNestedInput
+  subjects?: Prisma.SubjectUncheckedUpdateManyWithoutSchoolNestedInput
+  classrooms?: Prisma.ClassroomUncheckedUpdateManyWithoutSchoolNestedInput
+  classSubjects?: Prisma.ClassSubjectUncheckedUpdateManyWithoutSchoolNestedInput
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutSchoolNestedInput
   auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutSchoolNestedInput
   adminInvites?: Prisma.SchoolAdminInviteUncheckedUpdateManyWithoutSchoolNestedInput
 }
@@ -1478,6 +2576,12 @@ export type SchoolCreateWithoutAuditEventsInput = {
   academicYears?: Prisma.AcademicYearCreateNestedManyWithoutSchoolInput
   sections?: Prisma.SectionCreateNestedManyWithoutSchoolInput
   periods?: Prisma.PeriodCreateNestedManyWithoutSchoolInput
+  students?: Prisma.StudentCreateNestedManyWithoutSchoolInput
+  subjects?: Prisma.SubjectCreateNestedManyWithoutSchoolInput
+  classrooms?: Prisma.ClassroomCreateNestedManyWithoutSchoolInput
+  classSubjects?: Prisma.ClassSubjectCreateNestedManyWithoutSchoolInput
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutSchoolInput
+  placements?: Prisma.EnrollmentPlacementCreateNestedManyWithoutSchoolInput
   adminInvites?: Prisma.SchoolAdminInviteCreateNestedManyWithoutSchoolInput
   verifiedBy?: Prisma.PlatformAdminCreateNestedOneWithoutVerifiedSchoolsInput
 }
@@ -1504,6 +2608,12 @@ export type SchoolUncheckedCreateWithoutAuditEventsInput = {
   academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutSchoolInput
   sections?: Prisma.SectionUncheckedCreateNestedManyWithoutSchoolInput
   periods?: Prisma.PeriodUncheckedCreateNestedManyWithoutSchoolInput
+  students?: Prisma.StudentUncheckedCreateNestedManyWithoutSchoolInput
+  subjects?: Prisma.SubjectUncheckedCreateNestedManyWithoutSchoolInput
+  classrooms?: Prisma.ClassroomUncheckedCreateNestedManyWithoutSchoolInput
+  classSubjects?: Prisma.ClassSubjectUncheckedCreateNestedManyWithoutSchoolInput
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutSchoolInput
+  placements?: Prisma.EnrollmentPlacementUncheckedCreateNestedManyWithoutSchoolInput
   adminInvites?: Prisma.SchoolAdminInviteUncheckedCreateNestedManyWithoutSchoolInput
 }
 
@@ -1544,6 +2654,12 @@ export type SchoolUpdateWithoutAuditEventsInput = {
   academicYears?: Prisma.AcademicYearUpdateManyWithoutSchoolNestedInput
   sections?: Prisma.SectionUpdateManyWithoutSchoolNestedInput
   periods?: Prisma.PeriodUpdateManyWithoutSchoolNestedInput
+  students?: Prisma.StudentUpdateManyWithoutSchoolNestedInput
+  subjects?: Prisma.SubjectUpdateManyWithoutSchoolNestedInput
+  classrooms?: Prisma.ClassroomUpdateManyWithoutSchoolNestedInput
+  classSubjects?: Prisma.ClassSubjectUpdateManyWithoutSchoolNestedInput
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutSchoolNestedInput
+  placements?: Prisma.EnrollmentPlacementUpdateManyWithoutSchoolNestedInput
   adminInvites?: Prisma.SchoolAdminInviteUpdateManyWithoutSchoolNestedInput
   verifiedBy?: Prisma.PlatformAdminUpdateOneWithoutVerifiedSchoolsNestedInput
 }
@@ -1570,6 +2686,12 @@ export type SchoolUncheckedUpdateWithoutAuditEventsInput = {
   academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutSchoolNestedInput
   sections?: Prisma.SectionUncheckedUpdateManyWithoutSchoolNestedInput
   periods?: Prisma.PeriodUncheckedUpdateManyWithoutSchoolNestedInput
+  students?: Prisma.StudentUncheckedUpdateManyWithoutSchoolNestedInput
+  subjects?: Prisma.SubjectUncheckedUpdateManyWithoutSchoolNestedInput
+  classrooms?: Prisma.ClassroomUncheckedUpdateManyWithoutSchoolNestedInput
+  classSubjects?: Prisma.ClassSubjectUncheckedUpdateManyWithoutSchoolNestedInput
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutSchoolNestedInput
+  placements?: Prisma.EnrollmentPlacementUncheckedUpdateManyWithoutSchoolNestedInput
   adminInvites?: Prisma.SchoolAdminInviteUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
@@ -1613,6 +2735,12 @@ export type SchoolUpdateWithoutVerifiedByInput = {
   academicYears?: Prisma.AcademicYearUpdateManyWithoutSchoolNestedInput
   sections?: Prisma.SectionUpdateManyWithoutSchoolNestedInput
   periods?: Prisma.PeriodUpdateManyWithoutSchoolNestedInput
+  students?: Prisma.StudentUpdateManyWithoutSchoolNestedInput
+  subjects?: Prisma.SubjectUpdateManyWithoutSchoolNestedInput
+  classrooms?: Prisma.ClassroomUpdateManyWithoutSchoolNestedInput
+  classSubjects?: Prisma.ClassSubjectUpdateManyWithoutSchoolNestedInput
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutSchoolNestedInput
+  placements?: Prisma.EnrollmentPlacementUpdateManyWithoutSchoolNestedInput
   auditEvents?: Prisma.AuditEventUpdateManyWithoutSchoolNestedInput
   adminInvites?: Prisma.SchoolAdminInviteUpdateManyWithoutSchoolNestedInput
 }
@@ -1638,6 +2766,12 @@ export type SchoolUncheckedUpdateWithoutVerifiedByInput = {
   academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutSchoolNestedInput
   sections?: Prisma.SectionUncheckedUpdateManyWithoutSchoolNestedInput
   periods?: Prisma.PeriodUncheckedUpdateManyWithoutSchoolNestedInput
+  students?: Prisma.StudentUncheckedUpdateManyWithoutSchoolNestedInput
+  subjects?: Prisma.SubjectUncheckedUpdateManyWithoutSchoolNestedInput
+  classrooms?: Prisma.ClassroomUncheckedUpdateManyWithoutSchoolNestedInput
+  classSubjects?: Prisma.ClassSubjectUncheckedUpdateManyWithoutSchoolNestedInput
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutSchoolNestedInput
+  placements?: Prisma.EnrollmentPlacementUncheckedUpdateManyWithoutSchoolNestedInput
   auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutSchoolNestedInput
   adminInvites?: Prisma.SchoolAdminInviteUncheckedUpdateManyWithoutSchoolNestedInput
 }
@@ -1671,6 +2805,12 @@ export type SchoolCountOutputType = {
   academicYears: number
   sections: number
   periods: number
+  students: number
+  subjects: number
+  classrooms: number
+  classSubjects: number
+  enrollments: number
+  placements: number
   auditEvents: number
   adminInvites: number
 }
@@ -1680,6 +2820,12 @@ export type SchoolCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions
   academicYears?: boolean | SchoolCountOutputTypeCountAcademicYearsArgs
   sections?: boolean | SchoolCountOutputTypeCountSectionsArgs
   periods?: boolean | SchoolCountOutputTypeCountPeriodsArgs
+  students?: boolean | SchoolCountOutputTypeCountStudentsArgs
+  subjects?: boolean | SchoolCountOutputTypeCountSubjectsArgs
+  classrooms?: boolean | SchoolCountOutputTypeCountClassroomsArgs
+  classSubjects?: boolean | SchoolCountOutputTypeCountClassSubjectsArgs
+  enrollments?: boolean | SchoolCountOutputTypeCountEnrollmentsArgs
+  placements?: boolean | SchoolCountOutputTypeCountPlacementsArgs
   auditEvents?: boolean | SchoolCountOutputTypeCountAuditEventsArgs
   adminInvites?: boolean | SchoolCountOutputTypeCountAdminInvitesArgs
 }
@@ -1725,6 +2871,48 @@ export type SchoolCountOutputTypeCountPeriodsArgs<ExtArgs extends runtime.Types.
 /**
  * SchoolCountOutputType without action
  */
+export type SchoolCountOutputTypeCountStudentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StudentWhereInput
+}
+
+/**
+ * SchoolCountOutputType without action
+ */
+export type SchoolCountOutputTypeCountSubjectsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SubjectWhereInput
+}
+
+/**
+ * SchoolCountOutputType without action
+ */
+export type SchoolCountOutputTypeCountClassroomsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ClassroomWhereInput
+}
+
+/**
+ * SchoolCountOutputType without action
+ */
+export type SchoolCountOutputTypeCountClassSubjectsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ClassSubjectWhereInput
+}
+
+/**
+ * SchoolCountOutputType without action
+ */
+export type SchoolCountOutputTypeCountEnrollmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.EnrollmentWhereInput
+}
+
+/**
+ * SchoolCountOutputType without action
+ */
+export type SchoolCountOutputTypeCountPlacementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.EnrollmentPlacementWhereInput
+}
+
+/**
+ * SchoolCountOutputType without action
+ */
 export type SchoolCountOutputTypeCountAuditEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.AuditEventWhereInput
 }
@@ -1759,6 +2947,12 @@ export type SchoolSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   academicYears?: boolean | Prisma.School$academicYearsArgs<ExtArgs>
   sections?: boolean | Prisma.School$sectionsArgs<ExtArgs>
   periods?: boolean | Prisma.School$periodsArgs<ExtArgs>
+  students?: boolean | Prisma.School$studentsArgs<ExtArgs>
+  subjects?: boolean | Prisma.School$subjectsArgs<ExtArgs>
+  classrooms?: boolean | Prisma.School$classroomsArgs<ExtArgs>
+  classSubjects?: boolean | Prisma.School$classSubjectsArgs<ExtArgs>
+  enrollments?: boolean | Prisma.School$enrollmentsArgs<ExtArgs>
+  placements?: boolean | Prisma.School$placementsArgs<ExtArgs>
   auditEvents?: boolean | Prisma.School$auditEventsArgs<ExtArgs>
   adminInvites?: boolean | Prisma.School$adminInvitesArgs<ExtArgs>
   verifiedBy?: boolean | Prisma.School$verifiedByArgs<ExtArgs>
@@ -1833,6 +3027,12 @@ export type SchoolInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   academicYears?: boolean | Prisma.School$academicYearsArgs<ExtArgs>
   sections?: boolean | Prisma.School$sectionsArgs<ExtArgs>
   periods?: boolean | Prisma.School$periodsArgs<ExtArgs>
+  students?: boolean | Prisma.School$studentsArgs<ExtArgs>
+  subjects?: boolean | Prisma.School$subjectsArgs<ExtArgs>
+  classrooms?: boolean | Prisma.School$classroomsArgs<ExtArgs>
+  classSubjects?: boolean | Prisma.School$classSubjectsArgs<ExtArgs>
+  enrollments?: boolean | Prisma.School$enrollmentsArgs<ExtArgs>
+  placements?: boolean | Prisma.School$placementsArgs<ExtArgs>
   auditEvents?: boolean | Prisma.School$auditEventsArgs<ExtArgs>
   adminInvites?: boolean | Prisma.School$adminInvitesArgs<ExtArgs>
   verifiedBy?: boolean | Prisma.School$verifiedByArgs<ExtArgs>
@@ -1852,6 +3052,12 @@ export type $SchoolPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     academicYears: Prisma.$AcademicYearPayload<ExtArgs>[]
     sections: Prisma.$SectionPayload<ExtArgs>[]
     periods: Prisma.$PeriodPayload<ExtArgs>[]
+    students: Prisma.$StudentPayload<ExtArgs>[]
+    subjects: Prisma.$SubjectPayload<ExtArgs>[]
+    classrooms: Prisma.$ClassroomPayload<ExtArgs>[]
+    classSubjects: Prisma.$ClassSubjectPayload<ExtArgs>[]
+    enrollments: Prisma.$EnrollmentPayload<ExtArgs>[]
+    placements: Prisma.$EnrollmentPlacementPayload<ExtArgs>[]
     auditEvents: Prisma.$AuditEventPayload<ExtArgs>[]
     adminInvites: Prisma.$SchoolAdminInvitePayload<ExtArgs>[]
     verifiedBy: Prisma.$PlatformAdminPayload<ExtArgs> | null
@@ -2272,6 +3478,12 @@ export interface Prisma__SchoolClient<T, Null = never, ExtArgs extends runtime.T
   academicYears<T extends Prisma.School$academicYearsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.School$academicYearsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AcademicYearPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   sections<T extends Prisma.School$sectionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.School$sectionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   periods<T extends Prisma.School$periodsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.School$periodsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PeriodPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  students<T extends Prisma.School$studentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.School$studentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StudentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  subjects<T extends Prisma.School$subjectsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.School$subjectsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SubjectPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  classrooms<T extends Prisma.School$classroomsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.School$classroomsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClassroomPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  classSubjects<T extends Prisma.School$classSubjectsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.School$classSubjectsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClassSubjectPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  enrollments<T extends Prisma.School$enrollmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.School$enrollmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EnrollmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  placements<T extends Prisma.School$placementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.School$placementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EnrollmentPlacementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   auditEvents<T extends Prisma.School$auditEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.School$auditEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuditEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   adminInvites<T extends Prisma.School$adminInvitesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.School$adminInvitesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SchoolAdminInvitePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   verifiedBy<T extends Prisma.School$verifiedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.School$verifiedByArgs<ExtArgs>>): Prisma.Prisma__PlatformAdminClient<runtime.Types.Result.GetResult<Prisma.$PlatformAdminPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -2815,6 +4027,150 @@ export type School$periodsArgs<ExtArgs extends runtime.Types.Extensions.Internal
   take?: number
   skip?: number
   distinct?: Prisma.PeriodScalarFieldEnum | Prisma.PeriodScalarFieldEnum[]
+}
+
+/**
+ * School.students
+ */
+export type School$studentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Student
+   */
+  select?: Prisma.StudentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Student
+   */
+  omit?: Prisma.StudentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StudentInclude<ExtArgs> | null
+  where?: Prisma.StudentWhereInput
+  orderBy?: Prisma.StudentOrderByWithRelationInput | Prisma.StudentOrderByWithRelationInput[]
+  cursor?: Prisma.StudentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StudentScalarFieldEnum | Prisma.StudentScalarFieldEnum[]
+}
+
+/**
+ * School.subjects
+ */
+export type School$subjectsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Subject
+   */
+  select?: Prisma.SubjectSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Subject
+   */
+  omit?: Prisma.SubjectOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SubjectInclude<ExtArgs> | null
+  where?: Prisma.SubjectWhereInput
+  orderBy?: Prisma.SubjectOrderByWithRelationInput | Prisma.SubjectOrderByWithRelationInput[]
+  cursor?: Prisma.SubjectWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SubjectScalarFieldEnum | Prisma.SubjectScalarFieldEnum[]
+}
+
+/**
+ * School.classrooms
+ */
+export type School$classroomsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Classroom
+   */
+  select?: Prisma.ClassroomSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Classroom
+   */
+  omit?: Prisma.ClassroomOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ClassroomInclude<ExtArgs> | null
+  where?: Prisma.ClassroomWhereInput
+  orderBy?: Prisma.ClassroomOrderByWithRelationInput | Prisma.ClassroomOrderByWithRelationInput[]
+  cursor?: Prisma.ClassroomWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ClassroomScalarFieldEnum | Prisma.ClassroomScalarFieldEnum[]
+}
+
+/**
+ * School.classSubjects
+ */
+export type School$classSubjectsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ClassSubject
+   */
+  select?: Prisma.ClassSubjectSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ClassSubject
+   */
+  omit?: Prisma.ClassSubjectOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ClassSubjectInclude<ExtArgs> | null
+  where?: Prisma.ClassSubjectWhereInput
+  orderBy?: Prisma.ClassSubjectOrderByWithRelationInput | Prisma.ClassSubjectOrderByWithRelationInput[]
+  cursor?: Prisma.ClassSubjectWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ClassSubjectScalarFieldEnum | Prisma.ClassSubjectScalarFieldEnum[]
+}
+
+/**
+ * School.enrollments
+ */
+export type School$enrollmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Enrollment
+   */
+  select?: Prisma.EnrollmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Enrollment
+   */
+  omit?: Prisma.EnrollmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EnrollmentInclude<ExtArgs> | null
+  where?: Prisma.EnrollmentWhereInput
+  orderBy?: Prisma.EnrollmentOrderByWithRelationInput | Prisma.EnrollmentOrderByWithRelationInput[]
+  cursor?: Prisma.EnrollmentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.EnrollmentScalarFieldEnum | Prisma.EnrollmentScalarFieldEnum[]
+}
+
+/**
+ * School.placements
+ */
+export type School$placementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the EnrollmentPlacement
+   */
+  select?: Prisma.EnrollmentPlacementSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the EnrollmentPlacement
+   */
+  omit?: Prisma.EnrollmentPlacementOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EnrollmentPlacementInclude<ExtArgs> | null
+  where?: Prisma.EnrollmentPlacementWhereInput
+  orderBy?: Prisma.EnrollmentPlacementOrderByWithRelationInput | Prisma.EnrollmentPlacementOrderByWithRelationInput[]
+  cursor?: Prisma.EnrollmentPlacementWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.EnrollmentPlacementScalarFieldEnum | Prisma.EnrollmentPlacementScalarFieldEnum[]
 }
 
 /**
